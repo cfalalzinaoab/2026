@@ -3397,6 +3397,179 @@ ol,ul{ margin:0; padding:0; list-style:none }
   }
 }
 
+/* EL NEÓN, lo primero de la materia nada más entrar (Osky, 28-11-2026): el
+   repaso que toca ahora, en un letrero de tubo que no se puede no ver. Es
+   la única pieza de la web que no es de imprenta, y a propósito: lleva su
+   propia noche en los dos temas, porque un neón solo brilla a oscuras. Tres
+   tubos —el rosa del marco, el cian del título y el lima del botón— que
+   parpadean al encenderse y luego respiran.                               */
+#neonZona{ margin-bottom:var(--e-6) }
+#neonZona:empty{ display:none }
+.neon{
+  --rosa:#ff2bd6;
+  --cian:#19f0ff;
+  --lima:#c8ff2e;
+  --neon-reposo:
+    inset 0 0 14px rgba(255,43,214,.55),
+    0 0 6px rgba(255,43,214,.95),
+    0 0 22px rgba(255,43,214,.75),
+    0 0 60px rgba(255,43,214,.45);
+  --neon-pleno:
+    inset 0 0 24px rgba(255,43,214,.8),
+    0 0 10px rgba(255,43,214,1),
+    0 0 38px rgba(255,43,214,.9),
+    0 0 100px rgba(255,43,214,.62);
+  position:relative;
+  display:grid;
+  grid-template-columns:auto minmax(0, 1fr) auto;
+  align-items:center;
+  gap:var(--e-4) var(--e-5);
+  padding:var(--e-5) var(--e-6);
+  border:2px solid var(--rosa);
+  border-radius:22px;
+  background:
+    radial-gradient(110% 160% at 0% 0%, rgba(255,43,214,.26), transparent 58%),
+    radial-gradient(110% 160% at 100% 100%, rgba(25,240,255,.22), transparent 58%),
+    #0b0717;
+  color:#fff;
+  box-shadow:var(--neon-reposo);
+  animation:
+    neon-enciende 1.4s linear both,
+    neon-respira 3.2s ease-in-out 1.4s infinite;
+  transition:transform .3s var(--paso-ease);
+}
+.neon, .neon:hover{ text-decoration:none }
+.neon:hover{ transform:translateY(-2px) }
+.neon:focus-visible{ outline:3px solid var(--lima); outline-offset:5px }
+.neon__icono{
+  display:grid;
+  place-items:center;
+  width:66px;
+  height:66px;
+  border:2px solid var(--cian);
+  border-radius:16px;
+  color:var(--cian);
+  box-shadow:
+    inset 0 0 12px rgba(25,240,255,.5),
+    0 0 10px rgba(25,240,255,.8),
+    0 0 26px rgba(25,240,255,.45);
+}
+.neon__icono svg{
+  width:36px;
+  height:36px;
+  filter:drop-shadow(0 0 4px var(--cian)) drop-shadow(0 0 10px var(--cian));
+}
+.neon__txt{ display:grid; gap:7px; min-width:0 }
+.neon__rot{
+  display:flex;
+  align-items:center;
+  gap:.6em;
+  font:700 var(--t-2xs)/1.1 Archivo,sans-serif;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:#ffe6fa;
+  text-shadow:
+    0 0 2px #fff,
+    0 0 8px var(--rosa),
+    0 0 18px var(--rosa),
+    0 0 34px rgba(255,43,214,.7);
+}
+/* el piloto: un punto lima que parpadea, como el de «abierto» */
+.neon__rot::before{
+  content:'';
+  flex:none;
+  width:.7em;
+  height:.7em;
+  border-radius:50%;
+  background:var(--lima);
+  box-shadow:0 0 6px var(--lima), 0 0 16px var(--lima);
+  animation:neon-piloto 1.2s steps(1, end) infinite;
+}
+.neon__tit{
+  font-family:var(--display);
+  font-variation-settings:var(--opsz);
+  font-weight:700;
+  font-size:var(--t-2xl);
+  line-height:1.04;
+  color:#effeff;
+  text-shadow:
+    0 0 2px #fff,
+    0 0 8px var(--cian),
+    0 0 18px var(--cian),
+    0 0 38px rgba(25,240,255,.85),
+    0 0 72px rgba(25,240,255,.55);
+  text-wrap:balance;
+  animation:neon-titila 7s linear 2s infinite;
+}
+.neon small{
+  font:500 var(--t-xs)/1.4 Archivo,sans-serif;
+  color:#dff9ff;
+  text-shadow:0 0 10px rgba(25,240,255,.35);
+  text-wrap:pretty;
+}
+.neon__boton{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:15px 24px;
+  border-radius:999px;
+  background:var(--lima);
+  color:#0b0717;
+  font:800 var(--t-s)/1 Archivo,sans-serif;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  box-shadow:
+    0 0 8px var(--lima),
+    0 0 24px rgba(200,255,46,.75),
+    0 0 52px rgba(200,255,46,.45);
+  transition:box-shadow .3s;
+}
+.neon__boton .flecha{ width:19px; height:19px; transition:transform .3s var(--paso-ease) }
+.neon:hover .neon__boton{
+  box-shadow:
+    0 0 12px var(--lima),
+    0 0 34px rgba(200,255,46,.9),
+    0 0 80px rgba(200,255,46,.6);
+}
+.neon:hover .flecha{ transform:translateX(3px) }
+@keyframes neon-enciende{
+  0%  { opacity:.12 }
+  7%  { opacity:1 }
+  11% { opacity:.3 }
+  18% { opacity:1 }
+  22% { opacity:.45 }
+  31%, 100%{ opacity:1 }
+}
+@keyframes neon-respira{
+  0%, 100%{ box-shadow:var(--neon-reposo) }
+  50%     { box-shadow:var(--neon-pleno) }
+}
+@keyframes neon-titila{
+  0%, 91%, 93.5%, 95.5%, 100%{ opacity:1 }
+  92%, 94.5%{ opacity:.55 }
+}
+@keyframes neon-piloto{
+  0%  { opacity:1 }
+  50% { opacity:.2 }
+}
+/* en el móvil, el botón baja a su renglón y ocupa todo lo ancho */
+@media (max-width:640px){
+  .neon{
+    grid-template-columns:auto minmax(0, 1fr);
+    padding:var(--e-5) var(--e-4);
+    border-radius:18px;
+  }
+  .neon__icono{ width:52px; height:52px; border-radius:14px; align-self:start }
+  .neon__icono svg{ width:29px; height:29px }
+  .neon__boton{ grid-column:1 / -1; justify-content:center }
+}
+@media (prefers-reduced-motion:reduce){
+  .neon, .neon__tit, .neon__rot::before{ animation:none }
+  .neon, .neon__boton, .neon .flecha{ transition:none }
+  .neon:hover{ transform:none }
+}
+
 /* LOS REPASOS DE UNIDAD, justo debajo del progreso del curso: un rectángulo
    por unidad, dos en fila mientras quepan y uno debajo de otro en el móvil.
    Rectángulo y no óvalo porque es un cuaderno, y con el canto matado de 2 px
@@ -6090,6 +6263,13 @@ try{
       Las tres puertas
     </button>
 
+    <!-- EL NEÓN, lo primero de la materia nada más entrar (Osky, 28-11-2026),
+         encima incluso de la cabecera: en el móvil la descripción ocupa una
+         pantalla y media, y debajo de ella el neón ya no sería lo primero.
+         Lo pinta entrar() desde NEON; la materia que no tiene ninguno deja
+         la zona vacía, y vacía no ocupa. -->
+    <div id="neonZona"></div>
+
     <header class="materia__cab">
       <span class="lamina" aria-hidden="true"></span>
       <div>
@@ -8148,6 +8328,24 @@ const VIDEOS = {
   pau:[VIDEO_INTERROGATIVAS]
 };
 
+/* EL NEÓN · lo primero de la materia al entrar, encima de todo (Osky,
+   28-11-2026). Hoy, el repaso del 26 de noviembre que hizo Astra, «El
+   sábado de las reparaciones»: la ficha del alumnado entera y, al final,
+   sus soluciones, en un solo PDF. Las soluciones son las de «guion y
+   soluciones» sin la página del guion ni las notas para el docente; lo
+   construye `build_cas_alumnado_soluciones.py`, junto al original de Astra
+   en Codex. Cuando deje de tocar se borra la entrada y la zona no ocupa.  */
+const NEON = {
+  cas:{
+    rotulo:'Nuevo · Para preparar el examen',
+    titulo:'Examen de repaso con soluciones',
+    pie:'«El sábado de las reparaciones» · Repaso del 26&nbsp;de&nbsp;noviembre · ' +
+        'PDF de 7&nbsp;páginas: las actividades y, al final, las soluciones',
+    boton:'Abrir el PDF',
+    url:'pdf/repaso/CAS-Repaso-26-noviembre-con-soluciones.pdf'
+  }
+};
+
 /* LA PRACTICA PARA EL EXAMEN · encima de los dias de clase y lo primero de
    la zona, porque es lo que toca ahora (Osky, 08-11-2026): la guia de repaso
    del primer trimestre, con las soluciones al final. Pasado el examen se
@@ -8658,6 +8856,11 @@ function entrar(id){
      plomo; aqui ha entrado en registro y lleva su tinta. */
   document.getElementById('m-marca').innerHTML = svgMarca(m.marca, 'meta__reg');
 
+  /* el neón, lo primero de la materia nada más entrar */
+  const zn = document.getElementById('neonZona');
+  zn.replaceChildren();
+  if (NEON[m.id]) zn.appendChild(pintarNeon(NEON[m.id]));
+
   /* los repasos de unidad, justo debajo del progreso del curso */
   const zr = document.getElementById('repasoZona');
   zr.replaceChildren();
@@ -8759,6 +8962,24 @@ function pintarVideo(m, v){
         '<span>Ver el vídeo<small>' + v.duracion + ' · se abre en otra pestaña</small></span>' +
       '</span>' +
     '</span>';
+  return a;
+}
+
+/* EL LETRERO DE NEÓN: un solo enlace con el icono, los tres renglones y el
+   botón. Se abre en otra pestaña, como los demás PDF de la materia. */
+function pintarNeon(d){
+  const a = document.createElement('a');
+  a.className = 'neon';
+  a.href = d.url;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.innerHTML = '<span class="neon__icono">' + ICONOS.examen + '</span>' +
+    '<span class="neon__txt">' +
+      '<span class="neon__rot">' + d.rotulo + '</span>' +
+      '<span class="neon__tit">' + d.titulo + '</span>' +
+      '<small>' + d.pie + '</small>' +
+    '</span>' +
+    '<span class="neon__boton">' + d.boton + FLECHA + '</span>';
   return a;
 }
 
