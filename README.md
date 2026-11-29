@@ -14,8 +14,9 @@ cuadernos para imprimir solo lo que se está dando—.
 | `index.html` | la puerta: las materias y sus unidades |
 | `cas-trimestres.html` | el calendario de CAS, sesión por sesión |
 | `cas/dia-NN.html` | los ejercicios de cada día de CAS, que se corrigen en la propia página |
-| `pau-trimestres.html` | el calendario de PAU +25, con sus cuarenta y nueve sesiones |
+| `pau-trimestres.html` | el calendario de PAU +25, con sus cuarenta y siete sesiones y las tres semanas de vacaciones de Navidad |
 | `pau/dia-NN.html` | los ejercicios de cada día de PAU +25 |
+| `pau/invierno-*.html` | las seis páginas del dossier de invierno de PAU +25, enlazadas desde su semana de vacaciones |
 | `pau-materiales.css` | lo único que PAU no comparte con CAS: la marca en rombo y la tinta carmín |
 | `pdf/` | los dossieres de alumnado y los diecisiete cuadernos sueltos de CAS |
 | `pdf/repaso/` | lo que la puerta de cada materia enlaza fuera del dossier: los repasos de las unidades 1 y 2 de Castellano 2 (cuaderno y soluciones en un PDF), la ficha de CD y CI de CAS y PAU +25, la práctica para el examen de CAS y el repaso de CAS del 26 de noviembre (examen de repaso y soluciones en un PDF, el letrero de neón que sale lo primero de la materia). No lo copia ningún `publicar-web.py`: se cuelga a mano y se enlaza desde `NEON`, `REPASOS`, `FICHAS` y `EXAMEN` en `index.html` |
@@ -48,7 +49,8 @@ qué hay colgado para imprimir. El vínculo entre una sesión y su página es la
 fecha, así que no hay ninguna lista que mantener a mano.
 
 El de PAU +25 escribe también `pau-trimestres-datos.js`, con las cuarenta y
-nueve sesiones leídas de `TEMPORALIZACION-PAU25-26-27.md`. Al mover una sesión
+siete sesiones leídas de `TEMPORALIZACION-PAU25-26-27.md` y las tres semanas
+de vacaciones de Navidad, que no son sesiones. Al mover una sesión
 en la temporalización cambian solos el calendario, el rango de fechas de cada
 cajón y el recuento de sesiones.
 

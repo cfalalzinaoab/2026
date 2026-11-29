@@ -270,12 +270,51 @@ const PAU_DAYS = [
   "date": "2026-12-17",
   "number": 23,
   "parts": [
-   "EXAMEN 1 — los bloques 1 y 2 enteros de un examen oficial de castellano (7 puntos) y, en lugar de su bloque 3, seis ítems reales de 2015-⁠2021 de los tipos dados",
    "",
-   ""
+   "",
+   "El dossier de invierno: qué trae, cómo se trabaja en casa durante las vacaciones y sus primeros ejercicios, hechos en clase · las locuciones (apartado 5 de la parte 1): qué es una locución, sus siete clases y las que se escriben o se construyen mal"
   ],
-  "special": true,
-  "title": "EXAMEN 1 — los bloques 1 y 2 enteros de un examen oficial de castellano (7 puntos) y, en lugar de su bloque 3, seis ítems reales de 2015-⁠2021 de los tipos dados"
+  "special": false,
+  "title": ""
+ },
+ {
+  "term": 1,
+  "date": "2026-12-21",
+  "number": null,
+  "parts": [
+   "",
+   "Parte 4, texto 1 · Lectura fácil, de Cristina Morales: el bloque 1 y la pregunta 2.1, con reloj y antes de consultar la clave",
+   "Parte 1 · Las clases de palabras por dentro: el sustantivo, el adjetivo, los determinantes y los cuantificadores, el adverbio y las locuciones; los ejercicios 8 y 11 se hacen en clase el 17 de diciembre"
+  ],
+  "special": false,
+  "title": "Vacaciones",
+  "hasta": "2026-12-27"
+ },
+ {
+  "term": 1,
+  "date": "2026-12-28",
+  "number": null,
+  "parts": [
+   "",
+   "Parte 4, texto 2 · La buena suerte, de Rosa Montero: el bloque 1 y la pregunta 2.1, con reloj y antes de consultar la clave",
+   "Parte 2 · La oración y los sintagmas: el enunciado y la oración, el sujeto y el predicado, las cinco clases de sintagma y el análisis por etapas"
+  ],
+  "special": false,
+  "title": "Vacaciones",
+  "hasta": "2027-01-03"
+ },
+ {
+  "term": 1,
+  "date": "2027-01-04",
+  "number": null,
+  "parts": [
+   "",
+   "Parte 4, texto 3 · «Las cebras no tienen úlcera», de Màrius Carol: el bloque 1 y la pregunta 2.1, con reloj y antes de consultar la clave",
+   "Parte 3 · Los tipos de oración: copulativas y predicativas, transitivas e intransitivas, activas y pasivas, personales e impersonales, y la modalidad · las dudas de las partes 2 y 3 se traen al repaso del 14 de enero"
+  ],
+  "special": false,
+  "title": "Vacaciones",
+  "hasta": "2027-01-10"
  },
  {
   "term": 1,
@@ -283,7 +322,7 @@ const PAU_DAYS = [
   "number": 24,
   "parts": [
    "Gimnasio: cinco formas verbales del censo y la lista de fallos",
-   "Devolución del examen 1 con la clave y el baremo delante; lo que más falló · la hoja de la fase general: media de los cuatro exámenes, 4 por fase y 5 final, entregar todos los exámenes de una fase, reserva de nota",
+   "Devolución del examen 1 con la clave y el baremo delante; lo que más falló · la hoja de la fase general: las fechas de la prueba (10 y 17 de abril), media de los cuatro exámenes, 4 por fase y 5 final, entregar todos los exámenes de una fase, reserva de nota",
    "Tanda: los seis ítems de reflexión del examen 1, rehechos"
   ],
   "special": false,
@@ -294,21 +333,21 @@ const PAU_DAYS = [
   "date": "2027-01-14",
   "number": 25,
   "parts": [
-   "Colchón: lo que vaya retrasado del carril C; si no hay nada, las tres preguntas fijas del comentario",
-   "Devolución. Microtarea: definir",
-   "Las funciones I: argumento y adjunto; el test del verbo; el sujeto por concordancia (y el posverbal: les gustan los coches) · sus ítems reales de sujeto"
+   "",
+   "",
+   "Repaso del dossier de invierno (15 min): las dudas sobre los sintagmas y los tipos de oración · Las funciones I: las etiquetas del ítem; el sujeto por concordancia, también pospuesto (les gustan los coches) y elíptico; el sujeto de infinitivo (Madrugar cansa) · sus ítems reales de sujeto · la catáfora (10 min): el pronombre que va delante de su antecedente, con un ítem propio; corrige la pieza 8"
   ],
   "special": false,
-  "title": "Colchón"
+  "title": ""
  },
  {
   "term": 1,
   "date": "2027-01-19",
   "number": 26,
   "parts": [
-   "Gimnasio: cinco formas verbales del censo y la lista de fallos",
-   "Comentario propio 1 (ensayo de 650 palabras): test y las tres preguntas. Redacción corta (2020t: comunicación directa o con rodeos)",
-   "Tanda: sujeto e intransitivo, seis ítems reales"
+   "Gimnasio: set propio 9 de tildes, cinco formas verbales del censo y la lista de fallos",
+   "Comentario propio 1 (ensayo de 650 palabras): test y las tres preguntas fijas —⁠título, resumen de un párrafo y explicación de una frase⁠—⁠. Redacción corta (2020t: comunicación directa o con rodeos)",
+   "Tanda: sujeto, seis ítems reales"
   ],
   "special": false,
   "title": "Gimnasio"
@@ -318,12 +357,12 @@ const PAU_DAYS = [
   "date": "2027-01-21",
   "number": 27,
   "parts": [
-   "Colchón: lo que vaya retrasado del carril C; si no hay nada, las tres preguntas fijas del comentario. Se encarga la larga para el 26",
-   "Devolución. Microtarea: título",
-   "Las funciones II: CD, CI y régimen con la pronominalización en femenino · los seis casos reales de régimen"
+   "",
+   "Se encarga la redacción larga, que se entrega el 26 de enero",
+   "Las funciones II: CD y CI con la pronominalización en femenino; el CD de infinitivo (quiero cambiar de turno → lo quiero) y el de haber (los hay); el complemento duplicado (le di las llaves a Marta); el régimen, con la preposición que exige el verbo; argumento y adjunto, muy por encima, para separar el régimen del circunstancial, y el complemento de lugar (viajó a Lisboa), solo nombrado · los seis ítems reales de régimen no reservados"
   ],
   "special": false,
-  "title": "Colchón"
+  "title": ""
  },
  {
   "term": 1,
@@ -331,8 +370,8 @@ const PAU_DAYS = [
   "number": 28,
   "parts": [
    "Gimnasio: cinco formas verbales del censo y la lista de fallos",
-   "Texto 2019s. Redacción corta (2020s: neologismos y extranjerismos)",
-   "Tanda: CD, CI y régimen, seis ítems reales"
+   "Redacción corta (2020s: neologismos y extranjerismos) · microtarea: definir",
+   "Los complementos circunstanciales (30 min): sus clases (lugar, tiempo, modo, causa, finalidad, compañía, instrumento y cantidad) y la regla de descarte del examen: el circunstancial es opción en 14 de los 24 exámenes y en ninguno es la respuesta · tanda: CD, CI y régimen, seis ítems reales, y uno propio de antecedente y función con el pronombre delante de su antecedente"
   ],
   "special": false,
   "title": "Gimnasio"
@@ -342,21 +381,21 @@ const PAU_DAYS = [
   "date": "2027-01-28",
   "number": 29,
   "parts": [
-   "Colchón: lo que vaya retrasado del carril C; si no hay nada, las tres preguntas fijas del comentario",
-   "Devolución de la larga. Microtarea: resumen de párrafo",
-   "Las funciones III: atributo (lo, así, permanecer) y predicativo (la concordancia doble); la oración intransitiva (brillar, resplandecer) · sus ítems reales"
+   "",
+   "",
+   "Las funciones III: atributo (la prueba de lo, la extensión del sintagma y permanecer) y predicativo (la concordancia doble y la prueba de quitar el adjetivo); la oración intransitiva (brillar, resplandecer) · sus ítems reales"
   ],
   "special": false,
-  "title": "Colchón"
+  "title": ""
  },
  {
   "term": 1,
   "date": "2027-02-02",
   "number": 30,
   "parts": [
-   "Gimnasio · aviso: la inscripción cierra hacia el 26 de febrero",
-   "Texto 2020t. Redacción corta (2021t: por qué compramos objetos caros)",
-   "Tanda: atributo y predicativo, seis ítems reales"
+   "Gimnasio: set propio 10 de tildes, cinco formas verbales del censo y la lista de fallos",
+   "Redacción corta (2021t: por qué compramos objetos caros) · devolución de la redacción larga del 26 de enero",
+   "La pasiva (30 min): la pasiva con ser y el complemento agente; el paso de activa a pasiva, que sirve también de prueba del CD · tanda: atributo, predicativo e intransitivo, seis ítems reales"
   ],
   "special": false,
   "title": "Gimnasio"
@@ -366,12 +405,12 @@ const PAU_DAYS = [
   "date": "2027-02-04",
   "number": 31,
   "parts": [
-   "Colchón: lo que vaya retrasado del carril C; si no hay nada, las tres preguntas fijas del comentario. Se encarga la larga para el 9",
-   "Devolución. Microtarea: explicar una frase",
-   "Las funciones IV: los ítems reales de función no reservados (dieciocho) en tanda, con los ocho restantes reescritos en el mismo formato; los pares mínimos de función como contraste (Dejó el libro enfadado / cerrado)"
+   "",
+   "",
+   "Las funciones IV: el análisis completo de la oración simple, con los pares mínimos de función como contraste (Dejó el libro enfadado / cerrado) · la yuxtaposición y la coordinación: copulativas, disyuntivas —⁠con las distributivas (bien… bien, ya… ya)⁠— y adversativas"
   ],
   "special": false,
-  "title": "Colchón"
+  "title": ""
  },
  {
   "term": 1,
@@ -380,7 +419,7 @@ const PAU_DAYS = [
   "parts": [
    "Gimnasio: cinco formas verbales del censo y la lista de fallos",
    "Comentario propio 2: entero. Redacción larga en clase",
-   "Tanda: función sintáctica, seis ítems reales mezclados"
+   "Tanda: función sintáctica, seis ítems mezclados, reales y propios; los propios reproducen la estructura de los seis ítems reservados"
   ],
   "special": false,
   "title": "Gimnasio"
@@ -390,21 +429,21 @@ const PAU_DAYS = [
   "date": "2027-02-11",
   "number": 33,
   "parts": [
-   "Colchón: lo que vaya retrasado del carril C; si no hay nada, las tres preguntas fijas del comentario",
-   "Devolución del comentario",
-   "Se: los siete tipos en seis preguntas; se de CI (se lo dio); «¿cuál NO es impersonal?» · sus ítems reales"
+   "",
+   "",
+   "Se I: los siete tipos en seis preguntas; se de CI (se lo dio); la pasiva refleja, que tiene sujeto, frente a la impersonal con se*; «¿cuál NO es impersonal?» · sus ítems reales"
   ],
   "special": false,
-  "title": "Colchón"
+  "title": ""
  },
  {
   "term": 1,
   "date": "2027-02-16",
   "number": 34,
   "parts": [
-   "Gimnasio: cinco formas verbales del censo y la lista de fallos",
-   "Texto 2020s. Redacción corta (2021s: ventajas e inconvenientes del estrés)",
-   "Tanda: se e impersonal, más función, seis ítems reales"
+   "Gimnasio: set propio 11 de tildes, cinco formas verbales del censo y la lista de fallos",
+   "Redacción corta (2021s: ventajas e inconvenientes del estrés) · devolución del comentario propio 2",
+   "Se II (30 min): práctica con las seis preguntas · tanda: se e impersonal, más función, seis ítems reales, y uno propio de antecedente y función con le* de persona masculina"
   ],
   "special": false,
   "title": "Gimnasio"
@@ -414,12 +453,12 @@ const PAU_DAYS = [
   "date": "2027-02-18",
   "number": 35,
   "parts": [
-   "Colchón: lo que vaya retrasado del carril C; si no hay nada, las tres preguntas fijas del comentario. Se encarga la larga para el 23",
-   "Devolución. Microtarea: a favor y en contra",
-   "Que I: completiva, relativo, el que causal tras imperativo (Ponte el chubasquero, que llueve); la interrogativa indirecta con para qué* (2021s = 2025s) · sus ítems reales"
+   "",
+   "Se encarga la redacción larga, que se entrega el 23 de febrero",
+   "Que I: las sustantivas, sus funciones y la prueba de sustituirlas por eso; los valores de que: completiva, relativo, el que causal tras imperativo (Ponte el chubasquero, que llueve); la interrogativa indirecta con para qué* (2021s = 2025s) · sus ítems reales"
   ],
   "special": false,
-  "title": "Colchón"
+  "title": ""
  },
  {
   "term": 1,
@@ -427,8 +466,8 @@ const PAU_DAYS = [
   "number": 36,
   "parts": [
    "Gimnasio: cinco formas verbales del censo y la lista de fallos",
-   "Texto 2021t. Redacción corta (2025s: si la cultura distingue a las personas)",
-   "Tanda: valor de que, seis ítems reales"
+   "Redacción corta (2025s: si la cultura distingue a las personas) · microtarea: a favor y en contra",
+   "Las relativas I (30 min): el antecedente; especificativas y explicativas · tanda: valor de que, seis ítems reales"
   ],
   "special": false,
   "title": "Gimnasio"
@@ -438,21 +477,21 @@ const PAU_DAYS = [
   "date": "2027-02-25",
   "number": 37,
   "parts": [
-   "Colchón: lo que vaya retrasado del carril C; si no hay nada, las tres preguntas fijas del comentario",
-   "Devolución de la larga. Microtarea: título y resumen",
-   "Que II: las adverbiales del censo (como si, aunque, por más que*) y el tipo de subordinada entre cuatro opciones; repaso de conectores · sus ítems reales"
+   "",
+   "",
+   "Las relativas II: la función del relativo; las relativas sin antecedente (quien, donde, cuando, como) · sus ítems reales"
   ],
   "special": false,
-  "title": "Colchón"
+  "title": ""
  },
  {
   "term": 1,
   "date": "2027-03-02",
   "number": 38,
   "parts": [
-   "Gimnasio: cinco formas verbales del censo y la lista de fallos",
-   "Comentario 2026t: entero, cronometrado",
-   "Tanda: tipo de subordinada y conectores, seis ítems reales"
+   "Gimnasio: set propio 12 de tildes, cinco formas verbales del censo y la lista de fallos",
+   "Comentario 2026t: entero, cronometrado · devolución de la redacción larga del 23 de febrero, por escrito",
+   "Tanda: relativas, seis ítems reales y propios"
   ],
   "special": false,
   "title": "Gimnasio"
@@ -462,21 +501,21 @@ const PAU_DAYS = [
   "date": "2027-03-04",
   "number": 39,
   "parts": [
-   "Colchón: lo que vaya retrasado del carril C; si no hay nada, las tres preguntas fijas del comentario",
-   "Devolución del comentario",
-   "Transformar el texto I: tiempo (presente → pasado) y persona; los cambios contados · dos transformaciones reales resueltas"
+   "",
+   "",
+   "Las adverbiales: sus clases y el tipo de subordinada entre cuatro opciones · sus ítems reales (como si, aunque, por más que)"
   ],
   "special": false,
-  "title": "Colchón"
+  "title": ""
  },
  {
   "term": 1,
   "date": "2027-03-09",
   "number": 40,
   "parts": [
-   "Gimnasio: cinco formas verbales del censo y la lista de fallos",
-   "Texto 2021s. Redacción corta (2025t: las diferencias de clase en el vestir)",
-   "Tanda: una transformación real de tiempo y una de persona"
+   "Gimnasio: set propio 13 de tildes, cinco formas verbales del censo y la lista de fallos",
+   "Redacción corta (2025t: las diferencias de clase en el vestir) · devolución del comentario de 2026t",
+   "Transformar el texto I (30 min): tiempo (presente → pasado) y persona, con la tabla de pronombres y posesivos de cada persona; los cambios contados; una transformación real de tiempo y una de persona · tanda: tipo de subordinada y conectores, seis ítems reales"
   ],
   "special": false,
   "title": "Gimnasio"
@@ -486,12 +525,12 @@ const PAU_DAYS = [
   "date": "2027-03-11",
   "number": 41,
   "parts": [
-   "Colchón: lo que vaya retrasado del carril C; si no hay nada, las tres preguntas fijas del comentario",
-   "Devolución. Microtarea: explicar una frase",
-   "Transformar el texto II: estilo directo → indirecto; las 13 transformaciones del censo como modelos · con esto, todo el bloque 3 está dado"
+   "",
+   "",
+   "Transformar el texto II: estilo directo → indirecto; las 13 transformaciones del censo como modelos · con esto, toda la sintaxis y todo el bloque 3 están dados"
   ],
   "special": false,
-  "title": "Colchón"
+  "title": ""
  },
  {
   "term": 1,
@@ -522,7 +561,7 @@ const PAU_DAYS = [
   "date": "2027-03-30",
   "number": 44,
   "parts": [
-   "Devolución de los dos exámenes de marzo con clave y baremo; la lista de faltas de cada alumno, revisada · tanda: el bloque 3 entero de 2016t",
+   "Devolución de los dos exámenes de marzo con clave y baremo; la lista de faltas de cada alumno, revisada · tanda: el bloque 3 entero de un examen oficial",
    "",
    ""
   ],
@@ -534,60 +573,36 @@ const PAU_DAYS = [
   "date": "2027-04-01",
   "number": 45,
   "parts": [
-   "SIMULACRO 1 — castellano, con el tiempo de la prueba",
+   "SIMULACRO 1 — comentario, en 60 minutos",
    "",
    ""
   ],
   "special": true,
-  "title": "SIMULACRO 1 — castellano, con el tiempo de la prueba"
+  "title": "SIMULACRO 1 — comentario, en 60 minutos"
  },
  {
   "term": 2,
   "date": "2027-04-06",
   "number": 46,
   "parts": [
-   "Devolución del simulacro 1 · tanda: los bloques 3 de 2023s y 2024s",
+   "SIMULACRO 2 — castellano entero, con el tiempo de la prueba",
    "",
    ""
   ],
   "special": true,
-  "title": "Devolución del simulacro 1"
+  "title": "SIMULACRO 2 — castellano entero, con el tiempo de la prueba"
  },
  {
   "term": 2,
   "date": "2027-04-08",
   "number": 47,
   "parts": [
-   "SIMULACRO 2 — comentario",
+   "Devolución de los dos simulacros · la hoja del examen, releída",
    "",
    ""
   ],
   "special": true,
-  "title": "SIMULACRO 2 — comentario"
- },
- {
-  "term": 2,
-  "date": "2027-04-13",
-  "number": 48,
-  "parts": [
-   "Devolución del simulacro 2 · SIMULACRO 3 — castellano, solo los bloques 1 y 3 (45 min), corregido en el acto",
-   "",
-   ""
-  ],
-  "special": true,
-  "title": "Devolución del simulacro 2"
- },
- {
-  "term": 2,
-  "date": "2027-04-15",
-  "number": 49,
-  "parts": [
-   "Devolución del simulacro 3 · la hoja del examen, releída · tanda: el bloque 3 entero de 2015t",
-   "",
-   ""
-  ],
-  "special": true,
-  "title": "Devolución del simulacro 3"
+  "title": "Devolución de los dos simulacros"
  }
 ];
 const PAU_NOTAS = [
@@ -598,7 +613,12 @@ const PAU_NOTAS = [
  },
  {
   "term": 2,
+  "cuando": "sáb 10 abr",
+  "texto": "fase general"
+ },
+ {
+  "term": 2,
   "cuando": "sáb 17 abr",
-  "texto": "fase general (estimada)"
+  "texto": "fase específica"
  }
 ];

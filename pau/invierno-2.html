@@ -1,0 +1,1238 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invierno · parte 2 · PAU +25</title>
+<style>
+:root{
+  --tinta:#1b1a17; --tinta2:#44403a; --tinta3:#6b655c;
+  --fondo:#faf8f4; --papel:#fff; --linea:#e3ded4;
+  --acento:#8a3324; --acento2:#f4ece4;
+  --bien:#2f6b45; --bienf:#e8f3ec;
+  --mal:#a33b2a; --malf:#fbecea;
+  --medio:#946200; --mediof:#fdf3e0;
+  --r:10px; --sombra:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --tinta:#efeae2; --tinta2:#c6bfb4; --tinta3:#9c9489;
+    --fondo:#16150f; --papel:#1f1e18; --linea:#33312a;
+    --acento:#e0866f; --acento2:#2a231f;
+    --bien:#7fc79b; --bienf:#1c2a22;
+    --mal:#e29184; --malf:#2c1e1b;
+    --medio:#d9ac5a; --mediof:#2a2317;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);
+  font:16px/1.65 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;
+  font-variant-numeric:lining-nums;
+  -webkit-text-size-adjust:100%}
+/* El texto corrido va justificado y sin partir palabras (lo pidió Osky el
+   24-09-2026): sin partición, el renglón se iguala abriendo el espacio entre
+   palabras. A la izquierda se quedan los títulos, las tablas, los botones,
+   los campos que se rellenan y los textos de examen con las líneas
+   numeradas, porque cada fila copia un renglón del cuadernillo. */
+body{text-align:justify;hyphens:none;-webkit-hyphens:none}
+h1,h2,h3,h4,h5,h6,.kicker,.sub,.meta,.ej-t,.lec-t,.lec-f,.textoexamen,nav,summary,
+button,input,textarea,select,.ops,.chapa,.conv,.pie{text-align:left}
+.env{max-width:860px;margin:0 auto;padding:0 18px 90px}
+
+/* cabecera */
+/* vuelta al indice del sitio: sin esto las paginas de dia quedan sueltas */
+.volver{margin:0 0 14px;font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+.volver a{display:inline-block;color:var(--tinta3);text-decoration:none;
+  border:1px solid var(--linea);border-radius:100px;padding:7px 13px 7px 10px;
+  background:var(--papel);transition:border-color .13s,color .13s}
+.volver a::before{content:"← "}
+.volver a:hover,.volver a:focus-visible{color:var(--acento);border-color:var(--acento);outline:0}
+@media print{.volver{display:none}}
+header.top{padding:26px 0 20px;border-bottom:2px solid var(--tinta);margin-bottom:26px}
+.kicker{font:700 11px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--acento);margin-bottom:10px}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--tinta2);margin:0;font-size:14px}
+
+/* carriles */
+.carril{background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);
+  padding:22px 22px 8px;margin:0 0 24px;box-shadow:var(--sombra)}
+.carril>h2{margin:0 0 4px;font-size:19px;font-weight:600;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.chapa{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--acento);color:#fff;padding:5px 9px;border-radius:100px;white-space:nowrap}
+.carril>.meta{color:var(--tinta3);font-size:13px;margin:0 0 18px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+/* de donde sale el carril en el dossier de papel, con su pagina */
+.carril>.cuaderno{font-size:13px;color:var(--tinta2);background:var(--acento2);
+  border-left:3px solid var(--acento);border-radius:0 6px 6px 0;
+  padding:9px 13px;margin:-8px 0 18px;line-height:1.5}
+.carril>.cuaderno b{color:var(--acento)}
+@media print{.carril>.cuaderno{background:transparent;border-left-color:var(--linea)}}
+
+/* teoría */
+.nota{background:var(--acento2);border-left:3px solid var(--acento);
+  padding:13px 16px;border-radius:0 8px 8px 0;margin:16px 0;font-size:14px}
+.nota p:first-child{margin-top:0}.nota p:last-child{margin-bottom:0}
+.nota b,.nota strong{color:var(--acento)}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+th,td{border:1px solid var(--linea);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--acento2);font-weight:600;font-size:13px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.02em}
+.tabla-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* ejercicio: cada uno arranca con una regla que se ve, del color del acento al del papel */
+.ej{position:relative;margin-top:30px;padding:26px 0 6px}
+.ej::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--acento) 0,var(--acento) 34px,color-mix(in srgb,var(--acento) 45%,var(--linea)) 160px,var(--linea) 100%)}
+.ej-h{display:flex;gap:11px;align-items:flex-start;margin-bottom:6px}
+.num{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--acento);color:#fff;
+  display:grid;place-items:center;font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;margin-top:0}
+.ej-t{flex:1;font-weight:700;font-size:16px;padding-top:3px}
+/* los iconos de cada ejercicio: texto y teoría, en una pseudoventana */
+.ej-icos{flex:0 0 auto;display:flex;gap:6px;align-self:flex-start}
+.ej-ico{display:inline-flex;align-items:center;gap:6px;font:700 11px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;
+  color:var(--tinta2);background:var(--fondo);border:1px solid var(--linea);border-radius:100px;
+  padding:6px 10px 6px 8px;cursor:pointer;transition:border-color .13s,color .13s,background .13s}
+.ej-ico svg{flex:0 0 auto}
+.ej-ico:hover,.ej-ico:focus-visible{border-color:var(--acento);color:var(--acento);outline:0}
+@media(max-width:560px){.ej-ico span{display:none}.ej-ico{padding:7px}}
+/* la pseudoventana */
+.velo{position:fixed;inset:0;z-index:40;background:rgba(20,18,12,.46);backdrop-filter:blur(3px);
+  display:flex;align-items:center;justify-content:center;padding:22px;opacity:0;transition:opacity .18s}
+.velo.on{opacity:1}
+.velo[hidden]{display:none}   /* el atributo hidden pierde contra display:flex si no se dice aquí */
+.ventana{background:var(--papel);color:var(--tinta);width:min(780px,100%);max-height:min(86vh,900px);
+  border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden;
+  transform:translateY(8px) scale(.985);transition:transform .18s}
+.velo.on .ventana{transform:none}
+.v-cab{display:flex;align-items:flex-start;gap:14px;padding:18px 20px 14px 24px;border-bottom:1px solid var(--linea);
+  background:var(--papel)}
+.v-txt{flex:1;min-width:0}
+.v-k{font:700 11px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--acento);margin-bottom:7px}
+.v-cab h2{margin:0;font-size:19px;font-weight:600;line-height:1.25}
+.v-x{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--linea);background:var(--fondo);
+  color:var(--tinta2);display:grid;place-items:center;cursor:pointer;margin:-4px -4px 0 0}
+.v-x:hover,.v-x:focus-visible{border-color:var(--acento);color:var(--acento);outline:0}
+.v-cuerpo{overflow:auto;padding:6px 24px 24px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.ventana::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;pointer-events:none;opacity:0;
+  background:linear-gradient(to bottom,transparent,var(--papel));transition:opacity .2s}
+.ventana{position:relative}
+.ventana.sigue::after{opacity:1}
+.v-cuerpo .lectura{margin:14px 0 0;border:0;padding:0;background:transparent}
+.v-bloque>h3:first-child{margin-top:18px}
+.v-bloque>p:first-child{margin-top:16px}
+details.v-todo{margin-top:22px;border-top:1px solid var(--linea);padding-top:8px}
+details.v-todo>summary{cursor:pointer;font:700 12px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);
+  padding:8px 0;list-style:none;user-select:none}
+details.v-todo>summary::-webkit-details-marker{display:none}
+details.v-todo>summary::before{content:"▸ ";color:var(--acento)}
+details.v-todo[open]>summary::before{content:"▾ "}
+details.v-todo>summary:hover{color:var(--tinta)}
+body.con-ventana{overflow:hidden}
+@media(max-width:560px){
+  .velo{padding:0;align-items:stretch}
+  .ventana{width:100%;max-height:none;height:100%;border-radius:0}
+  .v-cab{padding:14px 14px 12px 18px}
+  .v-cuerpo{padding:4px 18px 28px}
+}
+@media(prefers-reduced-motion:reduce){.velo,.ventana{transition:none}}
+nav.carriles{position:sticky;top:0;z-index:20;display:flex;gap:6px;flex-wrap:wrap;padding:8px 0;margin:0 0 6px;background:var(--fondo);border-bottom:1px solid var(--linea)}
+@media(max-width:560px){nav.carriles{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px 6px;padding:8px 18px}
+  nav.carriles::-webkit-scrollbar{display:none} nav.carriles a{white-space:nowrap;flex:0 0 auto}}
+nav.carriles a{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);text-decoration:none;border:1px solid var(--linea);border-radius:100px;padding:7px 11px;background:var(--fondo)}
+nav.carriles a:hover{border-color:var(--acento);color:var(--acento)}
+.carril{scroll-margin-top:52px}.lectura{scroll-margin-top:52px}
+.ej-ayuda{color:var(--tinta2);font-size:14px;margin:2px 0 12px 37px}
+.items{margin-left:37px}
+@media(max-width:560px){.ej-ayuda,.items{margin-left:0}}
+
+.item{padding:9px 0;border-bottom:1px dotted var(--linea)}
+.item:last-child{border-bottom:0}
+.item-l{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+.letra{color:var(--tinta2);font-weight:700;min-width:22px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;font-size:13px}
+.enun{flex:1;min-width:180px}
+.conv{font:700 11px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.06em;
+  color:var(--acento);background:var(--acento2);padding:3px 7px;border-radius:100px;white-space:nowrap}
+
+input[type=text],textarea,select{font:inherit;font-size:14px;color:var(--tinta);
+  background:var(--fondo);border:1px solid var(--linea);border-radius:7px;padding:7px 10px;
+  transition:border-color .15s,box-shadow .15s;max-width:100%}
+input[type=text]{width:190px}
+input[type=text].corto{width:120px}
+textarea{width:100%;min-height:74px;resize:vertical;line-height:1.55;margin-top:7px}
+textarea.larga{min-height:150px}
+.cuenta{font:700 12px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);margin:4px 0 2px;text-align:right}
+.cuenta.fuera{color:var(--mal)}
+select{width:auto;min-width:150px;cursor:pointer}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--acento);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--acento) 16%,transparent)}
+.ok input,.ok textarea,.ok select{border-color:var(--bien);background:var(--bienf)}
+.ko input,.ko textarea,.ko select{border-color:var(--mal);background:var(--malf)}
+.medio input,.medio textarea{border-color:var(--medio);background:var(--mediof)}
+
+/* opciones */
+.ops{display:flex;gap:7px;flex-wrap:wrap;margin-top:5px}
+.op{font:inherit;font-size:14px;padding:6px 13px;border:1px solid var(--linea);
+  background:var(--fondo);color:var(--tinta);border-radius:100px;cursor:pointer;
+  transition:all .13s}
+.op:hover{border-color:var(--acento)}
+.op[aria-pressed=true]{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+.ok .op[aria-pressed=true]{background:var(--bien);border-color:var(--bien);color:#fff}
+.ko .op[aria-pressed=true]{background:var(--mal);border-color:var(--mal);color:#fff}
+
+/* veredicto por ítem */
+.dice{font-size:13px;margin:7px 0 0;padding:7px 11px;border-radius:7px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;line-height:1.5}
+.dice.b{background:var(--bienf);color:var(--bien)}
+.dice.m{background:var(--malf);color:var(--mal)}
+.dice.h{background:var(--mediof);color:var(--medio)}
+.dice b{font-weight:700}
+
+/* botonera */
+.bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:16px 0 6px 37px}
+@media(max-width:560px){.bar{margin-left:0}}
+button.acc{font:700 13px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;padding:9px 17px;border-radius:100px;
+  border:1px solid var(--tinta);background:var(--tinta);color:var(--fondo);cursor:pointer;transition:opacity .13s}
+button.acc:hover{opacity:.84}
+button.gh{background:transparent;color:var(--tinta2);border-color:var(--linea)}
+button.gh:hover{color:var(--tinta);border-color:var(--tinta2)}
+.marca{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);margin-left:auto}
+.marca .mejor{color:var(--acento)}
+
+/* solución desplegable */
+details.sol{margin:12px 0 0 37px;border:1px solid var(--linea);border-radius:8px;
+  background:var(--fondo);overflow:hidden}
+@media(max-width:560px){details.sol{margin-left:0}}
+details.sol>summary{cursor:pointer;padding:9px 14px;font:700 12px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;
+  color:var(--tinta2);list-style:none;user-select:none}
+details.sol>summary::-webkit-details-marker{display:none}
+details.sol>summary::before{content:"▸ ";color:var(--acento)}
+details.sol[open]>summary::before{content:"▾ "}
+details.sol>summary:hover{color:var(--tinta)}
+.sol-c{padding:2px 14px 14px;font-size:14px;border-top:1px solid var(--linea)}
+.sol-c p:first-child{margin-top:11px}
+.crit{background:var(--acento2);border-left:3px solid var(--acento);padding:10px 13px;
+  border-radius:0 7px 7px 0;margin:11px 0;font-size:14px}
+.crit b:first-child{color:var(--acento)}
+.modelo{border-left:2px solid var(--linea);padding:2px 0 2px 13px;margin:9px 0;color:var(--tinta2);font-style:italic}
+
+/* pie / progreso */
+.pie{position:sticky;bottom:0;background:color-mix(in srgb,var(--fondo) 94%,transparent);
+  backdrop-filter:blur(8px);border-top:1px solid var(--linea);padding:11px 18px;
+  display:flex;gap:11px;align-items:center;flex-wrap:wrap;z-index:9;margin-top:26px}
+.pie .env2{max-width:860px;margin:0 auto;width:100%;display:flex;gap:11px;align-items:center;flex-wrap:wrap}
+.barra{flex:1;min-width:110px;height:7px;background:var(--linea);border-radius:100px;overflow:hidden}
+.barra>i{display:block;height:100%;background:var(--acento);width:0;transition:width .35s}
+.pie .txt{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);white-space:nowrap}
+.pie button{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;padding:7px 12px;border-radius:100px;
+  border:1px solid var(--linea);background:transparent;color:var(--tinta2);cursor:pointer}
+.pie button:hover{color:var(--tinta);border-color:var(--tinta2)}
+
+footer.fin{margin-top:30px;padding-top:18px;border-top:1px solid var(--linea);
+  color:var(--tinta3);font-size:13px;font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;line-height:1.6}
+
+.aviso{position:fixed;left:50%;bottom:74px;transform:translateX(-50%) translateY(14px);
+  background:var(--tinta);color:var(--fondo);padding:11px 19px;border-radius:100px;
+  font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;opacity:0;pointer-events:none;
+  transition:opacity .22s,transform .22s;z-index:30;box-shadow:0 6px 22px rgba(0,0,0,.19)}
+.aviso.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media print{
+  .pie,.bar,.aviso,nav.carriles,.ej-icos,.velo,.cuenta{display:none!important}
+  .ej::before{background:#999}
+  textarea{min-height:120px;border:1px solid #bbb}
+  .ej,.lectura{break-inside:avoid}
+  body{background:#fff}
+  .carril{break-inside:avoid;box-shadow:none;border-color:#ccc}
+  details.sol{display:none}
+}
+
+/* cazar faltas */
+.caza{margin-top:9px;line-height:1.95;font-size:15px}
+.tk{cursor:pointer;padding:2px 3px;border-radius:5px;border-bottom:2px solid transparent;white-space:nowrap;
+  transition:background .12s,border-color .12s}
+.tk:hover{background:var(--acento2)}
+.tk.sel{background:var(--acento2);border-bottom-color:var(--acento);font-weight:600}
+.tk.bien{background:var(--bienf);border-bottom-color:var(--bien);color:var(--bien);font-weight:600}
+.tk.perdida{background:var(--malf);border-bottom-color:var(--mal);color:var(--mal);font-weight:600}
+.tk.sobra{background:var(--mediof);border-bottom-color:var(--medio);color:var(--medio)}
+.ok .caza .tk,.ko .caza .tk,.medio .caza .tk{cursor:default}
+
+/* el texto de partida del carril B, en el formato de la prueba */
+.lectura{border:1px solid var(--linea);border-radius:8px;padding:17px 19px;
+  margin:18px 0 22px;background:var(--fondo)}
+.lec-t{font-weight:700;font-size:16px;margin-bottom:3px}
+.lec-f{color:var(--tinta3);font-size:13px;margin-bottom:13px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+.lec-c{font-size:15px;line-height:1.75}
+.lec-l{display:flex;gap:11px;align-items:baseline}
+.lec-n{flex:0 0 22px;text-align:right;color:var(--tinta3);user-select:none;
+  border-right:1px solid var(--linea);padding-right:9px;
+  font:400 11px/1.75 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+.lec-x{flex:1;text-align:left;hyphens:none}
+.lec-l.blanco{height:9px}
+/* el pie de la lectura termina con el nombre del cuadernillo oficial
+   —Exámenes/2016_general_llengua_castellana_titular.pdf—, que mide 425 px y
+   en un móvil de 390 desplazaba de lado la página entera. Hasta el 24-09-2026
+   lo partía overflow-wrap:anywhere, por cualquier letra; ahora motor.js pone
+   un <wbr> detrás de cada barra y cada guion bajo, y se parte por ahí */
+.lec-p{color:var(--tinta3);font-size:13px;margin-top:14px;text-align:right;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+@media(max-width:560px){.lec-c{font-size:14px}.lec-n{flex-basis:17px}}
+
+/* la teoría que sale del dossier (_teoria_web.py): los mismos elementos que el
+   PDF —apartados, subapartados, recuadros, la línea «En el examen», versalitas
+   y los textos de examen con las líneas numeradas— con los colores de la web.
+   Los recuadros van también en la ventana de teoría de cada ejercicio. */
+:root{--verde:#3d7400;--verdef:#eef4e4}
+@media (prefers-color-scheme:dark){:root{--verde:#a4d17a;--verdef:#1e2717}}
+.teoria.dossier>h3,.teoria.dossier>details.ap-dossier:first-of-type{margin-top:26px}
+.teoria.dossier>h3{padding-top:16px;border-top:1px solid var(--linea)}
+.teoria h3,.v-bloque h3{font-size:17px;line-height:1.3;margin:24px 0 8px}
+.teoria h4,.v-bloque h4{font-size:15px;line-height:1.35;margin:20px 0 6px;color:var(--tinta2)}
+.teoria h5,.v-bloque h5{font-size:15px;margin:16px 0 4px}
+.teoria h6,.v-bloque h6{font-size:14px;margin:14px 0 4px;color:var(--tinta2)}
+.teoria ul,.teoria ol,.v-bloque ul,.v-bloque ol{padding-left:22px}
+.teoria li,.v-bloque li{margin-bottom:5px}
+.teoria hr,.v-bloque hr{border:0;border-top:1px solid var(--linea);margin:22px 18%}
+.teoria blockquote,.v-bloque blockquote{margin:14px 0;padding:11px 15px;background:var(--verdef);
+  border-left:3px solid var(--verde);border-radius:0 8px 8px 0;font-size:15px}
+.teoria blockquote p,.v-bloque blockquote p{margin:0 0 7px}
+.teoria blockquote p:last-child,.v-bloque blockquote p:last-child{margin-bottom:0}
+.teoria blockquote strong:first-child,.v-bloque blockquote strong:first-child{color:var(--verde)}
+.teoria blockquote.criterio,.v-bloque blockquote.criterio{background:var(--acento2);border-left-color:var(--acento)}
+.teoria blockquote.criterio strong:first-child,.v-bloque blockquote.criterio strong:first-child{color:var(--acento)}
+.teoria blockquote.juego,.v-bloque blockquote.juego{background:var(--fondo);border-left-color:var(--tinta3);font-size:14px}
+.teoria blockquote.juego strong:first-child,.v-bloque blockquote.juego strong:first-child{color:var(--tinta2)}
+.enelexamen{font-size:14px;line-height:1.55;background:var(--acento2);border-left:3px solid var(--acento);
+  padding:10px 14px;border-radius:0 8px 8px 0;margin:6px 0 18px}
+.enelexamen strong{color:var(--acento)}
+.vs{font-variant:small-caps;letter-spacing:.03em;font-weight:600}
+.teoria .hueco,.v-bloque .hueco{display:inline-block;border-bottom:1px solid var(--tinta3);height:.9em;
+  margin:0 .12em -.1em;vertical-align:baseline;max-width:40%}
+th.vacia,td.vacia{border:0;background:transparent;width:14px;padding:0}
+/* un texto de examen dentro de la teoría: una fila por línea, como la lectura */
+.textoexamen{border:1px solid var(--linea);border-radius:8px;padding:14px 17px;margin:14px 0 18px;
+  background:var(--fondo);font-size:14px;line-height:1.75}
+.textoexamen .ln{display:flex;gap:11px;align-items:baseline}
+.textoexamen .ln.blanca{height:9px}
+.textoexamen .n{flex:0 0 22px;text-align:right;color:var(--tinta3);user-select:none;
+  border-right:1px solid var(--linea);padding-right:9px;
+  font:400 11px/1.75 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+/* una línea del examen que no cabe sigue debajo con sangría: sin ella, el trozo
+   partido parece otra línea y la numeración de cinco en cinco se descoloca */
+.textoexamen .t{flex:1;white-space:pre-wrap;hyphens:none;min-width:0;padding-left:1.6em;text-indent:-1.6em}
+@media(max-width:560px){.textoexamen{padding:12px 12px;font-size:13px}.textoexamen .n{flex-basis:17px}}
+/* por encima de mil doscientas palabras, cada apartado se pliega bajo su título */
+details.ap-dossier{border-top:1px solid var(--linea)}
+details.ap-dossier+details.ap-dossier{margin-top:0}
+details.ap-dossier:last-of-type{border-bottom:1px solid var(--linea);margin-bottom:10px}
+details.ap-dossier>summary{cursor:pointer;list-style:none;display:flex;gap:9px;align-items:baseline;padding:13px 0;user-select:none}
+details.ap-dossier>summary::-webkit-details-marker{display:none}
+details.ap-dossier>summary::before{content:"▸";color:var(--acento);font-size:14px;flex:0 0 auto}
+details.ap-dossier[open]>summary::before{content:"▾"}
+details.ap-dossier>summary>h3{margin:0;padding:0;border:0;font-size:16px}
+details.ap-dossier>summary:hover>h3{color:var(--acento)}
+details.ap-dossier[open]{padding-bottom:12px}
+@media print{details.ap-dossier>summary::before{display:none}}
+/* de qué ejercicio del dossier sale el de la web */
+.ej-dossier{margin:-2px 0 8px 37px;font:700 11px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--tinta3)}
+@media(max-width:560px){.ej-dossier{margin-left:0}}
+/* el rótulo que separa los ejercicios del dossier de la práctica que solo está en la web */
+.solo-web{margin:38px 0 0;padding-top:14px;border-top:2px dashed var(--linea);
+  font:700 11px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--tinta3)}
+/* la terna de un ejercicio de huecos: las tres formas entre paréntesis */
+.terna{color:var(--tinta2);white-space:nowrap}
+/* una palabra con guion, barra o raya no se parte de un renglón a otro:
+   motor.js la mete en un <span class="nb"> (sinPartir) */
+.nb{white-space:nowrap}
+/* tres marcas del dossier de invierno (29-11-2026), con los colores de la web:
+   la notación de corchetes, que no se parte; el subrayado sencillo y el doble
+   de la tabla de la pasiva, y el esquema de la pasiva de la parte 3, un SVG
+   que en un móvil se desplaza dentro de su recuadro en lugar de encogerse */
+.corchetes{white-space:nowrap}
+.seg-suj{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.seg-cd{text-decoration:underline double;text-decoration-thickness:1px;text-underline-offset:3px}
+.esquema{margin:14px 0 18px;overflow-x:auto}
+.esquema svg{display:block;width:100%;max-width:640px;min-width:520px;height:auto}
+.esquema text{font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;font-size:15px;fill:var(--tinta)}
+.esquema .esq-rot{font-size:12px;fill:var(--tinta2)}
+.esquema .esq-fila{font-size:11px;font-weight:700;letter-spacing:.12em;fill:var(--tinta3)}
+.esquema .esq-caja{stroke-width:1.2}
+.esquema .esq-suj{fill:var(--verdef);stroke:var(--verde)}
+.esquema .esq-cd{fill:var(--acento2);stroke:var(--acento);stroke-dasharray:5 3}
+.esquema .esq-ver{fill:var(--fondo);stroke:var(--tinta3)}
+.esquema .flecha{stroke-width:1.6;fill:none}
+.esquema .flecha-suj{stroke:var(--verde)}
+.esquema .flecha-cd{stroke:var(--acento);stroke-dasharray:6 4}
+.esquema .punta-suj{fill:var(--verde)}
+.esquema .punta-cd{fill:var(--acento)}
+
+</style>
+</head>
+<body>
+<div class="env">
+  <header class="top">
+    <p class="volver"><a href="../pau-trimestres.html#sesion/2026-12-28">Volver a la semana</a></p>
+    <div class="kicker">PAU +25 · dossier de invierno</div>
+    <h1>Parte 2 · La oración y los sintagmas</h1>
+    <p class="sub">El enunciado y la oración, el sujeto y el predicado, las cinco clases de sintagma y el análisis por etapas · en casa, con repaso el 14 de enero</p>
+  </header>
+</div>
+<div class="pie">
+  <div class="env2">
+    <span class="txt" id="progtxt">—</span>
+    <span class="barra"><i></i></span>
+    <button type="button" id="bexp">Guardar progreso</button>
+    <button type="button" id="bimp">Cargar</button>
+    <button type="button" id="bres">Borrar</button>
+  </div>
+</div>
+<div class="aviso" id="aviso"></div>
+<script>window.DIA = {"dia": "invierno-2", "tab": "Invierno · parte 2 · PAU +25", "kicker": "PAU +25 · dossier de invierno", "chapa_portada": "Parte 2", "h1": "Parte 2 · La oración y los sintagmas", "sub": "El enunciado y la oración, el sujeto y el predicado, las cinco clases de sintagma y el análisis por etapas · en casa, con repaso el 14 de enero", "carriles": [{"chapa": "Apartados 1 a 3", "titulo": "La oración, el sujeto y el sintagma", "meta": "En casa · el enunciado y la oración, el sujeto comprobado con el cambio de número y las cinco clases de sintagma con su núcleo", "cuaderno": {"pieza": "I-2", "apartados": [1, 2, 3], "ejercicios": [1, 2, 3]}, "ejercicios": [{"tipo": "hueco", "titulo": "Oración o enunciado sin verbo: el núcleo verbal", "dossier": {"cuaderno": "I-2", "ejercicio": 1}, "ayuda": "Escribe el núcleo verbal de cada oración: el verbo conjugado, con la perífrasis entera si la hay, y los dos núcleos si tiene dos. Si el enunciado no tiene verbo conjugado, escribe <i>sin verbo<\/i>.", "items": [{"enun": "«El ascensor no funciona desde el lunes.»", "sol": "funciona", "corto": false}, {"enun": "«Tengo que renovar el carné antes del viernes.»", "sol": "tengo que renovar", "porque": "<i>tengo que renovar<\/i> es una perífrasis y forma un solo núcleo", "corto": false}, {"enun": "«Dos billetes para Reus, por favor.»", "sol": "sin verbo|sin verbo conjugado|ninguno|no tiene|no hay", "porque": "enunciado sin verbo", "corto": false}, {"enun": "«Me prometió que vendría.»", "sol": "prometió y vendría|prometió vendría", "porque": "oración con dos núcleos: <i>prometió<\/i> y <i>vendría<\/i>", "corto": false}, {"enun": "«Sin duda.»", "sol": "sin verbo|sin verbo conjugado|ninguno|no tiene|no hay", "porque": "enunciado sin verbo: <i>sin duda<\/i> es una locución adverbial (parte 1, apartado 5)", "corto": false}, {"enun": "«Llamé a la gestoría, pero no contestaron.»", "sol": "llamé y contestaron|llamé contestaron", "porque": "oración con dos núcleos: <i>llamé<\/i> y <i>contestaron<\/i>", "corto": false}, {"enun": "«Está lloviendo desde ayer.»", "sol": "está lloviendo", "porque": "<i>está lloviendo<\/i> es una perífrasis y forma un solo núcleo", "corto": false}, {"enun": "«Prohibido fumar en todo el recinto.»", "sol": "sin verbo|sin verbo conjugado|ninguno|no tiene|no hay", "porque": "enunciado sin verbo: <i>fumar<\/i> es un infinitivo y no está conjugado", "corto": false}, {"enun": "«¡Qué susto!»", "sol": "sin verbo|sin verbo conjugado|ninguno|no tiene|no hay", "porque": "enunciado sin verbo", "corto": false}, {"enun": "«Han vuelto a subir la cuota del gimnasio.»", "sol": "han vuelto a subir", "porque": "<i>han vuelto a subir<\/i>, una perífrasis con el auxiliar en tiempo compuesto, forma un solo núcleo", "corto": false}], "criterio": "Una oración tiene un núcleo verbal por cada verbo conjugado: «Me prometió que vendría» tiene dos. El tiempo compuesto y la perífrasis forman un solo núcleo: <i>está lloviendo<\/i>, <i>han vuelto a subir<\/i>. Un infinitivo no está conjugado, y «Prohibido fumar en todo el recinto» es un enunciado sin verbo.", "apoyo": ["1 · El enunciado y la oración"], "dossier_txt": "Del dossier de invierno: parte 2, ejercicio 1"}, {"tipo": "hueco", "titulo": "El sujeto, comprobado con el cambio de número", "dossier": {"cuaderno": "I-2", "ejercicio": 2}, "ayuda": "Copia el sujeto de cada oración, entero, y compruébalo con el cambio de número. Si no está escrito, escribe la persona del sujeto tácito: <i>yo<\/i>, <i>tú<\/i>, <i>nosotros<\/i>…", "items": [{"enun": "«Esta mañana ha llegado una carta de Hacienda.»", "sol": "una carta de Hacienda", "porque": "va detrás del verbo: «han llegado unas cartas de Hacienda»", "corto": false}, {"enun": "«Abuela, ¿has tomado ya la pastilla?»", "sol": "tú|tácito tú|sujeto tácito tú", "porque": "tácito: <i>abuela<\/i> es un vocativo, separado por una coma", "corto": false}, {"enun": "«El horario de las farmacias cambia en verano.»", "sol": "el horario de las farmacias", "porque": "«los horarios de las farmacias cambian»; el núcleo es <i>horario<\/i>", "corto": false}, {"enun": "«A mi madre le duelen las rodillas.»", "sol": "las rodillas", "porque": "«le duele la rodilla»; <i>a mi madre<\/i> es el complemento indirecto", "corto": false}, {"enun": "«Salimos del hospital cansados a las seis.»", "sol": "nosotros|tácito nosotros|sujeto tácito nosotros|nosotras|tácito nosotras", "porque": "tácito: lo indica la terminación <i>-mos<\/i>, y el adjetivo <i>cansados<\/i> concuerda con él", "corto": false}, {"enun": "«¿Quién ha dejado la puerta abierta?»", "sol": "quién", "porque": "«¿quiénes han dejado la puerta abierta?»", "corto": false}, {"enun": "«Me preocupa la subida de la luz.»", "sol": "la subida de la luz", "porque": "«me preocupan las subidas de la luz»", "corto": false}], "criterio": "El sujeto concuerda con el verbo: si cambia de número, el verbo cambia con él. Puede ir detrás del verbo, como con <i>llegar<\/i>, <i>doler<\/i> y <i>preocupar<\/i>, y nunca lleva preposición: <i>a mi madre<\/i> es el complemento indirecto de <i>duelen<\/i>. El vocativo va separado por una coma y no es el sujeto: en «Abuela, ¿has tomado ya la pastilla?», el sujeto es <i>tú<\/i>.", "apoyo": ["El sujeto"], "dossier_txt": "Del dossier de invierno: parte 2, ejercicio 2"}, {"tipo": "clasificar", "titulo": "La clase del sintagma", "dossier": {"cuaderno": "I-2", "ejercicio": 3, "parte": "la clase"}, "ops": ["nominal", "adjetival", "adverbial", "preposicional", "verbal"], "ayuda": "Clasifica el sintagma en negrita.", "items": [{"enun": "«Se mostró <b>muy agradecida a sus vecinos<\/b>.»", "sol": "adjetival", "porque": "el núcleo es <i>agradecida<\/i>"}, {"enun": "«Perdí <b>la tarjeta del transporte<\/b> en el metro.»", "sol": "nominal", "porque": "el núcleo es <i>tarjeta<\/i>"}, {"enun": "«Corrieron <b>hacia la salida de emergencia<\/b>.»", "sol": "preposicional", "porque": "el núcleo es <i>hacia<\/i>"}, {"enun": "«Han construido la escuela <b>demasiado cerca de la carretera<\/b>.»", "sol": "adverbial", "porque": "el núcleo es <i>cerca<\/i>"}, {"enun": "«Mi hermano <b>renovó el abono el lunes<\/b>.»", "sol": "verbal", "porque": "el núcleo es <i>renovó<\/i>"}, {"enun": "«Llegaron <b>poco antes del mediodía<\/b>.»", "sol": "adverbial", "porque": "el núcleo es <i>antes<\/i>"}, {"enun": "«El contrato ya está <b>listo para firmar<\/b>.»", "sol": "adjetival", "porque": "el núcleo es <i>listo<\/i>"}, {"enun": "«Este regalo es <b>para nosotros<\/b>.»", "sol": "preposicional", "porque": "el núcleo es <i>para<\/i>"}, {"enun": "«Todavía no he pagado <b>esas tres facturas pendientes<\/b>.»", "sol": "nominal", "porque": "el núcleo es <i>facturas<\/i>"}, {"enun": "«<b>Nadie de la oficina<\/b> contestó al teléfono.»", "sol": "nominal", "porque": "el núcleo es <i>nadie<\/i>"}, {"enun": "«Las llaves estaban <b>debajo del fregadero<\/b>.»", "sol": "adverbial", "porque": "el núcleo es <i>debajo<\/i>"}, {"enun": "«Mi madre <b>ha tenido que esperar dos horas<\/b>.»", "sol": "verbal", "porque": "el núcleo es <i>ha tenido que esperar<\/i>"}], "criterio": "El sintagma recibe la clase de su núcleo: nominal si es un sustantivo o un pronombre (<i>nadie de la oficina<\/i>), adjetival, adverbial o verbal. El preposicional tiene por núcleo la preposición, y detrás lleva su término: <i>hacia la salida de emergencia<\/i>.", "apoyo": ["3 · El sintagma"], "dossier_txt": "Del dossier de invierno: parte 2, ejercicio 3 · la clase"}, {"tipo": "hueco", "titulo": "El núcleo del sintagma", "dossier": {"cuaderno": "I-2", "ejercicio": 3, "parte": "el núcleo"}, "ayuda": "Copia el núcleo del sintagma en negrita.", "items": [{"enun": "«Se mostró <b>muy agradecida a sus vecinos<\/b>.»", "sol": "agradecida"}, {"enun": "«Perdí <b>la tarjeta del transporte<\/b> en el metro.»", "sol": "tarjeta"}, {"enun": "«Corrieron <b>hacia la salida de emergencia<\/b>.»", "sol": "hacia", "porque": "el núcleo del sintagma preposicional es la preposición"}, {"enun": "«Han construido la escuela <b>demasiado cerca de la carretera<\/b>.»", "sol": "cerca"}, {"enun": "«Mi hermano <b>renovó el abono el lunes<\/b>.»", "sol": "renovó"}, {"enun": "«Llegaron <b>poco antes del mediodía<\/b>.»", "sol": "antes"}, {"enun": "«El contrato ya está <b>listo para firmar<\/b>.»", "sol": "listo"}, {"enun": "«Este regalo es <b>para nosotros<\/b>.»", "sol": "para", "porque": "el núcleo del sintagma preposicional es la preposición"}, {"enun": "«Todavía no he pagado <b>esas tres facturas pendientes<\/b>.»", "sol": "facturas"}, {"enun": "«<b>Nadie de la oficina<\/b> contestó al teléfono.»", "sol": "nadie", "porque": "el pronombre <i>nadie<\/i> hace de núcleo"}, {"enun": "«Las llaves estaban <b>debajo del fregadero<\/b>.»", "sol": "debajo"}, {"enun": "«Mi madre <b>ha tenido que esperar dos horas<\/b>.»", "sol": "ha tenido que esperar", "porque": "una perífrasis con el auxiliar en tiempo compuesto forma un solo núcleo"}], "criterio": "El núcleo es la palabra que da al sintagma su significado básico, y se localiza suprimiendo las demás: de <i>esas tres facturas pendientes<\/i> queda <i>facturas<\/i>. Una perífrasis forma un solo núcleo: <i>ha tenido que esperar<\/i>.", "apoyo": ["3 · El sintagma"], "dossier_txt": "Del dossier de invierno: parte 2, ejercicio 3 · el núcleo"}], "cuaderno_txt": "Dossier de invierno · Parte 2 · La oración y los sintagmas — apartados 1, 2 y 3: El enunciado y la oración; El sujeto y el predicado; El sintagma · ejercicios 1, 2 y 3", "teoria": "<p><strong>Cómo se trabaja.<\/strong> El ejercicio 1 corresponde al apartado 1; el 2, al 2; el 3, al 3; el 4, a los apartados 4 y 5; el 5 y el 6, al 5; el 7, al 6; el 8 y el 9 reúnen los apartados 5 a 8, y el 10 y el 11, todos, con el procedimiento del apartado 10.<\/p>\n<h3>1 · El enunciado y la oración<\/h3>\n<p>Un <strong>enunciado<\/strong> es la unidad mínima de comunicación: una secuencia con sentido completo, que se pronuncia con una entonación propia y no depende sintácticamente de otra. Puede ser una oración o una secuencia sin verbo conjugado, como «Buenos días».<\/p>\n<table>\n<thead>\n<tr>\n<th>enunciado<\/th>\n<th>verbo conjugado<\/th>\n<th>clase<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>«El agua vuelve a las dos.»<\/td>\n<td><em>vuelve<\/em><\/td>\n<td>oración<\/td>\n<\/tr>\n<tr>\n<td>«Hay tres recibos sin pagar.»<\/td>\n<td><em>hay<\/em><\/td>\n<td>oración sin sujeto<\/td>\n<\/tr>\n<tr>\n<td>«Buenos días.»<\/td>\n<td>ninguno<\/td>\n<td>enunciado sin verbo<\/td>\n<\/tr>\n<tr>\n<td>«¿Su número de socio, por favor?»<\/td>\n<td>ninguno<\/td>\n<td>enunciado sin verbo<\/td>\n<\/tr>\n<tr>\n<td>«A las cuatro.», como respuesta a «¿A qué hora abren?»<\/td>\n<td>ninguno<\/td>\n<td>enunciado sin verbo<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>La <strong>oración<\/strong> pone en relación un sujeto con un predicado. En su forma más frecuente, el sujeto es un sintagma nominal y el predicado, un sintagma verbal cuyo núcleo es un verbo conjugado: «<strong>El agua<\/strong> | <strong>vuelve a las dos<\/strong>». Una secuencia con verbo conjugado y sin sujeto, como «Llueve» o «Hay tres recibos sin pagar», también es una oración, y se llama <strong>impersonal<\/strong> (parte 3, apartado 4). El núcleo verbal de una oración puede ser un infinitivo: en «Espero llegar pronto», la oración de infinitivo <em>llegar pronto<\/em> depende de <em>espero<\/em> y no forma por sí sola un enunciado (parte 3, apartado 1).<\/p>\n<p><strong>Simple o compuesta.<\/strong> Una oración es <strong>simple<\/strong> cuando tiene un solo núcleo verbal, y <strong>compuesta<\/strong> cuando tiene más de uno. Forman un solo núcleo el tiempo compuesto (<em>ha firmado<\/em>), la perífrasis (<em>tiene que firmar<\/em>, <em>vuelve a llamar<\/em>) y la locución verbal (<em>tomó el pelo<\/em>). «Mi hermana ha vuelto a pedir el traslado» es simple, porque <em>ha vuelto a pedir<\/em> es un solo núcleo. La oración «Mi hermana pidió el traslado y se lo concedieron» es compuesta: lleva dos núcleos, <em>pidió<\/em> y <em>concedieron<\/em>.<\/p>\n<h3>2 · El sujeto y el predicado<\/h3>\n<h4>El sujeto<\/h4>\n<p>El <strong>sujeto<\/strong> es el sintagma que concuerda con el verbo en número y persona. Se localiza con la prueba de la concordancia: se cambia el número del verbo, y el sintagma que cambia con él es el sujeto.<\/p>\n<blockquote>\n<p>«El autobús de la línea 7 pasa cada veinte minutos.» → «Los autobuses de la línea 7 <strong>pasan<\/strong> cada veinte minutos.» Sujeto: <em>el autobús de la línea 7<\/em>.<\/p>\n<\/blockquote>\n<p><strong>El verbo concuerda con el núcleo del sujeto.<\/strong> Cuando el núcleo lleva un complemento en plural, el número lo decide el núcleo: «El coste de las reparaciones <strong>ha subido<\/strong>», y no ⊗«El coste de las reparaciones han subido», porque el núcleo es <em>coste<\/em>.<\/p>\n<p><strong>El sujeto tácito.<\/strong> El sujeto puede no estar escrito. En «Llegamos tarde a la reunión», la terminación <em>-mos<\/em> indica la primera persona del plural, <em>nosotros<\/em> o <em>nosotras<\/em>. Ese sujeto se llama <strong>tácito<\/strong> o <strong>elíptico<\/strong>, y concuerda con el verbo igual que el expreso. También concuerda con los adjetivos: en «Llegamos agotadas», <em>agotadas<\/em> muestra que el sujeto tácito es femenino.<\/p>\n<p><strong>Tres sintagmas que no son el sujeto.<\/strong><\/p>\n<ul>\n<li><strong>El vocativo<\/strong> llama a la persona a la que se habla, y va separado por comas: «<strong>Marta<\/strong>, cierra la ventana». El sujeto de <em>cierra<\/em> es <em>tú<\/em>, tácito.<\/li>\n<li><strong>El sintagma que empieza por preposición.<\/strong> El sujeto no lleva preposición delante. En «Entre todos los vecinos pagaron la reparación», <em>entre todos los vecinos<\/em> no es el sujeto: el verbo concuerda con un sujeto tácito, <em>ellos<\/em>. En «Con tanta lluvia se inundó el garaje», el sujeto es <em>el garaje<\/em>, y no <em>con tanta lluvia<\/em>: con <em>los garajes<\/em>, el verbo pasa a <em>se inundaron<\/em>. En «Según la directora, el examen será en junio», el sujeto es <em>el examen<\/em>: con <em>los exámenes<\/em>, el verbo pasa a <em>serán<\/em>.<\/li>\n<li><strong>El complemento indirecto de <em>gustar<\/em>.<\/strong> En «A Carmen le molestan los ruidos», el sujeto es <em>los ruidos<\/em>: con <em>el ruido<\/em>, el verbo pasa a <em>molesta<\/em>.<\/li>\n<\/ul>\n<h4>Los sujetos coordinados<\/h4>\n<p>Cuando el sujeto reúne dos sintagmas, el verbo concuerda así:<\/p>\n<table>\n<thead>\n<tr>\n<th>sujeto<\/th>\n<th>el verbo va en<\/th>\n<th>ejemplo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>dos sustantivos con <em>y<\/em> que nombran dos seres distintos<\/td>\n<td>plural<\/td>\n<td>«La luz y el gas <strong>han subido<\/strong> este invierno.»<\/td>\n<\/tr>\n<tr>\n<td>dos sustantivos con <em>y<\/em> que nombran a la misma persona, el segundo sin determinante<\/td>\n<td>singular<\/td>\n<td>«La dueña y cocinera del bar <strong>cerró<\/strong> a las doce.»<\/td>\n<\/tr>\n<tr>\n<td><em>tanto… como<\/em><\/td>\n<td>plural<\/td>\n<td>«Tanto la luz como el gas <strong>subieron<\/strong> en enero.»<\/td>\n<\/tr>\n<tr>\n<td><em>o<\/em><\/td>\n<td>singular o plural; con el sujeto delante, mejor en plural<\/td>\n<td>«El portero o la administradora <strong>avisarán<\/strong> del corte.»<\/td>\n<\/tr>\n<tr>\n<td>un sustantivo y otro entre comas con <em>junto con<\/em>, <em>además de<\/em> o <em>así como<\/em>, todo delante del verbo<\/td>\n<td>singular, porque el sujeto es el primero<\/td>\n<td>«La directora, junto con dos técnicos, <strong>revisó<\/strong> la obra.»<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h4>El predicado<\/h4>\n<p>El <strong>predicado<\/strong> es la parte de la oración que informa sobre el sujeto. Su núcleo es el verbo, y el predicado entero es un sintagma verbal: todo lo que queda al separar el sujeto. Una parte del predicado puede ir delante del sujeto. En «Ayer el técnico cambió la caldera», <em>ayer<\/em> pertenece al predicado, que queda partido: <em>ayer… cambió la caldera<\/em>.<\/p>\n<p><strong>Predicado nominal y predicado verbal.<\/strong> La gramática tradicional llama predicado nominal al de <em>ser<\/em>, <em>estar<\/em> y <em>parecer<\/em> con su atributo, como en «El piso es caro», y predicado verbal al de los demás verbos, como en «El piso cuesta mil euros». La parte 3 explica esa división con los nombres de oración copulativa y predicativa.<\/p>\n<h3>3 · El sintagma<\/h3>\n<p>Un <strong>sintagma<\/strong> es una palabra o un grupo de palabras que desempeña una función en la oración y se organiza en torno a un <strong>núcleo<\/strong>, que le da su clase. Hay cinco clases:<\/p>\n<table>\n<thead>\n<tr>\n<th>sintagma<\/th>\n<th>núcleo<\/th>\n<th>ejemplos<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>nominal<\/strong> (SN)<\/td>\n<td>un sustantivo o un pronombre<\/td>\n<td><em>Marta<\/em> · <em>la factura de la luz<\/em> · <em>alguien del ayuntamiento<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>adjetival<\/strong> (SAdj)<\/td>\n<td>un adjetivo<\/td>\n<td><em>cansada<\/em> · <em>muy cansada del turno de noche<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>adverbial<\/strong> (SAdv)<\/td>\n<td>un adverbio<\/td>\n<td><em>ayer<\/em> · <em>bastante lejos de la estación<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>preposicional<\/strong> (SPrep)<\/td>\n<td>una preposición, con su término<\/td>\n<td><em>desde la ventana<\/em> · <em>para pagar el recibo<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>verbal<\/strong> (SV)<\/td>\n<td>un verbo<\/td>\n<td><em>llegó<\/em> · <em>pagó la fianza en efectivo<\/em><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>Un sintagma puede tener una sola palabra.<\/strong> En «Marta llegó», la oración tiene dos sintagmas de una palabra: el SN <em>Marta<\/em> y el SV <em>llegó<\/em>. Si se añade <em>ayer<\/em>, el SV pasa a <em>llegó ayer<\/em> y contiene el SAdv <em>ayer<\/em>, también de una sola palabra.<\/p>\n<p><strong>El núcleo.<\/strong> Es la palabra que da al sintagma su significado básico y su clase. <em>La factura de la luz<\/em> nombra una factura, y por eso su núcleo es <em>factura<\/em>: <em>de la luz<\/em> indica de qué factura se trata. Para localizarlo se suprimen las demás palabras: en <em>muy cansada del turno<\/em> se quitan <em>muy<\/em> y <em>del turno<\/em>, y queda <em>cansada<\/em>, el núcleo. El sintagma preposicional es la excepción, porque la preposición no puede quedarse sin su término (apartado 8).<\/p>\n<p><strong>Lo que va delante y lo que va detrás.<\/strong> Delante del núcleo van los <strong>modificadores<\/strong>: los determinantes del sustantivo (<em>la<\/em>, <em>mis<\/em>, <em>tres<\/em>) y los cuantificadores de grado del adjetivo y del adverbio (<em>muy<\/em>, <em>bastante<\/em>, <em>demasiado<\/em>). Detrás van los <strong>complementos<\/strong>, que son casi siempre sintagmas preposicionales: <em>de la luz<\/em>, <em>del turno<\/em>, <em>de la estación<\/em>. El adjetivo del SN puede ir delante o detrás del sustantivo (apartado 4).<\/p>\n<p><strong>Sintagmas dentro de sintagmas.<\/strong> En <em>la factura de la luz<\/em>, el SPrep <em>de la luz<\/em> está dentro del SN, y dentro del SPrep hay otro SN, <em>la luz<\/em>. Los corchetes muestran cada capa: <span class=\"corchetes\">[la factura [de [la luz]]]<\/span>. La función de la oración la desempeña el sintagma que contiene a los demás: en «Ha llegado la factura de la luz», el sujeto es el SN entero.<\/p>\n<p><strong>El sinónimo de un sintagma.<\/strong> Cuando el bloque 1 pide una expresión equivalente a un sintagma, la clave da un sinónimo para cada palabra con significado propio. En 2018s 1.6, «Proporcione una expresión de significado equivalente al sintagma <em>oratoria florida<\/em>, que aparece en el texto», la clave da para <em>oratoria<\/em> «elocuencia / verborrea / labia…» y para <em>florida<\/em> «exuberante / elegante / rica / exquisita / artística…», y advierte: «Se descontarán 0,25 puntos por cada una de las dos palabras no resueltas, o resueltas erróneamente». La de 2015s 1.6, que pide sustituir <em>anegados de júbilo<\/em>, acepta «inundados / llenos de alegría / gozo / felicidad / satisfacción / etc.»: un sinónimo para el núcleo, <em>anegados<\/em>, y otro para el término de su complemento, <em>júbilo<\/em>.<\/p>\n<p><strong>Las dos pruebas del sintagma.<\/strong> Un grupo de palabras forma un sintagma cuando admite dos operaciones sin separarse:<\/p>\n<ol>\n<li><strong>La sustitución por una palabra.<\/strong> En «Compré estos libros en la feria», <em>los<\/em> sustituye a <em>estos libros<\/em> y deja fuera <em>en la feria<\/em>: «<strong>Los<\/strong> compré en la feria». La sustitución separa <em>estos libros<\/em>, que forman un sintagma, de <em>en la feria<\/em>, que forma otro.<\/li>\n<li><strong>El desplazamiento.<\/strong> «En la feria compré estos libros»: <em>en la feria<\/em> cambia de lugar entero.<\/li>\n<\/ol>\n<p><strong>La locución hace de núcleo.<\/strong> Una locución forma un solo núcleo: en «Fue un tira y afloja», el SN <em>un tira y afloja<\/em> tiene por núcleo la locución entera.<\/p>", "teoria_dossier": true}, {"chapa": "Apartados 4 y 5", "titulo": "El sintagma nominal, el complemento del nombre y la aposición", "meta": "En casa · lo que va delante y detrás del núcleo, la prueba del pronombre y las dos clases de aposición", "cuaderno": {"pieza": "I-2", "apartados": [4, 5], "ejercicios": [4, 5, 6]}, "ejercicios": [{"tipo": "hueco", "titulo": "Los determinantes del sintagma nominal", "dossier": {"cuaderno": "I-2", "ejercicio": 4, "parte": "los determinantes"}, "ayuda": "Copia los determinantes del sintagma nominal en negrita. Si no lleva ninguno, escribe <i>sin determinante<\/i>.", "items": [{"enun": "«Pagué ayer <b>los tres recibos del agua que devolvió el banco<\/b>.»", "sol": "los tres"}, {"enun": "«Mañana viene <b>mi compañera Lucía<\/b>.»", "sol": "mi"}, {"enun": "«Buscamos <b>una habitación pequeña con baño<\/b>.»", "sol": "una"}, {"enun": "«Han cambiado <b>todos los horarios del autobús nocturno<\/b>.»", "sol": "todos los"}, {"enun": "«Te ha llamado <b>alguien de recursos humanos<\/b>.»", "sol": "sin determinante|ninguno|no tiene|no lleva|no hay", "porque": "el núcleo es el pronombre <i>alguien<\/i>, que no lleva determinante"}, {"enun": "«No se le pasa <b>el miedo a que suban el alquiler<\/b>.»", "sol": "el"}, {"enun": "«Necesito <b>algo distinto<\/b>.»", "sol": "sin determinante|ninguno|no tiene|no lleva|no hay", "porque": "el núcleo es el pronombre <i>algo<\/i>, que no lleva determinante"}, {"enun": "«He perdido <b>la llave que abre el trastero<\/b>.»", "sol": "la"}], "criterio": "Los determinantes van delante del núcleo, y puede haber dos seguidos: <i>los tres<\/i>, <i>todos los<\/i>. Un pronombre como <i>alguien<\/i> o <i>algo<\/i> hace de núcleo sin determinante.", "apoyo": ["4 · El sintagma nominal"], "dossier_txt": "Del dossier de invierno: parte 2, ejercicio 4 · los determinantes"}, {"tipo": "hueco", "titulo": "El núcleo del sintagma nominal", "dossier": {"cuaderno": "I-2", "ejercicio": 4, "parte": "el núcleo"}, "ayuda": "Copia el núcleo del sintagma nominal en negrita.", "items": [{"enun": "«Pagué ayer <b>los tres recibos del agua que devolvió el banco<\/b>.»", "sol": "recibos"}, {"enun": "«Mañana viene <b>mi compañera Lucía<\/b>.»", "sol": "compañera"}, {"enun": "«Buscamos <b>una habitación pequeña con baño<\/b>.»", "sol": "habitación"}, {"enun": "«Han cambiado <b>todos los horarios del autobús nocturno<\/b>.»", "sol": "horarios"}, {"enun": "«Te ha llamado <b>alguien de recursos humanos<\/b>.»", "sol": "alguien"}, {"enun": "«No se le pasa <b>el miedo a que suban el alquiler<\/b>.»", "sol": "miedo"}, {"enun": "«Necesito <b>algo distinto<\/b>.»", "sol": "algo"}, {"enun": "«He perdido <b>la llave que abre el trastero<\/b>.»", "sol": "llave"}], "criterio": "El núcleo de un sintagma nominal es un sustantivo o un pronombre. Se localiza suprimiendo lo demás: de <i>todos los horarios del autobús nocturno<\/i> queda <i>horarios<\/i>.", "apoyo": ["4 · El sintagma nominal"], "dossier_txt": "Del dossier de invierno: parte 2, ejercicio 4 · el núcleo"}, {"tipo": "clasificar", "titulo": "Lo que va detrás del núcleo", "dossier": {"cuaderno": "I-2", "ejercicio": 4, "parte": "lo que va detrás"}, "ops": ["adjetivo", "complemento del nombre", "aposición", "oración de relativo"], "ayuda": "Clasifica lo que va en negrita detrás del núcleo del sintagma nominal.", "items": [{"enun": "«Pagué ayer los tres recibos <b>del agua<\/b> que devolvió el banco.»", "sol": "complemento del nombre"}, {"enun": "«Pagué ayer los tres recibos del agua <b>que devolvió el banco<\/b>.»", "sol": "oración de relativo"}, {"enun": "«Mañana viene mi compañera <b>Lucía<\/b>.»", "sol": "aposición", "porque": "aposición especificativa"}, {"enun": "«Buscamos una habitación <b>pequeña<\/b> con baño.»", "sol": "adjetivo"}, {"enun": "«Buscamos una habitación pequeña <b>con baño<\/b>.»", "sol": "complemento del nombre"}, {"enun": "«Han cambiado todos los horarios <b>del autobús nocturno<\/b>.»", "sol": "complemento del nombre", "porque": "dentro de él, <i>nocturno<\/i> es un adjetivo que acompaña a <i>autobús<\/i>"}, {"enun": "«Te ha llamado alguien <b>de recursos humanos<\/b>.»", "sol": "complemento del nombre"}, {"enun": "«No se le pasa el miedo <b>a que suban el alquiler<\/b>.»", "sol": "complemento del nombre", "porque": "complemento del nombre con una oración como término"}, {"enun": "«Necesito algo <b>distinto<\/b>.»", "sol": "adjetivo"}, {"enun": "«He perdido la llave <b>que abre el trastero<\/b>.»", "sol": "oración de relativo"}], "criterio": "Detrás del núcleo van el adjetivo (<i>pequeña<\/i>), el complemento del nombre, que es un sintagma preposicional (<i>con baño<\/i>), la aposición, un sustantivo o un sintagma nominal sin preposición (<i>Lucía<\/i>), y la oración de relativo, que empieza por un relativo (<i>que abre el trastero<\/i>).", "apoyo": ["4 · El sintagma nominal", "El complemento del nombre"], "dossier_txt": "Del dossier de invierno: parte 2, ejercicio 4 · lo que va detrás"}, {"tipo": "clasificar", "titulo": "Complemento del nombre o circunstancial", "dossier": {"cuaderno": "I-2", "ejercicio": 5}, "ops": ["complemento del nombre", "complemento circunstancial"], "ayuda": "Indica si el sintagma preposicional en negrita es complemento del nombre o complemento circunstancial. Sustituye por un pronombre el sintagma nominal que va delante y comprueba si el sintagma en negrita desaparece con él.", "items": [{"enun": "«Reservamos la mesa <b>de la terraza<\/b>.»", "sol": "complemento del nombre", "porque": "«<b>La<\/b> reservamos»; <i>de la terraza<\/i> desaparece con <i>la mesa<\/i>"}, {"enun": "«Arreglaron la persiana <b>del dormitorio<\/b>.»", "sol": "complemento del nombre", "porque": "«<b>La<\/b> arreglaron»"}, {"enun": "«Compré las entradas <b>del concierto<\/b>.»", "sol": "complemento del nombre", "porque": "«<b>Las<\/b> compré»"}, {"enun": "«Compraron una casa <b>con jardín<\/b>.»", "sol": "complemento del nombre", "porque": "«<b>La<\/b> compraron»"}, {"enun": "«Pagué el recibo <b>en el cajero<\/b>.»", "sol": "complemento circunstancial", "porque": "«<b>Lo<\/b> pagué en el cajero»"}, {"enun": "«Pintaron la valla <b>con un rodillo<\/b>.»", "sol": "complemento circunstancial", "porque": "«<b>La<\/b> pintaron con un rodillo»"}, {"enun": "«Me probé la camiseta <b>de rayas<\/b>.»", "sol": "complemento del nombre", "porque": "«Me <b>la<\/b> probé»"}, {"enun": "«Recibí el paquete <b>por la mañana<\/b>.»", "sol": "complemento circunstancial", "porque": "«<b>Lo<\/b> recibí por la mañana»"}, {"enun": "«Firmó el contrato <b>sin gafas<\/b>.»", "sol": "complemento circunstancial", "porque": "«<b>Lo<\/b> firmó sin gafas»"}, {"enun": "«Cerró la puerta <b>con llave<\/b>.»", "sol": "complemento circunstancial", "porque": "«<b>La<\/b> cerró con llave»"}], "criterio": "El complemento del nombre forma parte del sintagma nominal y desaparece con él al sustituirlo: «<b>La<\/b> reservamos». El circunstancial complementa al verbo y se queda: «<b>Lo<\/b> pagué en el cajero».", "apoyo": ["El complemento del nombre"], "dossier_txt": "Del dossier de invierno: parte 2, ejercicio 5"}, {"tipo": "clasificar", "titulo": "Aposición especificativa o explicativa", "dossier": {"cuaderno": "I-2", "ejercicio": 6}, "ops": ["especificativa", "explicativa"], "ayuda": "Indica si la aposición de cada oración es especificativa o explicativa.", "items": [{"enun": "«Mi tía Rosa vive en Reus.»", "sol": "especificativa", "porque": "<i>Rosa<\/i> identifica a una de las tías"}, {"enun": "«Jordi, el conserje de la escuela, abre la puerta a las ocho.»", "sol": "explicativa", "porque": "añade información sobre Jordi, que ya está identificado"}, {"enun": "«Mi padre, Antonio, trabajó cuarenta años en la fábrica.»", "sol": "explicativa", "porque": "<i>mi padre<\/i> designa a una sola persona, y <i>Antonio<\/i> añade su nombre"}, {"enun": "«Ana, mi compañera de turno, me cubre el viernes.»", "sol": "explicativa", "porque": "añade información sobre Ana"}, {"enun": "«Vivimos en la avenida Roma.»", "sol": "especificativa", "porque": "<i>Roma<\/i> identifica la avenida"}, {"enun": "«Martorell, el pueblo de mis suegros, está a media hora.»", "sol": "explicativa", "porque": "añade información sobre Martorell"}, {"enun": "«Mi compañero de piso Marcos trabaja de noche.»", "sol": "especificativa", "porque": "<i>Marcos<\/i> identifica a uno de los compañeros de piso"}, {"enun": "«Mi primo Andrés llega mañana.»", "sol": "especificativa", "porque": "<i>Andrés<\/i> identifica a uno de los primos"}], "criterio": "La especificativa va sin comas e identifica a uno entre varios: <i>mi tía Rosa<\/i>, de las tías que hay. La explicativa va entre comas y añade información sobre alguien que ya está identificado: «Jordi, el conserje de la escuela, abre la puerta».", "apoyo": ["La aposición"], "dossier_txt": "Del dossier de invierno: parte 2, ejercicio 6"}], "cuaderno_txt": "Dossier de invierno · Parte 2 · La oración y los sintagmas — apartados 4 y 5: El sintagma nominal; El complemento del nombre y la aposición · ejercicios 4, 5 y 6", "teoria": "<h3>4 · El sintagma nominal<\/h3>\n<p>El <strong>sintagma nominal<\/strong> (SN) se forma en torno a un sustantivo o un pronombre:<\/p>\n<table>\n<thead>\n<tr>\n<th>lugar<\/th>\n<th>qué va<\/th>\n<th>ejemplo, con lo que se explica en negrita<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>delante del núcleo<\/td>\n<td>determinantes y cuantificadores<\/td>\n<td><strong><em>las dos<\/em><\/strong> <em>facturas<\/em><\/td>\n<\/tr>\n<tr>\n<td>núcleo<\/td>\n<td>sustantivo o pronombre<\/td>\n<td><em>las dos<\/em> <strong><em>facturas<\/em><\/strong><\/td>\n<\/tr>\n<tr>\n<td>junto al núcleo<\/td>\n<td>adjetivo o sintagma adjetival<\/td>\n<td><em>las facturas<\/em> <strong><em>pendientes<\/em><\/strong> · <em>una<\/em> <strong><em>larga<\/em><\/strong> <em>espera<\/em><\/td>\n<\/tr>\n<tr>\n<td>detrás<\/td>\n<td>un sintagma preposicional<\/td>\n<td><em>la factura<\/em> <strong><em>de la luz<\/em><\/strong><\/td>\n<\/tr>\n<tr>\n<td>detrás<\/td>\n<td>aposición: otro sintagma nominal<\/td>\n<td><em>mi vecina<\/em> <strong><em>Carmen<\/em><\/strong><\/td>\n<\/tr>\n<tr>\n<td>detrás<\/td>\n<td>oración de relativo<\/td>\n<td><em>la factura<\/em> <strong><em>que llegó ayer<\/em><\/strong><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>Un SN puede llevarlos casi todos a la vez. En <em>las dos facturas de la luz que llegaron ayer<\/em>, <em>las dos<\/em> son los determinantes, <em>facturas<\/em> es el núcleo, <em>de la luz<\/em> es su complemento del nombre y <em>que llegaron ayer<\/em>, una oración de relativo.<\/p>\n<p><strong>El SN sin determinante.<\/strong> El nombre propio de persona o de ciudad no necesita determinante: <em>Marta<\/em>, <em>Tarragona<\/em>. El nombre común puede ir sin él detrás del verbo, sobre todo si es no contable o va en plural: «Llega <strong>gente<\/strong>», «Busco <strong>piso<\/strong>», «Venden <strong>pisos<\/strong> sin ascensor». Delante del verbo, el nombre común necesita un determinante para ser sujeto: «<strong>Los<\/strong> vecinos llamaron», y no ⊗«Vecinos llamaron».<\/p>\n<p><strong>El pronombre como núcleo.<\/strong> El núcleo puede ser un pronombre: <em>ella<\/em>, <em>nadie<\/em>, <em>algo<\/em>. El pronombre admite menos complementos que el sustantivo, y los lleva casi siempre detrás: <em>alguien<\/em> <strong><em>del ayuntamiento<\/em><\/strong>, <em>nada<\/em> <strong><em>nuevo<\/em><\/strong>, <em>ella<\/em> <strong><em>misma<\/em><\/strong>. El examen de 2019s lo pregunta así:<\/p>\n<blockquote>\n<p><strong>2019s, 3.3.<\/strong> «Indique cuál es el atributo del verbo copulativo <em>son<\/em> en la siguiente oración: \"La melodía y la armonía son en la actualidad algo secundario\".» Opciones: <em>algo secundario<\/em>, <em>en la actualidad<\/em>, <em>secundario<\/em>, <em>en la actualidad algo secundario<\/em>. <strong>Algo secundario.<\/strong><\/p>\n<\/blockquote>\n<p>El atributo es el SN <em>algo secundario<\/em>, con el pronombre <em>algo<\/em> como núcleo y el adjetivo <em>secundario<\/em> detrás. La opción <em>secundario<\/em> deja fuera el núcleo. <em>En la actualidad<\/em> es otro sintagma, que se desplaza solo: «En la actualidad, la melodía y la armonía son algo secundario».<\/p>\n<p><strong>La concordancia dentro del SN.<\/strong> Los determinantes y los adjetivos concuerdan en género y número con el núcleo: <em>las facturas pendientes<\/em>, <em>el agua fría<\/em>. <em>Agua<\/em> es femenino aunque lleve <em>el<\/em>. Dos sustantivos coordinados de distinto género llevan el adjetivo en masculino plural: <em>una camisa y un pantalón nuevos<\/em>. Cuando los sustantivos nombran objetos distintos, lo recomendable es que cada uno lleve su propio determinante: «Perdí <strong>el<\/strong> abono y <strong>la<\/strong> tarjeta sanitaria», y no ⊗«Perdí el abono y tarjeta sanitaria».<\/p>\n<p><strong>El adjetivo con complemento va detrás.<\/strong> Sin complemento, el adjetivo puede ir delante o detrás del sustantivo: <em>una fácil solución<\/em>, <em>una solución fácil<\/em>. Con un complemento, va detrás: <em>una solución fácil de aplicar<\/em>, y no ⊗<em>una fácil de aplicar solución<\/em>.<\/p>\n<h3>5 · El complemento del nombre y la aposición<\/h3>\n<h4>El complemento del nombre<\/h4>\n<p>El <strong>complemento del nombre<\/strong> (CN) es el sintagma preposicional que complementa a un sustantivo: <em>la factura<\/em> <strong><em>de la luz<\/em><\/strong>, <em>un piso<\/em> <strong><em>sin ascensor<\/em><\/strong>, <em>una tarifa<\/em> <strong><em>para jubilados<\/em><\/strong>, <em>el debate<\/em> <strong><em>sobre los horarios<\/em><\/strong>, <em>la lucha<\/em> <strong><em>contra el ruido<\/em><\/strong>. Su término puede ser un SN, como en <em>de la luz<\/em>, un infinitivo, como en <em>la decisión<\/em> <strong><em>de mudarse<\/em><\/strong>, o una oración con <em>que<\/em>, como en <em>la noticia<\/em> <strong><em>de que cierran el mercado<\/em><\/strong>.<\/p>\n<p><strong>La prueba del complemento del nombre.<\/strong> Se sustituye el SN entero por un pronombre. El complemento del nombre desaparece con él, porque está dentro del SN. El complemento del verbo queda fuera:<\/p>\n<blockquote>\n<p>«Vendieron el piso con terraza» → «<strong>Lo<\/strong> vendieron»: <em>con terraza<\/em> es complemento del nombre.\n«Vendieron el piso con su hermano» → «<strong>Lo<\/strong> vendieron con su hermano»: <em>con su hermano<\/em> es complemento circunstancial.<\/p>\n<\/blockquote>\n<p><strong>El sustantivo que hereda los complementos del verbo.<\/strong> Un sustantivo derivado de un verbo conserva sus complementos: <em>subir el alquiler<\/em> → <em>la subida<\/em> <strong><em>del alquiler<\/em><\/strong>; <em>decidir mudarse<\/em> → <em>la decisión<\/em> <strong><em>de mudarse<\/em><\/strong>. Si el verbo exige una preposición, el sustantivo conserva la misma: <em>confiar<\/em> <strong><em>en<\/em><\/strong> <em>su abogada<\/em> → <em>la confianza<\/em> <strong><em>en<\/em><\/strong> <em>su abogada<\/em>; <em>renunciar<\/em> <strong><em>a<\/em><\/strong> <em>la plaza<\/em> → <em>la renuncia<\/em> <strong><em>a<\/em><\/strong> <em>la plaza<\/em>.<\/p>\n<p><strong>La preposición delante de <em>que<\/em>.<\/strong> El sustantivo que lleva un complemento con <em>de<\/em> lo conserva delante de una oración con <em>que<\/em>: «Tengo ganas <strong>de que<\/strong> lleguen las vacaciones», «Me preocupa el hecho <strong>de que<\/strong> no contesten», y no ⊗«Tengo ganas que lleguen las vacaciones». En la redacción, suprimir esa <em>de<\/em> cuenta como falta.<\/p>\n<p><strong>Dos segmentaciones, dos significados.<\/strong> Un SN con dos complementos puede organizarse de dos maneras, y cada una significa algo distinto. En <em>un conductor de autobuses en servicio<\/em>, si <em>en servicio<\/em> complementa a <em>conductor de autobuses<\/em>, el que está de servicio es el conductor; si complementa a <em>autobuses<\/em>, los que están en servicio son los autobuses.<\/p>\n<h4>La aposición<\/h4>\n<p>La <strong>aposición<\/strong> es un SN que va junto a otro, casi siempre sin preposición, y designa la misma persona, el mismo lugar o la misma realidad. Hay dos clases:<\/p>\n<table>\n<thead>\n<tr>\n<th>clase<\/th>\n<th>forma<\/th>\n<th>qué hace<\/th>\n<th>ejemplos<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>especificativa<\/strong><\/td>\n<td>«A B», sin coma<\/td>\n<td>identifica de qué persona o lugar se trata<\/td>\n<td><em>mi hermano Luis<\/em> · <em>la calle Mayor<\/em> · <em>el río Ebro<\/em> · <em>la línea 7<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>explicativa<\/strong><\/td>\n<td>«A, B», entre comas<\/td>\n<td>añade información sobre alguien ya identificado<\/td>\n<td>«Carmen, <strong>la presidenta de la escalera<\/strong>, convocó la reunión»<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>Las comas de la explicativa.<\/strong> La aposición explicativa va entre comas. En medio de la oración lleva una coma delante y otra detrás: «Carmen, la presidenta de la escalera, convocó la reunión». Al final de la oración lleva solo la coma de delante: «Convocó la reunión Carmen, la presidenta de la escalera». Funciona como el adjetivo explicativo de la parte 1 (apartado 2), que también va entre comas: «Los conductores, cansados, pidieron un descanso».<\/p>", "teoria_dossier": true}, {"chapa": "Apartados 6 a 8", "titulo": "El sintagma adjetival, el adverbial y el preposicional", "meta": "En casa · el modificador, el núcleo y el complemento; los errores con adverbios, preposiciones y pronombres, y a qué complementa cada sintagma preposicional", "cuaderno": {"pieza": "I-2", "apartados": [6, 7, 8], "ejercicios": [7, 8, 9]}, "ejercicios": [{"tipo": "hueco", "titulo": "El núcleo del sintagma adjetival", "dossier": {"cuaderno": "I-2", "ejercicio": 7, "parte": "el núcleo"}, "ayuda": "Copia el núcleo del sintagma adjetival en negrita.", "items": [{"enun": "«Está <b>muy contenta con el piso nuevo<\/b>.»", "sol": "contenta"}, {"enun": "«Ese chico es <b>capaz de todo<\/b>.»", "sol": "capaz"}, {"enun": "«El pasillo de la entrada es <b>demasiado estrecho<\/b>.»", "sol": "estrecho"}, {"enun": "«Mi hermano ya es <b>tan alto como su padre<\/b>.»", "sol": "alto"}, {"enun": "«Llegó <b>un poco nerviosa por la entrevista<\/b>.»", "sol": "nerviosa"}, {"enun": "«Está <b>completamente segura de que aprobará<\/b>.»", "sol": "segura"}, {"enun": "«Mi hija es <b>propensa a los resfriados<\/b>.»", "sol": "propensa"}, {"enun": "«El examen de ayer fue <b>fácil<\/b>.»", "sol": "fácil", "porque": "el sintagma tiene una sola palabra"}], "criterio": "El núcleo de un sintagma adjetival es el adjetivo, y queda solo al suprimir lo que lleva delante y detrás: de <i>muy contenta con el piso nuevo<\/i>, <i>contenta<\/i>.", "apoyo": ["6 · El sintagma adjetival"], "dossier_txt": "Del dossier de invierno: parte 2, ejercicio 7 · el núcleo"}, {"tipo": "hueco", "titulo": "El modificador del adjetivo", "dossier": {"cuaderno": "I-2", "ejercicio": 7, "parte": "el modificador"}, "ayuda": "Copia el modificador del sintagma adjetival en negrita. Si no lleva, escribe <i>sin modificador<\/i>.", "items": [{"enun": "«Está <b>muy contenta con el piso nuevo<\/b>.»", "sol": "muy"}, {"enun": "«Ese chico es <b>capaz de todo<\/b>.»", "sol": "sin modificador|ninguno|no tiene|no lleva|no hay"}, {"enun": "«El pasillo de la entrada es <b>demasiado estrecho<\/b>.»", "sol": "demasiado"}, {"enun": "«Mi hermano ya es <b>tan alto como su padre<\/b>.»", "sol": "tan"}, {"enun": "«Llegó <b>un poco nerviosa por la entrevista<\/b>.»", "sol": "un poco", "porque": "<i>un poco<\/i> es una locución y forma un solo modificador"}, {"enun": "«Está <b>completamente segura de que aprobará<\/b>.»", "sol": "completamente"}, {"enun": "«Mi hija es <b>propensa a los resfriados<\/b>.»", "sol": "sin modificador|ninguno|no tiene|no lleva|no hay"}, {"enun": "«El examen de ayer fue <b>fácil<\/b>.»", "sol": "sin modificador|ninguno|no tiene|no lleva|no hay"}], "criterio": "El modificador va delante del adjetivo y expresa el grado: <i>muy<\/i>, <i>demasiado<\/i>, <i>tan<\/i>, <i>completamente<\/i>. Una locución hace de modificador entera: <i>un poco<\/i>.", "apoyo": ["6 · El sintagma adjetival"], "dossier_txt": "Del dossier de invierno: parte 2, ejercicio 7 · el modificador"}, {"tipo": "hueco", "titulo": "El complemento del adjetivo", "dossier": {"cuaderno": "I-2", "ejercicio": 7, "parte": "el complemento"}, "ayuda": "Copia el complemento del sintagma adjetival en negrita, con su preposición. Si no lleva, escribe <i>sin complemento<\/i>.", "items": [{"enun": "«Está <b>muy contenta con el piso nuevo<\/b>.»", "sol": "con el piso nuevo", "corto": false}, {"enun": "«Ese chico es <b>capaz de todo<\/b>.»", "sol": "de todo", "corto": false}, {"enun": "«El pasillo de la entrada es <b>demasiado estrecho<\/b>.»", "sol": "sin complemento|ninguno|no tiene|no lleva|no hay", "corto": false}, {"enun": "«Mi hermano ya es <b>tan alto como su padre<\/b>.»", "sol": "como su padre", "porque": "<i>como su padre<\/i> es el segundo término de la comparación", "corto": false}, {"enun": "«Llegó <b>un poco nerviosa por la entrevista<\/b>.»", "sol": "por la entrevista", "corto": false}, {"enun": "«Está <b>completamente segura de que aprobará<\/b>.»", "sol": "de que aprobará", "porque": "el complemento lleva una oración como término", "corto": false}, {"enun": "«Mi hija es <b>propensa a los resfriados<\/b>.»", "sol": "a los resfriados", "corto": false}, {"enun": "«El examen de ayer fue <b>fácil<\/b>.»", "sol": "sin complemento|ninguno|no tiene|no lleva|no hay", "corto": false}], "criterio": "El complemento va detrás del adjetivo y empieza por una preposición: <i>capaz de todo<\/i>, <i>propensa a los resfriados<\/i>. Su término puede ser una oración: <i>segura de que aprobará<\/i>.", "apoyo": ["6 · El sintagma adjetival"], "dossier_txt": "Del dossier de invierno: parte 2, ejercicio 7 · el complemento"}, {"tipo": "hueco", "titulo": "El adverbio, la preposición y el pronombre", "dossier": {"cuaderno": "I-2", "ejercicio": 8}, "ayuda": "Seis de estas diez oraciones tienen un error en un adverbio, en una preposición o en un pronombre. Escribe la corrección de las que fallan, con la palabra que va junto al error (por ejemplo, <i>delante de ti<\/i>); si la oración es correcta, escribe <i>correcta<\/i>.", "items": [{"enun": "«Trabaja muy cerca del puerto.»", "sol": "correcta|está bien|bien", "corto": false}, {"enun": "«El problema queda entre tú y yo.»", "sol": "correcta|está bien|bien", "corto": false}, {"enun": "«Estamos seguros que nos llamarán.»", "sol": "seguros de que|de que|Estamos seguros de que nos llamarán", "porque": "el adjetivo conserva la <i>de<\/i> delante de <i>que<\/i>", "corto": false}, {"enun": "«Llegó muy después de las diez.»", "sol": "mucho después|Llegó mucho después de las diez", "porque": "<i>después<\/i> pide <i>mucho<\/i>", "corto": false}, {"enun": "«Lo terminó mucho antes del plazo.»", "sol": "correcta|está bien|bien", "corto": false}, {"enun": "«Esta tarifa es muy mejor que la anterior.»", "sol": "mucho mejor|Esta tarifa es mucho mejor que la anterior", "porque": "<i>mejor<\/i> pide <i>mucho<\/i>", "corto": false}, {"enun": "«Estoy orgullosa de que mi hijo estudie.»", "sol": "correcta|está bien|bien", "corto": false}, {"enun": "«Mi hermano se sentó detrás mío en el cine.»", "sol": "detrás de mí|de mí|Mi hermano se sentó detrás de mí en el cine", "porque": "<i>detrás<\/i> es un adverbio, y su complemento se forma con <i>de<\/i>", "corto": false}, {"enun": "«Tengo ganas que acabe el turno.»", "sol": "ganas de que|de que|Tengo ganas de que acabe el turno", "porque": "el sustantivo conserva la <i>de<\/i> delante de <i>que<\/i>", "corto": false}, {"enun": "«Según ti, el recibo está pagado.»", "sol": "según tú|Según tú, el recibo está pagado", "porque": "<i>según<\/i> lleva <i>yo<\/i> y <i>tú<\/i>", "corto": false}], "criterio": "<i>Después<\/i>, <i>antes<\/i> y <i>mejor<\/i> llevan <i>mucho<\/i> delante, no <i>muy<\/i>: <i>mucho después<\/i>, <i>mucho mejor<\/i>. El adjetivo y el sustantivo conservan la <i>de<\/i> delante de <i>que<\/i>: <i>seguros de que<\/i>, <i>ganas de que<\/i>. El complemento de <i>detrás<\/i> se forma con <i>de<\/i>: <i>detrás de mí<\/i>, y no ⊗<i>detrás mío<\/i>. <i>Según<\/i> y <i>entre<\/i> llevan <i>yo<\/i> y <i>tú<\/i>: <i>según tú<\/i>, <i>entre tú y yo<\/i>.", "apoyo": ["7 · El sintagma adverbial", "8 · El sintagma preposicional"], "dossier_txt": "Del dossier de invierno: parte 2, ejercicio 8"}, {"tipo": "hueco", "titulo": "La palabra a la que complementa", "dossier": {"cuaderno": "I-2", "ejercicio": 9, "parte": "la palabra"}, "ayuda": "Escribe la palabra a la que complementa el sintagma preposicional en negrita.", "items": [{"enun": "«Está cansada <b>del ruido<\/b>.»", "sol": "cansada"}, {"enun": "«El ruido <b>de la obra<\/b> empieza a las ocho.»", "sol": "ruido"}, {"enun": "«Se queja <b>del ruido<\/b>.»", "sol": "se queja|queja"}, {"enun": "«Trabaja cerca <b>de la obra<\/b>.»", "sol": "cerca"}, {"enun": "«Habló con la responsable <b>de la tienda<\/b>.»", "sol": "responsable"}, {"enun": "«Es responsable <b>de la tienda<\/b>.»", "sol": "responsable"}, {"enun": "«Llegó antes <b>de la hora<\/b>.»", "sol": "antes"}, {"enun": "«Su confianza <b>en el tratamiento<\/b> sorprendió a la médica.»", "sol": "confianza"}, {"enun": "«Mi padre confía <b>en el tratamiento<\/b>.»", "sol": "confía"}, {"enun": "«Parece confiada <b>en el resultado<\/b>.»", "sol": "confiada"}], "criterio": "El sintagma preposicional complementa a la palabra que lo pide, que suele ir justo delante: <i>cansada<\/i> del ruido, <i>cerca<\/i> de la obra. <i>Responsable<\/i> es un sustantivo con artículo (<i>la responsable de la tienda<\/i>) y un adjetivo con <i>es<\/i> (<i>es responsable de la tienda<\/i>).", "apoyo": ["8 · El sintagma preposicional"], "dossier_txt": "Del dossier de invierno: parte 2, ejercicio 9 · la palabra"}, {"tipo": "clasificar", "titulo": "Del nombre, del adjetivo, del adverbio o del verbo", "dossier": {"cuaderno": "I-2", "ejercicio": 9, "parte": "el complemento"}, "ops": ["complemento del nombre", "complemento del adjetivo", "complemento del adverbio", "complemento del verbo"], "ayuda": "Indica de qué clase de palabra es complemento el sintagma preposicional en negrita.", "items": [{"enun": "«Está cansada <b>del ruido<\/b>.»", "sol": "complemento del adjetivo", "porque": "complemento del adjetivo"}, {"enun": "«El ruido <b>de la obra<\/b> empieza a las ocho.»", "sol": "complemento del nombre", "porque": "complemento del nombre"}, {"enun": "«Se queja <b>del ruido<\/b>.»", "sol": "complemento del verbo", "porque": "complemento de régimen verbal, porque el verbo exige <i>de<\/i>"}, {"enun": "«Trabaja cerca <b>de la obra<\/b>.»", "sol": "complemento del adverbio", "porque": "complemento del adverbio"}, {"enun": "«Habló con la responsable <b>de la tienda<\/b>.»", "sol": "complemento del nombre", "porque": "complemento del nombre"}, {"enun": "«Es responsable <b>de la tienda<\/b>.»", "sol": "complemento del adjetivo", "porque": "complemento del adjetivo"}, {"enun": "«Llegó antes <b>de la hora<\/b>.»", "sol": "complemento del adverbio", "porque": "complemento del adverbio"}, {"enun": "«Su confianza <b>en el tratamiento<\/b> sorprendió a la médica.»", "sol": "complemento del nombre", "porque": "complemento del nombre, con la misma preposición que <i>confiar en<\/i>"}, {"enun": "«Mi padre confía <b>en el tratamiento<\/b>.»", "sol": "complemento del verbo", "porque": "complemento de régimen verbal"}, {"enun": "«Parece confiada <b>en el resultado<\/b>.»", "sol": "complemento del adjetivo", "porque": "complemento del adjetivo"}], "criterio": "La clase del complemento es la de la palabra a la que complementa. El del verbo es un complemento de régimen cuando el verbo exige la preposición: <i>quejarse de<\/i>, <i>confiar en<\/i>. El sustantivo que viene de ese verbo conserva la preposición: <i>su confianza en el tratamiento<\/i> es un complemento del nombre.", "apoyo": ["8 · El sintagma preposicional"], "dossier_txt": "Del dossier de invierno: parte 2, ejercicio 9 · el complemento"}], "cuaderno_txt": "Dossier de invierno · Parte 2 · La oración y los sintagmas — apartados 6, 7 y 8: El sintagma adjetival; El sintagma adverbial; El sintagma preposicional · ejercicios 7, 8 y 9", "teoria": "<h3>6 · El sintagma adjetival<\/h3>\n<p>El <strong>sintagma adjetival<\/strong> (SAdj) se forma en torno a un adjetivo, con un modificador delante y un complemento detrás:<\/p>\n<table>\n<thead>\n<tr>\n<th>modificador<\/th>\n<th>núcleo<\/th>\n<th>complemento del adjetivo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><em>muy<\/em><\/td>\n<td><em>orgullosa<\/em><\/td>\n<td><em>de su hija<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>bastante<\/em><\/td>\n<td><em>harto<\/em><\/td>\n<td><em>del ruido<\/em><\/td>\n<\/tr>\n<tr>\n<td><\/td>\n<td><em>apto<\/em><\/td>\n<td><em>para el puesto<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>realmente<\/em><\/td>\n<td><em>preocupada<\/em><\/td>\n<td><em>por la subida del alquiler<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>un poco<\/em><\/td>\n<td><em>cansada<\/em><\/td>\n<td><em>del turno de noche<\/em><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>El modificador<\/strong> es un cuantificador de grado: <em>muy<\/em>, <em>bastante<\/em>, <em>demasiado<\/em>, <em>poco<\/em>, <em>algo<\/em>, <em>tan<\/em>, <em>más<\/em>, <em>menos<\/em>, la locución <em>un poco<\/em> y algunos adverbios en <em>-mente<\/em>, como <em>completamente<\/em> o <em>realmente<\/em>. Los corchetes muestran que el modificador incide sobre el adjetivo y su complemento juntos: <span class=\"corchetes\">[muy [orgullosa [de su hija]]]<\/span>.<\/p>\n<p><strong>El complemento del adjetivo<\/strong> es un sintagma preposicional: <em>orgullosa<\/em> <strong><em>de su hija<\/em><\/strong>, <em>apto<\/em> <strong><em>para el puesto<\/em><\/strong>, <em>contento<\/em> <strong><em>con el cambio<\/em><\/strong>, <em>lleno<\/em> <strong><em>de cajas<\/em><\/strong>, <em>harto<\/em> <strong><em>de esperar<\/em><\/strong>, <em>fácil<\/em> <strong><em>de montar<\/em><\/strong>, <em>cercano<\/em> <strong><em>a la estación<\/em><\/strong>. Muchos adjetivos exigen una preposición fija, igual que los verbos de régimen: <em>apto para<\/em>, <em>harto de<\/em>, <em>responsable de<\/em>, <em>propenso a<\/em>. El complemento con una preposición exigida, como <em>para el puesto<\/em> en <em>apto para el puesto<\/em>, se llama también complemento de régimen del adjetivo. El sintagma adjetival incluye también el segundo término de una comparación: <em>más amplio<\/em> <strong><em>que el piso anterior<\/em><\/strong>, <em>tan cómodo<\/em> <strong><em>como el antiguo<\/em><\/strong>.<\/p>\n<p><strong>Hasta dónde llega el SAdj.<\/strong> Un ítem real lo pregunta con cuatro cortes distintos del mismo segmento:<\/p>\n<blockquote>\n<p><strong>2016t, 3.3.<\/strong> «En la oración \"El profesor ya estaba un poco harto de explicar siempre lo mismo\", el atributo es» Opciones: <em>un poco harto de explicar siempre lo mismo<\/em>, <em>poco harto de explicar siempre lo mismo<\/em>, <em>un poco harto de explicar<\/em>, <em>un poco harto<\/em>. <strong>Un poco harto de explicar siempre lo mismo.<\/strong><\/p>\n<\/blockquote>\n<p>El SAdj tiene tres partes. El modificador es la locución <em>un poco<\/em>, y la opción que empieza por <em>poco<\/em> separa sus dos palabras. <em>Harto<\/em> es el núcleo. <em>De explicar siempre lo mismo<\/em> es el complemento del adjetivo: un SPrep cuyo término es el infinitivo <em>explicar<\/em> con sus propios complementos, <em>siempre<\/em> y <em>lo mismo<\/em>. La opción que termina en <em>explicar<\/em> corta dentro del término, y la que termina en <em>harto<\/em> deja fuera el complemento entero. <em>Ya<\/em> queda fuera de las cuatro opciones porque modifica al verbo <em>estaba<\/em>.<\/p>\n<p><strong>La preposición delante de <em>que<\/em>.<\/strong> Con un adjetivo que lleva complemento con <em>de<\/em>, la preposición se conserva delante de una oración con <em>que<\/em>: «Estoy segura <strong>de que<\/strong> vendrá», «Están convencidos <strong>de que<\/strong> es un error», y no ⊗«Estoy segura que vendrá».<\/p>\n<p><strong>Las funciones del SAdj.<\/strong> La función corresponde siempre al SAdj entero, con su modificador y su complemento. El atributo y el complemento predicativo se explican en la parte 3:<\/p>\n<table>\n<thead>\n<tr>\n<th>función<\/th>\n<th>ejemplo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>modifica a un sustantivo, dentro de un SN<\/td>\n<td>«Alquilan un piso <strong>muy pequeño<\/strong>.»<\/td>\n<\/tr>\n<tr>\n<td>atributo, con <em>ser<\/em>, <em>estar<\/em>, <em>parecer<\/em> y los pseudocopulativos o semicopulativos<\/td>\n<td>«El piso es <strong>muy pequeño<\/strong>.»<\/td>\n<\/tr>\n<tr>\n<td>complemento predicativo<\/td>\n<td>«Los técnicos llegaron <strong>muy cansados<\/strong>.»<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>El adjetivo concuerda con el sustantivo; el modificador es un adverbio y no cambia: <em>muy cansadas<\/em>, <em>medio dormidas<\/em>.<\/p>\n<h3>7 · El sintagma adverbial<\/h3>\n<p>El <strong>sintagma adverbial<\/strong> (SAdv) se forma en torno a un adverbio, con la misma estructura que el SAdj:<\/p>\n<table>\n<thead>\n<tr>\n<th>modificador<\/th>\n<th>núcleo<\/th>\n<th>complemento del adverbio<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><em>muy<\/em><\/td>\n<td><em>cerca<\/em><\/td>\n<td><em>de la estación<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>bastante<\/em><\/td>\n<td><em>lejos<\/em><\/td>\n<td><em>de la parada<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>mucho<\/em><\/td>\n<td><em>antes<\/em><\/td>\n<td><em>de las ocho<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>tres días<\/em><\/td>\n<td><em>después<\/em><\/td>\n<td><em>de la mudanza<\/em><\/td>\n<\/tr>\n<tr>\n<td><\/td>\n<td><em>delante<\/em><\/td>\n<td><em>de la puerta<\/em><\/td>\n<\/tr>\n<tr>\n<td><\/td>\n<td><em>independientemente<\/em><\/td>\n<td><em>de su edad<\/em><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>El modificador<\/strong> es un cuantificador de grado (<em>muy<\/em>, <em>bastante<\/em>, <em>mucho<\/em>), un SN de cantidad (<em>tres días después<\/em>) o un adverbio de foco como <em>solo<\/em> o <em>precisamente<\/em>: <em>solo hoy<\/em>, <em>precisamente ahora<\/em>.<\/p>\n<p><strong>El complemento del adverbio<\/strong> es un sintagma preposicional. Lo llevan sobre todo los adverbios de lugar y de tiempo: <em>cerca de<\/em>, <em>lejos de<\/em>, <em>delante de<\/em>, <em>detrás de<\/em>, <em>encima de<\/em>, <em>debajo de<\/em>, <em>dentro de<\/em>, <em>fuera de<\/em>, <em>antes de<\/em>, <em>después de<\/em>. También admiten complemento algunos adverbios en <em>-mente<\/em>: <em>independientemente<\/em> <strong><em>de su edad<\/em><\/strong>, <em>paralelamente<\/em> <strong><em>a la obra<\/em><\/strong>, <em>contrariamente<\/em> <strong><em>a lo previsto<\/em><\/strong>. <em>Aquí<\/em> y <em>entonces<\/em> no admiten un complemento con <em>de<\/em>: ⊗<em>aquí de la estación<\/em>.<\/p>\n<p><strong><em>Muy<\/em> o <em>mucho<\/em>.<\/strong> <em>Muy<\/em> va delante de los adjetivos y los adverbios: <em>muy cerca<\/em>, <em>muy despacio<\/em>, <em>muy caro<\/em>. Delante de los comparativos <em>más<\/em>, <em>menos<\/em>, <em>mejor<\/em>, <em>peor<\/em>, <em>mayor<\/em>, <em>menor<\/em>, <em>antes<\/em> y <em>después<\/em> se escribe <em>mucho<\/em>: <em>mucho antes<\/em>, <em>mucho después<\/em>, <em>mucho mejor<\/em>, <em>mucho más amplio<\/em>, <em>mucho mayor que su hermano<\/em>, y no ⊗<em>muy después<\/em> ni ⊗<em>muy mejor<\/em>. <em>Mayor<\/em> admite <em>muy<\/em> cuando no compara y se refiere a la edad: «Ya es <strong>muy mayor<\/strong>».<\/p>\n<p><strong>El posesivo.<\/strong> El complemento del adverbio se forma con <em>de<\/em> y el pronombre: <em>delante de mí<\/em>, <em>detrás de ti<\/em>, y no ⊗<em>delante mío<\/em> (parte 1, apartado 5).<\/p>\n<p><strong>Las funciones del SAdv.<\/strong><\/p>\n<table>\n<thead>\n<tr>\n<th>función<\/th>\n<th>ejemplo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>complemento circunstancial<\/td>\n<td>«Cenamos <strong>muy tarde<\/strong>.» · «Trabaja <strong>bastante lejos de casa<\/strong>.»<\/td>\n<\/tr>\n<tr>\n<td>complemento de lugar exigido por el verbo<\/td>\n<td>«Vive <strong>cerca de la estación<\/strong>.»<\/td>\n<\/tr>\n<tr>\n<td>modificador de toda la oración<\/td>\n<td>«<strong>Afortunadamente<\/strong>, el ascensor ya funciona.»<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h3>8 · El sintagma preposicional<\/h3>\n<p>El <strong>sintagma preposicional<\/strong> (SPrep) está formado por una <strong>preposición<\/strong>, que es su núcleo, y por su <strong>término<\/strong>: <span class=\"corchetes\">[desde [la ventana]]<\/span>, <span class=\"corchetes\">[para [pagar el recibo]]<\/span>, <span class=\"corchetes\">[sin [que nadie avise]]<\/span>.<\/p>\n<p><strong>El término no se omite.<\/strong> ⊗«El paquete es para» queda incompleto.<\/p>\n<p><strong>Qué puede ser el término.<\/strong><\/p>\n<table>\n<thead>\n<tr>\n<th>término<\/th>\n<th>ejemplos<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>un SN<\/td>\n<td><em>en<\/em> <strong><em>la plaza<\/em><\/strong> · <em>con<\/em> <strong><em>sus socios<\/em><\/strong> · <em>hasta<\/em> <strong><em>el día diez<\/em><\/strong><\/td>\n<\/tr>\n<tr>\n<td>un pronombre<\/td>\n<td><em>para<\/em> <strong><em>ti<\/em><\/strong> · <em>sin<\/em> <strong><em>nosotros<\/em><\/strong><\/td>\n<\/tr>\n<tr>\n<td>un infinitivo o una oración con <em>que<\/em><\/td>\n<td><em>sin<\/em> <strong><em>dormir<\/em><\/strong> · <em>para<\/em> <strong><em>pagar el recibo<\/em><\/strong> · <em>de<\/em> <strong><em>que le subieran el sueldo<\/em><\/strong><\/td>\n<\/tr>\n<tr>\n<td>un adverbio<\/td>\n<td><em>desde<\/em> <strong><em>aquí<\/em><\/strong> · <em>hasta<\/em> <strong><em>mañana<\/em><\/strong> · <em>por<\/em> <strong><em>allí<\/em><\/strong><\/td>\n<\/tr>\n<tr>\n<td>otro SPrep<\/td>\n<td><em>de<\/em> <strong><em>entre los papeles<\/em><\/strong><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>Las formas <em>del<\/em> y <em>al<\/em> reúnen la preposición y el artículo del término: <em>del banco<\/em> es <em>de<\/em> + <em>el banco<\/em>, y <em>al portero<\/em>, <em>a<\/em> + <em>el portero<\/em>.<\/p>\n<p><strong>Los pronombres detrás de una preposición.<\/strong> Detrás de una preposición se usan <em>mí<\/em>, <em>ti<\/em> y <em>sí<\/em>, y con <em>con<\/em>, las formas <em>conmigo<\/em>, <em>contigo<\/em> y <em>consigo<\/em>: <em>para mí<\/em>, <em>sin ti<\/em>, y no ⊗<em>para yo<\/em>. <em>Según<\/em> y <em>entre<\/em> llevan <em>yo<\/em> y <em>tú<\/em>: <em>según tú<\/em>, <em>entre tú y yo<\/em>, y no ⊗<em>según ti<\/em> ni ⊗<em>entre ti y mí<\/em>.<\/p>\n<p><strong>Las funciones del SPrep.<\/strong> Un mismo sintagma preposicional desempeña funciones distintas según la palabra a la que complementa:<\/p>\n<table>\n<thead>\n<tr>\n<th>complementa a<\/th>\n<th>función<\/th>\n<th>ejemplo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>un sustantivo<\/td>\n<td>complemento del nombre<\/td>\n<td><em>la factura<\/em> <strong><em>de la luz<\/em><\/strong><\/td>\n<\/tr>\n<tr>\n<td>un adjetivo<\/td>\n<td>complemento del adjetivo<\/td>\n<td><em>harta<\/em> <strong><em>del ruido<\/em><\/strong><\/td>\n<\/tr>\n<tr>\n<td>un adverbio<\/td>\n<td>complemento del adverbio<\/td>\n<td><em>cerca<\/em> <strong><em>de casa<\/em><\/strong><\/td>\n<\/tr>\n<tr>\n<td>un verbo que exige la preposición<\/td>\n<td>complemento de régimen verbal<\/td>\n<td>«Confía <strong>en su abogada<\/strong>.»<\/td>\n<\/tr>\n<tr>\n<td>un verbo, con <em>a<\/em> delante<\/td>\n<td>complemento directo de persona o complemento indirecto<\/td>\n<td>«Avisaron <strong>a la inquilina<\/strong>.» · «Dieron las llaves <strong>a la inquilina<\/strong>.»<\/td>\n<\/tr>\n<tr>\n<td>un verbo, sin que este lo exija<\/td>\n<td>complemento circunstancial<\/td>\n<td>«Cenó <strong>en casa<\/strong> <strong>con sus hijos<\/strong>.»<\/td>\n<\/tr>\n<tr>\n<td>un participio en una pasiva, con <em>por<\/em><\/td>\n<td>complemento agente<\/td>\n<td>«El presupuesto fue aprobado <strong>por la junta<\/strong>.»<\/td>\n<\/tr>\n<tr>\n<td><em>ser<\/em> o <em>estar<\/em><\/td>\n<td>atributo<\/td>\n<td>«La mesa es <strong>de madera<\/strong>.»<\/td>\n<\/tr>\n<\/tbody>\n<\/table>", "teoria_dossier": true}, {"chapa": "Apartados 9 y 10", "titulo": "El sintagma verbal y el análisis por etapas", "meta": "En casa · cuatro oraciones analizadas paso a paso y cuatro ítems con el formato del examen", "cuaderno": {"pieza": "I-2", "apartados": [9, 10], "ejercicios": [10, 11]}, "ejercicios": [{"tipo": "abierta", "titulo": "El análisis por etapas", "dossier": {"cuaderno": "I-2", "ejercicio": 10}, "ayuda": "Analiza cada oración con los pasos del apartado 10 y escribe el resultado de cada uno antes de pasar al siguiente: el verbo conjugado y su núcleo verbal; el sujeto, comprobado con el cambio de número; el predicado; los sintagmas del predicado, separados con la sustitución y el desplazamiento, y cada sintagma por dentro, con su clase, su núcleo y lo que lleva delante y detrás.", "items": [{"enun": "«El hijo de mi vecina estudia muy lejos de casa.»", "modelo": "Paso 1: <i>estudia<\/i>, un solo núcleo; la oración es simple. Paso 2: el sujeto es <i>el hijo de mi vecina<\/i> («los hijos de mi vecina estudian»). Paso 3: el predicado es <i>estudia muy lejos de casa<\/i>. Paso 4: además del núcleo, el predicado lleva un sintagma, <i>muy lejos de casa<\/i>, que se sustituye por <i>allí<\/i>. Paso 5: el sujeto es un SN con el determinante <i>el<\/i>, el núcleo <i>hijo<\/i> y el CN <i>de mi vecina<\/i>, un SPrep con la preposición <i>de<\/i> y el término <i>mi vecina<\/i>, que es un SN con el determinante <i>mi<\/i> y el núcleo <i>vecina<\/i>. <i>Muy lejos de casa<\/i> es un SAdv: modificador <i>muy<\/i>, núcleo <i>lejos<\/i> y complemento del adverbio <i>de casa<\/i>, un SPrep con el término <i>casa<\/i>."}, {"enun": "«Cada mañana pasa por mi calle el camión de la basura.»", "modelo": "Paso 1: <i>pasa<\/i>, un solo núcleo. Paso 2: el sujeto es <i>el camión de la basura<\/i>, detrás del verbo («pasan los camiones de la basura»); <i>cada mañana<\/i> no cambia con el verbo en plural, y por eso no es el sujeto. Paso 3: el predicado es <i>cada mañana pasa por mi calle<\/i>. Paso 4: además del núcleo, dos sintagmas: <i>cada mañana<\/i>, que se desplaza solo («Pasa cada mañana…»), y <i>por mi calle<\/i>, que se sustituye por <i>por allí<\/i>. Paso 5: el sujeto es un SN con el determinante <i>el<\/i>, el núcleo <i>camión<\/i> y el CN <i>de la basura<\/i>, formado por <i>de<\/i> y el término <i>la basura<\/i>. <i>Cada mañana<\/i> es un SN con el determinante <i>cada<\/i> y el núcleo <i>mañana<\/i>. <i>Por mi calle<\/i> es un SPrep con la preposición <i>por<\/i> y el término <i>mi calle<\/i>."}, {"enun": "«Mi hermana Laura está bastante harta de las obras del vecino.»", "modelo": "Paso 1: <i>está<\/i>, un solo núcleo. Paso 2: el sujeto es <i>mi hermana Laura<\/i>: con <i>mis hermanas<\/i>, el verbo pasa a <i>están<\/i>. Paso 3: el predicado es <i>está bastante harta de las obras del vecino<\/i>. Paso 4: además del núcleo, un sintagma, <i>bastante harta de las obras del vecino<\/i>, que se sustituye por <i>lo<\/i> («lo está»). Paso 5: el sujeto es un SN con el determinante <i>mi<\/i>, el núcleo <i>hermana<\/i> y la aposición especificativa <i>Laura<\/i>. <i>Bastante harta de las obras del vecino<\/i> es un SAdj: modificador <i>bastante<\/i>, núcleo <i>harta<\/i> y complemento del adjetivo <i>de las obras del vecino<\/i>. Ese complemento es un SPrep con el término <i>las obras del vecino<\/i>, un SN con el determinante <i>las<\/i>, el núcleo <i>obras<\/i> y el CN <i>del vecino<\/i>."}, {"enun": "«Nadie del barrio conocía la noticia de la venta del mercado.»", "modelo": "Paso 1: <i>conocía<\/i>, un solo núcleo. Paso 2: el sujeto es <i>nadie del barrio<\/i>: si se cambia por <i>los vecinos del barrio<\/i>, el verbo pasa a <i>conocían<\/i>. Paso 3: el predicado es <i>conocía la noticia de la venta del mercado<\/i>. Paso 4: además del núcleo, un sintagma, <i>la noticia de la venta del mercado<\/i>, que se sustituye por <i>la<\/i> («la conocía»). Paso 5: el sujeto es un SN con el pronombre <i>nadie<\/i> como núcleo y el CN <i>del barrio<\/i>. <i>La noticia de la venta del mercado<\/i> es un SN con el determinante <i>la<\/i>, el núcleo <i>noticia<\/i> y el CN <i>de la venta del mercado<\/i>. Dentro de ese CN, el término <i>la venta del mercado<\/i> es otro SN, con el núcleo <i>venta<\/i> y su propio CN, <i>del mercado<\/i>."}], "criterio": "El análisis va de fuera adentro: primero el verbo y el sujeto, que se comprueban con la concordancia, y después cada sintagma del predicado. Un sintagma se separa de los demás porque se sustituye entero por una palabra (<i>allí<\/i>, <i>lo<\/i>, <i>la<\/i>) o se desplaza entero a otro lugar de la oración.", "apoyo": ["10 · Cómo se analiza una oración en sintagmas"], "dossier_txt": "Del dossier de invierno: parte 2, ejercicio 10"}, {"tipo": "opcion", "titulo": "Cuatro ítems con el formato del examen", "dossier": {"cuaderno": "I-2", "ejercicio": 11}, "ayuda": "Elige la opción que recoge el sintagma completo.", "items": [{"enun": "En la oración «La nueva administradora parecía muy segura de su propuesta desde el principio», el atributo es…", "ops": ["muy segura", "muy segura de su propuesta desde el principio", "muy segura de su propuesta", "segura de su propuesta"], "sol": "muy segura de su propuesta", "porque": "el atributo es el sintagma adjetival entero, con el modificador <i>muy<\/i> y el complemento <i>de su propuesta<\/i>; <i>desde el principio<\/i> es un complemento circunstancial y queda fuera"}, {"enun": "En la oración «Los vecinos del portal tres han pedido una reunión urgente», el sujeto es…", "ops": ["Los vecinos del portal tres", "Los vecinos", "vecinos del portal tres", "Los vecinos del portal"], "sol": "Los vecinos del portal tres", "porque": "el sujeto es el sintagma nominal entero, con su determinante y su complemento del nombre"}, {"enun": "En la oración «Volvió poco antes de la hora de cierre con su hermana», el sintagma adverbial es…", "ops": ["poco antes", "antes de la hora de cierre", "poco antes de la hora de cierre con su hermana", "poco antes de la hora de cierre"], "sol": "poco antes de la hora de cierre", "porque": "el sintagma adverbial lleva el modificador <i>poco<\/i> y el complemento <i>de la hora de cierre<\/i>; <i>con su hermana<\/i> complementa al verbo"}, {"enun": "En la oración «Vive con su hermano Luis en una casa sin calefacción», el complemento del nombre de <i>casa<\/i> es…", "ops": ["en una casa sin calefacción", "sin calefacción", "Luis", "con su hermano Luis"], "sol": "sin calefacción", "porque": "<i>sin calefacción<\/i> complementa a <i>casa<\/i>; <i>en una casa sin calefacción<\/i> es el sintagma preposicional que contiene a <i>casa<\/i>, y <i>Luis<\/i> es una aposición de <i>hermano<\/i>"}], "criterio": "El sintagma completo lleva todo lo que depende de su núcleo: los determinantes y los modificadores de delante y los complementos de detrás. Lo que se desplaza solo, como <i>desde el principio<\/i>, es otro sintagma.", "apoyo": ["10 · Cómo se analiza una oración en sintagmas"], "dossier_txt": "Del dossier de invierno: parte 2, ejercicio 11"}], "cuaderno_txt": "Dossier de invierno · Parte 2 · La oración y los sintagmas — apartados 9 y 10: El sintagma verbal; Cómo se analiza una oración en sintagmas · ejercicios 10 y 11", "teoria": "<h3>9 · El sintagma verbal<\/h3>\n<p>El <strong>sintagma verbal<\/strong> (SV) se forma en torno a un verbo. Cuando el verbo está conjugado, el SV desempeña la función de predicado.<\/p>\n<p><strong>El núcleo<\/strong> puede ser un verbo simple (<em>firmó<\/em>), un tiempo compuesto (<em>ha firmado<\/em>), una perífrasis (<em>tiene que firmar<\/em>, <em>volvió a llamar<\/em>) o una locución verbal (<em>tomó el pelo<\/em>). Cada uno forma un solo núcleo.<\/p>\n<p><strong>Los complementos.<\/strong> En «El casero devolvió la fianza a los inquilinos en efectivo», el SV tiene por núcleo <em>devolvió<\/em> y lleva tres complementos: <em>la fianza<\/em>, que se sustituye por <em>la<\/em>; <em>a los inquilinos<\/em>, que se sustituye por <em>les<\/em>, y <em>en efectivo<\/em>, que se puede suprimir.<\/p>\n<p><strong>Los modificadores del verbo.<\/strong> <em>No<\/em>, <em>tampoco<\/em>, <em>también<\/em>, <em>solo<\/em> y <em>todavía<\/em> inciden sobre el SV entero: «<strong>No<\/strong> devolvió la fianza», «<strong>También<\/strong> pagó la luz». Son modificadores del sintagma verbal, y no complementos circunstanciales.<\/p>\n<h3>10 · Cómo se analiza una oración en sintagmas<\/h3>\n<ol>\n<li><strong>Localiza el verbo conjugado<\/strong> y su núcleo verbal. Si hay más de un núcleo, la oración es compuesta.<\/li>\n<li><strong>Busca el sujeto<\/strong> con el cambio de número. Si ningún sintagma escrito concuerda con el verbo, el sujeto es tácito, y la terminación del verbo indica su persona. Algunos verbos, como <em>hay<\/em> o <em>llueve<\/em>, forman oraciones sin sujeto, ni escrito ni tácito, que se llaman impersonales (parte 3, apartado 4).<\/li>\n<li><strong>El resto es el predicado<\/strong>, aunque una parte vaya delante del sujeto.<\/li>\n<li><strong>Divide el predicado en sintagmas<\/strong> con la sustitución y el desplazamiento.<\/li>\n<li><strong>Dentro de cada sintagma<\/strong>, localiza el núcleo, lo que va delante y lo que va detrás, hasta llegar a palabras sueltas.<\/li>\n<\/ol>\n<p><strong>Un ejemplo.<\/strong> «Los vecinos de la escalera B firmaron ayer una queja muy dura en la portería del edificio.»<\/p>\n<ol>\n<li>El verbo conjugado es <em>firmaron<\/em>, el único núcleo verbal: la oración es simple.<\/li>\n<li>En singular, «El vecino de la escalera B <strong>firmó<\/strong>…»: el sujeto es <em>los vecinos de la escalera B<\/em>.<\/li>\n<li>El predicado es <em>firmaron ayer una queja muy dura en la portería del edificio<\/em>.<\/li>\n<li>El predicado contiene tres sintagmas además del núcleo: <em>ayer<\/em>, que se desplaza solo («Ayer firmaron…»); <em>una queja muy dura<\/em>, que se sustituye por <em>la<\/em> («la firmaron»), y <em>en la portería del edificio<\/em>, que se sustituye por <em>allí<\/em>.<\/li>\n<li>Cada sintagma, por dentro:<\/li>\n<\/ol>\n<table>\n<thead>\n<tr>\n<th>sintagma<\/th>\n<th>clase<\/th>\n<th>núcleo<\/th>\n<th>lo que lleva dentro<\/th>\n<th>función<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><em>los vecinos de la escalera B<\/em><\/td>\n<td>SN<\/td>\n<td><em>vecinos<\/em><\/td>\n<td>el determinante <em>los<\/em> y el CN <em>de la escalera B<\/em>, un SPrep con la preposición <em>de<\/em> y el término <em>la escalera B<\/em>, que lleva a su vez la aposición especificativa <em>B<\/em><\/td>\n<td>sujeto<\/td>\n<\/tr>\n<tr>\n<td><em>ayer<\/em><\/td>\n<td>SAdv<\/td>\n<td><em>ayer<\/em><\/td>\n<td>nada más<\/td>\n<td>complemento circunstancial de tiempo<\/td>\n<\/tr>\n<tr>\n<td><em>una queja muy dura<\/em><\/td>\n<td>SN<\/td>\n<td><em>queja<\/em><\/td>\n<td>el determinante <em>una<\/em> y el SAdj <em>muy dura<\/em>, con el modificador <em>muy<\/em> y el núcleo <em>dura<\/em><\/td>\n<td>complemento directo<\/td>\n<\/tr>\n<tr>\n<td><em>en la portería del edificio<\/em><\/td>\n<td>SPrep<\/td>\n<td><em>en<\/em><\/td>\n<td>el término <em>la portería del edificio<\/em>, un SN con el núcleo <em>portería<\/em> y el CN <em>del edificio<\/em><\/td>\n<td>complemento circunstancial de lugar<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>Con corchetes, el sujeto queda así: <span class=\"corchetes\">[los vecinos [de [la escalera B]]]<\/span>.<\/p>", "teoria_dossier": true}], "pie": "Ejercicios del curso de PAU +25 del CFA L'Alzina de Cerdanyola, 2026-27, sobre la parte 2 del dossier de invierno. Los ítems y la clave son los del dossier en papel.", "revision": "2026-11-29"};</script>
+<script>
+/* Motor de ejercicios · PAU +25 Castellà 26-27
+   Formato de estado compatible con castellano 2:
+   {unidad, fecha, estado:{ "n": {v:{}, r:{}, hecho, aciertos, total, mejor} }} */
+(function () {
+  'use strict';
+
+  var DIA = window.DIA;
+  /* La llave lleva la materia delante. Las páginas de CAS y las de PAU +25 se
+     sirven desde el mismo sitio —cfalalzinaoab.github.io/2026/—, así que
+     comparten localStorage: con una llave común, el día 3 de CAS y el día 3 de
+     PAU se pisarían el progreso el uno al otro. */
+  var LLAVE = 'pau2627-dia-' + String(DIA.dia).padStart(2, '0');
+  var estado = {};
+  var ejercicios = [];
+
+  /* ---------- utilidades ---------- */
+  function norm(s) {
+    return (s || '').toString().toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^\wñ\s\/-]/g, ' ')
+      .replace(/-/g, '')          /* el guion de «vocal más -n» no debe decidir nada */
+      .replace(/\s+/g, ' ').trim();
+  }
+  /* la letra del ítem. Antes era una tabla de doce y el ítem 13 salía «undefined» */
+  var AB = 'abcdefghijklmnopqrstuvwxyz';
+  function letra(i) { return i < AB.length ? AB[i] : String(i + 1); }
+  /* el ítem que trae su número del cuadernillo («1.3», en `num`) lo lleva en
+     lugar de la letra, y así las opciones conservan las suyas, a) b) c) d), que
+     son las que citan las notas de corrección (parte 4 del dossier de invierno) */
+  function rotulo(it, i) { return it.num ? String(it.num) : letra(i) + ')'; }
+  function el(t, cls, txt) {
+    var n = document.createElement(t);
+    if (cls) n.className = cls;
+    if (txt != null) n.innerHTML = txt;
+    return n;
+  }
+  function aviso(txt) {
+    var a = document.getElementById('aviso');
+    a.textContent = txt; a.classList.add('on');
+    clearTimeout(aviso._t);
+    aviso._t = setTimeout(function () { a.classList.remove('on'); }, 2100);
+  }
+  /* ¿aparece el concepto «v» en el texto? Por palabra entera, no por subcadena:
+     «en -l» no puede darse por bueno dentro de «en la penúltima sílaba».
+     Cola flexible si la última palabra es larga: «hiato» acepta «hiatos». */
+  function tiene(texto, v) {
+    var t = norm(texto), q = norm(v);
+    if (!q || !t) return false;
+    var cola = q.split(' ').pop().length >= 5 ? '[a-zñ]{0,3}' : '';
+    /* norm() ya ha dejado solo letras, cifras, espacios y barras: nada que escapar */
+    var re = new RegExp('(^| )' + q + cola + '( |$)', 'g'), m;
+    while ((m = re.exec(t)) !== null) {
+      if (!negado(t.slice(0, m.index))) return true;
+      re.lastIndex = m.index + 1;
+    }
+    return false;
+  }
+  /* «no es aguda, es llana» no puede dar por dicho «aguda»: si en las tres
+     palabras anteriores hay una negación, esa aparición no cuenta. La
+     comprobación sigue siendo orientativa —busca conceptos, no entiende la
+     frase—, y la página lo dice junto al ejercicio. */
+  function negado(antes) {
+    var w = antes.trim().split(' ').slice(-3);
+    return w.some(function (x) { return x === 'no' || x === 'ni' || x === 'nunca' || x === 'tampoco'; });
+  }
+  /* como norm(), pero SIN quitar tildes ni diéresis. Para los ejercicios en que
+     el signo es la respuesta: si ahí se normaliza, «hacia» y «hacía» valen lo
+     mismo y el ejercicio no se puede fallar. Se activa con "estricto": true. */
+  function normT(s) {
+    return (s || '').toString().normalize('NFC').toLowerCase()
+      .replace(/[^0-9a-zñáéíóúü\s,\/-]/g, ' ')  /* fuera comillas y punto final */
+      .replace(/\s*,\s*/g, ', ')                 /* el espacio junto a la coma da igual */
+      .replace(/\s+/g, ' ').trim();             /* el guion y la coma SÍ deciden */
+  }
+  /* acepta variantes separadas por | y compara normalizado */
+  function coincide(dado, esperado, estricto) {
+    var f = estricto ? normT : norm;
+    var d = f(dado);
+    if (!d) return false;
+    return String(esperado).split('|').some(function (v) { return f(v) === d; });
+  }
+
+  /* ---------- la pseudoventana: el texto o la teoría, sin perder el sitio ----------
+     Una sola, reutilizada. Se cierra con la cruz, con Escape o pinchando fuera.
+     Mientras está abierta, la página de detrás no se desplaza. */
+  var ventana = null, disparador = null;
+  function creaVentana() {
+    var velo = el('div', 'velo');
+    velo.hidden = true;
+    var caja = el('div', 'ventana');
+    caja.setAttribute('role', 'dialog');
+    caja.setAttribute('aria-modal', 'true');
+    caja.setAttribute('aria-labelledby', 'v-titulo');
+    var cab = el('header', 'v-cab');
+    var txt = el('div', 'v-txt');
+    txt.appendChild(el('div', 'v-k', ''));
+    var h = el('h2', null, ''); h.id = 'v-titulo';
+    txt.appendChild(h);
+    cab.appendChild(txt);
+    var x = el('button', 'v-x', ICONO.cruz);
+    x.type = 'button';
+    x.setAttribute('aria-label', 'Cerrar');
+    x.onclick = cierraVentana;
+    cab.appendChild(x);
+    caja.appendChild(cab);
+    caja.appendChild(el('div', 'v-cuerpo'));
+    velo.appendChild(caja);
+    velo.addEventListener('click', function (ev) { if (ev.target === velo) cierraVentana(); });
+    document.addEventListener('keydown', function (ev) {
+      if (velo.hidden) return;
+      if (ev.key === 'Escape') { cierraVentana(); return; }
+      if (ev.key === 'Tab') {
+        /* el tabulador no sale de la ventana mientras está abierta */
+        var f = caja.querySelectorAll('button, [href], input, textarea, select, summary, [tabindex]:not([tabindex="-1"])');
+        if (!f.length) return;
+        var primero = f[0], ultimo = f[f.length - 1];
+        if (ev.shiftKey && document.activeElement === primero) { ultimo.focus(); ev.preventDefault(); }
+        else if (!ev.shiftKey && document.activeElement === ultimo) { primero.focus(); ev.preventDefault(); }
+      }
+    });
+    var cuerpo0 = caja.querySelector('.v-cuerpo');
+    function sigue() { caja.classList.toggle('sigue', cuerpo0.scrollTop + cuerpo0.clientHeight < cuerpo0.scrollHeight - 6); }
+    cuerpo0.addEventListener('scroll', sigue);
+    velo._sigue = sigue;
+    document.body.appendChild(velo);
+    ventana = velo;
+  }
+  function abreVentana(kicker, titulo, contenido, desde) {
+    if (!ventana) creaVentana();
+    disparador = desde || document.activeElement;
+    ventana.querySelector('.v-k').textContent = kicker;
+    ventana.querySelector('#v-titulo').innerHTML = titulo;
+    var cuerpo = ventana.querySelector('.v-cuerpo');
+    cuerpo.innerHTML = '';
+    cuerpo.appendChild(contenido);
+    cuerpo.scrollTop = 0;
+    ventana.hidden = false;
+    document.body.classList.add('con-ventana');
+    requestAnimationFrame(function () { ventana.classList.add('on'); ventana._sigue(); });
+    ventana.querySelector('.v-x').focus();
+  }
+  function cierraVentana() {
+    if (!ventana || ventana.hidden) return;
+    ventana.classList.remove('on');
+    ventana.hidden = true;
+    document.body.classList.remove('con-ventana');
+    if (disparador && disparador.focus) disparador.focus();
+  }
+  /* iconos en línea: se ven igual en cualquier pantalla y no dependen de ninguna fuente */
+  var ICONO = {
+    cruz: '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    texto: '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 2.5h7l3.5 3.5V17.5H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 9h5M7.5 12h5M7.5 15h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    teoria: '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2.5 4.5c2.5-1 5-1 7.5.5 2.5-1.5 5-1.5 7.5-.5v11c-2.5-1-5-1-7.5.5-2.5-1.5-5-1.5-7.5-.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 5v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+  };
+  function envuelveTablas(nodo) {
+    nodo.querySelectorAll('table').forEach(function (tb) {
+      if (tb.parentNode.classList && tb.parentNode.classList.contains('tabla-scroll')) return;
+      var w = el('div', 'tabla-scroll');
+      tb.parentNode.insertBefore(w, tb); w.appendChild(tb);
+    });
+    return nodo;
+  }
+  /* La teoría que sale del dossier trae un h3 por apartado, y una sesión puede
+     traer más de mil palabras: los ejercicios quedaban a varias pantallas del
+     título del carril. Por encima de PLIEGUE palabras, cada apartado se pliega
+     bajo su título; por debajo, la teoría se lee seguida, como en el papel. */
+  var PLIEGUE = 1200;
+  function pliegaApartados(nodo) {
+    var h3s = Array.prototype.slice.call(nodo.children).filter(function (x) { return x.tagName === 'H3'; });
+    if (!h3s.length) return nodo;
+    if ((nodo.textContent.match(/\S+/g) || []).length <= PLIEGUE) return nodo;
+    h3s.forEach(function (h) {
+      var det = el('details', 'ap-dossier');
+      var sum = el('summary');
+      nodo.insertBefore(det, h);
+      sum.appendChild(h);
+      det.appendChild(sum);
+      while (det.nextSibling && det.nextSibling.tagName !== 'H3') det.appendChild(det.nextSibling);
+    });
+    return nodo;
+  }
+  /* la teoría del carril partida en bloques: lo anterior al primer encabezado y
+     un bloque por cada <h3> o <h4>. La teoría que sale del dossier trae un h3 por
+     apartado y un h4 por subapartado; el bloque de un h3 lleva dentro sus h4, y
+     el de un h4 sabe de qué h3 es. "apoyo" del ejercicio dice cuáles enseñar.
+     _teoria_web.py hace el mismo corte en Python. */
+  function bloquesTeoria(html) {
+    var partes = (html || '').split(/(<h[34][^>]*>[\s\S]*?<\/h[34]>)/);
+    var out = [{ titulo: '', html: partes[0], padre: null }], h3 = null;
+    for (var i = 1; i < partes.length; i += 2) {
+      var tit = partes[i].replace(/<[^>]+>/g, '').trim();
+      var cuerpo = partes[i] + (partes[i + 1] || '');
+      var es3 = /^<h3/i.test(partes[i]);
+      if (es3) {
+        for (var j = i + 2; j < partes.length && !/^<h3/i.test(partes[j]); j += 2)
+          cuerpo += partes[j] + (partes[j + 1] || '');
+        h3 = tit;
+      }
+      out.push({ titulo: tit, html: cuerpo, padre: es3 ? null : h3 });
+    }
+    return out;
+  }
+  function teoriaDe(c, ej) {
+    var frag = el('div', 'v-teoria');
+    if (ej.apoyo_html) {
+      /* el ejercicio trae su propia explicación; la teoría del carril queda debajo, plegada */
+      frag.appendChild(el('div', 'v-bloque', ej.apoyo_html));
+      var det0 = el('details', 'v-todo');
+      det0.appendChild(el('summary', null, 'Toda la teoría de este carril'));
+      det0.appendChild(el('div', 'v-bloque', c.teoria));
+      frag.appendChild(det0);
+      return envuelveTablas(frag);
+    }
+    var bs = bloquesTeoria(c.teoria), ap = ej.apoyo;
+    var parcial = ap && ap !== 'todo' && bs.length > 1;
+    if (parcial) {
+      var elegidos = bs.filter(function (b) {
+        return (b.titulo === '' && ap.indexOf('intro') >= 0) || (b.titulo && ap.indexOf(b.titulo) >= 0);
+      }).filter(function (b) {
+        /* un subapartado cuyo apartado también se enseña ya va dentro de él */
+        return !(b.padre && ap.indexOf(b.padre) >= 0);
+      });
+      if (!elegidos.length) parcial = false;
+      else {
+        elegidos.forEach(function (b) { frag.appendChild(el('div', 'v-bloque', b.html)); });
+        var det = el('details', 'v-todo');
+        det.appendChild(el('summary', null, 'Toda la teoría de este carril'));
+        det.appendChild(el('div', 'v-bloque', c.teoria));
+        frag.appendChild(det);
+      }
+    }
+    if (!parcial) frag.appendChild(el('div', 'v-bloque', c.teoria));
+    return envuelveTablas(frag);
+  }
+  function botonIcono(clase, icono, etiqueta, titulo) {
+    var b = el('button', 'ej-ico ' + clase, icono + '<span>' + etiqueta + '</span>');
+    b.type = 'button';
+    b.title = titulo;
+    b.setAttribute('aria-label', titulo);
+    return b;
+  }
+  /* ¿el ejercicio pregunta por el texto del día? Se miran el título, la ayuda y
+     los enunciados: la línea, el párrafo, el autor, «el texto». Los martes de
+     PAU el texto va en su propio carril y las preguntas sobre él, en otros; sin
+     esto, esas preguntas no llevaban el icono. "usa_texto" en el JSON manda. */
+  var RE_TEXTO = /(qu[ée] l[íi]nea|la l[íi]nea \d|las l[íi]neas \d|l[íi]neas? \d+|p[áa]rrafo|el texto|del texto|en el texto|fragmento|seg[úu]n (el|la) autor|la autora|el autor|el narrador|la columna)/i;
+  function hablaDelTexto(ej) {
+    if (ej.usa_texto === true || ej.usa_texto === false) return ej.usa_texto;
+    if (ej.tipo === 'cazar') return false;   /* lleva su propio texto */
+    var todo = [ej.titulo || '', ej.ayuda || ''];
+    (ej.items || []).forEach(function (it) { todo.push(it.enun || ''); });
+    return RE_TEXTO.test(todo.join(' ').replace(/<[^>]+>/g, ' '));
+  }
+
+  /* ---------- persistencia ---------- */
+  function carga() {
+    try {
+      var x = localStorage.getItem(LLAVE);
+      estado = x ? JSON.parse(x) : {};
+    } catch (e) { estado = {}; }
+    estado = compatible(estado);
+  }
+  /* Si la página ha cambiado de versión (DIA.revision), los ejercicios ya no
+     están en el mismo orden y el progreso guardado apuntaría a otro sitio:
+     se descarta. Sin revisión declarada, se acepta todo, como antes. */
+  function compatible(e) {
+    if (!e || typeof e !== 'object') return {};
+    if (DIA.revision && e._rev !== DIA.revision) return {};
+    return e;
+  }
+  function guarda() {
+    try {
+      if (DIA.revision) estado._rev = DIA.revision;
+      localStorage.setItem(LLAVE, JSON.stringify(estado));
+    } catch (e) { }
+  }
+  function est(n) {
+    if (!estado[n]) estado[n] = { v: {}, r: {}, hecho: false };
+    return estado[n];
+  }
+
+  /* ---------- render de un ejercicio ---------- */
+  function pinta(ej, idx) {
+    var n = idx + 1;
+    var box = el('div', 'ej');
+    box.id = 'ej' + n;
+
+    var h = el('div', 'ej-h');
+    h.appendChild(el('div', 'num', String(n)));
+    h.appendChild(el('div', 'ej-t', ej.titulo));
+    box.appendChild(h);
+    /* de qué ejercicio del dossier sale: el mismo que el alumno tiene en papel */
+    if (ej.dossier_txt) box.appendChild(el('p', 'ej-dossier', ej.dossier_txt));
+    if (ej.ayuda) box.appendChild(el('p', 'ej-ayuda', ej.ayuda));
+
+    var cont = el('div', 'items');
+    box.appendChild(cont);
+    var e = est(n);
+    if (ej.tipo === 'cazar' && e.versionCaza !== 2) {
+      delete e.mejor;
+      e.versionCaza = 2;
+    }
+
+    function cambio() {
+      e.hecho = false;
+      e.r = {};
+      cont.querySelectorAll('.item').forEach(function (f) {
+        f.classList.remove('ok', 'ko', 'medio');
+        var d = f.querySelector('.dice'); if (d) d.remove();
+      });
+      guarda(); marcaTxt(); progreso();
+    }
+
+    (ej.items || []).forEach(function (it, i) {
+      var k = String(i + 1);
+      var fila = el('div', 'item');
+      fila.dataset.k = k;
+      var lin = el('div', 'item-l');
+      if (it.num || (ej.items || []).length > 1) lin.appendChild(el('span', 'letra', rotulo(it, i)));
+      var enun = el('div', 'enun');
+      enun.innerHTML = it.enun || it.palabra || '';
+      enun.id = 'enun-' + n + '-' + k;
+      lin.appendChild(enun);
+      if (it.conv) lin.appendChild(el('span', 'conv', it.conv));
+      fila.appendChild(lin);
+
+      var campo;
+      if (ej.tipo === 'opcion') {
+        campo = el('div', 'ops');
+        (it.ops || ej.ops || []).forEach(function (o) {
+          var b = el('button', 'op', o);
+          b.type = 'button';
+          b.setAttribute('aria-pressed', e.v[k] === o ? 'true' : 'false');
+          b.onclick = function () {
+            campo.querySelectorAll('.op').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+            b.setAttribute('aria-pressed', 'true');
+            e.v[k] = o; cambio();
+          };
+          campo.appendChild(b);
+        });
+        lin.appendChild(campo);
+
+      } else if (ej.tipo === 'clasificar' || ej.tipo === 'emparejar') {
+        campo = el('select');
+        campo.appendChild(new Option('—', ''));
+        (ej.ops || []).forEach(function (o) { campo.appendChild(new Option(o, o)); });
+        campo.value = e.v[k] || '';
+        campo.onchange = function () { e.v[k] = campo.value; cambio(); };
+        lin.appendChild(campo);
+
+      } else if (ej.tipo === 'justificar' || ej.tipo === 'abierta' || ej.tipo === 'orden') {
+        campo = el('textarea');
+        campo.value = e.v[k] || '';
+        campo.placeholder = ej.pide || (ej.tipo === 'justificar' ? 'Explica por qué…' : 'Escribe aquí tu respuesta…');
+        var cuenta = null;
+        /* la consigna de extensión puede ir en el ítem: el mismo plan, en 50-80 y en 150-200 */
+        var P0 = it.palabras || ej.palabras;
+        if (ej.tipo === 'abierta' && P0) {
+          /* consigna de extensión: {min, max} o {objetivo}. Se cuenta lo escrito,
+             que es lo que el alumno tiene que hacer en el examen antes de entregar */
+          campo.classList.add('larga');
+          cuenta = el('div', 'cuenta', '');
+          var pintaCuenta = function () {
+            var n = (campo.value.match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu) || []).length;
+            var P = P0, t = n + (n === 1 ? ' palabra' : ' palabras'), fuera = false;
+            if (P.min != null && P.max != null) {
+              t += ' · consigna: entre ' + P.min + ' y ' + P.max;
+              fuera = n > 0 && (n < P.min || n > P.max);
+            } else if (P.objetivo != null) {
+              t += ' · consigna: unas ' + P.objetivo;
+              fuera = n > 0 && n < 50;   /* por debajo de cincuenta, la redacción es cero */
+            }
+            cuenta.textContent = t;
+            cuenta.classList.toggle('fuera', fuera);
+          };
+          pintaCuenta();
+        }
+        campo.oninput = function () { e.v[k] = campo.value; if (cuenta) pintaCuenta(); cambio(); };
+        fila.appendChild(campo);
+        if (cuenta) fila.appendChild(cuenta);
+
+      } else if (ej.tipo === 'cazar') {
+        /* cada palabra se identifica por su POSICIÓN, no por cómo se escribe:
+           si «había» sale dos veces, son dos dianas distintas */
+        campo = el('div', 'caza');
+        var trozos = (it.texto || '').split(/(\s+)/);
+        var limpios = [];
+        trozos.forEach(function (tk) {
+          if (tk.trim()) limpios.push(tk.replace(/^[¿¡(«"']+|[.,;:!?)»"']+$/g, ''));
+        });
+        /* progreso antiguo: guardaba palabras. Se traduce a posiciones */
+        var marcadas0 = String(e.v[k] || '').split('|').filter(Boolean);
+        if (marcadas0.some(function (x) { return !/^\d+$/.test(x); })) {
+          var conv = [];
+          marcadas0.forEach(function (pal0) {
+            limpios.forEach(function (l, n) { if (l === pal0) conv.push(String(n)); });
+          });
+          marcadas0 = conv; e.v[k] = conv.join('|'); guarda();
+        }
+        var j = 0;
+        trozos.forEach(function (tk) {
+          if (!tk.trim()) { campo.appendChild(document.createTextNode(tk)); return; }
+          var limpio = tk.replace(/^[¿¡(«"']+|[.,;:!?)»"']+$/g, '');
+          var ix = String(j++);
+          var w = el('span', 'tk');
+          w.textContent = tk;
+          w.dataset.p = limpio;
+          w.dataset.i = ix;
+          w.setAttribute('role', 'button');
+          w.tabIndex = 0;
+          w.setAttribute('aria-pressed', marcadas0.indexOf(ix) !== -1 ? 'true' : 'false');
+          if (marcadas0.indexOf(ix) !== -1) w.classList.add('sel');
+          w.onclick = function () {
+            if (/(^| )(ok|ko|medio)( |$)/.test(fila.className)) return;
+            var lista = String(e.v[k] || '').split('|').filter(Boolean);
+            var i2 = lista.indexOf(ix);
+            if (i2 === -1) { lista.push(ix); w.classList.add('sel'); }
+            else { lista.splice(i2, 1); w.classList.remove('sel'); }
+            w.setAttribute('aria-pressed', lista.indexOf(ix) !== -1 ? 'true' : 'false');
+            e.v[k] = lista.join('|'); guarda();
+          };
+          w.onkeydown = function (event) {
+            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); w.click(); }
+          };
+          campo.appendChild(w);
+        });
+        fila.appendChild(campo);
+
+      } else { /* hueco */
+        campo = el('input');
+        campo.type = 'text';
+        if (it.corto !== false) campo.className = 'corto';
+        campo.value = e.v[k] || '';
+        campo.oninput = function () { e.v[k] = campo.value; cambio(); };
+        lin.appendChild(campo);
+      }
+      if (campo && /^(INPUT|TEXTAREA|SELECT)$/.test(campo.tagName)) campo.setAttribute('aria-labelledby', enun.id);
+      cont.appendChild(fila);
+    });
+
+    /* botonera */
+    var bar = el('div', 'bar');
+    var bC = el('button', 'acc', ej.tipo === 'abierta' || ej.tipo === 'orden' ? 'Ver la clave' : 'Corregir');
+    bC.type = 'button';
+    var bR = el('button', 'acc gh', 'Borrar');
+    bR.type = 'button';
+    var marca = el('span', 'marca', '');
+    marca.setAttribute('aria-live', 'polite');
+    bar.appendChild(bC); bar.appendChild(bR); bar.appendChild(marca);
+    box.appendChild(bar);
+    if (ej.tipo === 'cazar') box.insertBefore(el('p', 'ej-ayuda', 'Puntuación de práctica: cada palabra que debías marcar suma 1; cada selección de más resta 1. El mínimo es 0.'), cont);
+    if (ej.tipo === 'justificar') box.insertBefore(el('p', 'ej-ayuda', 'Comprobación orientativa: el programa busca en tu frase los conceptos de la clave y descuenta los que niegas; no entiende la frase entera. Compara siempre con el modelo.'), cont);
+
+    /* solución */
+    var sol = el('details', 'sol');
+    sol.appendChild(el('summary', null, 'La clave' + (ej.criterio ? ' y el criterio' : '')));
+    var sc = el('div', 'sol-c');
+    (ej.items || []).forEach(function (it, i) {
+      /* una clave con varias respuestas válidas las separa con «|» en el JSON;
+         en pantalla van con « / », que se lee y deja cada palabra entera */
+      if (it.sol) sc.appendChild(el('p', null, '<b>' + rotulo(it, i) + '</b> ' +
+        String(it.sol).split('|').join(' / ')));
+      else if (it.modelo) sc.appendChild(el('p', null, '<b>' + rotulo(it, i) + '</b> ' + it.modelo));
+    });
+    (ej.modelos || []).forEach(function (m) { sc.appendChild(el('div', 'modelo', m)); });
+    if (ej.criterio) sc.appendChild(el('div', 'crit', '<b>Criterio:</b> ' + ej.criterio));
+    if (ej.remate) sc.appendChild(el('p', null, ej.remate));
+    sol.appendChild(sc);
+    box.appendChild(sol);
+
+    function marcaTxt() {
+      if (ej.tipo === 'abierta' || ej.tipo === 'orden') { marca.textContent = e.hecho ? 'Revisión manual: compara con la clave' : ''; return; }
+      if (!e.hecho) { marca.innerHTML = e.mejor != null ? 'mejor: <span class="mejor">' + e.mejor + '/' + e.total + '</span>' : ''; return; }
+      var t = e.aciertos + '/' + e.total;
+      if (e.mejor != null && e.mejor > e.aciertos) t += ' · mejor: <span class="mejor">' + e.mejor + '/' + e.total + '</span>';
+      marca.innerHTML = t;
+    }
+
+    function corrige() {
+      var ok = 0, tot = 0;
+      cont.querySelectorAll('.item').forEach(function (fila, i) {
+        var k = fila.dataset.k, it = ej.items[i];
+        fila.classList.remove('ok', 'ko', 'medio');
+        var vieja = fila.querySelector('.dice'); if (vieja) vieja.remove();
+        var dado = e.v[k] || '';
+
+        if (ej.tipo === 'abierta' || ej.tipo === 'orden') {
+          if (it.modelo) {
+            var d0 = el('div', 'dice h', '<b>Modelo:</b> ' + it.modelo);
+            fila.appendChild(d0);
+          }
+          return;
+        }
+        if (ej.tipo !== 'cazar') tot++;   /* en «cazar» cada falta cuenta como un punto */
+
+        if (ej.tipo === 'cazar') {
+          var faltas2 = it.faltas || {};
+          var pal = {}, dianas = [];
+          fila.querySelectorAll('.tk').forEach(function (w) {
+            pal[w.dataset.i] = w.dataset.p;
+            if (Object.prototype.hasOwnProperty.call(faltas2, w.dataset.p)) dianas.push(w.dataset.i);
+          });
+          var marcadas = String(dado || '').split('|').filter(Boolean);
+          var aciertan = marcadas.filter(function (x) { return dianas.indexOf(x) !== -1; });
+          var sobran = marcadas.filter(function (x) { return dianas.indexOf(x) === -1; });
+          var faltan = dianas.filter(function (x) { return marcadas.indexOf(x) === -1; });
+          fila.querySelectorAll('.tk').forEach(function (w) {
+            var esFalta = dianas.indexOf(w.dataset.i) !== -1,
+                marcada = marcadas.indexOf(w.dataset.i) !== -1;
+            w.classList.remove('sel');
+            if (esFalta && marcada) w.classList.add('bien');
+            else if (esFalta) w.classList.add('perdida');
+            else if (marcada) w.classList.add('sobra');
+          });
+          var voces = function (lista) {
+            var vistas = [];
+            lista.forEach(function (x) { if (vistas.indexOf(pal[x]) === -1) vistas.push(pal[x]); });
+            return vistas;
+          };
+          var puntos = Math.max(0, aciertan.length - sobran.length);
+          tot += dianas.length; ok += puntos;
+          var msg = '<b>' + puntos + ' de ' + dianas.length + '.</b> Aciertos: ' + aciertan.length + '. Selecciones de más: ' + sobran.length + '. ';
+          if (faltan.length) msg += 'Se te han escapado: ' + voces(faltan).map(function (x) {
+            return '<b>' + x + '</b> → ' + faltas2[x]; }).join(' · ') + '. ';
+          if (sobran.length) msg += 'No correspondía marcar: ' + voces(sobran).join(', ') + '.';
+          if (!faltan.length && !sobran.length) msg = '<b>Las ' + dianas.length + '.</b> Ni una de más.';
+          fila.appendChild(el('div', 'dice ' + (faltan.length || sobran.length ? 'h' : 'b'), msg));
+          fila.classList.add(faltan.length || sobran.length ? 'medio' : 'ok');
+          e.r[k] = puntos;
+          return;
+        }
+
+        if (ej.tipo === 'justificar') {
+          var faltan = (it.requiere || []).filter(function (grupo) {
+            return !grupo.some(function (v) { return tiene(dado, v); });
+          });
+          if (!dado.trim()) {
+            fila.classList.add('ko');
+            fila.appendChild(el('div', 'dice m', 'Sin contestar.'));
+          } else if (faltan.length === 0) {
+            ok++; fila.classList.add('ok');
+            fila.appendChild(el('div', 'dice b', '<b>Completa.</b> Están las dos mitades.'));
+          } else {
+            fila.classList.add('medio');
+            var pistas = faltan.map(function (g) { return '<b>' + g[0] + '</b>'; }).join(' · ');
+            fila.appendChild(el('div', 'dice h',
+              'Falta una parte: ' + pistas +
+              '. Compara con el modelo: la respuesta completa lleva las dos.'));
+          }
+          e.r[k] = faltan.length === 0 ? 1 : 0;
+          return;
+        }
+
+        var espera = it.sol_c != null ? it.sol_c : it.sol;
+        var estricto = !!(ej.estricto || it.estricto);
+        var bien = coincide(dado, espera, estricto);
+        e.r[k] = bien ? 1 : 0;
+        if (bien) { ok++; fila.classList.add('ok'); }
+        else {
+          fila.classList.add('ko');
+          var t = dado.trim() ? '<b>No.</b> ' : 'Sin contestar. ';
+          /* la palabra es la buena y solo falla el signo: eso se dice aparte */
+          if (dado.trim() && estricto && coincide(dado, espera, false))
+            t = '<b>Casi.</b> La palabra es esa; lo que está mal puesto es el signo. Va así: ';
+          t += String(espera).split('|')[0];
+          if (it.porque) t += ' — ' + it.porque;
+          fila.appendChild(el('div', 'dice m', t));
+        }
+      });
+
+      e.hecho = true; e.aciertos = ok; e.total = tot;
+      e.mejor = (e.mejor == null) ? ok : Math.max(e.mejor, ok);
+      guarda(); marcaTxt(); sol.open = true; progreso();
+      if (tot) aviso(ok + ' de ' + tot);
+    }
+
+    bC.onclick = corrige;
+    bR.onclick = function () {
+      e.v = {}; e.r = {}; e.hecho = false; e.aciertos = 0;
+      guarda();
+      cont.querySelectorAll('.item').forEach(function (f) {
+        f.classList.remove('ok', 'ko', 'medio');
+        var d = f.querySelector('.dice'); if (d) d.remove();
+        f.querySelectorAll('input,textarea').forEach(function (x) { x.value = ''; });
+        f.querySelectorAll('select').forEach(function (x) { x.value = ''; });
+        f.querySelectorAll('.op').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        f.querySelectorAll('.tk').forEach(function (x) { x.classList.remove('sel', 'bien', 'perdida', 'sobra'); x.setAttribute('aria-pressed', 'false'); });
+      });
+      sol.open = false; marcaTxt(); progreso();
+    };
+
+    marcaTxt();
+    if (e.hecho) corrige();
+    ejercicios.push({ n: n, ej: ej });
+    return box;
+  }
+
+  /* ---------- progreso ---------- */
+  function progreso() {
+    var hechos = 0, tot = 0, ac = 0, punt = 0;
+    ejercicios.forEach(function (x) {
+      var e = estado[x.n];
+      if (x.ej.tipo === 'abierta' || x.ej.tipo === 'orden') return;
+      tot++;
+      if (e && e.hecho) { hechos++; ac += e.aciertos; punt += e.total; }
+    });
+    var pc = tot ? Math.round(hechos / tot * 100) : 0;
+    document.querySelector('.barra>i').style.width = pc + '%';
+    document.getElementById('progtxt').innerHTML =
+      hechos + ' de ' + tot + ' corregidos' + (punt ? ' · <b>' + ac + '/' + punt + '</b>' : '');
+  }
+
+  /* ---------- exportar / importar ---------- */
+  function exporta() {
+    var datos = { unidad: DIA.dia, fecha: DIA.fecha, curso: 'PAU +25 Castellà 26-27', estado: estado };
+    var b = new Blob([JSON.stringify(datos, null, 1)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = 'pau-dia-' + String(DIA.dia).padStart(2, '0') + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    aviso('Progreso descargado');
+  }
+  function importa() {
+    var i = document.createElement('input');
+    i.type = 'file'; i.accept = '.json,application/json';
+    i.onchange = function () {
+      var f = i.files[0]; if (!f) return;
+      var fr = new FileReader();
+      fr.onload = function () {
+        try {
+          var d = JSON.parse(fr.result);
+          var e2 = d.estado || d;
+          if (d.curso && d.curso.indexOf('PAU') < 0) {
+            aviso('Ese archivo es de otra materia, no de PAU +25'); return;
+          }
+          if (d.unidad != null && String(d.unidad) !== String(DIA.dia)) {
+            aviso('Ese archivo es del día ' + d.unidad + ', no de este'); return;
+          }
+          if (DIA.revision && e2._rev && e2._rev !== DIA.revision) {
+            aviso('Ese progreso es de otra versión de esta página y no se puede cargar'); return;
+          }
+          if (typeof e2 !== 'object' || e2 === null) { aviso('Ese archivo no se puede leer'); return; }
+          estado = e2;
+          guarda(); location.reload();
+        } catch (e) { aviso('Ese archivo no se puede leer'); }
+      };
+      fr.readAsText(f);
+    };
+    i.click();
+  }
+
+  /* ---------- arranque ---------- */
+  function arranca() {
+    carga();
+    var env = document.querySelector('.env');
+    /* accesos a los carriles, fijos arriba: la página es larga y en móvil más */
+    if (DIA.carriles.length > 1) {
+      var nav = el('nav', 'carriles');
+      DIA.carriles.forEach(function (c, i) {
+        var a = el('a', null, c.chapa.replace('Carril ', '') + ' · ' + c.titulo);
+        a.href = '#carril-' + (i + 1);
+        nav.appendChild(a);
+      });
+      env.appendChild(nav);
+    }
+    /* el primer carril del día que lleva texto, para los ejercicios de otros
+       carriles que preguntan por él */
+    var lecturaDelDia = -1;
+    DIA.carriles.forEach(function (x, i) { if (lecturaDelDia < 0 && x.lectura) lecturaDelDia = i; });
+    DIA.carriles.forEach(function (c, ci) {
+      var sec = el('section', 'carril');
+      sec.id = 'carril-' + (ci + 1);
+      var h2 = el('h2', null, '');
+      h2.appendChild(el('span', 'chapa', c.chapa));
+      h2.appendChild(el('span', null, c.titulo));
+      sec.appendChild(h2);
+      if (c.meta) sec.appendChild(el('p', 'meta', c.meta));
+      /* de donde sale esto en el dossier de papel, con su pagina: es lo que
+         contesta «abran el cuaderno, pero por donde» cuando alguien llega a
+         clase con el dossier impreso y no con la pagina */
+      if (c.cuaderno_txt) {
+        sec.appendChild(el('p', 'cuaderno',
+          '<b>En el dossier:</b> ' + c.cuaderno_txt));
+      }
+      /* el texto de partida, con las líneas numeradas como en el examen */
+      if (c.lectura) {
+        var L = c.lectura;
+        var caja = el('div', 'lectura');
+        caja.id = 'lectura-' + (ci + 1);
+        if (L.titulo) caja.appendChild(el('div', 'lec-t', L.titulo));
+        if (L.entrada) caja.appendChild(el('div', 'lec-f', L.entrada));
+        var cuerpo = el('div', 'lec-c'), nlin = 0;
+        (L.lineas || []).forEach(function (t) {
+          if (!t) { cuerpo.appendChild(el('div', 'lec-l blanco')); return; }  /* el hueco entre
+                                                       párrafos no gasta número, como en la prueba */
+          nlin++;
+          var fila = el('div', 'lec-l');
+          fila.appendChild(el('span', 'lec-n', String(nlin)));   /* todas numeradas */
+          fila.appendChild(el('span', 'lec-x', t));
+          cuerpo.appendChild(fila);
+        });
+        caja.appendChild(cuerpo);
+        /* el pie de los textos de examen acaba con el nombre del cuadernillo
+           —Exámenes/2019_general_llengua_castellana_titular.pdf—: un <wbr> detrás
+           de cada barra y de cada guion bajo deja partir el renglón por ahí, y no
+           por dentro de una palabra. Las etiquetas no se tocan. */
+        if (L.pie) caja.appendChild(el('div', 'lec-p', L.pie.split(/(<[^>]+>)/).map(function (s, i) {
+          return i % 2 ? s : s.replace(/([\/_])/g, '$1<wbr>');
+        }).join('')));
+        sec.appendChild(caja);
+      }
+      if (c.teoria) {
+        var t = el('div', c.teoria_dossier ? 'teoria dossier' : 'teoria', c.teoria);
+        if (c.teoria_dossier) pliegaApartados(t);
+        envuelveTablas(t);
+        sec.appendChild(t);
+      }
+      var yaWeb = false;
+      (c.ejercicios || []).forEach(function (ej) {
+        /* los ejercicios del dossier van primero; los que no están en papel,
+           detrás de un rótulo que lo dice */
+        if (ej.solo_web && !yaWeb) {
+          sec.appendChild(el('p', 'solo-web', 'Práctica que solo está en la web'));
+          yaWeb = true;
+        }
+        var box = pinta(ej, ejercicios.length);
+        var cab = box.querySelector('.ej-h');
+        var iconos = el('div', 'ej-icos');
+        /* las preguntas van sobre el texto: se abre encima, sin perder el sitio.
+           Si el carril no tiene texto pero el día sí, en otro carril, y el
+           ejercicio pregunta por él, el icono abre ese */
+        /* "usa_texto": false quita el icono también en el carril del texto: lo
+           llevan las preguntas que van sobre otro texto, el que trae la teoría */
+        var li = ej.usa_texto === false || ej.texto_html ? -1 :
+          (c.lectura ? ci : (hablaDelTexto(ej) ? lecturaDelDia : -1));
+        /* el ejercicio que pregunta por un texto del dossier que hoy no está en
+           la página trae el suyo */
+        if (ej.texto_html) {
+          var btx = botonIcono('ico-texto', ICONO.texto, 'texto', 'Ver el texto');
+          btx.onclick = function () {
+            var caja = envuelveTablas(el('div', 'teoria dossier', ej.texto_html));
+            abreVentana(c.chapa + ' · el texto', ej.texto_titulo || 'El texto', caja, btx);
+          };
+          iconos.appendChild(btx);
+        }
+        if (li >= 0) {
+          var bt = botonIcono('ico-texto', ICONO.texto, 'texto', 'Ver el texto');
+          bt.onclick = function () {
+            var copia = document.getElementById('lectura-' + (li + 1)).cloneNode(true);
+            copia.removeAttribute('id');
+            var t0 = copia.querySelector('.lec-t');   /* el título ya va en la cabecera de la ventana */
+            if (t0) t0.remove();
+            abreVentana(c.chapa + ' · el texto', DIA.carriles[li].lectura.titulo || 'El texto', copia, bt);
+          };
+          iconos.appendChild(bt);
+        }
+        if (c.teoria) {
+          var bq = botonIcono('ico-teoria', ICONO.teoria, 'teoría', 'Ver la teoría que ayuda con este ejercicio');
+          bq.onclick = function () {
+            abreVentana(c.chapa + ' · teoría para este ejercicio', ej.titulo, teoriaDe(c, ej), bq);
+          };
+          iconos.appendChild(bq);
+        }
+        if (iconos.children.length) cab.appendChild(iconos);
+        sec.appendChild(box);
+      });
+      env.appendChild(sec);
+    });
+    if (DIA.pie) {
+      var f = el('footer', 'fin', DIA.pie);
+      env.appendChild(f);
+    }
+    document.getElementById('bexp').onclick = exporta;
+    document.getElementById('bimp').onclick = importa;
+    document.getElementById('bres').onclick = function () {
+      if (!confirm('¿Borrar todo el progreso de este día?')) return;
+      localStorage.removeItem(LLAVE); location.reload();
+    };
+    progreso();
+    vigilaCortes();
+  }
+
+  /* Ninguna palabra se parte de un renglón a otro (lo pidió Osky el
+     24-09-2026). El navegador admite un corte detrás de un guion, de una
+     barra o de unos puntos suspensivos, y a los dos lados de una raya: «-aba»
+     podía quedar con el guion al final de una línea y «aba» al principio de
+     la siguiente, y una raya de cierre podía abrir renglón. Cada palabra que
+     lleva uno de esos signos va
+     en un <span class="nb">, que no se parte. Las de más de treinta
+     caracteres, como un nombre de archivo o un enlace, se dejan partir,
+     porque en un móvil no caben en un renglón. Los textos de «cazar» no se
+     tocan: cada palabra ya es su propio <span class="tk">. */
+  var PARTIBLE = /[-\u2010\u2011\u2013\u2014\u2026\/]/;
+  function partible(t) { return t.length > 1 && t.length <= 30 && PARTIBLE.test(t); }
+  function sinPartir(raiz) {
+    var w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentElement;
+        if (!p || !PARTIBLE.test(n.data)) return NodeFilter.FILTER_REJECT;
+        if (p.closest('script,style,textarea,.caza,.nb')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodos = [];
+    while (w.nextNode()) nodos.push(w.currentNode);
+    nodos.forEach(function (n) {
+      var trozos = n.data.split(/(\s+)/);
+      if (!trozos.some(partible)) return;
+      var frag = document.createDocumentFragment();
+      trozos.forEach(function (t) {
+        if (partible(t)) {
+          var s = document.createElement('span');
+          s.className = 'nb';
+          s.textContent = t;
+          frag.appendChild(s);
+        } else if (t) frag.appendChild(document.createTextNode(t));
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
+  /* la página se pinta entera al arrancar, pero la ventana de teoría, las
+     soluciones y los veredictos se escriben después: se vigila el cuerpo */
+  function vigilaCortes() {
+    sinPartir(document.body);
+    new MutationObserver(function (cambios) {
+      cambios.forEach(function (c) {
+        c.addedNodes.forEach(function (n) {
+          if (n.nodeType === 1) sinPartir(n);
+          else if (n.nodeType === 3 && n.parentElement) sinPartir(n.parentElement);
+        });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arranca);
+  else arranca();
+})();
+
+</script>
+</body>
+</html>

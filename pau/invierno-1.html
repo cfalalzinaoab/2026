@@ -1,0 +1,1238 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invierno · parte 1 · PAU +25</title>
+<style>
+:root{
+  --tinta:#1b1a17; --tinta2:#44403a; --tinta3:#6b655c;
+  --fondo:#faf8f4; --papel:#fff; --linea:#e3ded4;
+  --acento:#8a3324; --acento2:#f4ece4;
+  --bien:#2f6b45; --bienf:#e8f3ec;
+  --mal:#a33b2a; --malf:#fbecea;
+  --medio:#946200; --mediof:#fdf3e0;
+  --r:10px; --sombra:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --tinta:#efeae2; --tinta2:#c6bfb4; --tinta3:#9c9489;
+    --fondo:#16150f; --papel:#1f1e18; --linea:#33312a;
+    --acento:#e0866f; --acento2:#2a231f;
+    --bien:#7fc79b; --bienf:#1c2a22;
+    --mal:#e29184; --malf:#2c1e1b;
+    --medio:#d9ac5a; --mediof:#2a2317;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);
+  font:16px/1.65 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;
+  font-variant-numeric:lining-nums;
+  -webkit-text-size-adjust:100%}
+/* El texto corrido va justificado y sin partir palabras (lo pidió Osky el
+   24-09-2026): sin partición, el renglón se iguala abriendo el espacio entre
+   palabras. A la izquierda se quedan los títulos, las tablas, los botones,
+   los campos que se rellenan y los textos de examen con las líneas
+   numeradas, porque cada fila copia un renglón del cuadernillo. */
+body{text-align:justify;hyphens:none;-webkit-hyphens:none}
+h1,h2,h3,h4,h5,h6,.kicker,.sub,.meta,.ej-t,.lec-t,.lec-f,.textoexamen,nav,summary,
+button,input,textarea,select,.ops,.chapa,.conv,.pie{text-align:left}
+.env{max-width:860px;margin:0 auto;padding:0 18px 90px}
+
+/* cabecera */
+/* vuelta al indice del sitio: sin esto las paginas de dia quedan sueltas */
+.volver{margin:0 0 14px;font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+.volver a{display:inline-block;color:var(--tinta3);text-decoration:none;
+  border:1px solid var(--linea);border-radius:100px;padding:7px 13px 7px 10px;
+  background:var(--papel);transition:border-color .13s,color .13s}
+.volver a::before{content:"← "}
+.volver a:hover,.volver a:focus-visible{color:var(--acento);border-color:var(--acento);outline:0}
+@media print{.volver{display:none}}
+header.top{padding:26px 0 20px;border-bottom:2px solid var(--tinta);margin-bottom:26px}
+.kicker{font:700 11px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--acento);margin-bottom:10px}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--tinta2);margin:0;font-size:14px}
+
+/* carriles */
+.carril{background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);
+  padding:22px 22px 8px;margin:0 0 24px;box-shadow:var(--sombra)}
+.carril>h2{margin:0 0 4px;font-size:19px;font-weight:600;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.chapa{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--acento);color:#fff;padding:5px 9px;border-radius:100px;white-space:nowrap}
+.carril>.meta{color:var(--tinta3);font-size:13px;margin:0 0 18px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+/* de donde sale el carril en el dossier de papel, con su pagina */
+.carril>.cuaderno{font-size:13px;color:var(--tinta2);background:var(--acento2);
+  border-left:3px solid var(--acento);border-radius:0 6px 6px 0;
+  padding:9px 13px;margin:-8px 0 18px;line-height:1.5}
+.carril>.cuaderno b{color:var(--acento)}
+@media print{.carril>.cuaderno{background:transparent;border-left-color:var(--linea)}}
+
+/* teoría */
+.nota{background:var(--acento2);border-left:3px solid var(--acento);
+  padding:13px 16px;border-radius:0 8px 8px 0;margin:16px 0;font-size:14px}
+.nota p:first-child{margin-top:0}.nota p:last-child{margin-bottom:0}
+.nota b,.nota strong{color:var(--acento)}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+th,td{border:1px solid var(--linea);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--acento2);font-weight:600;font-size:13px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.02em}
+.tabla-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* ejercicio: cada uno arranca con una regla que se ve, del color del acento al del papel */
+.ej{position:relative;margin-top:30px;padding:26px 0 6px}
+.ej::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--acento) 0,var(--acento) 34px,color-mix(in srgb,var(--acento) 45%,var(--linea)) 160px,var(--linea) 100%)}
+.ej-h{display:flex;gap:11px;align-items:flex-start;margin-bottom:6px}
+.num{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--acento);color:#fff;
+  display:grid;place-items:center;font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;margin-top:0}
+.ej-t{flex:1;font-weight:700;font-size:16px;padding-top:3px}
+/* los iconos de cada ejercicio: texto y teoría, en una pseudoventana */
+.ej-icos{flex:0 0 auto;display:flex;gap:6px;align-self:flex-start}
+.ej-ico{display:inline-flex;align-items:center;gap:6px;font:700 11px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;
+  color:var(--tinta2);background:var(--fondo);border:1px solid var(--linea);border-radius:100px;
+  padding:6px 10px 6px 8px;cursor:pointer;transition:border-color .13s,color .13s,background .13s}
+.ej-ico svg{flex:0 0 auto}
+.ej-ico:hover,.ej-ico:focus-visible{border-color:var(--acento);color:var(--acento);outline:0}
+@media(max-width:560px){.ej-ico span{display:none}.ej-ico{padding:7px}}
+/* la pseudoventana */
+.velo{position:fixed;inset:0;z-index:40;background:rgba(20,18,12,.46);backdrop-filter:blur(3px);
+  display:flex;align-items:center;justify-content:center;padding:22px;opacity:0;transition:opacity .18s}
+.velo.on{opacity:1}
+.velo[hidden]{display:none}   /* el atributo hidden pierde contra display:flex si no se dice aquí */
+.ventana{background:var(--papel);color:var(--tinta);width:min(780px,100%);max-height:min(86vh,900px);
+  border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden;
+  transform:translateY(8px) scale(.985);transition:transform .18s}
+.velo.on .ventana{transform:none}
+.v-cab{display:flex;align-items:flex-start;gap:14px;padding:18px 20px 14px 24px;border-bottom:1px solid var(--linea);
+  background:var(--papel)}
+.v-txt{flex:1;min-width:0}
+.v-k{font:700 11px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--acento);margin-bottom:7px}
+.v-cab h2{margin:0;font-size:19px;font-weight:600;line-height:1.25}
+.v-x{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--linea);background:var(--fondo);
+  color:var(--tinta2);display:grid;place-items:center;cursor:pointer;margin:-4px -4px 0 0}
+.v-x:hover,.v-x:focus-visible{border-color:var(--acento);color:var(--acento);outline:0}
+.v-cuerpo{overflow:auto;padding:6px 24px 24px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.ventana::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;pointer-events:none;opacity:0;
+  background:linear-gradient(to bottom,transparent,var(--papel));transition:opacity .2s}
+.ventana{position:relative}
+.ventana.sigue::after{opacity:1}
+.v-cuerpo .lectura{margin:14px 0 0;border:0;padding:0;background:transparent}
+.v-bloque>h3:first-child{margin-top:18px}
+.v-bloque>p:first-child{margin-top:16px}
+details.v-todo{margin-top:22px;border-top:1px solid var(--linea);padding-top:8px}
+details.v-todo>summary{cursor:pointer;font:700 12px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);
+  padding:8px 0;list-style:none;user-select:none}
+details.v-todo>summary::-webkit-details-marker{display:none}
+details.v-todo>summary::before{content:"▸ ";color:var(--acento)}
+details.v-todo[open]>summary::before{content:"▾ "}
+details.v-todo>summary:hover{color:var(--tinta)}
+body.con-ventana{overflow:hidden}
+@media(max-width:560px){
+  .velo{padding:0;align-items:stretch}
+  .ventana{width:100%;max-height:none;height:100%;border-radius:0}
+  .v-cab{padding:14px 14px 12px 18px}
+  .v-cuerpo{padding:4px 18px 28px}
+}
+@media(prefers-reduced-motion:reduce){.velo,.ventana{transition:none}}
+nav.carriles{position:sticky;top:0;z-index:20;display:flex;gap:6px;flex-wrap:wrap;padding:8px 0;margin:0 0 6px;background:var(--fondo);border-bottom:1px solid var(--linea)}
+@media(max-width:560px){nav.carriles{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px 6px;padding:8px 18px}
+  nav.carriles::-webkit-scrollbar{display:none} nav.carriles a{white-space:nowrap;flex:0 0 auto}}
+nav.carriles a{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);text-decoration:none;border:1px solid var(--linea);border-radius:100px;padding:7px 11px;background:var(--fondo)}
+nav.carriles a:hover{border-color:var(--acento);color:var(--acento)}
+.carril{scroll-margin-top:52px}.lectura{scroll-margin-top:52px}
+.ej-ayuda{color:var(--tinta2);font-size:14px;margin:2px 0 12px 37px}
+.items{margin-left:37px}
+@media(max-width:560px){.ej-ayuda,.items{margin-left:0}}
+
+.item{padding:9px 0;border-bottom:1px dotted var(--linea)}
+.item:last-child{border-bottom:0}
+.item-l{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+.letra{color:var(--tinta2);font-weight:700;min-width:22px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;font-size:13px}
+.enun{flex:1;min-width:180px}
+.conv{font:700 11px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.06em;
+  color:var(--acento);background:var(--acento2);padding:3px 7px;border-radius:100px;white-space:nowrap}
+
+input[type=text],textarea,select{font:inherit;font-size:14px;color:var(--tinta);
+  background:var(--fondo);border:1px solid var(--linea);border-radius:7px;padding:7px 10px;
+  transition:border-color .15s,box-shadow .15s;max-width:100%}
+input[type=text]{width:190px}
+input[type=text].corto{width:120px}
+textarea{width:100%;min-height:74px;resize:vertical;line-height:1.55;margin-top:7px}
+textarea.larga{min-height:150px}
+.cuenta{font:700 12px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);margin:4px 0 2px;text-align:right}
+.cuenta.fuera{color:var(--mal)}
+select{width:auto;min-width:150px;cursor:pointer}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--acento);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--acento) 16%,transparent)}
+.ok input,.ok textarea,.ok select{border-color:var(--bien);background:var(--bienf)}
+.ko input,.ko textarea,.ko select{border-color:var(--mal);background:var(--malf)}
+.medio input,.medio textarea{border-color:var(--medio);background:var(--mediof)}
+
+/* opciones */
+.ops{display:flex;gap:7px;flex-wrap:wrap;margin-top:5px}
+.op{font:inherit;font-size:14px;padding:6px 13px;border:1px solid var(--linea);
+  background:var(--fondo);color:var(--tinta);border-radius:100px;cursor:pointer;
+  transition:all .13s}
+.op:hover{border-color:var(--acento)}
+.op[aria-pressed=true]{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+.ok .op[aria-pressed=true]{background:var(--bien);border-color:var(--bien);color:#fff}
+.ko .op[aria-pressed=true]{background:var(--mal);border-color:var(--mal);color:#fff}
+
+/* veredicto por ítem */
+.dice{font-size:13px;margin:7px 0 0;padding:7px 11px;border-radius:7px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;line-height:1.5}
+.dice.b{background:var(--bienf);color:var(--bien)}
+.dice.m{background:var(--malf);color:var(--mal)}
+.dice.h{background:var(--mediof);color:var(--medio)}
+.dice b{font-weight:700}
+
+/* botonera */
+.bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:16px 0 6px 37px}
+@media(max-width:560px){.bar{margin-left:0}}
+button.acc{font:700 13px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;padding:9px 17px;border-radius:100px;
+  border:1px solid var(--tinta);background:var(--tinta);color:var(--fondo);cursor:pointer;transition:opacity .13s}
+button.acc:hover{opacity:.84}
+button.gh{background:transparent;color:var(--tinta2);border-color:var(--linea)}
+button.gh:hover{color:var(--tinta);border-color:var(--tinta2)}
+.marca{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);margin-left:auto}
+.marca .mejor{color:var(--acento)}
+
+/* solución desplegable */
+details.sol{margin:12px 0 0 37px;border:1px solid var(--linea);border-radius:8px;
+  background:var(--fondo);overflow:hidden}
+@media(max-width:560px){details.sol{margin-left:0}}
+details.sol>summary{cursor:pointer;padding:9px 14px;font:700 12px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;
+  color:var(--tinta2);list-style:none;user-select:none}
+details.sol>summary::-webkit-details-marker{display:none}
+details.sol>summary::before{content:"▸ ";color:var(--acento)}
+details.sol[open]>summary::before{content:"▾ "}
+details.sol>summary:hover{color:var(--tinta)}
+.sol-c{padding:2px 14px 14px;font-size:14px;border-top:1px solid var(--linea)}
+.sol-c p:first-child{margin-top:11px}
+.crit{background:var(--acento2);border-left:3px solid var(--acento);padding:10px 13px;
+  border-radius:0 7px 7px 0;margin:11px 0;font-size:14px}
+.crit b:first-child{color:var(--acento)}
+.modelo{border-left:2px solid var(--linea);padding:2px 0 2px 13px;margin:9px 0;color:var(--tinta2);font-style:italic}
+
+/* pie / progreso */
+.pie{position:sticky;bottom:0;background:color-mix(in srgb,var(--fondo) 94%,transparent);
+  backdrop-filter:blur(8px);border-top:1px solid var(--linea);padding:11px 18px;
+  display:flex;gap:11px;align-items:center;flex-wrap:wrap;z-index:9;margin-top:26px}
+.pie .env2{max-width:860px;margin:0 auto;width:100%;display:flex;gap:11px;align-items:center;flex-wrap:wrap}
+.barra{flex:1;min-width:110px;height:7px;background:var(--linea);border-radius:100px;overflow:hidden}
+.barra>i{display:block;height:100%;background:var(--acento);width:0;transition:width .35s}
+.pie .txt{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);white-space:nowrap}
+.pie button{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;padding:7px 12px;border-radius:100px;
+  border:1px solid var(--linea);background:transparent;color:var(--tinta2);cursor:pointer}
+.pie button:hover{color:var(--tinta);border-color:var(--tinta2)}
+
+footer.fin{margin-top:30px;padding-top:18px;border-top:1px solid var(--linea);
+  color:var(--tinta3);font-size:13px;font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;line-height:1.6}
+
+.aviso{position:fixed;left:50%;bottom:74px;transform:translateX(-50%) translateY(14px);
+  background:var(--tinta);color:var(--fondo);padding:11px 19px;border-radius:100px;
+  font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;opacity:0;pointer-events:none;
+  transition:opacity .22s,transform .22s;z-index:30;box-shadow:0 6px 22px rgba(0,0,0,.19)}
+.aviso.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media print{
+  .pie,.bar,.aviso,nav.carriles,.ej-icos,.velo,.cuenta{display:none!important}
+  .ej::before{background:#999}
+  textarea{min-height:120px;border:1px solid #bbb}
+  .ej,.lectura{break-inside:avoid}
+  body{background:#fff}
+  .carril{break-inside:avoid;box-shadow:none;border-color:#ccc}
+  details.sol{display:none}
+}
+
+/* cazar faltas */
+.caza{margin-top:9px;line-height:1.95;font-size:15px}
+.tk{cursor:pointer;padding:2px 3px;border-radius:5px;border-bottom:2px solid transparent;white-space:nowrap;
+  transition:background .12s,border-color .12s}
+.tk:hover{background:var(--acento2)}
+.tk.sel{background:var(--acento2);border-bottom-color:var(--acento);font-weight:600}
+.tk.bien{background:var(--bienf);border-bottom-color:var(--bien);color:var(--bien);font-weight:600}
+.tk.perdida{background:var(--malf);border-bottom-color:var(--mal);color:var(--mal);font-weight:600}
+.tk.sobra{background:var(--mediof);border-bottom-color:var(--medio);color:var(--medio)}
+.ok .caza .tk,.ko .caza .tk,.medio .caza .tk{cursor:default}
+
+/* el texto de partida del carril B, en el formato de la prueba */
+.lectura{border:1px solid var(--linea);border-radius:8px;padding:17px 19px;
+  margin:18px 0 22px;background:var(--fondo)}
+.lec-t{font-weight:700;font-size:16px;margin-bottom:3px}
+.lec-f{color:var(--tinta3);font-size:13px;margin-bottom:13px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+.lec-c{font-size:15px;line-height:1.75}
+.lec-l{display:flex;gap:11px;align-items:baseline}
+.lec-n{flex:0 0 22px;text-align:right;color:var(--tinta3);user-select:none;
+  border-right:1px solid var(--linea);padding-right:9px;
+  font:400 11px/1.75 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+.lec-x{flex:1;text-align:left;hyphens:none}
+.lec-l.blanco{height:9px}
+/* el pie de la lectura termina con el nombre del cuadernillo oficial
+   —Exámenes/2016_general_llengua_castellana_titular.pdf—, que mide 425 px y
+   en un móvil de 390 desplazaba de lado la página entera. Hasta el 24-09-2026
+   lo partía overflow-wrap:anywhere, por cualquier letra; ahora motor.js pone
+   un <wbr> detrás de cada barra y cada guion bajo, y se parte por ahí */
+.lec-p{color:var(--tinta3);font-size:13px;margin-top:14px;text-align:right;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+@media(max-width:560px){.lec-c{font-size:14px}.lec-n{flex-basis:17px}}
+
+/* la teoría que sale del dossier (_teoria_web.py): los mismos elementos que el
+   PDF —apartados, subapartados, recuadros, la línea «En el examen», versalitas
+   y los textos de examen con las líneas numeradas— con los colores de la web.
+   Los recuadros van también en la ventana de teoría de cada ejercicio. */
+:root{--verde:#3d7400;--verdef:#eef4e4}
+@media (prefers-color-scheme:dark){:root{--verde:#a4d17a;--verdef:#1e2717}}
+.teoria.dossier>h3,.teoria.dossier>details.ap-dossier:first-of-type{margin-top:26px}
+.teoria.dossier>h3{padding-top:16px;border-top:1px solid var(--linea)}
+.teoria h3,.v-bloque h3{font-size:17px;line-height:1.3;margin:24px 0 8px}
+.teoria h4,.v-bloque h4{font-size:15px;line-height:1.35;margin:20px 0 6px;color:var(--tinta2)}
+.teoria h5,.v-bloque h5{font-size:15px;margin:16px 0 4px}
+.teoria h6,.v-bloque h6{font-size:14px;margin:14px 0 4px;color:var(--tinta2)}
+.teoria ul,.teoria ol,.v-bloque ul,.v-bloque ol{padding-left:22px}
+.teoria li,.v-bloque li{margin-bottom:5px}
+.teoria hr,.v-bloque hr{border:0;border-top:1px solid var(--linea);margin:22px 18%}
+.teoria blockquote,.v-bloque blockquote{margin:14px 0;padding:11px 15px;background:var(--verdef);
+  border-left:3px solid var(--verde);border-radius:0 8px 8px 0;font-size:15px}
+.teoria blockquote p,.v-bloque blockquote p{margin:0 0 7px}
+.teoria blockquote p:last-child,.v-bloque blockquote p:last-child{margin-bottom:0}
+.teoria blockquote strong:first-child,.v-bloque blockquote strong:first-child{color:var(--verde)}
+.teoria blockquote.criterio,.v-bloque blockquote.criterio{background:var(--acento2);border-left-color:var(--acento)}
+.teoria blockquote.criterio strong:first-child,.v-bloque blockquote.criterio strong:first-child{color:var(--acento)}
+.teoria blockquote.juego,.v-bloque blockquote.juego{background:var(--fondo);border-left-color:var(--tinta3);font-size:14px}
+.teoria blockquote.juego strong:first-child,.v-bloque blockquote.juego strong:first-child{color:var(--tinta2)}
+.enelexamen{font-size:14px;line-height:1.55;background:var(--acento2);border-left:3px solid var(--acento);
+  padding:10px 14px;border-radius:0 8px 8px 0;margin:6px 0 18px}
+.enelexamen strong{color:var(--acento)}
+.vs{font-variant:small-caps;letter-spacing:.03em;font-weight:600}
+.teoria .hueco,.v-bloque .hueco{display:inline-block;border-bottom:1px solid var(--tinta3);height:.9em;
+  margin:0 .12em -.1em;vertical-align:baseline;max-width:40%}
+th.vacia,td.vacia{border:0;background:transparent;width:14px;padding:0}
+/* un texto de examen dentro de la teoría: una fila por línea, como la lectura */
+.textoexamen{border:1px solid var(--linea);border-radius:8px;padding:14px 17px;margin:14px 0 18px;
+  background:var(--fondo);font-size:14px;line-height:1.75}
+.textoexamen .ln{display:flex;gap:11px;align-items:baseline}
+.textoexamen .ln.blanca{height:9px}
+.textoexamen .n{flex:0 0 22px;text-align:right;color:var(--tinta3);user-select:none;
+  border-right:1px solid var(--linea);padding-right:9px;
+  font:400 11px/1.75 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+/* una línea del examen que no cabe sigue debajo con sangría: sin ella, el trozo
+   partido parece otra línea y la numeración de cinco en cinco se descoloca */
+.textoexamen .t{flex:1;white-space:pre-wrap;hyphens:none;min-width:0;padding-left:1.6em;text-indent:-1.6em}
+@media(max-width:560px){.textoexamen{padding:12px 12px;font-size:13px}.textoexamen .n{flex-basis:17px}}
+/* por encima de mil doscientas palabras, cada apartado se pliega bajo su título */
+details.ap-dossier{border-top:1px solid var(--linea)}
+details.ap-dossier+details.ap-dossier{margin-top:0}
+details.ap-dossier:last-of-type{border-bottom:1px solid var(--linea);margin-bottom:10px}
+details.ap-dossier>summary{cursor:pointer;list-style:none;display:flex;gap:9px;align-items:baseline;padding:13px 0;user-select:none}
+details.ap-dossier>summary::-webkit-details-marker{display:none}
+details.ap-dossier>summary::before{content:"▸";color:var(--acento);font-size:14px;flex:0 0 auto}
+details.ap-dossier[open]>summary::before{content:"▾"}
+details.ap-dossier>summary>h3{margin:0;padding:0;border:0;font-size:16px}
+details.ap-dossier>summary:hover>h3{color:var(--acento)}
+details.ap-dossier[open]{padding-bottom:12px}
+@media print{details.ap-dossier>summary::before{display:none}}
+/* de qué ejercicio del dossier sale el de la web */
+.ej-dossier{margin:-2px 0 8px 37px;font:700 11px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--tinta3)}
+@media(max-width:560px){.ej-dossier{margin-left:0}}
+/* el rótulo que separa los ejercicios del dossier de la práctica que solo está en la web */
+.solo-web{margin:38px 0 0;padding-top:14px;border-top:2px dashed var(--linea);
+  font:700 11px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--tinta3)}
+/* la terna de un ejercicio de huecos: las tres formas entre paréntesis */
+.terna{color:var(--tinta2);white-space:nowrap}
+/* una palabra con guion, barra o raya no se parte de un renglón a otro:
+   motor.js la mete en un <span class="nb"> (sinPartir) */
+.nb{white-space:nowrap}
+/* tres marcas del dossier de invierno (29-11-2026), con los colores de la web:
+   la notación de corchetes, que no se parte; el subrayado sencillo y el doble
+   de la tabla de la pasiva, y el esquema de la pasiva de la parte 3, un SVG
+   que en un móvil se desplaza dentro de su recuadro en lugar de encogerse */
+.corchetes{white-space:nowrap}
+.seg-suj{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.seg-cd{text-decoration:underline double;text-decoration-thickness:1px;text-underline-offset:3px}
+.esquema{margin:14px 0 18px;overflow-x:auto}
+.esquema svg{display:block;width:100%;max-width:640px;min-width:520px;height:auto}
+.esquema text{font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;font-size:15px;fill:var(--tinta)}
+.esquema .esq-rot{font-size:12px;fill:var(--tinta2)}
+.esquema .esq-fila{font-size:11px;font-weight:700;letter-spacing:.12em;fill:var(--tinta3)}
+.esquema .esq-caja{stroke-width:1.2}
+.esquema .esq-suj{fill:var(--verdef);stroke:var(--verde)}
+.esquema .esq-cd{fill:var(--acento2);stroke:var(--acento);stroke-dasharray:5 3}
+.esquema .esq-ver{fill:var(--fondo);stroke:var(--tinta3)}
+.esquema .flecha{stroke-width:1.6;fill:none}
+.esquema .flecha-suj{stroke:var(--verde)}
+.esquema .flecha-cd{stroke:var(--acento);stroke-dasharray:6 4}
+.esquema .punta-suj{fill:var(--verde)}
+.esquema .punta-cd{fill:var(--acento)}
+
+</style>
+</head>
+<body>
+<div class="env">
+  <header class="top">
+    <p class="volver"><a href="../pau-trimestres.html#sesion/2026-12-21">Volver a la semana</a></p>
+    <div class="kicker">PAU +25 · dossier de invierno</div>
+    <h1>Parte 1 · Las clases de palabras por dentro</h1>
+    <p class="sub">El sustantivo, el adjetivo, los determinantes y los cuantificadores, el adverbio y las locuciones · se reparte el 17 de diciembre y se trabaja en casa</p>
+  </header>
+</div>
+<div class="pie">
+  <div class="env2">
+    <span class="txt" id="progtxt">—</span>
+    <span class="barra"><i></i></span>
+    <button type="button" id="bexp">Guardar progreso</button>
+    <button type="button" id="bimp">Cargar</button>
+    <button type="button" id="bres">Borrar</button>
+  </div>
+</div>
+<div class="aviso" id="aviso"></div>
+<script>window.DIA = {"dia": "invierno-1", "tab": "Invierno · parte 1 · PAU +25", "kicker": "PAU +25 · dossier de invierno", "chapa_portada": "Parte 1", "h1": "Parte 1 · Las clases de palabras por dentro", "sub": "El sustantivo, el adjetivo, los determinantes y los cuantificadores, el adverbio y las locuciones · se reparte el 17 de diciembre y se trabaja en casa", "carriles": [{"chapa": "Apartados 1 a 3", "titulo": "El sustantivo, el adjetivo y los determinantes", "meta": "En casa · las clases del sustantivo y la concordancia con los colectivos, el adjetivo y sus grados, y los determinantes y los cuantificadores", "cuaderno": {"pieza": "I-1", "apartados": [1, 2, 3], "ejercicios": [1, 2, 3, 4, 5, 6]}, "ejercicios": [{"tipo": "clasificar", "titulo": "Propio o común, contable o no, individual o colectivo", "dossier": {"cuaderno": "I-1", "ejercicio": 1}, "ops": ["propio", "común, no contable", "común, contable, individual", "común, contable, colectivo"], "ayuda": "Clasifica el sustantivo en negrita: propio o común; contable o no contable; y, si es contable, individual o colectivo. Decide por el uso que tiene en la oración.", "items": [{"enun": "«La <b>flota<\/b> pesquera ha vuelto al puerto.»", "sol": "común, contable, colectivo", "porque": "admite <i>una flota numerosa<\/i> y <i>dos flotas<\/i>"}, {"enun": "«Compramos <b>madera<\/b> para la estantería.»", "sol": "común, no contable", "porque": "admite <i>mucha madera<\/i>, y <i>dos maderas<\/i> serían dos tipos de madera"}, {"enun": "«En el teatro no cabía más <b>público<\/b>.»", "sol": "común, no contable", "porque": "admite <i>mucho<\/i> en singular, «En el teatro no cabía mucho público». En «un público numeroso» es colectivo: cambia de clase como <i>familia<\/i>"}, {"enun": "«El <b>jurado<\/b> dio el premio a una novela corta.»", "sol": "común, contable, colectivo", "porque": "<i>un jurado numeroso<\/i>"}, {"enun": "«El <b>pasajero<\/b> del asiento doce no ha embarcado.»", "sol": "común, contable, individual", "porque": "rechaza ⊗<i>un pasajero numeroso<\/i>"}, {"enun": "«El <b>rebaño<\/b> cruzó la carretera.»", "sol": "común, contable, colectivo", "porque": "<i>un rebaño numeroso<\/i>"}, {"enun": "«La tienda ha perdido <b>clientela<\/b> este año.»", "sol": "común, no contable", "porque": "admite <i>mucha<\/i> en singular, «La tienda ha perdido mucha clientela»"}, {"enun": "«La <b>conductora<\/b> frenó a tiempo.»", "sol": "común, contable, individual", "porque": "rechaza ⊗<i>una conductora numerosa<\/i>"}], "criterio": "El no contable admite <i>mucho<\/i> o <i>poco<\/i> en singular: <i>mucha madera<\/i>. El colectivo nombra en singular un conjunto de individuos y admite <i>numeroso<\/i>: <i>una flota numerosa<\/i>; el individual lo rechaza: ⊗<i>un pasajero numeroso<\/i>. <i>Público<\/i> y <i>clientela<\/i> son no contables en estas oraciones, y en <i>un público numeroso<\/i> el mismo sustantivo es colectivo, como <i>familia<\/i> en el apartado 1.", "apoyo": ["1 · El sustantivo y sus clases"], "dossier_txt": "Del dossier de invierno: parte 1, ejercicio 1"}, {"tipo": "hueco", "titulo": "El verbo que concuerda con el sujeto", "dossier": {"cuaderno": "I-1", "ejercicio": 2}, "ayuda": "Cuatro de estas ocho oraciones tienen un error de concordancia entre el sujeto y el verbo. Escribe el verbo de cada oración como tiene que ir: corregido en las que fallan y tal como está en las demás. Si la corrección alcanza a un adjetivo que concuerda con el sujeto, escríbelo detrás del verbo.", "items": [{"enun": "«La orquesta tocaron dos bises al final.»", "sol": "tocó", "porque": "el núcleo es <i>orquesta<\/i>, un colectivo en singular"}, {"enun": "«Ayer protestaron la tripulación del avión.»", "sol": "protestó", "porque": "el sujeto, <i>la tripulación del avión<\/i>, va detrás del verbo y es un colectivo en singular"}, {"enun": "«La mayoría de los socios aprobó las cuentas.»", "sol": "aprobó|aprobaron", "porque": "correcta: con <i>la mayoría de<\/i> y un complemento en plural, la norma admite el singular y el plural"}, {"enun": "«La gente del barrio están hartos del ruido.»", "sol": "está harta", "porque": "«La gente del barrio está harta del ruido»: <i>gente<\/i> pide el singular, y el adjetivo concuerda con ella"}, {"enun": "«Por la tarde llegaron el resto de los invitados.»", "sol": "llegaron|llegó", "porque": "correcta: con <i>el resto de<\/i> y un complemento en plural, la norma admite las dos concordancias"}, {"enun": "«La mitad del pastel se quedó sin comer.»", "sol": "se quedó|quedó", "porque": "correcta: <i>la mitad del pastel<\/i> lleva el complemento en singular"}, {"enun": "«La mayor parte de las cartas llegaron tarde.»", "sol": "llegaron|llegó", "porque": "correcta: con <i>la mayor parte de<\/i> y un complemento en plural, la norma admite las dos concordancias"}, {"enun": "«El comité de empresa convocaron una huelga.»", "sol": "convocó", "porque": "el núcleo es <i>comité<\/i>, y <i>de empresa<\/i> no cambia el número"}], "criterio": "El verbo concuerda con el núcleo del sujeto, que puede ir detrás: «Ayer protestó la tripulación del avión». <i>Orquesta<\/i>, <i>tripulación<\/i> y <i>comité<\/i> son colectivos y nombran a muchas personas con una sola palabra, que lleva el verbo en singular: <i>tocó<\/i>, <i>protestó<\/i>, <i>convocó<\/i>. <i>Gente<\/i> pide el singular, y el adjetivo concuerda con ella: <i>está harta<\/i>. Con <i>la mayoría de<\/i>, <i>el resto de<\/i> y <i>la mayor parte de<\/i> seguidos de un complemento en plural, la norma admite el singular y el plural.", "apoyo": ["1 · El sustantivo y sus clases"], "dossier_txt": "Del dossier de invierno: parte 1, ejercicio 2"}, {"tipo": "clasificar", "titulo": "Especificativo o explicativo, y epíteto", "dossier": {"cuaderno": "I-1", "ejercicio": 3}, "ops": ["especificativo", "explicativo", "explicativo y epíteto"], "ayuda": "Indica si el adjetivo en negrita es especificativo o explicativo, y si es un epíteto.", "items": [{"enun": "«Recogió las <b>viejas<\/b> fotos de la familia.»", "sol": "explicativo", "porque": "va delante, y todas las fotos de la familia son viejas. No es un epíteto, porque ser viejas no es una cualidad propia de las fotos"}, {"enun": "«Los pasajeros <b>retrasados<\/b> perdieron la conexión.»", "sol": "especificativo", "porque": "perdieron la conexión solo los pasajeros que llegaron con retraso"}, {"enun": "«Regó las plantas <b>secas<\/b> del balcón.»", "sol": "especificativo", "porque": "regó solo las plantas secas"}, {"enun": "«Los clientes, <b>molestos<\/b>, pidieron la hoja de reclamaciones.»", "sol": "explicativo", "porque": "va entre comas, y todos los clientes estaban molestos. No es un epíteto"}, {"enun": "«Caminaba sobre la <b>verde<\/b> hierba del prado.»", "sol": "explicativo y epíteto", "porque": "va delante, y el color verde es propio de la hierba"}, {"enun": "«Han instalado placas <b>solares<\/b> en el tejado.»", "sol": "especificativo", "porque": "separa las placas solares de otras placas. <i>Solar<\/i> es un adjetivo relacional, y por eso no puede ir delante: ⊗«solares placas»"}], "criterio": "El especificativo separa unos elementos de otros: perdieron la conexión solo los pasajeros que llegaron con retraso. El explicativo atribuye la cualidad a todos los elementos nombrados, y por eso puede ir delante del sustantivo o entre comas. El epíteto es un explicativo que nombra una cualidad propia del sustantivo: <i>la verde hierba<\/i>. <i>Solar<\/i> es un adjetivo relacional y no puede ir delante: ⊗«solares placas».", "apoyo": ["Especificativos y explicativos"], "dossier_txt": "Del dossier de invierno: parte 1, ejercicio 3"}, {"tipo": "clasificar", "titulo": "El grado del adjetivo", "dossier": {"cuaderno": "I-1", "ejercicio": 4}, "ops": ["positivo", "comparativo de superioridad", "comparativo de igualdad", "comparativo de inferioridad", "superlativo absoluto", "superlativo relativo"], "ayuda": "Indica el grado del adjetivo en negrita.", "items": [{"enun": "«La subida resultó <b>sumamente dura<\/b>.»", "sol": "superlativo absoluto", "porque": "<i>sumamente<\/i> da el grado máximo sin comparar"}, {"enun": "«Su piso es <b>igual de luminoso<\/b> que el mío.»", "sol": "comparativo de igualdad", "porque": "con <i>igual de… que<\/i>"}, {"enun": "«Han hecho un trabajo <b>óptimo<\/b>.»", "sol": "superlativo absoluto", "porque": "<i>óptimo<\/i> es el superlativo culto de <i>bueno<\/i> y no compara"}, {"enun": "«El nuevo horario es <b>menos cómodo<\/b> que el antiguo.»", "sol": "comparativo de inferioridad", "porque": "con <i>menos… que<\/i>"}, {"enun": "«Vive en un piso <b>pequeño<\/b>.»", "sol": "positivo"}, {"enun": "«Su último informe es <b>peor<\/b> que el de marzo.»", "sol": "comparativo de superioridad", "porque": "<i>peor<\/i> es el comparativo de <i>malo<\/i> y equivale a <i>más malo<\/i>"}, {"enun": "«Es la <b>mejor<\/b> oferta del mes.»", "sol": "superlativo relativo", "porque": "<i>la mejor… del mes<\/i> equivale a <i>la más buena del mes<\/i>, con el conjunto detrás de <i>de<\/i>"}, {"enun": "«La segunda prueba fue <b>menos difícil<\/b> que la primera.»", "sol": "comparativo de inferioridad", "porque": "con <i>menos… que<\/i>"}, {"enun": "«El tren es <b>tan caro<\/b> como el avión.»", "sol": "comparativo de igualdad", "porque": "con <i>tan… como<\/i>"}, {"enun": "«Es la línea <b>menos puntual<\/b> de la red.»", "sol": "superlativo relativo", "porque": "<i>de la red<\/i> nombra el conjunto"}, {"enun": "«Este año las ventas han sido <b>inferiores<\/b> a las del anterior.»", "sol": "comparativo de superioridad", "porque": "<i>inferior<\/i> es el comparativo culto de <i>bajo<\/i> y equivale a <i>más bajo<\/i>; el segundo término va detrás de <i>a<\/i>"}, {"enun": "«La sala de actos tiene un techo <b>alto<\/b>.»", "sol": "positivo"}], "criterio": "El comparativo relaciona dos términos: de superioridad (<i>más… que<\/i>, y las formas cultas <i>mejor<\/i>, <i>peor<\/i>, <i>superior<\/i>, <i>inferior<\/i>), de igualdad (<i>tan… como<\/i>, <i>igual de… que<\/i>) y de inferioridad (<i>menos… que<\/i>). El superlativo absoluto da el grado máximo sin comparar (<i>sumamente<\/i>, <i>óptimo<\/i>), y el relativo lo da dentro de un conjunto, que va detrás de <i>de<\/i>: <i>la mejor oferta del mes<\/i>.", "apoyo": ["Los grados"], "dossier_txt": "Del dossier de invierno: parte 1, ejercicio 4"}, {"tipo": "clasificar", "titulo": "La clase de cada determinante", "dossier": {"cuaderno": "I-1", "ejercicio": 5}, "ops": ["artículo", "demostrativo", "posesivo", "numeral cardinal", "numeral ordinal", "numeral fraccionario", "indefinido", "distributivo", "interrogativo", "exclamativo"], "ayuda": "Clasifica la palabra en negrita. En los numerales, indica también la clase: cardinal, ordinal o fraccionario. Cada oración del dossier sale aquí una vez por cada palabra en negrita.", "items": [{"enun": "«<b>Aquellas<\/b> cajas llevan doce botellas.»", "sol": "demostrativo"}, {"enun": "«Aquellas cajas llevan <b>doce<\/b> botellas.»", "sol": "numeral cardinal"}, {"enun": "«<b>Vuestro<\/b> vecino aparcó en la salida por tercera vez.»", "sol": "posesivo"}, {"enun": "«Vuestro vecino aparcó en <b>la<\/b> salida por tercera vez.»", "sol": "artículo", "porque": "artículo determinado"}, {"enun": "«Vuestro vecino aparcó en la salida por <b>tercera<\/b> vez.»", "sol": "numeral ordinal", "porque": "un adjetivo numeral"}, {"enun": "«¿<b>Cuántos<\/b> días faltan para su boda?»", "sol": "interrogativo"}, {"enun": "«¿Cuántos días faltan para <b>su<\/b> boda?»", "sol": "posesivo"}, {"enun": "«Pidieron <b>sendos<\/b> cafés y medio bocadillo.»", "sol": "distributivo", "porque": "un café para cada uno"}, {"enun": "«Pidieron sendos cafés y <b>medio<\/b> bocadillo.»", "sol": "numeral fraccionario"}, {"enun": "«No queda <b>ninguna<\/b> plaza en este turno.»", "sol": "indefinido"}, {"enun": "«No queda ninguna plaza en <b>este<\/b> turno.»", "sol": "demostrativo"}, {"enun": "«¡<b>Qué<\/b> frío hace en una parada sin techo!»", "sol": "exclamativo"}, {"enun": "«¡Qué frío hace en <b>una<\/b> parada sin techo!»", "sol": "artículo", "porque": "artículo indeterminado"}, {"enun": "«<b>Esas<\/b> sillas costaron cuarenta euros.»", "sol": "demostrativo"}, {"enun": "«Esas sillas costaron <b>cuarenta<\/b> euros.»", "sol": "numeral cardinal"}, {"enun": "«<b>Cualquier<\/b> vecino puede usar nuestro local.»", "sol": "indefinido"}, {"enun": "«Cualquier vecino puede usar <b>nuestro<\/b> local.»", "sol": "posesivo"}, {"enun": "«<b>Cada<\/b> socio paga un cuarto de la cuota.»", "sol": "distributivo"}, {"enun": "«Cada socio paga un <b>cuarto<\/b> de la cuota.»", "sol": "numeral fraccionario", "porque": "un sustantivo: nombra una de las cuatro partes de la cuota"}, {"enun": "«¿<b>Cuántas<\/b> cajas quedan en el almacén?»", "sol": "interrogativo"}, {"enun": "«¿Cuántas cajas quedan en <b>el<\/b> almacén?»", "sol": "artículo", "porque": "artículo determinado"}], "criterio": "Los numerales cuentan (<i>doce<\/i>, <i>cuarenta<\/i>: cardinales), ordenan (<i>tercera<\/i>: ordinal) o dividen (<i>medio<\/i>, <i>cuarto<\/i>: fraccionarios). <i>Sendos<\/i> y <i>cada<\/i> son distributivos: <i>sendos cafés<\/i> es un café para cada uno. <i>Cuántos<\/i> pregunta y <i>qué<\/i> exclama, y los dos llevan tilde.", "apoyo": ["3 · Los determinantes y los cuantificadores"], "dossier_txt": "Del dossier de invierno: parte 1, ejercicio 5"}, {"tipo": "clasificar", "titulo": "¿Determinante, pronombre o adverbio?", "dossier": {"cuaderno": "I-1", "ejercicio": 6}, "ops": ["determinante", "pronombre", "adverbio"], "ayuda": "Indica si la palabra en negrita funciona como determinante, como pronombre o como adverbio.", "items": [{"enun": "«Se queja <b>demasiado<\/b> del ruido.»", "sol": "adverbio", "porque": "modifica a <i>se queja<\/i> y no cambia en plural, <i>se quejan demasiado<\/i>"}, {"enun": "«Hay <b>demasiados<\/b> coches en la calle.»", "sol": "determinante", "porque": "concuerda con <i>coches<\/i>"}, {"enun": "«Llamaron <b>varios<\/b> para preguntar.»", "sol": "pronombre", "porque": "va solo y admite el femenino, <i>llamaron varias<\/i>"}, {"enun": "«Queda <b>poco<\/b> tiempo.»", "sol": "determinante", "porque": "concuerda con <i>tiempo<\/i>"}, {"enun": "«Llegó <b>bastante<\/b> tarde a la cita.»", "sol": "adverbio", "porque": "modifica al adverbio <i>tarde<\/i>"}, {"enun": "«<b>Muchos<\/b> prefieren el turno de mañana.»", "sol": "pronombre", "porque": "va solo y hace de sujeto"}, {"enun": "«Sale <b>poco<\/b> de casa.»", "sol": "adverbio", "porque": "modifica a <i>sale<\/i> y no cambia en plural, <i>salen poco<\/i>"}, {"enun": "«<b>Alguno<\/b> protestará por el horario.»", "sol": "pronombre", "porque": "va solo y cambia en plural y en femenino: <i>algunos<\/i>, <i>alguna<\/i>"}], "criterio": "La misma palabra cambia de clase con la función. Delante de un sustantivo, con el que concuerda, es determinante: <i>demasiados coches<\/i>. Sola, como sujeto o como complemento, es pronombre: «Muchos prefieren el turno de mañana». Junto a un verbo, un adjetivo u otro adverbio, y sin cambiar en plural, es adverbio: <i>se quejan demasiado<\/i>.", "apoyo": ["El cuantificador: una clase que cruza cinco categorías"], "dossier_txt": "Del dossier de invierno: parte 1, ejercicio 6"}], "cuaderno_txt": "Dossier de invierno · Parte 1 · Las clases de palabras por dentro — apartados 1, 2 y 3: El sustantivo y sus clases; El adjetivo: sus clases y sus grados; Los determinantes y los cuantificadores · ejercicios 1, 2, 3, 4, 5 y 6", "teoria": "<p><strong>Cómo se trabaja.<\/strong> Los ejercicios 1 a 6 corresponden a los apartados 1 a 3; el 7, a los apartados 4 y 5, y los ejercicios 8 a 12, al apartado 5. En la clase del 17 de diciembre se hacen los ejercicios 8 y 11; los demás, en casa.<\/p>\n<h3>1 · El sustantivo y sus clases<\/h3>\n<p>El sustantivo se clasifica con tres preguntas.<\/p>\n<table>\n<thead>\n<tr>\n<th>pregunta<\/th>\n<th>clases<\/th>\n<th>ejemplos<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>¿Nombra a un ser único o a cualquiera de una clase?<\/td>\n<td><strong>propio<\/strong> / <strong>común<\/strong><\/td>\n<td><em>Tarragona<\/em>, <em>Marta<\/em> / <em>ciudad<\/em>, <em>enfermera<\/em><\/td>\n<\/tr>\n<tr>\n<td>¿Se cuenta por unidades o se mide como una materia?<\/td>\n<td><strong>contable<\/strong> / <strong>no contable<\/strong><\/td>\n<td><em>dos turnos<\/em>, <em>tres facturas<\/em> / <em>harina<\/em>, <em>tráfico<\/em>, <em>paciencia<\/em><\/td>\n<\/tr>\n<tr>\n<td>Si es contable: en singular, ¿nombra un ser o un conjunto?<\/td>\n<td><strong>individual<\/strong> / <strong>colectivo<\/strong><\/td>\n<td><em>vecino<\/em>, <em>árbol<\/em>, <em>alumno<\/em> / <em>vecindario<\/em>, <em>arboleda<\/em>, <em>alumnado<\/em><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>El nombre propio se escribe con mayúscula, y las otras dos preguntas clasifican a los nombres comunes. El no contable se llama también <em>incontable<\/em>, <em>continuo<\/em> o <em>de materia<\/em>.<\/p>\n<p><strong>La prueba del no contable.<\/strong> Una parte de la materia sigue siendo la misma materia: una parte de la harina es harina, y una parte de un árbol no es un árbol. Por eso el no contable se mide y no se cuenta. Admite <em>mucho<\/em>, <em>poco<\/em> y <em>bastante<\/em> en singular y rechaza el numeral: <em>mucha harina<\/em>, <em>poco tráfico<\/em>, ⊗<em>tres paciencias<\/em>. Cuando un no contable aparece con numeral, ha cambiado de significado y nombra clases o porciones: <em>dos harinas<\/em> son dos tipos de harina, y <em>tres cafés<\/em>, tres tazas.<\/p>\n<p><strong>La prueba del colectivo.<\/strong> Admite el adjetivo <em>numeroso<\/em> en singular: <em>un público numeroso<\/em>, <em>una plantilla numerosa<\/em>. El individual lo rechaza: ⊗<em>un vecino numeroso<\/em>.<\/p>\n<p><strong>Un mismo sustantivo cambia de clase según la oración.<\/strong> <em>Familia<\/em> es colectivo en «Su numerosa familia se reunió» y no contable en «Tiene mucha familia». <em>Gente<\/em> se comporta como un no contable: <em>mucha gente<\/em>, «Llega gente».<\/p>\n<p><strong>La concordancia del sujeto.<\/strong> El colectivo y <em>gente<\/em> nombran a varias personas con una palabra en singular, y el verbo va en singular: «El público <strong>aplaudió<\/strong>», «La gente <strong>protestó<\/strong>», no ⊗«La gente protestaron». Cuando el sujeto es un sustantivo de cantidad en singular con un complemento en plural —<em>la mayoría de<\/em>, <em>la mitad de<\/em>, <em>el resto de<\/em>—, la norma admite las dos concordancias, y la del plural es la más frecuente: «La mayoría de los vecinos <strong>votaron<\/strong>» y «La mayoría de los vecinos <strong>votó<\/strong>».<\/p>\n<h3>2 · El adjetivo: sus clases y sus grados<\/h3>\n<h4>Calificativos y relacionales<\/h4>\n<table>\n<thead>\n<tr>\n<th><\/th>\n<th>calificativo<\/th>\n<th>relacional<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>qué expresa<\/td>\n<td>una cualidad del sustantivo<\/td>\n<td>el ámbito con el que se relaciona el sustantivo<\/td>\n<\/tr>\n<tr>\n<td>ejemplos<\/td>\n<td><em>un piso<\/em> <strong><em>caro<\/em><\/strong>, <em>una calle<\/em> <strong><em>ruidosa<\/em><\/strong><\/td>\n<td><em>la piscina<\/em> <strong><em>municipal<\/em><\/strong>, <em>una llamada<\/em> <strong><em>telefónica<\/em><\/strong>, <em>un problema<\/em> <strong><em>económico<\/em><\/strong><\/td>\n<\/tr>\n<tr>\n<td>grado<\/td>\n<td>lo admite: <em>muy caro<\/em>, <em>carísimo<\/em><\/td>\n<td>no lo admite: ⊗<em>muy municipal<\/em><\/td>\n<\/tr>\n<tr>\n<td>posición<\/td>\n<td>detrás o delante: <em>una larga espera<\/em><\/td>\n<td>detrás: ⊗<em>la municipal piscina<\/em><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>El relacional procede casi siempre de un sustantivo y equivale a un complemento con <em>de<\/em>: <em>la piscina municipal<\/em> es <em>la piscina del municipio<\/em>. Se llama también <em>adjetivo de relación<\/em> o <em>clasificador<\/em>.<\/p>\n<h4>Especificativos y explicativos<\/h4>\n<p>El adjetivo calificativo hace una de estas dos operaciones con el sustantivo.<\/p>\n<table>\n<thead>\n<tr>\n<th><\/th>\n<th>especificativo<\/th>\n<th>explicativo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>qué hace<\/td>\n<td>restringe: separa a unos de otros dentro del grupo<\/td>\n<td>no restringe: añade una cualidad de todo el grupo<\/td>\n<\/tr>\n<tr>\n<td>dónde va<\/td>\n<td>detrás del sustantivo, sin coma<\/td>\n<td>delante del sustantivo, o detrás entre comas<\/td>\n<\/tr>\n<tr>\n<td>ejemplo<\/td>\n<td>«Le gustaban las habitaciones <strong>amplias<\/strong> del hotel»<\/td>\n<td>«Le gustaban las <strong>amplias<\/strong> habitaciones del hotel» · «Le gustaban las habitaciones del hotel, <strong>amplias<\/strong> y luminosas»<\/td>\n<\/tr>\n<tr>\n<td>qué se entiende<\/td>\n<td>le gustaban solo las amplias<\/td>\n<td>le gustaban todas, y todas eran amplias<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>El explicativo que destaca una cualidad propia del sustantivo se llama <strong>epíteto<\/strong>: <em>la blanca nieve<\/em>, <em>el negro carbón<\/em>. Con el adjetivo pospuesto, las dos comas cambian el significado: «Los conductores cansados pidieron un descanso» nombra a una parte de los conductores, y «Los conductores, cansados, pidieron un descanso», a todos los conductores.<\/p>\n<p>Las oraciones de relativo se distinguen del mismo modo: «las habitaciones del hotel que eran amplias» nombra solo a una parte, y «las habitaciones del hotel, que eran amplias,» las nombra a todas.<\/p>\n<h4>Los grados<\/h4>\n<p>El grado indica en qué medida se da una cualidad. Lo tienen los adjetivos calificativos y también muchos adverbios: <em>muy lejos<\/em>, <em>más tarde que ayer<\/em>, <em>cerquísima<\/em>.<\/p>\n<table>\n<thead>\n<tr>\n<th>grado<\/th>\n<th>cómo se forma<\/th>\n<th>ejemplo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>positivo<\/strong><\/td>\n<td>el adjetivo solo<\/td>\n<td><em>un trayecto largo<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>comparativo de superioridad<\/strong><\/td>\n<td><em>más… que<\/em><\/td>\n<td><em>más largo que el de ayer<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>comparativo de igualdad<\/strong><\/td>\n<td><em>tan… como<\/em>, <em>igual de… que<\/em><\/td>\n<td><em>tan largo como el de ayer<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>comparativo de inferioridad<\/strong><\/td>\n<td><em>menos… que<\/em><\/td>\n<td><em>menos largo que el de ayer<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>superlativo absoluto<\/strong><\/td>\n<td><em>-ísimo<\/em>, <em>-érrimo<\/em>, o un adverbio como <em>muy<\/em> o <em>sumamente<\/em><\/td>\n<td><em>larguísimo<\/em>, <em>muy largo<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>superlativo relativo<\/strong><\/td>\n<td><em>el más… de<\/em>, <em>el menos… de<\/em><\/td>\n<td><em>el más largo de la semana<\/em><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>El comparativo mide la cualidad frente a otro elemento que va detrás de <em>que<\/em> o de <em>como<\/em>. El superlativo absoluto la da en grado máximo sin comparar. Con el superlativo relativo, el grado máximo se limita a un conjunto, que va detrás de <em>de<\/em>.<\/p>\n<p><strong>Seis adjetivos tienen un comparativo y un superlativo cultos<\/strong>, heredados del latín:<\/p>\n<table>\n<thead>\n<tr>\n<th>positivo<\/th>\n<th>comparativo<\/th>\n<th>superlativo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>bueno<\/td>\n<td><strong>mejor<\/strong><\/td>\n<td><strong>óptimo<\/strong><\/td>\n<\/tr>\n<tr>\n<td>malo<\/td>\n<td><strong>peor<\/strong><\/td>\n<td><strong>pésimo<\/strong><\/td>\n<\/tr>\n<tr>\n<td>grande<\/td>\n<td><strong>mayor<\/strong><\/td>\n<td><strong>máximo<\/strong><\/td>\n<\/tr>\n<tr>\n<td>pequeño<\/td>\n<td><strong>menor<\/strong><\/td>\n<td><strong>mínimo<\/strong><\/td>\n<\/tr>\n<tr>\n<td>alto<\/td>\n<td><strong>superior<\/strong><\/td>\n<td><strong>supremo<\/strong><\/td>\n<\/tr>\n<tr>\n<td>bajo<\/td>\n<td><strong>inferior<\/strong><\/td>\n<td><strong>ínfimo<\/strong><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><em>Mejor<\/em> y <em>peor<\/em> ya son comparativos, y <em>óptimo<\/em> y <em>pésimo<\/em> ya son superlativos. Otra marca de grado delante repite la operación: ⊗<em>más mejor<\/em>, ⊗<em>más peor<\/em>, ⊗<em>muy óptimo<\/em>, ⊗<em>muy pésimo<\/em>. Tampoco la admite el superlativo en <em>-ísimo<\/em>: ⊗<em>muy buenísimo<\/em>. <em>Superior<\/em> e <em>inferior<\/em> llevan el segundo término detrás de <em>a<\/em>, y no de <em>que<\/em>: «una nota <strong>superior a<\/strong> la media», y no ⊗«superior que la media».<\/p>\n<p><strong>Algunos superlativos en <em>-ísimo<\/em> cambian la raíz<\/strong>: <em>antiguo<\/em> → <em>antiquísimo<\/em>, <em>fiel<\/em> → <em>fidelísimo<\/em>, <em>amable<\/em> → <em>amabilísimo<\/em>, <em>fuerte<\/em> → <em>fortísimo<\/em> (también <em>fuertísimo<\/em>). Con <em>-érrimo<\/em> se forma <em>paupérrimo<\/em>, de <em>pobre<\/em>.<\/p>\n<h3>3 · Los determinantes y los cuantificadores<\/h3>\n<p>El determinante presenta al sustantivo y concuerda con él. Es la palabra que permite que un sustantivo sea sujeto delante del verbo: «<strong>Estos<\/strong> libros me interesan», no ⊗«Libros me interesan».<\/p>\n<table>\n<thead>\n<tr>\n<th>clase<\/th>\n<th>cuáles<\/th>\n<th>ejemplo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>artículo determinado<\/strong><\/td>\n<td>el, la, los, las; el neutro <em>lo<\/em><\/td>\n<td><strong><em>el<\/em><\/strong> <em>alquiler<\/em>, <strong><em>lo<\/em><\/strong> <em>importante<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>artículo indeterminado<\/strong><\/td>\n<td>un, una, unos, unas<\/td>\n<td><strong><em>una<\/em><\/strong> <em>factura<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>demostrativos<\/strong><\/td>\n<td>este, ese, aquel, con sus femeninos y plurales<\/td>\n<td><strong><em>aquel<\/em><\/strong> <em>año<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>posesivos<\/strong><\/td>\n<td>mi, tu, su, nuestro, vuestro, con sus plurales<\/td>\n<td><strong><em>mi<\/em><\/strong> <em>turno<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>cuantificadores<\/strong><\/td>\n<td>los numerales cardinales (<em>dos<\/em>, <em>cien<\/em>), los indefinidos (algún, ningún, varios, otro, cualquier, todo, mucho, poco, bastante, demasiado) y los distributivos (cada, sendos)<\/td>\n<td><strong><em>tres<\/em><\/strong> <em>meses<\/em>, <strong><em>varios<\/em><\/strong> <em>vecinos<\/em>, <strong><em>cada<\/em><\/strong> <em>mes<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>interrogativos y exclamativos<\/strong><\/td>\n<td>qué y cuánto (cuánta, cuántos, cuántas), seguidos siempre de un sustantivo<\/td>\n<td><em>¿<\/em><em>Qué<\/em><em> autobús pasa?<\/em>, <em>¡<\/em><em>Cuánta<\/em><em> gente!<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>relativo posesivo<\/strong><\/td>\n<td>cuyo, cuya, cuyos, cuyas<\/td>\n<td><em>el vecino<\/em> <strong><em>cuya<\/em><\/strong> <em>hija estudia Medicina<\/em><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>El artículo determinado presenta algo que el lector ya conoce, y el indeterminado, algo que aparece por primera vez: «Entró <strong>un<\/strong> técnico. <strong>El<\/strong> técnico revisó el contador».<\/p>\n<p><strong>Los posesivos pospuestos son adjetivos.<\/strong> <em>Mío<\/em>, <em>tuyo<\/em> y <em>suyo<\/em> van detrás del sustantivo o detrás del verbo —<em>un amigo<\/em> <strong><em>mío<\/em><\/strong>, <em>la casa es<\/em> <strong><em>nuestra<\/em><\/strong>— y no presentan al sustantivo: por eso <em>un amigo mío<\/em> lleva además su determinante, <em>un<\/em>.<\/p>\n<p><strong>Determinante o pronombre.<\/strong> El determinante lleva un sustantivo al lado, y el pronombre va solo: <em>tres<\/em> es determinante en «Encargó <strong>tres<\/strong> libros» y pronombre en «Trajeron <strong>tres<\/strong>». Con los interrogativos pasa lo mismo: <em>qué<\/em> es determinante en «¿<strong>Qué<\/strong> autobús pasa?» y pronombre en «¿<strong>Qué<\/strong> quieres?». <em>Cuál<\/em> va casi siempre solo, como pronombre: «¿<strong>Cuál<\/strong> prefieres?».<\/p>\n<p><strong><em>Adjetivo determinativo<\/em>.<\/strong> Es el nombre tradicional del determinante: con él se habla de adjetivos demostrativos, posesivos, numerales e indefinidos. Hoy esas palabras forman la clase de los determinantes, y el nombre <em>adjetivo determinativo<\/em> se reserva para unos pocos adjetivos que se comportan en parte como determinantes: <em>diversos<\/em>, <em>numerosos<\/em>, <em>determinados<\/em>, <em>ciertos<\/em>. Van al principio del sintagma, y con ellos el sustantivo puede ser sujeto delante del verbo, como con un determinante: «<strong>Diversas<\/strong> fuentes confirmaron la noticia». El enunciado de 2025t 1.4 usa la terminología tradicional: pregunta qué tipo de adjetivos predominan en el texto, con <em>numerales<\/em>, <em>indefinidos<\/em>, <em>calificativos<\/em> y <em>demostrativos<\/em> como opciones, y la clave da <em>calificativos<\/em>.<\/p>\n<h4>Los numerales<\/h4>\n<p>Los numerales expresan número y se dividen en cuatro clases. No pertenecen todos a la misma clase de palabra:<\/p>\n<table>\n<thead>\n<tr>\n<th>clase<\/th>\n<th>qué expresa<\/th>\n<th>ejemplos<\/th>\n<th>clase de palabra<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>cardinales<\/strong><\/td>\n<td>la cantidad exacta<\/td>\n<td><em>dos niños<\/em>, <em>cien años<\/em><\/td>\n<td>determinante<\/td>\n<\/tr>\n<tr>\n<td><strong>ordinales<\/strong><\/td>\n<td>el lugar en una serie<\/td>\n<td><em>la<\/em> <strong><em>octava<\/em><\/strong> <em>estrofa<\/em>, <em>el<\/em> <strong><em>último<\/em><\/strong> <em>día<\/em><\/td>\n<td>adjetivo<\/td>\n<\/tr>\n<tr>\n<td><strong>fraccionarios<\/strong><\/td>\n<td>una parte de un todo<\/td>\n<td><em>un<\/em> <strong><em>tercio<\/em><\/strong> <em>de los presentes<\/em>, <em>la<\/em> <strong><em>mitad<\/em><\/strong><\/td>\n<td>sustantivo<\/td>\n<\/tr>\n<tr>\n<td><strong>multiplicativos<\/strong><\/td>\n<td>el resultado de multiplicar<\/td>\n<td><em>doble<\/em>, <em>triple<\/em><\/td>\n<td>adjetivo o sustantivo<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><em>Medio<\/em> es el fraccionario que acompaña al sustantivo y concuerda con él: <strong><em>media<\/em><\/strong> <em>cuota<\/em>, <strong><em>medio<\/em><\/strong> <em>kilo<\/em>.<\/p>\n<p><strong><em>Cada<\/em> y <em>sendos<\/em> reparten<\/strong>, y se llaman distributivos. <em>Sendos<\/em> va siempre delante de un sustantivo en plural y significa «uno para cada uno»: «Los dos conductores recibieron <strong>sendas<\/strong> multas» indica que cada conductor recibió una. No equivale a <em>ambos<\/em>, que significa «los dos».<\/p>\n<h4>El cuantificador: una clase que cruza cinco categorías<\/h4>\n<p>Se llama <strong>cuantificador<\/strong> a toda palabra que indica cantidad, número o grado. Lo que une a los cuantificadores es el significado, y por eso los hay en cinco clases de palabras:<\/p>\n<table>\n<thead>\n<tr>\n<th>clase de palabra<\/th>\n<th>ejemplos<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>determinante<\/td>\n<td><strong><em>muchos<\/em><\/strong> <em>libros<\/em>, <strong><em>tres<\/em><\/strong> <em>amigos<\/em>, <strong><em>algunas<\/em><\/strong> <em>ideas<\/em><\/td>\n<\/tr>\n<tr>\n<td>pronombre<\/td>\n<td><em>alguien<\/em>, <em>algo<\/em>, <em>nada<\/em><\/td>\n<\/tr>\n<tr>\n<td>sustantivo<\/td>\n<td><em>docena<\/em>, <em>mitad<\/em>, <em>montón<\/em><\/td>\n<\/tr>\n<tr>\n<td>adjetivo<\/td>\n<td><em>el<\/em> <strong><em>primer<\/em><\/strong> <em>día<\/em>, <em>los<\/em> <strong><em>últimos<\/em><\/strong> <em>meses<\/em><\/td>\n<\/tr>\n<tr>\n<td>adverbio<\/td>\n<td><strong><em>muy<\/em><\/strong> <em>despacio<\/em>, <em>viene<\/em> <strong><em>mucho<\/em><\/strong>, <em>estoy<\/em> <strong><em>algo<\/em><\/strong> <em>cansado<\/em><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>Una misma forma pertenece a una clase o a otra según lo que tenga al lado:<\/p>\n<table>\n<thead>\n<tr>\n<th><\/th>\n<th>qué tiene al lado<\/th>\n<th>clase<\/th>\n<th>ejemplo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>demasiadas<\/strong><\/td>\n<td>un sustantivo, con el que concuerda<\/td>\n<td>determinante<\/td>\n<td><em>Tiene<\/em> <strong><em>demasiadas<\/em><\/strong> <em>deudas<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>demasiados<\/strong><\/td>\n<td>nada: ocupa el lugar del sustantivo<\/td>\n<td>pronombre<\/td>\n<td><em>Vinieron<\/em> <strong><em>demasiados<\/em><\/strong><\/td>\n<\/tr>\n<tr>\n<td><strong>demasiado<\/strong><\/td>\n<td>un verbo, un adjetivo o un adverbio, y no cambia de forma<\/td>\n<td>adverbio<\/td>\n<td><em>Trabaja<\/em> <strong><em>demasiado<\/em><\/strong>, <em>Es<\/em> <strong><em>demasiado<\/em><\/strong> <em>caro<\/em><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>El método tiene dos pasos. Si la palabra lleva un sustantivo y concuerda con él, funciona como determinante. Si no lo lleva, se pone la oración en plural o en femenino: el pronombre cambia (<em>vinieron pocos<\/em>, <em>vinieron pocas<\/em>) y el adverbio se mantiene (<em>duermen poco<\/em>, <em>ellas duermen poco<\/em>).<\/p>", "teoria_dossier": true}, {"chapa": "Apartados 4 y 5", "titulo": "El adverbio y las locuciones", "meta": "El 17 de diciembre, en clase, los ejercicios 8 y 11 del dossier; los demás, en casa · las clases del adverbio, las siete clases de locuciones y las que se escriben o se construyen mal", "cuaderno": {"pieza": "I-1", "apartados": [4, 5], "ejercicios": [7, 8, 9, 10, 11, 12]}, "ejercicios": [{"tipo": "cazar", "titulo": "Localiza los adverbios y las locuciones adverbiales", "dossier": {"cuaderno": "I-1", "ejercicio": 7, "parte": "localizar"}, "ayuda": "Marca cada adverbio de cada oración. En una locución adverbial, marca todas sus palabras.", "items": [{"texto": "Ayer, el técnico de la caldera llegó tarde a la cita con los vecinos.", "faltas": {"Ayer": "adverbio de tiempo", "tarde": "adverbio de tiempo"}}, {"texto": "Quizá vuelva pronto de su viaje a Galicia con sus dos hermanas.", "faltas": {"Quizá": "adverbio de duda", "pronto": "adverbio de tiempo"}}, {"texto": "Mi vecino del tercero aparca siempre lejos de la entrada del garaje.", "faltas": {"siempre": "adverbio de tiempo", "lejos": "adverbio de lugar"}}, {"texto": "De repente se fue la luz en todo el edificio y se paró el ascensor.", "faltas": {"De": "locución adverbial de modo (<i>de repente<\/i>)", "repente": "locución adverbial de modo (<i>de repente<\/i>)"}}, {"texto": "Desde que empezó la dieta, mi tío tampoco come mucho por las noches.", "faltas": {"tampoco": "adverbio de negación y de foco", "mucho": "adverbio de cantidad"}}, {"texto": "En la autopista, la conductora del autobús escolar conduce muy despacio.", "faltas": {"muy": "adverbio de cantidad", "despacio": "adverbio de modo"}}, {"texto": "A lo mejor nos vemos allí el sábado por la tarde.", "faltas": {"A": "locución adverbial de duda (<i>a lo mejor<\/i>)", "lo": "locución adverbial de duda (<i>a lo mejor<\/i>)", "mejor": "locución adverbial de duda (<i>a lo mejor<\/i>)", "allí": "adverbio de lugar"}}, {"texto": "Sí, el fontanero lo hizo bien y nos cobró un precio razonable.", "faltas": {"Sí": "adverbio de afirmación", "bien": "adverbio de modo"}}, {"texto": "A la fiesta de cumpleaños de mi sobrina vinieron incluso los abuelos.", "faltas": {"incluso": "adverbio de foco"}}, {"texto": "La factura de la luz del mes pasado llegó precisamente hoy.", "faltas": {"precisamente": "adverbio de foco", "hoy": "adverbio de tiempo"}}], "criterio": "Un adverbio no cambia de forma y modifica a un verbo, a un adjetivo, a otro adverbio o a la oración entera. <i>Tarde<\/i> es adverbio en <i>llegó tarde<\/i> y sustantivo en <i>por la tarde<\/i>, donde lleva artículo. Una locución adverbial ocupa el lugar de un adverbio: <i>de repente<\/i> equivale a <i>repentinamente<\/i>, y <i>a lo mejor<\/i>, a <i>quizá<\/i>.", "apoyo": ["4 · El adverbio y sus clases", "La locución adverbial"], "dossier_txt": "Del dossier de invierno: parte 1, ejercicio 7 · localizar"}, {"tipo": "clasificar", "titulo": "La clase de cada adverbio", "dossier": {"cuaderno": "I-1", "ejercicio": 7, "parte": "clasificar"}, "ops": ["lugar", "tiempo", "modo", "cantidad", "afirmación", "negación", "duda", "foco"], "ayuda": "Indica la clase del adverbio o de la locución adverbial en negrita.", "items": [{"enun": "«<b>Ayer<\/b>, el técnico de la caldera llegó tarde a la cita con los vecinos.»", "sol": "tiempo"}, {"enun": "«Ayer, el técnico de la caldera llegó <b>tarde<\/b> a la cita con los vecinos.»", "sol": "tiempo"}, {"enun": "«<b>Quizá<\/b> vuelva pronto de su viaje a Galicia con sus dos hermanas.»", "sol": "duda"}, {"enun": "«Quizá vuelva <b>pronto<\/b> de su viaje a Galicia con sus dos hermanas.»", "sol": "tiempo"}, {"enun": "«Mi vecino del tercero aparca <b>siempre<\/b> lejos de la entrada del garaje.»", "sol": "tiempo"}, {"enun": "«Mi vecino del tercero aparca siempre <b>lejos<\/b> de la entrada del garaje.»", "sol": "lugar"}, {"enun": "«<b>De repente<\/b> se fue la luz en todo el edificio y se paró el ascensor.»", "sol": "modo", "porque": "locución adverbial de modo: equivale a <i>repentinamente<\/i>"}, {"enun": "«Desde que empezó la dieta, mi tío <b>tampoco<\/b> come mucho por las noches.»", "sol": "negación|foco", "porque": "<i>tampoco<\/i> es adverbio de negación y, a la vez, de foco"}, {"enun": "«Desde que empezó la dieta, mi tío tampoco come <b>mucho<\/b> por las noches.»", "sol": "cantidad"}, {"enun": "«En la autopista, la conductora del autobús escolar conduce <b>muy<\/b> despacio.»", "sol": "cantidad"}, {"enun": "«En la autopista, la conductora del autobús escolar conduce muy <b>despacio<\/b>.»", "sol": "modo"}, {"enun": "«<b>A lo mejor<\/b> nos vemos allí el sábado por la tarde.»", "sol": "duda", "porque": "locución adverbial de duda: equivale a <i>quizá<\/i>"}, {"enun": "«A lo mejor nos vemos <b>allí<\/b> el sábado por la tarde.»", "sol": "lugar"}, {"enun": "«<b>Sí<\/b>, el fontanero lo hizo bien y nos cobró un precio razonable.»", "sol": "afirmación"}, {"enun": "«Sí, el fontanero lo hizo <b>bien<\/b> y nos cobró un precio razonable.»", "sol": "modo"}, {"enun": "«A la fiesta de cumpleaños de mi sobrina vinieron <b>incluso<\/b> los abuelos.»", "sol": "foco", "porque": "destaca <i>los abuelos<\/i>"}, {"enun": "«La factura de la luz del mes pasado llegó <b>precisamente<\/b> hoy.»", "sol": "foco", "porque": "destaca <i>hoy<\/i>"}, {"enun": "«La factura de la luz del mes pasado llegó precisamente <b>hoy<\/b>.»", "sol": "tiempo"}], "criterio": "Lugar, tiempo, modo y cantidad contestan a ¿dónde?, ¿cuándo?, ¿cómo? y ¿cuánto?; afirmación, negación y duda no contestan a ninguna de esas preguntas. Los adverbios de foco destacan una parte de la oración: <i>incluso<\/i> destaca <i>los abuelos<\/i>, y <i>precisamente<\/i>, <i>hoy<\/i>. <i>Tampoco<\/i> está en dos clases, la negación y el foco, y vale cualquiera de las dos.", "apoyo": ["4 · El adverbio y sus clases", "La locución adverbial"], "dossier_txt": "Del dossier de invierno: parte 1, ejercicio 7 · clasificar"}, {"tipo": "hueco", "titulo": "Copia la locución", "dossier": {"cuaderno": "I-1", "ejercicio": 8, "parte": "localizar"}, "ayuda": "Copia la locución de cada oración, con todas sus palabras. En la locución verbal, copia también el verbo, tal como está conjugado.", "items": [{"enun": "«Entregó el trabajo a tiempo.»", "sol": "a tiempo", "corto": false}, {"enun": "«Aprobó a fuerza de horas de estudio.»", "sol": "a fuerza de", "corto": false}, {"enun": "«Contrató a un abogado de confianza.»", "sol": "de confianza", "corto": false}, {"enun": "«Visto que no contestaban, colgó.»", "sol": "visto que", "corto": false}, {"enun": "«El portero hizo la vista gorda.»", "sol": "hizo la vista gorda|hacer la vista gorda", "corto": false}, {"enun": "«La defensa es el talón de Aquiles del equipo.»", "sol": "talón de Aquiles|el talón de Aquiles", "corto": false}, {"enun": "«¿Te has enfadado? Qué va.»", "sol": "qué va", "corto": false}, {"enun": "«Terminó la obra a costa de su salud.»", "sol": "a costa de", "corto": false}, {"enun": "«El inspector llegó de improviso.»", "sol": "de improviso", "corto": false}, {"enun": "«Mi vecina pasó por alto el aviso.»", "sol": "pasó por alto|pasar por alto", "corto": false}], "criterio": "Una locución es un grupo fijo de palabras que funciona como una sola: <i>a costa de<\/i> ocupa el lugar de una preposición, y <i>hizo la vista gorda<\/i>, el de un verbo, <i>disimuló<\/i>. Sus palabras son fijas, y con un sinónimo la locución pierde su significado: ⊗<i>tomar el cabello<\/i> no significa 'burlarse de alguien'.", "apoyo": ["Las siete clases"], "dossier_txt": "Del dossier de invierno: parte 1, ejercicio 8 · localizar"}, {"tipo": "clasificar", "titulo": "La clase de cada locución", "dossier": {"cuaderno": "I-1", "ejercicio": 8, "parte": "clasificar"}, "ops": ["sustantiva", "adjetiva", "adverbial", "preposicional", "conjuntiva", "verbal", "interjectiva"], "ayuda": "Clasifica la locución en negrita.", "items": [{"enun": "«Entregó el trabajo <b>a tiempo<\/b>.»", "sol": "adverbial", "porque": "significa 'en el momento oportuno' y modifica a <i>entregó<\/i>"}, {"enun": "«Aprobó <b>a fuerza de<\/b> horas de estudio.»", "sol": "preposicional", "porque": "introduce <i>horas de estudio<\/i>"}, {"enun": "«Contrató a un abogado <b>de confianza<\/b>.»", "sol": "adjetiva", "porque": "modifica a <i>abogado<\/i>, como <i>fiable<\/i>"}, {"enun": "«<b>Visto que<\/b> no contestaban, colgó.»", "sol": "conjuntiva", "porque": "une las dos oraciones y expresa la causa, como <i>ya que<\/i>"}, {"enun": "«El portero <b>hizo la vista gorda<\/b>.»", "sol": "verbal", "porque": "equivale a <i>disimuló<\/i>, y su verbo, <i>hizo<\/i>, está conjugado"}, {"enun": "«La defensa es el <b>talón de Aquiles<\/b> del equipo.»", "sol": "sustantiva", "porque": "lleva el determinante <i>el<\/i> y equivale a <i>debilidad<\/i>"}, {"enun": "«¿Te has enfadado? <b>Qué va<\/b>.»", "sol": "interjectiva", "porque": "forma un enunciado sola y niega"}, {"enun": "«Terminó la obra <b>a costa de<\/b> su salud.»", "sol": "preposicional", "porque": "introduce <i>su salud<\/i>"}, {"enun": "«El inspector llegó <b>de improviso<\/b>.»", "sol": "adverbial", "porque": "equivale a <i>imprevistamente<\/i>"}, {"enun": "«Mi vecina <b>pasó por alto<\/b> el aviso.»", "sol": "verbal", "porque": "equivale a <i>omitió<\/i>"}], "criterio": "La locución recibe el nombre de la clase de palabra cuya función hace. La preposicional lleva detrás su término (<i>a fuerza de<\/i> horas de estudio); la conjuntiva une dos oraciones (<i>visto que<\/i>, como <i>ya que<\/i>); la sustantiva lleva determinante (<i>el talón de Aquiles<\/i>), y la interjectiva forma un enunciado sola (<i>qué va<\/i>).", "apoyo": ["Las siete clases"], "dossier_txt": "Del dossier de invierno: parte 1, ejercicio 8 · clasificar"}, {"tipo": "hueco", "titulo": "Una sola palabra en lugar de la locución", "dossier": {"cuaderno": "I-1", "ejercicio": 9}, "ayuda": "Sustituye la locución en negrita por una sola palabra de su misma clase.", "items": [{"enun": "«Revisó el contrato <b>de cabo a rabo<\/b>.»", "sol": "completamente|enteramente|totalmente|íntegramente"}, {"enun": "«Envió los papeles <b>por medio de<\/b> un mensajero.»", "sol": "mediante"}, {"enun": "«Pasaron la noche en un hostal <b>de mala muerte<\/b>.»", "sol": "miserable|mísero"}, {"enun": "«Lo dejaremos para mañana, <b>puesto que<\/b> ya es tarde.»", "sol": "porque|pues"}, {"enun": "«El ayuntamiento <b>puso en marcha<\/b> un plan de ayudas.»", "sol": "inició|comenzó|empezó"}, {"enun": "«Ese pitido constante me <b>saca de quicio<\/b>.»", "sol": "exaspera|irrita|desespera"}, {"enun": "«Viene <b>a menudo<\/b> al mercado.»", "sol": "frecuentemente|habitualmente|asiduamente"}, {"enun": "«<b>Por más que<\/b> lo intentó, no consiguió el permiso.»", "sol": "aunque"}], "criterio": "La palabra tiene que ser de la clase de la locución —un adverbio por una locución adverbial, una preposición por una preposicional, un verbo conjugado por una verbal— y ocupar su lugar sin cambiar el sentido de la oración. La página acepta las palabras de la clave y algunos sinónimos cercanos. Si la tuya no está entre ellas, compárala con la clave antes de darla por mala.", "apoyo": ["Las siete clases"], "dossier_txt": "Del dossier de invierno: parte 1, ejercicio 9"}, {"tipo": "clasificar", "titulo": "¿Perífrasis o locución verbal?", "dossier": {"cuaderno": "I-1", "ejercicio": 10}, "ops": ["perífrasis verbal", "locución verbal"], "ayuda": "Indica si la secuencia en negrita es una perífrasis o una locución verbal. Antes de elegir, sustituye el infinitivo o el gerundio por otro verbo.", "items": [{"enun": "«En la entrevista <b>dio a entender<\/b> que dejaría el cargo.»", "sol": "locución verbal", "porque": "significa 'insinuó', y con otro infinitivo <i>dar<\/i> recupera su significado de 'entregar': <i>le dio a probar el guiso<\/i>"}, {"enun": "«<b>Acaba de salir<\/b> el último autobús.»", "sol": "perífrasis verbal", "porque": "el infinitivo se sustituye por otro (<i>acaba de llegar<\/i>, <i>acaba de cerrar<\/i>), y <i>acabar de<\/i> aporta en todos que la acción ha ocurrido hace poco"}, {"enun": "«Al ver al perro, <b>echó a correr<\/b>.»", "sol": "perífrasis verbal", "porque": "<i>echó a andar<\/i>, <i>echó a llorar<\/i>; <i>echar a<\/i> aporta el comienzo de la acción. <i>Echar a perder<\/i>, en cambio, es una locución"}, {"enun": "«Mi hermano <b>dejó de fumar<\/b> el año pasado.»", "sol": "perífrasis verbal", "porque": "el infinitivo se sustituye por otro (<i>dejó de beber<\/i>, <i>dejó de trabajar<\/i>), y <i>dejar de<\/i> aporta en todos que la acción se interrumpe"}, {"enun": "«Ese retraso no <b>tiene que ver<\/b> con la huelga.»", "sol": "locución verbal", "porque": "significa 'no está relacionado'; <i>tener que<\/i> no expresa aquí obligación, y el infinitivo no se sustituye por otro"}, {"enun": "«<b>Debe entregar<\/b> el informe antes del lunes.»", "sol": "perífrasis verbal", "porque": "el infinitivo se sustituye por otro (<i>debe firmar<\/i>, <i>debe esperar<\/i>), y <i>deber<\/i> aporta en todos la obligación"}, {"enun": "«En la reunión, la directora <b>dejó caer<\/b> que habría recortes.»", "sol": "locución verbal", "porque": "significa 'mencionó con intención oculta', y con otro infinitivo <i>dejar<\/i> recupera su significado de 'permitir': <i>dejó salir al perro<\/i>"}, {"enun": "«La empresa <b>dio a conocer<\/b> los resultados.»", "sol": "locución verbal", "porque": "significa 'hizo públicos', y con otro infinitivo <i>dar<\/i> significa 'entregar': <i>le dio a firmar los papeles<\/i>"}, {"enun": "«Los precios del alquiler <b>siguen subiendo<\/b>.»", "sol": "perífrasis verbal", "porque": "el gerundio se sustituye por otro (<i>siguen bajando<\/i>, <i>siguen cambiando<\/i>), y <i>seguir<\/i> aporta en todos que la acción continúa"}, {"enun": "«La limpieza del portal <b>deja mucho que desear<\/b>.»", "sol": "locución verbal", "porque": "significa 'es deficiente'; la oración no habla de desear nada, y las palabras son fijas: ⊗<i>deja mucho que querer<\/i>"}], "criterio": "En una perífrasis, el auxiliar aporta lo mismo con cualquier infinitivo o gerundio: <i>acaba de salir<\/i>, <i>acaba de llegar<\/i> y <i>acaba de cerrar<\/i> expresan los tres que la acción ha ocurrido hace poco. Con una locución verbal, otro infinitivo devuelve al verbo su significado propio: <i>dio a entender<\/i> significa 'insinuó', y en <i>le dio a probar el guiso<\/i>, <i>dar<\/i> vuelve a significar 'entregar'.", "apoyo": ["La locución verbal", "Lo que no es una locución"], "dossier_txt": "Del dossier de invierno: parte 1, ejercicio 10"}, {"tipo": "hueco", "titulo": "<i>Que<\/i> o <i>de que<\/i>", "dossier": {"cuaderno": "I-1", "ejercicio": 11}, "ayuda": "Completa cada hueco con <i>que<\/i> o con <i>de que<\/i>.", "items": [{"enun": "«Una vez ___ firmes, no hay cambio posible.»", "sol": "que", "porque": "<i>una vez que<\/i>"}, {"enun": "«A medida ___ pasan los meses, el barrio cambia.»", "sol": "que", "porque": "<i>a medida que<\/i>"}, {"enun": "«No iré, a no ser ___ me lleves en coche.»", "sol": "que", "porque": "<i>a no ser que<\/i>"}, {"enun": "«Avísame en caso ___ no puedas venir.»", "sol": "de que", "porque": "<i>en caso de que<\/i>"}, {"enun": "«Ten en cuenta ___ mañana es festivo.»", "sol": "que", "porque": "<i>tener en cuenta<\/i> no lleva preposición"}, {"enun": "«Salieron a pesar ___ nevaba.»", "sol": "de que", "porque": "<i>a pesar de que<\/i>"}, {"enun": "«Me di cuenta ___ el recibo estaba duplicado.»", "sol": "de que", "porque": "<i>darse cuenta de<\/i> algo"}, {"enun": "«Lo apunto a fin ___ no se me olvide.»", "sol": "de que", "porque": "<i>a fin de que<\/i>"}], "criterio": "La locución decide la preposición: <i>una vez que<\/i>, <i>a medida que<\/i> y <i>a no ser que<\/i> no la llevan; <i>en caso de que<\/i>, <i>a pesar de que<\/i> y <i>a fin de que<\/i> sí. Con un verbo manda su régimen: <i>darse cuenta de<\/i> algo pide <i>de que<\/i>, y <i>tener en cuenta<\/i> algo, <i>que<\/i>.", "apoyo": ["La locución conjuntiva", "La locución verbal"], "dossier_txt": "Del dossier de invierno: parte 1, ejercicio 11"}, {"tipo": "clasificar", "titulo": "¿Adverbial o adjetiva?", "dossier": {"cuaderno": "I-1", "ejercicio": 12, "parte": "la clase"}, "ops": ["adverbial", "adjetiva"], "ayuda": "Indica si la locución en negrita funciona como adverbial o como adjetiva.", "items": [{"enun": "«Las clases <b>a distancia<\/b> empiezan en octubre.»", "sol": "adjetiva", "porque": "modifica al sustantivo <i>clases<\/i>"}, {"enun": "«Esa fábrica produce <b>en serie<\/b>.»", "sol": "adverbial", "porque": "modifica al verbo <i>produce<\/i>"}, {"enun": "«El banco ofrece un préstamo <b>a medio plazo<\/b>.»", "sol": "adjetiva", "porque": "modifica al sustantivo <i>préstamo<\/i>"}, {"enun": "«De segundo plato pidió una dorada <b>a la plancha<\/b>.»", "sol": "adjetiva", "porque": "modifica al sustantivo <i>dorada<\/i>"}, {"enun": "«Un testigo dio una versión <b>de primera mano<\/b>.»", "sol": "adjetiva", "porque": "modifica al sustantivo <i>versión<\/i>"}, {"enun": "«Pagó la reforma <b>al contado<\/b>.»", "sol": "adverbial", "porque": "modifica al verbo <i>pagó<\/i>"}, {"enun": "«La radio del barrio retransmitió <b>en directo<\/b> el pleno municipal.»", "sol": "adverbial", "porque": "modifica al verbo <i>retransmitió<\/i>"}, {"enun": "«En el último minuto, el delantero marcó un gol <b>de lujo<\/b>.»", "sol": "adjetiva", "porque": "modifica al sustantivo <i>gol<\/i>"}, {"enun": "«Los domingos comemos <b>a la carta<\/b>.»", "sol": "adverbial", "porque": "modifica al verbo <i>comemos<\/i>"}, {"enun": "«En la reunión de vecinos votamos <b>a mano alzada<\/b>.»", "sol": "adverbial", "porque": "modifica al verbo <i>votamos<\/i>"}], "criterio": "La clase depende de la palabra a la que modifica la locución en cada oración: si modifica a un verbo, es adverbial; si modifica a un sustantivo, adjetiva. <i>A distancia<\/i> es adjetiva en «Las clases a distancia empiezan en octubre» y adverbial en «Mi hermana estudia a distancia».", "apoyo": ["Una misma locución en dos clases"], "dossier_txt": "Del dossier de invierno: parte 1, ejercicio 12 · la clase"}, {"tipo": "hueco", "titulo": "La palabra a la que modifica", "dossier": {"cuaderno": "I-1", "ejercicio": 12, "parte": "la palabra modificada"}, "ayuda": "Escribe la palabra a la que modifica la locución en negrita: el verbo o el sustantivo.", "items": [{"enun": "«Las clases <b>a distancia<\/b> empiezan en octubre.»", "sol": "clases"}, {"enun": "«Esa fábrica produce <b>en serie<\/b>.»", "sol": "produce"}, {"enun": "«El banco ofrece un préstamo <b>a medio plazo<\/b>.»", "sol": "préstamo"}, {"enun": "«De segundo plato pidió una dorada <b>a la plancha<\/b>.»", "sol": "dorada"}, {"enun": "«Un testigo dio una versión <b>de primera mano<\/b>.»", "sol": "versión"}, {"enun": "«Pagó la reforma <b>al contado<\/b>.»", "sol": "pagó"}, {"enun": "«La radio del barrio retransmitió <b>en directo<\/b> el pleno municipal.»", "sol": "retransmitió"}, {"enun": "«En el último minuto, el delantero marcó un gol <b>de lujo<\/b>.»", "sol": "gol"}, {"enun": "«Los domingos comemos <b>a la carta<\/b>.»", "sol": "comemos"}, {"enun": "«En la reunión de vecinos votamos <b>a mano alzada<\/b>.»", "sol": "votamos"}], "criterio": "El verbo se copia tal como está conjugado en la oración: <i>produce<\/i>, <i>retransmitió<\/i>. El sustantivo, sin su artículo: <i>clases<\/i>, <i>préstamo<\/i>.", "apoyo": ["Una misma locución en dos clases"], "dossier_txt": "Del dossier de invierno: parte 1, ejercicio 12 · la palabra modificada"}, {"tipo": "abierta", "titulo": "La misma locución en la otra clase", "dossier": {"cuaderno": "I-1", "ejercicio": 12, "parte": "la otra clase"}, "ayuda": "Escribe una oración con la misma locución en la otra clase: si modificaba a un verbo, haz que modifique a un sustantivo, y al revés.", "items": [{"enun": "«Las clases <b>a distancia<\/b> empiezan en octubre.»", "modelo": "«Mi hermana estudia a distancia»"}, {"enun": "«Esa fábrica produce <b>en serie<\/b>.»", "modelo": "«La fabricación en serie abarató los muebles»"}, {"enun": "«El banco ofrece un préstamo <b>a medio plazo<\/b>.»", "modelo": "«A medio plazo, el préstamo saldrá más barato»"}, {"enun": "«De segundo plato pidió una dorada <b>a la plancha<\/b>.»", "modelo": "«Cocinó las verduras a la plancha»"}, {"enun": "«Un testigo dio una versión <b>de primera mano<\/b>.»", "modelo": "«Lo sabemos de primera mano»"}, {"enun": "«Pagó la reforma <b>al contado<\/b>.»", "modelo": "«Las compras al contado tienen descuento»"}, {"enun": "«La radio del barrio retransmitió <b>en directo<\/b> el pleno municipal.»", "modelo": "«Esta noche hay un concierto en directo»"}, {"enun": "«En el último minuto, el delantero marcó un gol <b>de lujo<\/b>.»", "modelo": "«Lo pasamos de lujo en la boda»"}, {"enun": "«Los domingos comemos <b>a la carta<\/b>.»", "modelo": "«Ese hotel ofrece desayunos a la carta»"}, {"enun": "«En la reunión de vecinos votamos <b>a mano alzada<\/b>.»", "modelo": "«La votación a mano alzada duró cinco minutos»"}], "criterio": "Vale cualquier oración en la que la locución modifique a una palabra de la otra clase. Se comprueba con la pregunta de siempre: a qué palabra acompaña la locución en la oración nueva.", "apoyo": ["Una misma locución en dos clases"], "dossier_txt": "Del dossier de invierno: parte 1, ejercicio 12 · la otra clase"}], "cuaderno_txt": "Dossier de invierno · Parte 1 · Las clases de palabras por dentro — apartados 4 y 5: El adverbio y sus clases; Las locuciones · ejercicios 7, 8, 9, 10, 11 y 12", "teoria": "<h3>4 · El adverbio y sus clases<\/h3>\n<p>El adverbio no cambia de forma. Modifica a un verbo (<em>camina<\/em> <strong><em>lentamente<\/em><\/strong>), a un adjetivo (<strong><em>muy<\/em><\/strong> <em>simpático<\/em>), a otro adverbio (<strong><em>bastante<\/em><\/strong> <em>cerca<\/em>) o a una oración entera («<strong>Probablemente<\/strong>, subirán los precios»).<\/p>\n<p>La clasificación tradicional agrupa los adverbios por su significado:<\/p>\n<table>\n<thead>\n<tr>\n<th>clase<\/th>\n<th>cuáles<\/th>\n<th>pregunta a la que contesta<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>lugar<\/strong><\/td>\n<td>aquí, ahí, allí, cerca, lejos, delante, detrás, dentro, fuera, arriba, abajo, encima, debajo<\/td>\n<td>¿dónde?<\/td>\n<\/tr>\n<tr>\n<td><strong>tiempo<\/strong><\/td>\n<td>hoy, ayer, mañana, ahora, luego, antes, después, pronto, tarde, siempre, todavía, ya<\/td>\n<td>¿cuándo?<\/td>\n<\/tr>\n<tr>\n<td><strong>modo<\/strong><\/td>\n<td>bien, mal, así, despacio, deprisa, y casi todos los acabados en <em>-mente<\/em><\/td>\n<td>¿cómo?<\/td>\n<\/tr>\n<tr>\n<td><strong>cantidad<\/strong><\/td>\n<td>muy, mucho, poco, bastante, demasiado, más, menos, casi, tan, tanto<\/td>\n<td>¿cuánto?<\/td>\n<\/tr>\n<tr>\n<td><strong>afirmación<\/strong><\/td>\n<td>sí, también<\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td><strong>negación<\/strong><\/td>\n<td>no, tampoco<\/td>\n<td><\/td>\n<\/tr>\n<tr>\n<td><strong>duda<\/strong><\/td>\n<td>quizá, quizás, acaso, probablemente<\/td>\n<td><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>Las clases no se excluyen: <em>nunca<\/em> es a la vez adverbio de negación, de cantidad y de tiempo.<\/p>\n<p><strong>Los adverbios de foco<\/strong>, o focalizadores, destacan una parte de la oración, que se llama su <strong>foco<\/strong>: <em>solo<\/em>, <em>también<\/em>, <em>tampoco<\/em>, <em>incluso<\/em>, <em>precisamente<\/em>, <em>apenas<\/em>, <em>casi<\/em>. En «Solo ha leído un libro», el foco de <em>solo<\/em> es <em>un libro<\/em>: ha leído uno, y no dos ni tres. El adverbio puede ir junto a su foco, como en «El médico recibe <strong>incluso<\/strong> los sábados», o separado de él, como en «El médico <strong>incluso<\/strong> recibe los sábados», donde el foco sigue siendo <em>los sábados<\/em>. Una misma oración puede tener entonces más de un foco posible: en «Los vecinos <strong>también<\/strong> pagaron la luz», el foco puede ser <em>los vecinos<\/em> (otras personas pagaron la luz, y los vecinos también) o <em>la luz<\/em> (los vecinos pagaron otras facturas, y la luz también). Igual que <em>nunca<\/em>, <em>también<\/em> y <em>tampoco<\/em> están en más de una clase: son adverbios de afirmación o de negación y, a la vez, de foco.<\/p>\n<p><strong>Los adverbios interrogativos y relativos.<\/strong> <em>Dónde<\/em>, <em>cuándo<\/em>, <em>cómo<\/em> y <em>cuánto<\/em> son adverbios interrogativos y llevan tilde, también sin signos de interrogación: «No sé <strong>dónde<\/strong> vive». Sus formas sin tilde, <em>donde<\/em>, <em>cuando<\/em> y <em>como<\/em>, son adverbios relativos: «la calle <strong>donde<\/strong> vive».<\/p>\n<p><strong>Los adverbios en <em>-mente<\/em><\/strong> se forman sobre el femenino del adjetivo y conservan su tilde: <em>rápida<\/em> → <em>rápidamente<\/em>, <em>fácil<\/em> → <em>fácilmente<\/em>. Cuando se coordinan dos, solo el último lleva la terminación: <em>habló clara y rápidamente<\/em>.<\/p>\n<p><strong>El adverbio admite complementos.<\/strong> <em>Cerca<\/em>, <em>lejos<\/em>, <em>antes<\/em> y <em>después<\/em> llevan un complemento con <em>de<\/em>: <em>cerca de casa<\/em>, <em>mucho después de la cena<\/em>.<\/p>\n<p><strong>El adverbio no concuerda.<\/strong> En «Están <strong>medio<\/strong> dormidas», <em>medio<\/em> modifica al adjetivo y se queda en masculino singular: ⊗<em>medias dormidas<\/em>.<\/p>\n<h3>5 · Las locuciones<\/h3>\n<p>Una <strong>locución<\/strong> es un grupo fijo de palabras que funciona como una sola palabra y que figura en el diccionario como una unidad. <em>De repente<\/em> ocupa el lugar del adverbio <em>repentinamente<\/em>; <em>a causa de<\/em>, el de la preposición <em>por<\/em>, y <em>tomar el pelo<\/em>, el del verbo <em>engañar<\/em>.<\/p>\n<p>Tres propiedades separan la locución del grupo de palabras formado libremente, y cada una tiene su prueba.<\/p>\n<table>\n<thead>\n<tr>\n<th>propiedad<\/th>\n<th>prueba<\/th>\n<th>ejemplo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>El significado pertenece al conjunto<\/strong> y no resulta de sumar el de sus palabras<\/td>\n<td>se comprueba si la oración habla de lo que nombran las palabras<\/td>\n<td>«Le tomaron el pelo en el taller» no habla de ningún pelo: <em>tomar el pelo<\/em> significa 'burlarse de alguien'<\/td>\n<\/tr>\n<tr>\n<td><strong>Las palabras son fijas<\/strong><\/td>\n<td>se sustituye una palabra por un sinónimo<\/td>\n<td>⊗<em>tomar el cabello<\/em> y ⊗<em>ojo de toro<\/em> pierden el significado de <em>tomar el pelo<\/em> y de <em>ojo de buey<\/em> ('ventana circular')<\/td>\n<\/tr>\n<tr>\n<td><strong>Hace la función de una clase de palabra<\/strong><\/td>\n<td>se sustituye la locución por una palabra de esa clase<\/td>\n<td><em>de cuidado<\/em> → <em>peligroso<\/em> · <em>a rajatabla<\/em> → <em>estrictamente<\/em> · <em>si bien<\/em> → <em>aunque<\/em><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>La fijación tiene grados. <em>A oscuras<\/em>, <em>a pie<\/em> y <em>de poca monta<\/em> son invariables. En las locuciones verbales se conjuga el verbo y entra un adverbio entre sus palabras: <em>metió la pata<\/em>, <em>meterán la pata<\/em>, <em>metió otra vez la pata<\/em>. Otras locuciones dejan libre uno de sus complementos: <em>a mi juicio<\/em>, <em>a su juicio<\/em>, <em>a juicio del técnico<\/em>. El significado tampoco se aleja siempre en la misma medida del de las palabras: <em>de antemano<\/em> ('con anticipación') contiene una palabra que no existe fuera de la locución, y <em>perder el tiempo<\/em> se entiende palabra por palabra y, aun así, figura en el diccionario.<\/p>\n<p>El ítem 1.6 de 2025t reúne <em>A tiro de piedra<\/em>, <em>Gatos al sol<\/em>, <em>Iglesias de relumbrón<\/em> y <em>Corazón de la ciudad<\/em> y pide la expresión que no está usada en sentido figurado en el texto; la clave da <em>Gatos al sol<\/em>. Se contesta con la prueba del significado, expresión por expresión: se comprueba si el texto habla de lo que nombran sus palabras.<\/p>\n<h4>Las siete clases<\/h4>\n<p>Cada clase recibe el nombre de la clase de palabra cuya función desempeña.<\/p>\n<table>\n<thead>\n<tr>\n<th>clase<\/th>\n<th>funciona como<\/th>\n<th>ejemplos<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>sustantiva<\/strong> o nominal<\/td>\n<td>un sustantivo<\/td>\n<td><em>media naranja<\/em>, <em>cabeza de turco<\/em>, <em>cortina de humo<\/em>, <em>cabo suelto<\/em>, <em>tira y afloja<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>adjetiva<\/strong><\/td>\n<td>un adjetivo<\/td>\n<td><em>de fiar<\/em>, <em>de cuidado<\/em>, <em>de segunda mano<\/em>, <em>de poca monta<\/em>, <em>sano y salvo<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>adverbial<\/strong><\/td>\n<td>un adverbio<\/td>\n<td><em>de repente<\/em>, <em>a menudo<\/em>, <em>a ciegas<\/em>, <em>en un santiamén<\/em>, <em>por supuesto<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>preposicional<\/strong> o prepositiva<\/td>\n<td>una preposición<\/td>\n<td><em>a causa de<\/em>, <em>a pesar de<\/em>, <em>gracias a<\/em>, <em>en vez de<\/em>, <em>frente a<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>conjuntiva<\/strong><\/td>\n<td>una conjunción<\/td>\n<td><em>ya que<\/em>, <em>puesto que<\/em>, <em>así que<\/em>, <em>de modo que<\/em>, <em>si bien<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>verbal<\/strong><\/td>\n<td>un verbo<\/td>\n<td><em>tomar el pelo<\/em>, <em>meter la pata<\/em>, <em>echar de menos<\/em>, <em>darse cuenta<\/em>, <em>llevar a cabo<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>interjectiva<\/strong><\/td>\n<td>una interjección<\/td>\n<td><em>ni hablar<\/em>, <em>cómo no<\/em>, <em>vaya por Dios<\/em>, <em>no faltaba más<\/em>, <em>hasta luego<\/em><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h4>La locución sustantiva<\/h4>\n<p>Nombra un ser, un objeto o una idea y lleva determinante, como un sustantivo: <em>un cabo suelto<\/em>, <em>su media naranja<\/em>. Se forma con cuatro esquemas.<\/p>\n<table>\n<thead>\n<tr>\n<th>esquema<\/th>\n<th>ejemplos<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>sustantivo + adjetivo<\/td>\n<td><em>media naranja<\/em> ('pareja') · <em>cabo suelto<\/em> ('asunto pendiente') · <em>mesa redonda<\/em> ('debate entre varias personas') · <em>mosquita muerta<\/em><\/td>\n<\/tr>\n<tr>\n<td>sustantivo + <em>de<\/em> + sustantivo<\/td>\n<td><em>cabeza de turco<\/em> ('persona a la que se culpa de lo que han hecho otros') · <em>cortina de humo<\/em> ('maniobra para desviar la atención') · <em>cajón de sastre<\/em> ('conjunto de elementos diversos y desordenados') · <em>ratón de biblioteca<\/em><\/td>\n<\/tr>\n<tr>\n<td>determinante + sustantivo + <em>de<\/em> + sintagma nominal<\/td>\n<td><em>el chocolate del loro<\/em> ('ahorro insignificante') · <em>la cresta de la ola<\/em><\/td>\n<\/tr>\n<tr>\n<td>dos palabras coordinadas<\/td>\n<td><em>tira y afloja<\/em> ('negociación con concesiones de las dos partes') · <em>dimes y diretes<\/em> · <em>toma y daca<\/em><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>La prueba del adjetivo.<\/strong> El adjetivo modifica a la locución entera y no entra entre sus palabras: <em>un verdadero cajón de sastre<\/em>, no ⊗<em>un cajón verdadero de sastre<\/em>. En un sintagma formado libremente sí entra: <em>un cajón grande de madera<\/em>.<\/p>\n<h4>La locución adjetiva<\/h4>\n<p>Modifica a un sustantivo o hace de atributo, como un adjetivo: <em>un mecánico de fiar<\/em>, «Ese mecánico es de fiar». La mayoría empieza por la preposición <em>de<\/em>.<\/p>\n<table>\n<thead>\n<tr>\n<th>locución<\/th>\n<th>equivale a<\/th>\n<th>ejemplo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><em>de fiar<\/em><\/td>\n<td>fiable<\/td>\n<td><em>un fontanero de fiar<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>de cuidado<\/em><\/td>\n<td>peligroso<\/td>\n<td><em>una curva de cuidado<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>de segunda mano<\/em><\/td>\n<td>usado<\/td>\n<td><em>un coche de segunda mano<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>de poca monta<\/em><\/td>\n<td>de poca importancia<\/td>\n<td><em>un negocio de poca monta<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>de armas tomar<\/em><\/td>\n<td>resuelto, de carácter enérgico<\/td>\n<td><em>una encargada de armas tomar<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>de película<\/em><\/td>\n<td>fuera de lo común<\/td>\n<td><em>un final de película<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>de perros<\/em><\/td>\n<td>muy desagradable<\/td>\n<td><em>una noche de perros<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>del montón<\/em><\/td>\n<td>sin nada sobresaliente<\/td>\n<td><em>un piso del montón<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>de relumbrón<\/em><\/td>\n<td>de mejor apariencia que calidad<\/td>\n<td><em>un cargo de relumbrón<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>sano y salvo<\/em><\/td>\n<td>ileso<\/td>\n<td>«Llegaron <strong>sanos y salvos<\/strong>»<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><em>Sano y salvo<\/em> concuerda con el sustantivo: <em>sana y salva<\/em>, <em>sanos y salvos<\/em>. <em>De película<\/em>, <em>de perros<\/em> y <em>del montón<\/em> son coloquiales, y en la redacción del examen se escribe el adjetivo equivalente.<\/p>\n<h4>La locución adverbial<\/h4>\n<p>Las locuciones adverbiales son más numerosas que las de las otras seis clases. Casi todas tienen la forma de una preposición seguida de un sustantivo o de un sintagma nominal, y se clasifican por el significado, como los adverbios del apartado 4.<\/p>\n<table>\n<thead>\n<tr>\n<th>clase<\/th>\n<th>locuciones<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>modo<\/strong><\/td>\n<td><em>de repente<\/em>, <em>de pronto<\/em>, <em>poco a poco<\/em>, <em>a ciegas<\/em>, <em>a escondidas<\/em>, <em>a regañadientes<\/em>, <em>a propósito<\/em>, <em>a rajatabla<\/em>, <em>a la fuerza<\/em>, <em>de memoria<\/em>, <em>de golpe<\/em>, <em>en serio<\/em>, <em>en secreto<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>tiempo<\/strong><\/td>\n<td><em>a veces<\/em>, <em>a menudo<\/em>, <em>de vez en cuando<\/em>, <em>de inmediato<\/em>, <em>en un santiamén<\/em>, <em>por ahora<\/em>, <em>al final<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>lugar<\/strong><\/td>\n<td><em>a lo lejos<\/em>, <em>a la derecha<\/em>, <em>al lado<\/em>, <em>en medio<\/em>, <em>a distancia<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>cantidad<\/strong><\/td>\n<td><em>al menos<\/em>, <em>por lo menos<\/em>, <em>a lo sumo<\/em>, <em>de sobra<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>afirmación<\/strong><\/td>\n<td><em>por supuesto<\/em>, <em>desde luego<\/em>, <em>sin duda<\/em>, <em>en efecto<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>negación<\/strong><\/td>\n<td><em>en absoluto<\/em>, <em>de ninguna manera<\/em>, <em>ni en broma<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>duda<\/strong><\/td>\n<td><em>a lo mejor<\/em>, <em>tal vez<\/em><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>Muchas equivalen a un adverbio en <em>-mente<\/em>: <em>en secreto<\/em> es <em>secretamente<\/em>; <em>a propósito<\/em>, <em>deliberadamente<\/em>, y <em>de inmediato<\/em>, <em>inmediatamente<\/em>. Algunas admiten un adverbio de grado delante, como los adverbios: <em>muy de vez en cuando<\/em>, <em>bastante a menudo<\/em>. Otras se combinan con muy pocos verbos: <em>a pierna suelta<\/em> acompaña a <em>dormir<\/em>, y <em>a quemarropa<\/em>, a <em>disparar<\/em>.<\/p>\n<p><strong>Los conectores.<\/strong> Muchos conectores son locuciones adverbiales: <em>sin embargo<\/em>, <em>no obstante<\/em>, <em>por tanto<\/em>, <em>en cambio<\/em>, <em>en primer lugar<\/em>, <em>en definitiva<\/em>. Se escriben entre comas y cambian de lugar dentro de la oración: «El alquiler, <strong>sin embargo<\/strong>, no ha bajado». La conjunción <em>pero<\/em> no admite ese cambio de lugar: ⊗«El alquiler, pero, no ha bajado».<\/p>\n<p><strong>Las locuciones latinas.<\/strong> El castellano usa sin traducir varias locuciones adverbiales latinas: <em>a priori<\/em> ('antes de examinar el asunto'), <em>a posteriori<\/em> ('después de examinarlo'), <em>in situ<\/em> ('en el lugar'). Otras tres admiten una sola forma:<\/p>\n<table>\n<thead>\n<tr>\n<th>forma correcta<\/th>\n<th>significado<\/th>\n<th>formas incorrectas<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><em>grosso modo<\/em><\/td>\n<td>aproximadamente, a grandes rasgos<\/td>\n<td>⊗<em>a grosso modo<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>motu proprio<\/em><\/td>\n<td>voluntariamente, por propia iniciativa<\/td>\n<td>⊗<em>motu propio<\/em>, ⊗<em>de motu proprio<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>ipso facto<\/em><\/td>\n<td>inmediatamente, en el acto<\/td>\n<td>⊗<em>de ipso facto<\/em><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><em>Statu quo<\/em> ('estado de un asunto en un momento determinado') es una locución sustantiva latina, y la forma ⊗<em>status quo<\/em> es incorrecta.<\/p>\n<h4>La locución preposicional<\/h4>\n<p>Funciona como una preposición: va delante de un sintagma nominal y forma con él un sintagma preposicional. El esquema más frecuente es «preposición + sustantivo + preposición», y la última palabra suele ser <em>de<\/em>, <em>a<\/em> o <em>con<\/em>.<\/p>\n<table>\n<thead>\n<tr>\n<th>significado<\/th>\n<th>locuciones<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>causa<\/td>\n<td><em>a causa de<\/em>, <em>por culpa de<\/em>, <em>gracias a<\/em>, <em>debido a<\/em>, <em>a raíz de<\/em><\/td>\n<\/tr>\n<tr>\n<td>oposición<\/td>\n<td><em>a pesar de<\/em>, <em>en contra de<\/em>, <em>frente a<\/em><\/td>\n<\/tr>\n<tr>\n<td>sustitución<\/td>\n<td><em>en vez de<\/em>, <em>en lugar de<\/em><\/td>\n<\/tr>\n<tr>\n<td>finalidad<\/td>\n<td><em>a fin de<\/em>, <em>con objeto de<\/em>, <em>con vistas a<\/em><\/td>\n<\/tr>\n<tr>\n<td>condición<\/td>\n<td><em>en caso de<\/em><\/td>\n<\/tr>\n<tr>\n<td>asunto<\/td>\n<td><em>acerca de<\/em>, <em>en cuanto a<\/em>, <em>con respecto a<\/em>, <em>en relación con<\/em><\/td>\n<\/tr>\n<tr>\n<td>medio<\/td>\n<td><em>por medio de<\/em>, <em>a través de<\/em>, <em>a base de<\/em><\/td>\n<\/tr>\n<tr>\n<td>lugar y tiempo<\/td>\n<td><em>junto a<\/em>, <em>en torno a<\/em>, <em>a lo largo de<\/em>, <em>al cabo de<\/em>, <em>a partir de<\/em><\/td>\n<\/tr>\n<tr>\n<td>conformidad<\/td>\n<td><em>de acuerdo con<\/em>, <em>en función de<\/em><\/td>\n<\/tr>\n<tr>\n<td>otras relaciones<\/td>\n<td><em>a falta de<\/em>, <em>a cargo de<\/em>, <em>a juicio de<\/em>, <em>a favor de<\/em>, <em>por parte de<\/em><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>La prueba del sustantivo.<\/strong> El sustantivo de la locución rechaza el artículo, el adjetivo y el plural: <em>a causa de la avería<\/em>, y no ⊗<em>a la causa de la avería<\/em> ni ⊗<em>a causas de la avería<\/em>. Cuando el artículo y el adjetivo entran, el grupo está formado libremente: <em>con la inestimable ayuda de sus vecinos<\/em>.<\/p>\n<p><strong>El adverbio con complemento queda fuera.<\/strong> <em>Delante de<\/em>, <em>detrás de<\/em>, <em>encima de<\/em>, <em>debajo de<\/em>, <em>dentro de<\/em>, <em>cerca de<\/em>, <em>lejos de<\/em>, <em>antes de<\/em> y <em>después de<\/em> se analizan como un adverbio con su complemento, <span class=\"corchetes\">[delante] [de la puerta]<\/span>, aunque muchos manuales los cuentan entre las locuciones preposicionales. La prueba consiste en suprimir el complemento. El adverbio se mantiene solo («Se sentó delante», «Llegaron antes»), y la locución preposicional queda incompleta: ⊗«Cerraron a causa».<\/p>\n<p><strong>El posesivo.<\/strong> Con esos adverbios, el complemento se forma con <em>de<\/em> y un pronombre: <em>delante de mí<\/em>, <em>detrás de ti<\/em>, <em>cerca de nosotros<\/em>. La norma culta desaconseja ⊗<em>delante mío<\/em> y ⊗<em>detrás tuyo<\/em>. La locución que contiene un sustantivo sí admite el posesivo, porque el posesivo acompaña a ese sustantivo: <em>a pesar de él<\/em> o <em>a pesar suyo<\/em>, <em>al lado de ella<\/em> o <em>a su lado<\/em>.<\/p>\n<h4>La locución conjuntiva<\/h4>\n<p>Funciona como una conjunción: une dos oraciones. Muchas terminan en <em>que<\/em>.<\/p>\n<table>\n<thead>\n<tr>\n<th>significado<\/th>\n<th>locuciones<\/th>\n<th>ejemplo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>causa<\/td>\n<td><em>ya que<\/em>, <em>puesto que<\/em>, <em>dado que<\/em><\/td>\n<td>«No vino, <strong>ya que<\/strong> libraba»<\/td>\n<\/tr>\n<tr>\n<td>consecuencia<\/td>\n<td><em>así que<\/em>, <em>de modo que<\/em>, <em>de manera que<\/em>, <em>de forma que<\/em><\/td>\n<td>«Perdí el autobús, <strong>así que<\/strong> llegué tarde»<\/td>\n<\/tr>\n<tr>\n<td>concesión<\/td>\n<td><em>si bien<\/em>, <em>aun cuando<\/em>, <em>por más que<\/em><\/td>\n<td>«<strong>Si bien<\/strong> el piso es pequeño, tiene mucha luz»<\/td>\n<\/tr>\n<tr>\n<td>condición<\/td>\n<td><em>siempre que<\/em>, <em>siempre y cuando<\/em>, <em>a menos que<\/em>, <em>a no ser que<\/em><\/td>\n<td>«Iré <strong>siempre que<\/strong> me avises antes»<\/td>\n<\/tr>\n<tr>\n<td>tiempo<\/td>\n<td><em>una vez que<\/em>, <em>cada vez que<\/em>, <em>a medida que<\/em>, <em>a la vez que<\/em><\/td>\n<td>«<strong>A medida que<\/strong> sube el alquiler, el barrio pierde vecinos»<\/td>\n<\/tr>\n<tr>\n<td>contraste<\/td>\n<td><em>mientras que<\/em><\/td>\n<td>«Ella madruga, <strong>mientras que<\/strong> su hermano trabaja de noche»<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>Preposición o locución preposicional seguida de <em>que<\/em>.<\/strong> La gramática tradicional llama locuciones conjuntivas a <em>a pesar de que<\/em>, <em>a fin de que<\/em> y <em>en caso de que<\/em>. Hoy se prefiere otro análisis: la locución preposicional <em>a pesar de<\/em> lleva detrás un sintagma nominal (<em>a pesar de<\/em> <strong>la lluvia<\/strong>), un infinitivo (<em>a pesar de<\/em> <strong>llover<\/strong>) o una oración con <em>que<\/em> (<em>a pesar de<\/em> <strong>que llovía<\/strong>), y en los tres casos conserva su clase. El mismo análisis se aplica a <em>para que<\/em>, <em>sin que<\/em>, <em>desde que<\/em> y <em>hasta que<\/em>: una preposición seguida de una oración con <em>que<\/em>. Los dos nombres designan la misma secuencia de palabras, y elegir entre ellos es rizar el rizo.<\/p>\n<p><strong>Con <em>de<\/em> o sin <em>de<\/em> delante de <em>que<\/em>.<\/strong> Cada una de estas secuencias tiene una sola forma, y añadir o suprimir la preposición <em>de<\/em> cuenta como falta en la redacción.<\/p>\n<table>\n<thead>\n<tr>\n<th>llevan <em>de que<\/em><\/th>\n<th>no llevan <em>de<\/em><\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><em>a pesar de que<\/em>, y no ⊗<em>a pesar que<\/em><\/td>\n<td><em>a medida que<\/em>, y no ⊗<em>a medida de que<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>a fin de que<\/em>, y no ⊗<em>a fin que<\/em><\/td>\n<td><em>una vez que<\/em>, y no ⊗<em>una vez de que<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>en caso de que<\/em>, y no ⊗<em>en caso que<\/em><\/td>\n<td><em>de manera que<\/em>, y no ⊗<em>de manera de que<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>a condición de que<\/em>, y no ⊗<em>a condición que<\/em><\/td>\n<td><em>a menos que<\/em>, y no ⊗<em>a menos de que<\/em><\/td>\n<\/tr>\n<tr>\n<td><\/td>\n<td><em>a no ser que<\/em>, y no ⊗<em>a no ser de que<\/em><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><em>Con tal de que<\/em> admite también la forma <em>con tal que<\/em>.<\/p>\n<h4>La locución verbal<\/h4>\n<p>Funciona como un verbo. El verbo de la locución se conjuga y las demás palabras se mantienen: <em>meto la pata<\/em>, <em>metiste la pata<\/em>, <em>meterán la pata<\/em>.<\/p>\n<table>\n<thead>\n<tr>\n<th>locución<\/th>\n<th>significado<\/th>\n<th>ejemplo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><em>tomar el pelo<\/em><\/td>\n<td>burlarse de alguien<\/td>\n<td>«Le tomaron el pelo con el presupuesto»<\/td>\n<\/tr>\n<tr>\n<td><em>meter la pata<\/em><\/td>\n<td>equivocarse<\/td>\n<td>«Metí la pata con la fecha»<\/td>\n<\/tr>\n<tr>\n<td><em>arrimar el hombro<\/em><\/td>\n<td>ayudar, colaborar<\/td>\n<td>«Todo el bloque arrimó el hombro en la mudanza»<\/td>\n<\/tr>\n<tr>\n<td><em>hacer las paces<\/em><\/td>\n<td>reconciliarse<\/td>\n<td>«Los dos vecinos hicieron las paces»<\/td>\n<\/tr>\n<tr>\n<td><em>arreglárselas<\/em><\/td>\n<td>actuar con ingenio para lograr algo<\/td>\n<td>«Se las arregla con un solo sueldo»<\/td>\n<\/tr>\n<tr>\n<td><em>correr prisa<\/em><\/td>\n<td>ser urgente<\/td>\n<td>«Esa factura corre prisa»<\/td>\n<\/tr>\n<tr>\n<td><em>echar de menos<\/em><\/td>\n<td>notar la falta de alguien o de algo<\/td>\n<td>«Echa de menos el turno de mañana»<\/td>\n<\/tr>\n<tr>\n<td><em>echar a perder<\/em><\/td>\n<td>estropear, malograr<\/td>\n<td>«El calor echó a perder la compra»<\/td>\n<\/tr>\n<tr>\n<td><em>darse cuenta<\/em><\/td>\n<td>advertir<\/td>\n<td>«Se dio cuenta del error»<\/td>\n<\/tr>\n<tr>\n<td><em>tener en cuenta<\/em><\/td>\n<td>considerar<\/td>\n<td>«Ten en cuenta el horario del banco»<\/td>\n<\/tr>\n<tr>\n<td><em>llevar a cabo<\/em><\/td>\n<td>realizar<\/td>\n<td>«Llevaron a cabo la reforma en agosto»<\/td>\n<\/tr>\n<tr>\n<td><em>tener lugar<\/em><\/td>\n<td>ocurrir<\/td>\n<td>«La reunión tuvo lugar el lunes»<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>Los complementos.<\/strong> Unas locuciones verbales forman el predicado completo: <em>meter la pata<\/em>, <em>hacer las paces<\/em>. Otras piden un complemento que no pertenece a la locución: <em>tomar el pelo<\/em> <strong>a alguien<\/strong>, <em>echar de menos<\/em> <strong>algo<\/strong>, <em>darse cuenta<\/em> <strong>de algo<\/strong>. Delante de una oración con <em>que<\/em>, <em>darse cuenta<\/em>, <em>caer en la cuenta<\/em> y <em>no caber duda<\/em> llevan <em>de<\/em>, y <em>tener en cuenta<\/em> no lo lleva: «Me di cuenta <strong>de que<\/strong> faltaba una firma», «Ten en cuenta <strong>que<\/strong> el plazo acaba el viernes».<\/p>\n<p><strong>La locución verbal y la perífrasis.<\/strong> Las dos construcciones reúnen varias palabras en un solo verbo, y se confunden cuando la locución contiene un infinitivo. La <strong>perífrasis verbal<\/strong> une un verbo auxiliar conjugado con un infinitivo, un gerundio o un participio: <em>vuelve a llamar<\/em>, <em>tiene que firmar<\/em>, <em>está lloviendo<\/em>, <em>lleva escritas dos cartas<\/em>. El auxiliar pierde su significado propio y aporta solo un matiz: en <em>vuelve a llamar<\/em>, <em>volver<\/em> ya no significa 'regresar' y aporta la repetición de la acción; en <em>tiene que firmar<\/em>, <em>tener<\/em> ya no significa 'poseer' y aporta la obligación. El significado principal lo pone el infinitivo, el gerundio o el participio, y por eso se cambia por otro sin que el auxiliar cambie su aportación: <em>volvió a llamar<\/em>, <em>volvió a firmar<\/em> y <em>volvió a reclamar<\/em> expresan las tres una repetición.<\/p>\n<p>En la locución verbal, el significado pertenece al conjunto y las palabras son fijas. <em>Echar a perder<\/em> significa 'estropear': no habla de echar nada ni de perder nada, y con otro infinitivo pierde ese significado (⊗<em>echar a ganar<\/em>). Lo mismo pasa con <em>querer decir<\/em> ('significar') y <em>hacer saber<\/em> ('comunicar'). La prueba es la misma en todos los casos: se cambia el infinitivo por otro. Si el resultado tiene sentido y el auxiliar aporta lo mismo, es una perífrasis; si la secuencia pierde su significado, es una locución.<\/p>\n<p><strong>La locución verbal y el verbo de apoyo.<\/strong> <em>Dar un paseo<\/em>, <em>tomar una decisión<\/em>, <em>hacer una pregunta<\/em> y <em>tener miedo<\/em> equivalen a un verbo (<em>pasear<\/em>, <em>decidir<\/em>, <em>preguntar<\/em>, <em>temer<\/em>) y no son locuciones. Se llaman construcciones con verbo de apoyo. Su sustantivo conserva el significado y admite las tres operaciones que la locución rechaza: recibe un adjetivo (<em>dio un largo paseo<\/em>), cambia de número (<em>dio dos paseos<\/em>) y alterna con otros sustantivos (<em>dar una vuelta<\/em>, <em>dar un rodeo<\/em>). Con la locución, las mismas operaciones dan ⊗<em>le tomó un largo pelo<\/em> y ⊗<em>le tomó dos pelos<\/em>.<\/p>\n<p><strong>El registro.<\/strong> <em>Meter la pata<\/em>, <em>tomar el pelo<\/em>, <em>arrimar el hombro<\/em> y <em>arreglárselas<\/em> son coloquiales. En la redacción del examen se escribe el verbo equivalente: <em>equivocarse<\/em>, <em>engañar<\/em>, <em>colaborar<\/em>, <em>resolver<\/em>. <em>Tener en cuenta<\/em>, <em>darse cuenta<\/em>, <em>llevar a cabo<\/em> y <em>tener lugar<\/em> pertenecen también al registro formal.<\/p>\n<h4>La locución interjectiva<\/h4>\n<p>Funciona como una interjección: forma un enunciado sola y expresa una reacción de quien habla: <em>ni hablar<\/em>, <em>cómo no<\/em>, <em>vaya por Dios<\/em>, <em>no faltaba más<\/em>, <em>válgame Dios<\/em>, <em>en fin<\/em>. En la escritura suele ir entre signos de exclamación. Las fórmulas de saludo y de despedida, como <em>buenos días<\/em> y <em>hasta luego<\/em>, se asimilan a esta clase. <em>A ver<\/em> es una locución interjectiva cuando llama la atención de quien escucha antes de una pregunta o de una petición: «A ver, ¿quién tiene el recibo?». Las locuciones interjectivas pertenecen a la conversación y quedan fuera del registro de la redacción.<\/p>\n<h4>Una misma locución en dos clases<\/h4>\n<p>La clase de una locución depende de la palabra a la que modifica en cada oración, igual que la clase de <em>demasiado<\/em> en el apartado 3. La locución que modifica a un verbo es adverbial, y la que modifica a un sustantivo es adjetiva.<\/p>\n<table>\n<thead>\n<tr>\n<th>locución<\/th>\n<th>modifica a un verbo: adverbial<\/th>\n<th>modifica a un sustantivo: adjetiva<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><em>a domicilio<\/em><\/td>\n<td>«Reparten <strong>a domicilio<\/strong>»<\/td>\n<td>«un servicio <strong>a domicilio<\/strong>»<\/td>\n<\/tr>\n<tr>\n<td><em>en vivo<\/em><\/td>\n<td>«Actuaron <strong>en vivo<\/strong>»<\/td>\n<td>«una actuación <strong>en vivo<\/strong>»<\/td>\n<\/tr>\n<tr>\n<td><em>en profundidad<\/em><\/td>\n<td>«Analizaron el contrato <strong>en profundidad<\/strong>»<\/td>\n<td>«un análisis <strong>en profundidad<\/strong>»<\/td>\n<\/tr>\n<tr>\n<td><em>en falso<\/em><\/td>\n<td>«Juró <strong>en falso<\/strong>»<\/td>\n<td>«un juramento <strong>en falso<\/strong>»<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h4>Lo que no es una locución<\/h4>\n<table>\n<thead>\n<tr>\n<th>construcción<\/th>\n<th>ejemplo<\/th>\n<th>en qué se diferencia de la locución<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>refrán<\/strong><\/td>\n<td><em>No es oro todo lo que reluce<\/em><\/td>\n<td>es un enunciado completo: se usa solo, sin añadirle nada, y transmite una enseñanza general. La locución es una parte de la oración: <em>tomar el pelo<\/em> necesita otras palabras para formar una oración, como en «Le tomaron el pelo en el taller»<\/td>\n<\/tr>\n<tr>\n<td><strong>construcción con verbo de apoyo<\/strong><\/td>\n<td><em>dar un paseo<\/em>, <em>tomar una decisión<\/em><\/td>\n<td>el verbo casi no aporta significado, y el sustantivo conserva el suyo: <em>dar un paseo<\/em> equivale a <em>pasear<\/em>, y <em>tomar una decisión<\/em>, a <em>decidir<\/em>. Como el sustantivo es libre, admite adjetivo, plural y cambio por otro sustantivo: <em>tomó una decisión difícil<\/em>, <em>tomó dos decisiones<\/em>, <em>tomó una medida<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>combinación frecuente de palabras<\/strong><\/td>\n<td><em>plantear un problema<\/em>, <em>suscitar interés<\/em><\/td>\n<td>cada palabra conserva su significado y alterna con otras: <em>plantear una objeción<\/em>, <em>suscitar curiosidad<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>adverbio con complemento<\/strong><\/td>\n<td><em>delante de la puerta<\/em>, <em>antes de la cena<\/em><\/td>\n<td>el adverbio se mantiene sin el complemento<\/td>\n<\/tr>\n<tr>\n<td><strong>perífrasis verbal<\/strong><\/td>\n<td><em>volvió a llamar<\/em>, <em>tiene que firmar<\/em><\/td>\n<td>el infinitivo se sustituye por otro<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>Un refrán se explica con otra oración completa: el ítem 1.6 de 2016s pide explicar «con sus propias palabras el significado del refrán español <em>no es oro todo lo que reluce<\/em>, que aparece en el texto». La clave da «Las apariencias pueden engañar; no todo lo que se ve es necesariamente bueno».<\/p>\n<h4>Cómo se escriben<\/h4>\n<p>La locución se pronuncia sin pausa entre sus palabras y se escribe con las palabras separadas. Unirlas cuenta como falta de ortografía.<\/p>\n<table>\n<thead>\n<tr>\n<th>forma correcta<\/th>\n<th>forma incorrecta o palabra distinta<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><em>a veces<\/em><\/td>\n<td>⊗<em>aveces<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>a menudo<\/em><\/td>\n<td>⊗<em>amenudo<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>a gusto<\/em><\/td>\n<td>⊗<em>agusto<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>a través de<\/em><\/td>\n<td>⊗<em>através de<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>de repente<\/em><\/td>\n<td>⊗<em>derrepente<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>o sea<\/em><\/td>\n<td>⊗<em>osea<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>tal vez<\/em><\/td>\n<td><em>talvez<\/em> solo se usa en algunos países de América<\/td>\n<\/tr>\n<tr>\n<td><em>dar abasto<\/em><\/td>\n<td>⊗<em>dar a basto<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>sobre todo<\/em> ('principalmente')<\/td>\n<td><em>sobretodo<\/em> es un sustantivo y nombra una prenda de abrigo<\/td>\n<\/tr>\n<tr>\n<td><em>a ver<\/em><\/td>\n<td><em>haber<\/em> es un verbo<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>Las dos grafías.<\/strong> Algunas locuciones adverbiales se han unido en una sola palabra. Las dos grafías son correctas, y se prefiere la de una palabra: <em>enseguida<\/em> (<em>en seguida<\/em>), <em>deprisa<\/em> (<em>de prisa<\/em>), <em>enfrente<\/em> (<em>en frente<\/em>), <em>alrededor<\/em> (<em>al rededor<\/em>), <em>entretanto<\/em> (<em>entre tanto<\/em>), <em>bocarriba<\/em> (<em>boca arriba<\/em>).<\/p>\n<p><strong><em>Asimismo<\/em>, <em>así mismo<\/em> y <em>a sí mismo<\/em>.<\/strong> <em>Asimismo<\/em> significa 'también': «Subió la luz y, asimismo, el gas». <em>Así mismo<\/em> significa 'de la misma manera': «Lo encontró roto y así mismo lo devolvió». <em>A sí mismo<\/em> reúne la preposición <em>a<\/em>, el pronombre <em>sí<\/em> y el adjetivo <em>mismo<\/em>, que concuerda: «Se engaña a sí mismo», «Se engaña a sí misma».<\/p>\n<h4>Cuatro locuciones preposicionales con norma<\/h4>\n<table>\n<thead>\n<tr>\n<th>locución<\/th>\n<th>la norma<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><em>en relación con<\/em>, <em>con relación a<\/em><\/td>\n<td>Son las dos formas tradicionales. También se admite <em>en relación a<\/em>.<\/td>\n<\/tr>\n<tr>\n<td><em>de acuerdo con<\/em><\/td>\n<td>Es la forma más usada. <em>De acuerdo a<\/em> existe como variante y es la menos recomendable cuando detrás se nombra a una persona: <em>de acuerdo con la directora<\/em>.<\/td>\n<\/tr>\n<tr>\n<td><em>sobre la base de<\/em>, <em>con base en<\/em><\/td>\n<td><em>En base a<\/em> se admite como menos recomendable que <em>sobre la base de<\/em>, <em>basándose en<\/em>, <em>de acuerdo con<\/em> o <em>según<\/em>. ⊗<em>Con base a<\/em> es incorrecta.<\/td>\n<\/tr>\n<tr>\n<td><em>a nivel de<\/em><\/td>\n<td>Es correcta cuando <em>nivel<\/em> conserva la idea de altura o de categoría: <em>relaciones a nivel de embajada<\/em>, <em>un plan a nivel nacional<\/em>. La lengua cuidada la rechaza con el significado de <em>en<\/em> o de <em>con respecto a<\/em>: ⊗«A nivel de sueldos, la empresa no ha cambiado» → «En los sueldos, la empresa no ha cambiado».<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>En la redacción del examen se escriben las formas que la norma no discute: <em>en relación con<\/em>, <em>de acuerdo con<\/em> y <em>según<\/em> o <em>basándose en<\/em>.<\/p>\n<h4>Las locuciones en la oración<\/h4>\n<p>La locución hace en la oración la función de la clase de palabra que le da nombre.<\/p>\n<table>\n<thead>\n<tr>\n<th>clase<\/th>\n<th>función<\/th>\n<th>ejemplo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>sustantiva<\/td>\n<td>núcleo de un sintagma nominal<\/td>\n<td>«Buscaban un <strong>cabeza de turco<\/strong>»<\/td>\n<\/tr>\n<tr>\n<td>adjetiva<\/td>\n<td>modifica a un sustantivo, o es atributo o complemento predicativo<\/td>\n<td>«un mecánico <strong>de fiar<\/strong>» · «Ese mecánico es <strong>de fiar<\/strong>» · «Llegaron <strong>sanos y salvos<\/strong>»<\/td>\n<\/tr>\n<tr>\n<td>adverbial<\/td>\n<td>complemento circunstancial, o modifica a la oración entera<\/td>\n<td>«Llamó <strong>de repente<\/strong>» · «<strong>Por supuesto<\/strong>, iremos»<\/td>\n<\/tr>\n<tr>\n<td>preposicional<\/td>\n<td>introduce un sintagma preposicional<\/td>\n<td>«Cerraron la calle <strong>a causa de<\/strong> las obras»<\/td>\n<\/tr>\n<tr>\n<td>conjuntiva<\/td>\n<td>une dos oraciones<\/td>\n<td>«No vino, <strong>ya que<\/strong> libraba»<\/td>\n<\/tr>\n<tr>\n<td>verbal<\/td>\n<td>verbo de la oración<\/td>\n<td>«Le <strong>tomaron el pelo<\/strong> a Marta»<\/td>\n<\/tr>\n<tr>\n<td>interjectiva<\/td>\n<td>forma un enunciado sola<\/td>\n<td>«<strong>Ni hablar.<\/strong>»<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>En «Le tomaron el pelo a Marta», <em>a Marta<\/em> y <em>le<\/em> son el complemento indirecto, que no pertenece a la locución. Cuando el examen pregunta por la categoría de una palabra que forma parte de una locución, se contesta con la clase de la locución entera: en «No vino, ya que libraba», <em>ya<\/em> forma parte de una locución conjuntiva.<\/p>", "teoria_dossier": true}], "pie": "Ejercicios del curso de PAU +25 del CFA L'Alzina de Cerdanyola, 2026-27, sobre la parte 1 del dossier de invierno. Los ítems y la clave son los del dossier en papel.", "revision": "2026-11-29"};</script>
+<script>
+/* Motor de ejercicios · PAU +25 Castellà 26-27
+   Formato de estado compatible con castellano 2:
+   {unidad, fecha, estado:{ "n": {v:{}, r:{}, hecho, aciertos, total, mejor} }} */
+(function () {
+  'use strict';
+
+  var DIA = window.DIA;
+  /* La llave lleva la materia delante. Las páginas de CAS y las de PAU +25 se
+     sirven desde el mismo sitio —cfalalzinaoab.github.io/2026/—, así que
+     comparten localStorage: con una llave común, el día 3 de CAS y el día 3 de
+     PAU se pisarían el progreso el uno al otro. */
+  var LLAVE = 'pau2627-dia-' + String(DIA.dia).padStart(2, '0');
+  var estado = {};
+  var ejercicios = [];
+
+  /* ---------- utilidades ---------- */
+  function norm(s) {
+    return (s || '').toString().toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^\wñ\s\/-]/g, ' ')
+      .replace(/-/g, '')          /* el guion de «vocal más -n» no debe decidir nada */
+      .replace(/\s+/g, ' ').trim();
+  }
+  /* la letra del ítem. Antes era una tabla de doce y el ítem 13 salía «undefined» */
+  var AB = 'abcdefghijklmnopqrstuvwxyz';
+  function letra(i) { return i < AB.length ? AB[i] : String(i + 1); }
+  /* el ítem que trae su número del cuadernillo («1.3», en `num`) lo lleva en
+     lugar de la letra, y así las opciones conservan las suyas, a) b) c) d), que
+     son las que citan las notas de corrección (parte 4 del dossier de invierno) */
+  function rotulo(it, i) { return it.num ? String(it.num) : letra(i) + ')'; }
+  function el(t, cls, txt) {
+    var n = document.createElement(t);
+    if (cls) n.className = cls;
+    if (txt != null) n.innerHTML = txt;
+    return n;
+  }
+  function aviso(txt) {
+    var a = document.getElementById('aviso');
+    a.textContent = txt; a.classList.add('on');
+    clearTimeout(aviso._t);
+    aviso._t = setTimeout(function () { a.classList.remove('on'); }, 2100);
+  }
+  /* ¿aparece el concepto «v» en el texto? Por palabra entera, no por subcadena:
+     «en -l» no puede darse por bueno dentro de «en la penúltima sílaba».
+     Cola flexible si la última palabra es larga: «hiato» acepta «hiatos». */
+  function tiene(texto, v) {
+    var t = norm(texto), q = norm(v);
+    if (!q || !t) return false;
+    var cola = q.split(' ').pop().length >= 5 ? '[a-zñ]{0,3}' : '';
+    /* norm() ya ha dejado solo letras, cifras, espacios y barras: nada que escapar */
+    var re = new RegExp('(^| )' + q + cola + '( |$)', 'g'), m;
+    while ((m = re.exec(t)) !== null) {
+      if (!negado(t.slice(0, m.index))) return true;
+      re.lastIndex = m.index + 1;
+    }
+    return false;
+  }
+  /* «no es aguda, es llana» no puede dar por dicho «aguda»: si en las tres
+     palabras anteriores hay una negación, esa aparición no cuenta. La
+     comprobación sigue siendo orientativa —busca conceptos, no entiende la
+     frase—, y la página lo dice junto al ejercicio. */
+  function negado(antes) {
+    var w = antes.trim().split(' ').slice(-3);
+    return w.some(function (x) { return x === 'no' || x === 'ni' || x === 'nunca' || x === 'tampoco'; });
+  }
+  /* como norm(), pero SIN quitar tildes ni diéresis. Para los ejercicios en que
+     el signo es la respuesta: si ahí se normaliza, «hacia» y «hacía» valen lo
+     mismo y el ejercicio no se puede fallar. Se activa con "estricto": true. */
+  function normT(s) {
+    return (s || '').toString().normalize('NFC').toLowerCase()
+      .replace(/[^0-9a-zñáéíóúü\s,\/-]/g, ' ')  /* fuera comillas y punto final */
+      .replace(/\s*,\s*/g, ', ')                 /* el espacio junto a la coma da igual */
+      .replace(/\s+/g, ' ').trim();             /* el guion y la coma SÍ deciden */
+  }
+  /* acepta variantes separadas por | y compara normalizado */
+  function coincide(dado, esperado, estricto) {
+    var f = estricto ? normT : norm;
+    var d = f(dado);
+    if (!d) return false;
+    return String(esperado).split('|').some(function (v) { return f(v) === d; });
+  }
+
+  /* ---------- la pseudoventana: el texto o la teoría, sin perder el sitio ----------
+     Una sola, reutilizada. Se cierra con la cruz, con Escape o pinchando fuera.
+     Mientras está abierta, la página de detrás no se desplaza. */
+  var ventana = null, disparador = null;
+  function creaVentana() {
+    var velo = el('div', 'velo');
+    velo.hidden = true;
+    var caja = el('div', 'ventana');
+    caja.setAttribute('role', 'dialog');
+    caja.setAttribute('aria-modal', 'true');
+    caja.setAttribute('aria-labelledby', 'v-titulo');
+    var cab = el('header', 'v-cab');
+    var txt = el('div', 'v-txt');
+    txt.appendChild(el('div', 'v-k', ''));
+    var h = el('h2', null, ''); h.id = 'v-titulo';
+    txt.appendChild(h);
+    cab.appendChild(txt);
+    var x = el('button', 'v-x', ICONO.cruz);
+    x.type = 'button';
+    x.setAttribute('aria-label', 'Cerrar');
+    x.onclick = cierraVentana;
+    cab.appendChild(x);
+    caja.appendChild(cab);
+    caja.appendChild(el('div', 'v-cuerpo'));
+    velo.appendChild(caja);
+    velo.addEventListener('click', function (ev) { if (ev.target === velo) cierraVentana(); });
+    document.addEventListener('keydown', function (ev) {
+      if (velo.hidden) return;
+      if (ev.key === 'Escape') { cierraVentana(); return; }
+      if (ev.key === 'Tab') {
+        /* el tabulador no sale de la ventana mientras está abierta */
+        var f = caja.querySelectorAll('button, [href], input, textarea, select, summary, [tabindex]:not([tabindex="-1"])');
+        if (!f.length) return;
+        var primero = f[0], ultimo = f[f.length - 1];
+        if (ev.shiftKey && document.activeElement === primero) { ultimo.focus(); ev.preventDefault(); }
+        else if (!ev.shiftKey && document.activeElement === ultimo) { primero.focus(); ev.preventDefault(); }
+      }
+    });
+    var cuerpo0 = caja.querySelector('.v-cuerpo');
+    function sigue() { caja.classList.toggle('sigue', cuerpo0.scrollTop + cuerpo0.clientHeight < cuerpo0.scrollHeight - 6); }
+    cuerpo0.addEventListener('scroll', sigue);
+    velo._sigue = sigue;
+    document.body.appendChild(velo);
+    ventana = velo;
+  }
+  function abreVentana(kicker, titulo, contenido, desde) {
+    if (!ventana) creaVentana();
+    disparador = desde || document.activeElement;
+    ventana.querySelector('.v-k').textContent = kicker;
+    ventana.querySelector('#v-titulo').innerHTML = titulo;
+    var cuerpo = ventana.querySelector('.v-cuerpo');
+    cuerpo.innerHTML = '';
+    cuerpo.appendChild(contenido);
+    cuerpo.scrollTop = 0;
+    ventana.hidden = false;
+    document.body.classList.add('con-ventana');
+    requestAnimationFrame(function () { ventana.classList.add('on'); ventana._sigue(); });
+    ventana.querySelector('.v-x').focus();
+  }
+  function cierraVentana() {
+    if (!ventana || ventana.hidden) return;
+    ventana.classList.remove('on');
+    ventana.hidden = true;
+    document.body.classList.remove('con-ventana');
+    if (disparador && disparador.focus) disparador.focus();
+  }
+  /* iconos en línea: se ven igual en cualquier pantalla y no dependen de ninguna fuente */
+  var ICONO = {
+    cruz: '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    texto: '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 2.5h7l3.5 3.5V17.5H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 9h5M7.5 12h5M7.5 15h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    teoria: '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2.5 4.5c2.5-1 5-1 7.5.5 2.5-1.5 5-1.5 7.5-.5v11c-2.5-1-5-1-7.5.5-2.5-1.5-5-1.5-7.5-.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 5v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+  };
+  function envuelveTablas(nodo) {
+    nodo.querySelectorAll('table').forEach(function (tb) {
+      if (tb.parentNode.classList && tb.parentNode.classList.contains('tabla-scroll')) return;
+      var w = el('div', 'tabla-scroll');
+      tb.parentNode.insertBefore(w, tb); w.appendChild(tb);
+    });
+    return nodo;
+  }
+  /* La teoría que sale del dossier trae un h3 por apartado, y una sesión puede
+     traer más de mil palabras: los ejercicios quedaban a varias pantallas del
+     título del carril. Por encima de PLIEGUE palabras, cada apartado se pliega
+     bajo su título; por debajo, la teoría se lee seguida, como en el papel. */
+  var PLIEGUE = 1200;
+  function pliegaApartados(nodo) {
+    var h3s = Array.prototype.slice.call(nodo.children).filter(function (x) { return x.tagName === 'H3'; });
+    if (!h3s.length) return nodo;
+    if ((nodo.textContent.match(/\S+/g) || []).length <= PLIEGUE) return nodo;
+    h3s.forEach(function (h) {
+      var det = el('details', 'ap-dossier');
+      var sum = el('summary');
+      nodo.insertBefore(det, h);
+      sum.appendChild(h);
+      det.appendChild(sum);
+      while (det.nextSibling && det.nextSibling.tagName !== 'H3') det.appendChild(det.nextSibling);
+    });
+    return nodo;
+  }
+  /* la teoría del carril partida en bloques: lo anterior al primer encabezado y
+     un bloque por cada <h3> o <h4>. La teoría que sale del dossier trae un h3 por
+     apartado y un h4 por subapartado; el bloque de un h3 lleva dentro sus h4, y
+     el de un h4 sabe de qué h3 es. "apoyo" del ejercicio dice cuáles enseñar.
+     _teoria_web.py hace el mismo corte en Python. */
+  function bloquesTeoria(html) {
+    var partes = (html || '').split(/(<h[34][^>]*>[\s\S]*?<\/h[34]>)/);
+    var out = [{ titulo: '', html: partes[0], padre: null }], h3 = null;
+    for (var i = 1; i < partes.length; i += 2) {
+      var tit = partes[i].replace(/<[^>]+>/g, '').trim();
+      var cuerpo = partes[i] + (partes[i + 1] || '');
+      var es3 = /^<h3/i.test(partes[i]);
+      if (es3) {
+        for (var j = i + 2; j < partes.length && !/^<h3/i.test(partes[j]); j += 2)
+          cuerpo += partes[j] + (partes[j + 1] || '');
+        h3 = tit;
+      }
+      out.push({ titulo: tit, html: cuerpo, padre: es3 ? null : h3 });
+    }
+    return out;
+  }
+  function teoriaDe(c, ej) {
+    var frag = el('div', 'v-teoria');
+    if (ej.apoyo_html) {
+      /* el ejercicio trae su propia explicación; la teoría del carril queda debajo, plegada */
+      frag.appendChild(el('div', 'v-bloque', ej.apoyo_html));
+      var det0 = el('details', 'v-todo');
+      det0.appendChild(el('summary', null, 'Toda la teoría de este carril'));
+      det0.appendChild(el('div', 'v-bloque', c.teoria));
+      frag.appendChild(det0);
+      return envuelveTablas(frag);
+    }
+    var bs = bloquesTeoria(c.teoria), ap = ej.apoyo;
+    var parcial = ap && ap !== 'todo' && bs.length > 1;
+    if (parcial) {
+      var elegidos = bs.filter(function (b) {
+        return (b.titulo === '' && ap.indexOf('intro') >= 0) || (b.titulo && ap.indexOf(b.titulo) >= 0);
+      }).filter(function (b) {
+        /* un subapartado cuyo apartado también se enseña ya va dentro de él */
+        return !(b.padre && ap.indexOf(b.padre) >= 0);
+      });
+      if (!elegidos.length) parcial = false;
+      else {
+        elegidos.forEach(function (b) { frag.appendChild(el('div', 'v-bloque', b.html)); });
+        var det = el('details', 'v-todo');
+        det.appendChild(el('summary', null, 'Toda la teoría de este carril'));
+        det.appendChild(el('div', 'v-bloque', c.teoria));
+        frag.appendChild(det);
+      }
+    }
+    if (!parcial) frag.appendChild(el('div', 'v-bloque', c.teoria));
+    return envuelveTablas(frag);
+  }
+  function botonIcono(clase, icono, etiqueta, titulo) {
+    var b = el('button', 'ej-ico ' + clase, icono + '<span>' + etiqueta + '</span>');
+    b.type = 'button';
+    b.title = titulo;
+    b.setAttribute('aria-label', titulo);
+    return b;
+  }
+  /* ¿el ejercicio pregunta por el texto del día? Se miran el título, la ayuda y
+     los enunciados: la línea, el párrafo, el autor, «el texto». Los martes de
+     PAU el texto va en su propio carril y las preguntas sobre él, en otros; sin
+     esto, esas preguntas no llevaban el icono. "usa_texto" en el JSON manda. */
+  var RE_TEXTO = /(qu[ée] l[íi]nea|la l[íi]nea \d|las l[íi]neas \d|l[íi]neas? \d+|p[áa]rrafo|el texto|del texto|en el texto|fragmento|seg[úu]n (el|la) autor|la autora|el autor|el narrador|la columna)/i;
+  function hablaDelTexto(ej) {
+    if (ej.usa_texto === true || ej.usa_texto === false) return ej.usa_texto;
+    if (ej.tipo === 'cazar') return false;   /* lleva su propio texto */
+    var todo = [ej.titulo || '', ej.ayuda || ''];
+    (ej.items || []).forEach(function (it) { todo.push(it.enun || ''); });
+    return RE_TEXTO.test(todo.join(' ').replace(/<[^>]+>/g, ' '));
+  }
+
+  /* ---------- persistencia ---------- */
+  function carga() {
+    try {
+      var x = localStorage.getItem(LLAVE);
+      estado = x ? JSON.parse(x) : {};
+    } catch (e) { estado = {}; }
+    estado = compatible(estado);
+  }
+  /* Si la página ha cambiado de versión (DIA.revision), los ejercicios ya no
+     están en el mismo orden y el progreso guardado apuntaría a otro sitio:
+     se descarta. Sin revisión declarada, se acepta todo, como antes. */
+  function compatible(e) {
+    if (!e || typeof e !== 'object') return {};
+    if (DIA.revision && e._rev !== DIA.revision) return {};
+    return e;
+  }
+  function guarda() {
+    try {
+      if (DIA.revision) estado._rev = DIA.revision;
+      localStorage.setItem(LLAVE, JSON.stringify(estado));
+    } catch (e) { }
+  }
+  function est(n) {
+    if (!estado[n]) estado[n] = { v: {}, r: {}, hecho: false };
+    return estado[n];
+  }
+
+  /* ---------- render de un ejercicio ---------- */
+  function pinta(ej, idx) {
+    var n = idx + 1;
+    var box = el('div', 'ej');
+    box.id = 'ej' + n;
+
+    var h = el('div', 'ej-h');
+    h.appendChild(el('div', 'num', String(n)));
+    h.appendChild(el('div', 'ej-t', ej.titulo));
+    box.appendChild(h);
+    /* de qué ejercicio del dossier sale: el mismo que el alumno tiene en papel */
+    if (ej.dossier_txt) box.appendChild(el('p', 'ej-dossier', ej.dossier_txt));
+    if (ej.ayuda) box.appendChild(el('p', 'ej-ayuda', ej.ayuda));
+
+    var cont = el('div', 'items');
+    box.appendChild(cont);
+    var e = est(n);
+    if (ej.tipo === 'cazar' && e.versionCaza !== 2) {
+      delete e.mejor;
+      e.versionCaza = 2;
+    }
+
+    function cambio() {
+      e.hecho = false;
+      e.r = {};
+      cont.querySelectorAll('.item').forEach(function (f) {
+        f.classList.remove('ok', 'ko', 'medio');
+        var d = f.querySelector('.dice'); if (d) d.remove();
+      });
+      guarda(); marcaTxt(); progreso();
+    }
+
+    (ej.items || []).forEach(function (it, i) {
+      var k = String(i + 1);
+      var fila = el('div', 'item');
+      fila.dataset.k = k;
+      var lin = el('div', 'item-l');
+      if (it.num || (ej.items || []).length > 1) lin.appendChild(el('span', 'letra', rotulo(it, i)));
+      var enun = el('div', 'enun');
+      enun.innerHTML = it.enun || it.palabra || '';
+      enun.id = 'enun-' + n + '-' + k;
+      lin.appendChild(enun);
+      if (it.conv) lin.appendChild(el('span', 'conv', it.conv));
+      fila.appendChild(lin);
+
+      var campo;
+      if (ej.tipo === 'opcion') {
+        campo = el('div', 'ops');
+        (it.ops || ej.ops || []).forEach(function (o) {
+          var b = el('button', 'op', o);
+          b.type = 'button';
+          b.setAttribute('aria-pressed', e.v[k] === o ? 'true' : 'false');
+          b.onclick = function () {
+            campo.querySelectorAll('.op').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+            b.setAttribute('aria-pressed', 'true');
+            e.v[k] = o; cambio();
+          };
+          campo.appendChild(b);
+        });
+        lin.appendChild(campo);
+
+      } else if (ej.tipo === 'clasificar' || ej.tipo === 'emparejar') {
+        campo = el('select');
+        campo.appendChild(new Option('—', ''));
+        (ej.ops || []).forEach(function (o) { campo.appendChild(new Option(o, o)); });
+        campo.value = e.v[k] || '';
+        campo.onchange = function () { e.v[k] = campo.value; cambio(); };
+        lin.appendChild(campo);
+
+      } else if (ej.tipo === 'justificar' || ej.tipo === 'abierta' || ej.tipo === 'orden') {
+        campo = el('textarea');
+        campo.value = e.v[k] || '';
+        campo.placeholder = ej.pide || (ej.tipo === 'justificar' ? 'Explica por qué…' : 'Escribe aquí tu respuesta…');
+        var cuenta = null;
+        /* la consigna de extensión puede ir en el ítem: el mismo plan, en 50-80 y en 150-200 */
+        var P0 = it.palabras || ej.palabras;
+        if (ej.tipo === 'abierta' && P0) {
+          /* consigna de extensión: {min, max} o {objetivo}. Se cuenta lo escrito,
+             que es lo que el alumno tiene que hacer en el examen antes de entregar */
+          campo.classList.add('larga');
+          cuenta = el('div', 'cuenta', '');
+          var pintaCuenta = function () {
+            var n = (campo.value.match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu) || []).length;
+            var P = P0, t = n + (n === 1 ? ' palabra' : ' palabras'), fuera = false;
+            if (P.min != null && P.max != null) {
+              t += ' · consigna: entre ' + P.min + ' y ' + P.max;
+              fuera = n > 0 && (n < P.min || n > P.max);
+            } else if (P.objetivo != null) {
+              t += ' · consigna: unas ' + P.objetivo;
+              fuera = n > 0 && n < 50;   /* por debajo de cincuenta, la redacción es cero */
+            }
+            cuenta.textContent = t;
+            cuenta.classList.toggle('fuera', fuera);
+          };
+          pintaCuenta();
+        }
+        campo.oninput = function () { e.v[k] = campo.value; if (cuenta) pintaCuenta(); cambio(); };
+        fila.appendChild(campo);
+        if (cuenta) fila.appendChild(cuenta);
+
+      } else if (ej.tipo === 'cazar') {
+        /* cada palabra se identifica por su POSICIÓN, no por cómo se escribe:
+           si «había» sale dos veces, son dos dianas distintas */
+        campo = el('div', 'caza');
+        var trozos = (it.texto || '').split(/(\s+)/);
+        var limpios = [];
+        trozos.forEach(function (tk) {
+          if (tk.trim()) limpios.push(tk.replace(/^[¿¡(«"']+|[.,;:!?)»"']+$/g, ''));
+        });
+        /* progreso antiguo: guardaba palabras. Se traduce a posiciones */
+        var marcadas0 = String(e.v[k] || '').split('|').filter(Boolean);
+        if (marcadas0.some(function (x) { return !/^\d+$/.test(x); })) {
+          var conv = [];
+          marcadas0.forEach(function (pal0) {
+            limpios.forEach(function (l, n) { if (l === pal0) conv.push(String(n)); });
+          });
+          marcadas0 = conv; e.v[k] = conv.join('|'); guarda();
+        }
+        var j = 0;
+        trozos.forEach(function (tk) {
+          if (!tk.trim()) { campo.appendChild(document.createTextNode(tk)); return; }
+          var limpio = tk.replace(/^[¿¡(«"']+|[.,;:!?)»"']+$/g, '');
+          var ix = String(j++);
+          var w = el('span', 'tk');
+          w.textContent = tk;
+          w.dataset.p = limpio;
+          w.dataset.i = ix;
+          w.setAttribute('role', 'button');
+          w.tabIndex = 0;
+          w.setAttribute('aria-pressed', marcadas0.indexOf(ix) !== -1 ? 'true' : 'false');
+          if (marcadas0.indexOf(ix) !== -1) w.classList.add('sel');
+          w.onclick = function () {
+            if (/(^| )(ok|ko|medio)( |$)/.test(fila.className)) return;
+            var lista = String(e.v[k] || '').split('|').filter(Boolean);
+            var i2 = lista.indexOf(ix);
+            if (i2 === -1) { lista.push(ix); w.classList.add('sel'); }
+            else { lista.splice(i2, 1); w.classList.remove('sel'); }
+            w.setAttribute('aria-pressed', lista.indexOf(ix) !== -1 ? 'true' : 'false');
+            e.v[k] = lista.join('|'); guarda();
+          };
+          w.onkeydown = function (event) {
+            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); w.click(); }
+          };
+          campo.appendChild(w);
+        });
+        fila.appendChild(campo);
+
+      } else { /* hueco */
+        campo = el('input');
+        campo.type = 'text';
+        if (it.corto !== false) campo.className = 'corto';
+        campo.value = e.v[k] || '';
+        campo.oninput = function () { e.v[k] = campo.value; cambio(); };
+        lin.appendChild(campo);
+      }
+      if (campo && /^(INPUT|TEXTAREA|SELECT)$/.test(campo.tagName)) campo.setAttribute('aria-labelledby', enun.id);
+      cont.appendChild(fila);
+    });
+
+    /* botonera */
+    var bar = el('div', 'bar');
+    var bC = el('button', 'acc', ej.tipo === 'abierta' || ej.tipo === 'orden' ? 'Ver la clave' : 'Corregir');
+    bC.type = 'button';
+    var bR = el('button', 'acc gh', 'Borrar');
+    bR.type = 'button';
+    var marca = el('span', 'marca', '');
+    marca.setAttribute('aria-live', 'polite');
+    bar.appendChild(bC); bar.appendChild(bR); bar.appendChild(marca);
+    box.appendChild(bar);
+    if (ej.tipo === 'cazar') box.insertBefore(el('p', 'ej-ayuda', 'Puntuación de práctica: cada palabra que debías marcar suma 1; cada selección de más resta 1. El mínimo es 0.'), cont);
+    if (ej.tipo === 'justificar') box.insertBefore(el('p', 'ej-ayuda', 'Comprobación orientativa: el programa busca en tu frase los conceptos de la clave y descuenta los que niegas; no entiende la frase entera. Compara siempre con el modelo.'), cont);
+
+    /* solución */
+    var sol = el('details', 'sol');
+    sol.appendChild(el('summary', null, 'La clave' + (ej.criterio ? ' y el criterio' : '')));
+    var sc = el('div', 'sol-c');
+    (ej.items || []).forEach(function (it, i) {
+      /* una clave con varias respuestas válidas las separa con «|» en el JSON;
+         en pantalla van con « / », que se lee y deja cada palabra entera */
+      if (it.sol) sc.appendChild(el('p', null, '<b>' + rotulo(it, i) + '</b> ' +
+        String(it.sol).split('|').join(' / ')));
+      else if (it.modelo) sc.appendChild(el('p', null, '<b>' + rotulo(it, i) + '</b> ' + it.modelo));
+    });
+    (ej.modelos || []).forEach(function (m) { sc.appendChild(el('div', 'modelo', m)); });
+    if (ej.criterio) sc.appendChild(el('div', 'crit', '<b>Criterio:</b> ' + ej.criterio));
+    if (ej.remate) sc.appendChild(el('p', null, ej.remate));
+    sol.appendChild(sc);
+    box.appendChild(sol);
+
+    function marcaTxt() {
+      if (ej.tipo === 'abierta' || ej.tipo === 'orden') { marca.textContent = e.hecho ? 'Revisión manual: compara con la clave' : ''; return; }
+      if (!e.hecho) { marca.innerHTML = e.mejor != null ? 'mejor: <span class="mejor">' + e.mejor + '/' + e.total + '</span>' : ''; return; }
+      var t = e.aciertos + '/' + e.total;
+      if (e.mejor != null && e.mejor > e.aciertos) t += ' · mejor: <span class="mejor">' + e.mejor + '/' + e.total + '</span>';
+      marca.innerHTML = t;
+    }
+
+    function corrige() {
+      var ok = 0, tot = 0;
+      cont.querySelectorAll('.item').forEach(function (fila, i) {
+        var k = fila.dataset.k, it = ej.items[i];
+        fila.classList.remove('ok', 'ko', 'medio');
+        var vieja = fila.querySelector('.dice'); if (vieja) vieja.remove();
+        var dado = e.v[k] || '';
+
+        if (ej.tipo === 'abierta' || ej.tipo === 'orden') {
+          if (it.modelo) {
+            var d0 = el('div', 'dice h', '<b>Modelo:</b> ' + it.modelo);
+            fila.appendChild(d0);
+          }
+          return;
+        }
+        if (ej.tipo !== 'cazar') tot++;   /* en «cazar» cada falta cuenta como un punto */
+
+        if (ej.tipo === 'cazar') {
+          var faltas2 = it.faltas || {};
+          var pal = {}, dianas = [];
+          fila.querySelectorAll('.tk').forEach(function (w) {
+            pal[w.dataset.i] = w.dataset.p;
+            if (Object.prototype.hasOwnProperty.call(faltas2, w.dataset.p)) dianas.push(w.dataset.i);
+          });
+          var marcadas = String(dado || '').split('|').filter(Boolean);
+          var aciertan = marcadas.filter(function (x) { return dianas.indexOf(x) !== -1; });
+          var sobran = marcadas.filter(function (x) { return dianas.indexOf(x) === -1; });
+          var faltan = dianas.filter(function (x) { return marcadas.indexOf(x) === -1; });
+          fila.querySelectorAll('.tk').forEach(function (w) {
+            var esFalta = dianas.indexOf(w.dataset.i) !== -1,
+                marcada = marcadas.indexOf(w.dataset.i) !== -1;
+            w.classList.remove('sel');
+            if (esFalta && marcada) w.classList.add('bien');
+            else if (esFalta) w.classList.add('perdida');
+            else if (marcada) w.classList.add('sobra');
+          });
+          var voces = function (lista) {
+            var vistas = [];
+            lista.forEach(function (x) { if (vistas.indexOf(pal[x]) === -1) vistas.push(pal[x]); });
+            return vistas;
+          };
+          var puntos = Math.max(0, aciertan.length - sobran.length);
+          tot += dianas.length; ok += puntos;
+          var msg = '<b>' + puntos + ' de ' + dianas.length + '.</b> Aciertos: ' + aciertan.length + '. Selecciones de más: ' + sobran.length + '. ';
+          if (faltan.length) msg += 'Se te han escapado: ' + voces(faltan).map(function (x) {
+            return '<b>' + x + '</b> → ' + faltas2[x]; }).join(' · ') + '. ';
+          if (sobran.length) msg += 'No correspondía marcar: ' + voces(sobran).join(', ') + '.';
+          if (!faltan.length && !sobran.length) msg = '<b>Las ' + dianas.length + '.</b> Ni una de más.';
+          fila.appendChild(el('div', 'dice ' + (faltan.length || sobran.length ? 'h' : 'b'), msg));
+          fila.classList.add(faltan.length || sobran.length ? 'medio' : 'ok');
+          e.r[k] = puntos;
+          return;
+        }
+
+        if (ej.tipo === 'justificar') {
+          var faltan = (it.requiere || []).filter(function (grupo) {
+            return !grupo.some(function (v) { return tiene(dado, v); });
+          });
+          if (!dado.trim()) {
+            fila.classList.add('ko');
+            fila.appendChild(el('div', 'dice m', 'Sin contestar.'));
+          } else if (faltan.length === 0) {
+            ok++; fila.classList.add('ok');
+            fila.appendChild(el('div', 'dice b', '<b>Completa.</b> Están las dos mitades.'));
+          } else {
+            fila.classList.add('medio');
+            var pistas = faltan.map(function (g) { return '<b>' + g[0] + '</b>'; }).join(' · ');
+            fila.appendChild(el('div', 'dice h',
+              'Falta una parte: ' + pistas +
+              '. Compara con el modelo: la respuesta completa lleva las dos.'));
+          }
+          e.r[k] = faltan.length === 0 ? 1 : 0;
+          return;
+        }
+
+        var espera = it.sol_c != null ? it.sol_c : it.sol;
+        var estricto = !!(ej.estricto || it.estricto);
+        var bien = coincide(dado, espera, estricto);
+        e.r[k] = bien ? 1 : 0;
+        if (bien) { ok++; fila.classList.add('ok'); }
+        else {
+          fila.classList.add('ko');
+          var t = dado.trim() ? '<b>No.</b> ' : 'Sin contestar. ';
+          /* la palabra es la buena y solo falla el signo: eso se dice aparte */
+          if (dado.trim() && estricto && coincide(dado, espera, false))
+            t = '<b>Casi.</b> La palabra es esa; lo que está mal puesto es el signo. Va así: ';
+          t += String(espera).split('|')[0];
+          if (it.porque) t += ' — ' + it.porque;
+          fila.appendChild(el('div', 'dice m', t));
+        }
+      });
+
+      e.hecho = true; e.aciertos = ok; e.total = tot;
+      e.mejor = (e.mejor == null) ? ok : Math.max(e.mejor, ok);
+      guarda(); marcaTxt(); sol.open = true; progreso();
+      if (tot) aviso(ok + ' de ' + tot);
+    }
+
+    bC.onclick = corrige;
+    bR.onclick = function () {
+      e.v = {}; e.r = {}; e.hecho = false; e.aciertos = 0;
+      guarda();
+      cont.querySelectorAll('.item').forEach(function (f) {
+        f.classList.remove('ok', 'ko', 'medio');
+        var d = f.querySelector('.dice'); if (d) d.remove();
+        f.querySelectorAll('input,textarea').forEach(function (x) { x.value = ''; });
+        f.querySelectorAll('select').forEach(function (x) { x.value = ''; });
+        f.querySelectorAll('.op').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        f.querySelectorAll('.tk').forEach(function (x) { x.classList.remove('sel', 'bien', 'perdida', 'sobra'); x.setAttribute('aria-pressed', 'false'); });
+      });
+      sol.open = false; marcaTxt(); progreso();
+    };
+
+    marcaTxt();
+    if (e.hecho) corrige();
+    ejercicios.push({ n: n, ej: ej });
+    return box;
+  }
+
+  /* ---------- progreso ---------- */
+  function progreso() {
+    var hechos = 0, tot = 0, ac = 0, punt = 0;
+    ejercicios.forEach(function (x) {
+      var e = estado[x.n];
+      if (x.ej.tipo === 'abierta' || x.ej.tipo === 'orden') return;
+      tot++;
+      if (e && e.hecho) { hechos++; ac += e.aciertos; punt += e.total; }
+    });
+    var pc = tot ? Math.round(hechos / tot * 100) : 0;
+    document.querySelector('.barra>i').style.width = pc + '%';
+    document.getElementById('progtxt').innerHTML =
+      hechos + ' de ' + tot + ' corregidos' + (punt ? ' · <b>' + ac + '/' + punt + '</b>' : '');
+  }
+
+  /* ---------- exportar / importar ---------- */
+  function exporta() {
+    var datos = { unidad: DIA.dia, fecha: DIA.fecha, curso: 'PAU +25 Castellà 26-27', estado: estado };
+    var b = new Blob([JSON.stringify(datos, null, 1)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = 'pau-dia-' + String(DIA.dia).padStart(2, '0') + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    aviso('Progreso descargado');
+  }
+  function importa() {
+    var i = document.createElement('input');
+    i.type = 'file'; i.accept = '.json,application/json';
+    i.onchange = function () {
+      var f = i.files[0]; if (!f) return;
+      var fr = new FileReader();
+      fr.onload = function () {
+        try {
+          var d = JSON.parse(fr.result);
+          var e2 = d.estado || d;
+          if (d.curso && d.curso.indexOf('PAU') < 0) {
+            aviso('Ese archivo es de otra materia, no de PAU +25'); return;
+          }
+          if (d.unidad != null && String(d.unidad) !== String(DIA.dia)) {
+            aviso('Ese archivo es del día ' + d.unidad + ', no de este'); return;
+          }
+          if (DIA.revision && e2._rev && e2._rev !== DIA.revision) {
+            aviso('Ese progreso es de otra versión de esta página y no se puede cargar'); return;
+          }
+          if (typeof e2 !== 'object' || e2 === null) { aviso('Ese archivo no se puede leer'); return; }
+          estado = e2;
+          guarda(); location.reload();
+        } catch (e) { aviso('Ese archivo no se puede leer'); }
+      };
+      fr.readAsText(f);
+    };
+    i.click();
+  }
+
+  /* ---------- arranque ---------- */
+  function arranca() {
+    carga();
+    var env = document.querySelector('.env');
+    /* accesos a los carriles, fijos arriba: la página es larga y en móvil más */
+    if (DIA.carriles.length > 1) {
+      var nav = el('nav', 'carriles');
+      DIA.carriles.forEach(function (c, i) {
+        var a = el('a', null, c.chapa.replace('Carril ', '') + ' · ' + c.titulo);
+        a.href = '#carril-' + (i + 1);
+        nav.appendChild(a);
+      });
+      env.appendChild(nav);
+    }
+    /* el primer carril del día que lleva texto, para los ejercicios de otros
+       carriles que preguntan por él */
+    var lecturaDelDia = -1;
+    DIA.carriles.forEach(function (x, i) { if (lecturaDelDia < 0 && x.lectura) lecturaDelDia = i; });
+    DIA.carriles.forEach(function (c, ci) {
+      var sec = el('section', 'carril');
+      sec.id = 'carril-' + (ci + 1);
+      var h2 = el('h2', null, '');
+      h2.appendChild(el('span', 'chapa', c.chapa));
+      h2.appendChild(el('span', null, c.titulo));
+      sec.appendChild(h2);
+      if (c.meta) sec.appendChild(el('p', 'meta', c.meta));
+      /* de donde sale esto en el dossier de papel, con su pagina: es lo que
+         contesta «abran el cuaderno, pero por donde» cuando alguien llega a
+         clase con el dossier impreso y no con la pagina */
+      if (c.cuaderno_txt) {
+        sec.appendChild(el('p', 'cuaderno',
+          '<b>En el dossier:</b> ' + c.cuaderno_txt));
+      }
+      /* el texto de partida, con las líneas numeradas como en el examen */
+      if (c.lectura) {
+        var L = c.lectura;
+        var caja = el('div', 'lectura');
+        caja.id = 'lectura-' + (ci + 1);
+        if (L.titulo) caja.appendChild(el('div', 'lec-t', L.titulo));
+        if (L.entrada) caja.appendChild(el('div', 'lec-f', L.entrada));
+        var cuerpo = el('div', 'lec-c'), nlin = 0;
+        (L.lineas || []).forEach(function (t) {
+          if (!t) { cuerpo.appendChild(el('div', 'lec-l blanco')); return; }  /* el hueco entre
+                                                       párrafos no gasta número, como en la prueba */
+          nlin++;
+          var fila = el('div', 'lec-l');
+          fila.appendChild(el('span', 'lec-n', String(nlin)));   /* todas numeradas */
+          fila.appendChild(el('span', 'lec-x', t));
+          cuerpo.appendChild(fila);
+        });
+        caja.appendChild(cuerpo);
+        /* el pie de los textos de examen acaba con el nombre del cuadernillo
+           —Exámenes/2019_general_llengua_castellana_titular.pdf—: un <wbr> detrás
+           de cada barra y de cada guion bajo deja partir el renglón por ahí, y no
+           por dentro de una palabra. Las etiquetas no se tocan. */
+        if (L.pie) caja.appendChild(el('div', 'lec-p', L.pie.split(/(<[^>]+>)/).map(function (s, i) {
+          return i % 2 ? s : s.replace(/([\/_])/g, '$1<wbr>');
+        }).join('')));
+        sec.appendChild(caja);
+      }
+      if (c.teoria) {
+        var t = el('div', c.teoria_dossier ? 'teoria dossier' : 'teoria', c.teoria);
+        if (c.teoria_dossier) pliegaApartados(t);
+        envuelveTablas(t);
+        sec.appendChild(t);
+      }
+      var yaWeb = false;
+      (c.ejercicios || []).forEach(function (ej) {
+        /* los ejercicios del dossier van primero; los que no están en papel,
+           detrás de un rótulo que lo dice */
+        if (ej.solo_web && !yaWeb) {
+          sec.appendChild(el('p', 'solo-web', 'Práctica que solo está en la web'));
+          yaWeb = true;
+        }
+        var box = pinta(ej, ejercicios.length);
+        var cab = box.querySelector('.ej-h');
+        var iconos = el('div', 'ej-icos');
+        /* las preguntas van sobre el texto: se abre encima, sin perder el sitio.
+           Si el carril no tiene texto pero el día sí, en otro carril, y el
+           ejercicio pregunta por él, el icono abre ese */
+        /* "usa_texto": false quita el icono también en el carril del texto: lo
+           llevan las preguntas que van sobre otro texto, el que trae la teoría */
+        var li = ej.usa_texto === false || ej.texto_html ? -1 :
+          (c.lectura ? ci : (hablaDelTexto(ej) ? lecturaDelDia : -1));
+        /* el ejercicio que pregunta por un texto del dossier que hoy no está en
+           la página trae el suyo */
+        if (ej.texto_html) {
+          var btx = botonIcono('ico-texto', ICONO.texto, 'texto', 'Ver el texto');
+          btx.onclick = function () {
+            var caja = envuelveTablas(el('div', 'teoria dossier', ej.texto_html));
+            abreVentana(c.chapa + ' · el texto', ej.texto_titulo || 'El texto', caja, btx);
+          };
+          iconos.appendChild(btx);
+        }
+        if (li >= 0) {
+          var bt = botonIcono('ico-texto', ICONO.texto, 'texto', 'Ver el texto');
+          bt.onclick = function () {
+            var copia = document.getElementById('lectura-' + (li + 1)).cloneNode(true);
+            copia.removeAttribute('id');
+            var t0 = copia.querySelector('.lec-t');   /* el título ya va en la cabecera de la ventana */
+            if (t0) t0.remove();
+            abreVentana(c.chapa + ' · el texto', DIA.carriles[li].lectura.titulo || 'El texto', copia, bt);
+          };
+          iconos.appendChild(bt);
+        }
+        if (c.teoria) {
+          var bq = botonIcono('ico-teoria', ICONO.teoria, 'teoría', 'Ver la teoría que ayuda con este ejercicio');
+          bq.onclick = function () {
+            abreVentana(c.chapa + ' · teoría para este ejercicio', ej.titulo, teoriaDe(c, ej), bq);
+          };
+          iconos.appendChild(bq);
+        }
+        if (iconos.children.length) cab.appendChild(iconos);
+        sec.appendChild(box);
+      });
+      env.appendChild(sec);
+    });
+    if (DIA.pie) {
+      var f = el('footer', 'fin', DIA.pie);
+      env.appendChild(f);
+    }
+    document.getElementById('bexp').onclick = exporta;
+    document.getElementById('bimp').onclick = importa;
+    document.getElementById('bres').onclick = function () {
+      if (!confirm('¿Borrar todo el progreso de este día?')) return;
+      localStorage.removeItem(LLAVE); location.reload();
+    };
+    progreso();
+    vigilaCortes();
+  }
+
+  /* Ninguna palabra se parte de un renglón a otro (lo pidió Osky el
+     24-09-2026). El navegador admite un corte detrás de un guion, de una
+     barra o de unos puntos suspensivos, y a los dos lados de una raya: «-aba»
+     podía quedar con el guion al final de una línea y «aba» al principio de
+     la siguiente, y una raya de cierre podía abrir renglón. Cada palabra que
+     lleva uno de esos signos va
+     en un <span class="nb">, que no se parte. Las de más de treinta
+     caracteres, como un nombre de archivo o un enlace, se dejan partir,
+     porque en un móvil no caben en un renglón. Los textos de «cazar» no se
+     tocan: cada palabra ya es su propio <span class="tk">. */
+  var PARTIBLE = /[-\u2010\u2011\u2013\u2014\u2026\/]/;
+  function partible(t) { return t.length > 1 && t.length <= 30 && PARTIBLE.test(t); }
+  function sinPartir(raiz) {
+    var w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentElement;
+        if (!p || !PARTIBLE.test(n.data)) return NodeFilter.FILTER_REJECT;
+        if (p.closest('script,style,textarea,.caza,.nb')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodos = [];
+    while (w.nextNode()) nodos.push(w.currentNode);
+    nodos.forEach(function (n) {
+      var trozos = n.data.split(/(\s+)/);
+      if (!trozos.some(partible)) return;
+      var frag = document.createDocumentFragment();
+      trozos.forEach(function (t) {
+        if (partible(t)) {
+          var s = document.createElement('span');
+          s.className = 'nb';
+          s.textContent = t;
+          frag.appendChild(s);
+        } else if (t) frag.appendChild(document.createTextNode(t));
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
+  /* la página se pinta entera al arrancar, pero la ventana de teoría, las
+     soluciones y los veredictos se escriben después: se vigila el cuerpo */
+  function vigilaCortes() {
+    sinPartir(document.body);
+    new MutationObserver(function (cambios) {
+      cambios.forEach(function (c) {
+        c.addedNodes.forEach(function (n) {
+          if (n.nodeType === 1) sinPartir(n);
+          else if (n.nodeType === 3 && n.parentElement) sinPartir(n.parentElement);
+        });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arranca);
+  else arranca();
+})();
+
+</script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 // Generado por _analisis-libro/publicar-web.py. No se edita a mano:
-// sale de los datos/dia-NN.json y de lo que haya en salida/.
+// sale de los datos/dia-NN.json e invierno-*.json, de las semanas
+// de vacaciones de la temporalización y de lo que haya en salida/.
 const PAU_EJERCICIOS = {
  "2026-09-24": {
   "dia": 1,
@@ -228,6 +229,44 @@ const PAU_EJERCICIOS = {
   ]
  }
 };
+const PAU_VACACIONES = {
+ "2026-12-21": [
+  {
+   "pagina": "pau/invierno-1.html",
+   "titulo": "Parte 1 · Las clases de palabras por dentro",
+   "ejercicios": 16
+  },
+  {
+   "pagina": "pau/invierno-4-1.html",
+   "titulo": "Parte 4 · Lectura fácil, de Cristina Morales",
+   "ejercicios": 3
+  }
+ ],
+ "2026-12-28": [
+  {
+   "pagina": "pau/invierno-2.html",
+   "titulo": "Parte 2 · La oración y los sintagmas",
+   "ejercicios": 17
+  },
+  {
+   "pagina": "pau/invierno-4-2.html",
+   "titulo": "Parte 4 · La buena suerte, de Rosa Montero",
+   "ejercicios": 3
+  }
+ ],
+ "2027-01-04": [
+  {
+   "pagina": "pau/invierno-3.html",
+   "titulo": "Parte 3 · Los tipos de oración",
+   "ejercicios": 11
+  },
+  {
+   "pagina": "pau/invierno-4-3.html",
+   "titulo": "Parte 4 · «Las cebras no tienen úlcera», de Màrius Carol",
+   "ejercicios": 3
+  }
+ ]
+};
 const PAU_DOSSIER = [
  {
   "archivo": "pdf/Dossier-PAU25-lengua-castellana-2026-27-alumnado.pdf",
@@ -235,7 +274,15 @@ const PAU_DOSSIER = [
   "detalle": "La teoría, los ejercicios con espacio para contestarlos a mano y las soluciones al final. Ordenado por materias y cronológicamente.",
   "term": 0,
   "paginas": 312,
-  "peso": "3,6 MB"
+  "peso": "3,7 MB"
+ },
+ {
+  "archivo": "pdf/Dossier-de-invierno-PAU25-lengua-castellana-2026-27-alumnado.pdf",
+  "titulo": "El dossier de invierno",
+  "detalle": "Las clases de palabras, la oración y los sintagmas, los tipos de oración y tres textos de examen, con espacio para contestar a mano y las soluciones al final. Se trabaja en casa durante las vacaciones.",
+  "term": 1,
+  "paginas": 79,
+  "peso": "3,5 MB"
  }
 ];
 const PAU_CUADERNOS = [
@@ -252,15 +299,15 @@ const PAU_CUADERNOS = [
   "soluciones": {
    "archivo": "01-Pieza-1-La-silaba-y-el-acento-soluciones.pdf",
    "folios": [
-    219,
-    220
+    220,
+    221
    ],
    "paginas": 3,
    "peso": "402 KB",
    "ruta": "pdf/pau/01-Pieza-1-La-silaba-y-el-acento-soluciones.pdf"
   },
   "paginas": 11,
-  "peso": "525 KB",
+  "peso": "527 KB",
   "ruta": "pdf/pau/01-Pieza-1-La-silaba-y-el-acento.pdf"
  },
  {
@@ -276,15 +323,15 @@ const PAU_CUADERNOS = [
   "soluciones": {
    "archivo": "02-Pieza-2-Vocales-en-contacto-soluciones.pdf",
    "folios": [
-    220,
-    221
+    221,
+    222
    ],
    "paginas": 3,
-   "peso": "375 KB",
+   "peso": "376 KB",
    "ruta": "pdf/pau/02-Pieza-2-Vocales-en-contacto-soluciones.pdf"
   },
   "paginas": 10,
-  "peso": "507 KB",
+  "peso": "508 KB",
   "ruta": "pdf/pau/02-Pieza-2-Vocales-en-contacto.pdf"
  },
  {
@@ -300,15 +347,15 @@ const PAU_CUADERNOS = [
   "soluciones": {
    "archivo": "03-Pieza-3-La-tilde-diacritica-soluciones.pdf",
    "folios": [
-    221,
-    222
+    222,
+    223
    ],
    "paginas": 3,
-   "peso": "397 KB",
+   "peso": "399 KB",
    "ruta": "pdf/pau/03-Pieza-3-La-tilde-diacritica-soluciones.pdf"
   },
   "paginas": 9,
-  "peso": "489 KB",
+  "peso": "491 KB",
   "ruta": "pdf/pau/03-Pieza-3-La-tilde-diacritica.pdf"
  },
  {
@@ -325,14 +372,14 @@ const PAU_CUADERNOS = [
    "archivo": "04-Pieza-4-Las-letras-las-palabras-que-se-separan-y-corregir-soluciones.pdf",
    "folios": [
     223,
-    224
+    225
    ],
-   "paginas": 3,
-   "peso": "382 KB",
+   "paginas": 4,
+   "peso": "405 KB",
    "ruta": "pdf/pau/04-Pieza-4-Las-letras-las-palabras-que-se-separan-y-corregir-soluciones.pdf"
   },
   "paginas": 15,
-  "peso": "538 KB",
+  "peso": "540 KB",
   "ruta": "pdf/pau/04-Pieza-4-Las-letras-las-palabras-que-se-separan-y-corregir.pdf"
  },
  {
@@ -348,15 +395,15 @@ const PAU_CUADERNOS = [
   "soluciones": {
    "archivo": "05-Pieza-10-Leer-el-texto-entero-y-contestar-el-test-soluciones.pdf",
    "folios": [
-    224,
-    226
+    225,
+    227
    ],
    "paginas": 4,
-   "peso": "390 KB",
+   "peso": "382 KB",
    "ruta": "pdf/pau/05-Pieza-10-Leer-el-texto-entero-y-contestar-el-test-soluciones.pdf"
   },
   "paginas": 18,
-  "peso": "523 KB",
+  "peso": "526 KB",
   "ruta": "pdf/pau/05-Pieza-10-Leer-el-texto-entero-y-contestar-el-test.pdf"
  },
  {
@@ -372,15 +419,15 @@ const PAU_CUADERNOS = [
   "soluciones": {
    "archivo": "06-Pieza-11-Escribir-el-esqueleto-y-las-dos-extensiones-soluciones.pdf",
    "folios": [
-    226,
-    230
+    227,
+    231
    ],
    "paginas": 6,
-   "peso": "401 KB",
+   "peso": "403 KB",
    "ruta": "pdf/pau/06-Pieza-11-Escribir-el-esqueleto-y-las-dos-extensiones-soluciones.pdf"
   },
   "paginas": 34,
-  "peso": "637 KB",
+  "peso": "644 KB",
   "ruta": "pdf/pau/06-Pieza-11-Escribir-el-esqueleto-y-las-dos-extensiones.pdf"
  },
  {
@@ -396,15 +443,15 @@ const PAU_CUADERNOS = [
   "soluciones": {
    "archivo": "07-Pieza-12-Los-conectores-y-los-marcadores-del-discurso-soluciones.pdf",
    "folios": [
-    230,
-    232
+    231,
+    233
    ],
    "paginas": 4,
-   "peso": "426 KB",
+   "peso": "427 KB",
    "ruta": "pdf/pau/07-Pieza-12-Los-conectores-y-los-marcadores-del-discurso-soluciones.pdf"
   },
   "paginas": 17,
-  "peso": "546 KB",
+  "peso": "549 KB",
   "ruta": "pdf/pau/07-Pieza-12-Los-conectores-y-los-marcadores-del-discurso.pdf"
  },
  {
@@ -420,15 +467,15 @@ const PAU_CUADERNOS = [
   "soluciones": {
    "archivo": "08-Los-textos-de-cada-sesion-soluciones.pdf",
    "folios": [
-    232,
-    245
+    233,
+    246
    ],
    "paginas": 15,
-   "peso": "526 KB",
+   "peso": "530 KB",
    "ruta": "pdf/pau/08-Los-textos-de-cada-sesion-soluciones.pdf"
   },
   "paginas": 38,
-  "peso": "608 KB",
+  "peso": "614 KB",
   "ruta": "pdf/pau/08-Los-textos-de-cada-sesion.pdf"
  },
  {
@@ -444,15 +491,15 @@ const PAU_CUADERNOS = [
   "soluciones": {
    "archivo": "09-Pieza-6-Las-nueve-clases-y-la-categoria-de-una-palabra-en-soluciones.pdf",
    "folios": [
-    245,
-    246
+    246,
+    247
    ],
    "paginas": 3,
-   "peso": "385 KB",
+   "peso": "386 KB",
    "ruta": "pdf/pau/09-Pieza-6-Las-nueve-clases-y-la-categoria-de-una-palabra-en-soluciones.pdf"
   },
   "paginas": 14,
-  "peso": "566 KB",
+  "peso": "570 KB",
   "ruta": "pdf/pau/09-Pieza-6-Las-nueve-clases-y-la-categoria-de-una-palabra-en.pdf"
  },
  {
@@ -468,15 +515,15 @@ const PAU_CUADERNOS = [
   "soluciones": {
    "archivo": "10-Pieza-5-Significado-figuras-y-sentido-figurado-soluciones.pdf",
    "folios": [
-    246,
-    248
+    247,
+    249
    ],
    "paginas": 4,
-   "peso": "413 KB",
+   "peso": "415 KB",
    "ruta": "pdf/pau/10-Pieza-5-Significado-figuras-y-sentido-figurado-soluciones.pdf"
   },
   "paginas": 14,
-  "peso": "520 KB",
+  "peso": "523 KB",
   "ruta": "pdf/pau/10-Pieza-5-Significado-figuras-y-sentido-figurado.pdf"
  },
  {
@@ -492,15 +539,15 @@ const PAU_CUADERNOS = [
   "soluciones": {
    "archivo": "11-Pieza-7-Nombre-y-adjetivo-plurales-femeninos-derivadas-y-p-soluciones.pdf",
    "folios": [
-    248,
-    249
+    249,
+    250
    ],
    "paginas": 3,
-   "peso": "408 KB",
+   "peso": "409 KB",
    "ruta": "pdf/pau/11-Pieza-7-Nombre-y-adjetivo-plurales-femeninos-derivadas-y-p-soluciones.pdf"
   },
   "paginas": 14,
-  "peso": "519 KB",
+  "peso": "521 KB",
   "ruta": "pdf/pau/11-Pieza-7-Nombre-y-adjetivo-plurales-femeninos-derivadas-y-p.pdf"
  },
  {
@@ -511,20 +558,20 @@ const PAU_CUADERNOS = [
   "archivo": "12-Pieza-8-Los-pronombres-antecedente-y-funcion.pdf",
   "folios": [
    187,
-   195
+   196
   ],
   "soluciones": {
    "archivo": "12-Pieza-8-Los-pronombres-antecedente-y-funcion-soluciones.pdf",
    "folios": [
-    249,
-    250
+    250,
+    251
    ],
    "paginas": 3,
-   "peso": "401 KB",
+   "peso": "402 KB",
    "ruta": "pdf/pau/12-Pieza-8-Los-pronombres-antecedente-y-funcion-soluciones.pdf"
   },
-  "paginas": 10,
-  "peso": "500 KB",
+  "paginas": 11,
+  "peso": "503 KB",
   "ruta": "pdf/pau/12-Pieza-8-Los-pronombres-antecedente-y-funcion.pdf"
  },
  {
@@ -534,21 +581,21 @@ const PAU_CUADERNOS = [
   "parte": "Parte 3 · Lengua",
   "archivo": "13-Pieza-9-El-verbo-morfologia-irregular-y-perifrasis.pdf",
   "folios": [
-   196,
-   208
+   197,
+   209
   ],
   "soluciones": {
    "archivo": "13-Pieza-9-El-verbo-morfologia-irregular-y-perifrasis-soluciones.pdf",
    "folios": [
-    250,
-    251
+    251,
+    252
    ],
    "paginas": 3,
-   "peso": "422 KB",
+   "peso": "423 KB",
    "ruta": "pdf/pau/13-Pieza-9-El-verbo-morfologia-irregular-y-perifrasis-soluciones.pdf"
   },
   "paginas": 14,
-  "peso": "557 KB",
+  "peso": "560 KB",
   "ruta": "pdf/pau/13-Pieza-9-El-verbo-morfologia-irregular-y-perifrasis.pdf"
  },
  {
@@ -558,12 +605,12 @@ const PAU_CUADERNOS = [
   "parte": "Anexos",
   "archivo": "14-Anexo-A-1-Redacciones-puntuadas.pdf",
   "folios": [
-   209,
-   213
+   210,
+   214
   ],
   "soluciones": null,
   "paginas": 6,
-  "peso": "424 KB",
+  "peso": "426 KB",
   "ruta": "pdf/pau/14-Anexo-A-1-Redacciones-puntuadas.pdf"
  },
  {
@@ -573,8 +620,8 @@ const PAU_CUADERNOS = [
   "parte": "Anexos",
   "archivo": "15-Anexo-A-4-De-segundo-orden-paronimos-y-verbos-que-mas-se-f.pdf",
   "folios": [
-   214,
-   218
+   215,
+   219
   ],
   "soluciones": null,
   "paginas": 6,
@@ -594,15 +641,15 @@ const PAU_CUADERNOS = [
   "soluciones": {
    "archivo": "16-Anexo-A-2-Banco-de-textos-con-sus-preguntas-y-su-clave-soluciones.pdf",
    "folios": [
-    251,
+    252,
     270
    ],
-   "paginas": 21,
-   "peso": "613 KB",
+   "paginas": 20,
+   "peso": "615 KB",
    "ruta": "pdf/pau/16-Anexo-A-2-Banco-de-textos-con-sus-preguntas-y-su-clave-soluciones.pdf"
   },
   "paginas": 12,
-  "peso": "511 KB",
+  "peso": "514 KB",
   "ruta": "pdf/pau/16-Anexo-A-2-Banco-de-textos-con-sus-preguntas-y-su-clave.pdf"
  },
  {
@@ -617,7 +664,7 @@ const PAU_CUADERNOS = [
   ],
   "soluciones": null,
   "paginas": 10,
-  "peso": "489 KB",
+  "peso": "490 KB",
   "ruta": "pdf/pau/17-Anexo-A-3-El-gimnasio-sets-de-tildes-y-formas-verbales.pdf"
  },
  {
@@ -637,11 +684,11 @@ const PAU_CUADERNOS = [
     283
    ],
    "paginas": 15,
-   "peso": "525 KB",
+   "peso": "531 KB",
    "ruta": "pdf/pau/18-Tandas-por-tipo-de-item-soluciones.pdf"
   },
   "paginas": 9,
-  "peso": "442 KB",
+  "peso": "444 KB",
   "ruta": "pdf/pau/18-Tandas-por-tipo-de-item.pdf"
  }
 ];

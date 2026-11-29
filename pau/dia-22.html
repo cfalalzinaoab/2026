@@ -350,6 +350,27 @@ details.ap-dossier[open]{padding-bottom:12px}
 /* una palabra con guion, barra o raya no se parte de un renglón a otro:
    motor.js la mete en un <span class="nb"> (sinPartir) */
 .nb{white-space:nowrap}
+/* tres marcas del dossier de invierno (29-11-2026), con los colores de la web:
+   la notación de corchetes, que no se parte; el subrayado sencillo y el doble
+   de la tabla de la pasiva, y el esquema de la pasiva de la parte 3, un SVG
+   que en un móvil se desplaza dentro de su recuadro en lugar de encogerse */
+.corchetes{white-space:nowrap}
+.seg-suj{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.seg-cd{text-decoration:underline double;text-decoration-thickness:1px;text-underline-offset:3px}
+.esquema{margin:14px 0 18px;overflow-x:auto}
+.esquema svg{display:block;width:100%;max-width:640px;min-width:520px;height:auto}
+.esquema text{font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;font-size:15px;fill:var(--tinta)}
+.esquema .esq-rot{font-size:12px;fill:var(--tinta2)}
+.esquema .esq-fila{font-size:11px;font-weight:700;letter-spacing:.12em;fill:var(--tinta3)}
+.esquema .esq-caja{stroke-width:1.2}
+.esquema .esq-suj{fill:var(--verdef);stroke:var(--verde)}
+.esquema .esq-cd{fill:var(--acento2);stroke:var(--acento);stroke-dasharray:5 3}
+.esquema .esq-ver{fill:var(--fondo);stroke:var(--tinta3)}
+.esquema .flecha{stroke-width:1.6;fill:none}
+.esquema .flecha-suj{stroke:var(--verde)}
+.esquema .flecha-cd{stroke:var(--acento);stroke-dasharray:6 4}
+.esquema .punta-suj{fill:var(--verde)}
+.esquema .punta-cd{fill:var(--acento)}
 
 </style>
 </head>
@@ -400,6 +421,10 @@ details.ap-dossier[open]{padding-bottom:12px}
   /* la letra del ítem. Antes era una tabla de doce y el ítem 13 salía «undefined» */
   var AB = 'abcdefghijklmnopqrstuvwxyz';
   function letra(i) { return i < AB.length ? AB[i] : String(i + 1); }
+  /* el ítem que trae su número del cuadernillo («1.3», en `num`) lo lleva en
+     lugar de la letra, y así las opciones conservan las suyas, a) b) c) d), que
+     son las que citan las notas de corrección (parte 4 del dossier de invierno) */
+  function rotulo(it, i) { return it.num ? String(it.num) : letra(i) + ')'; }
   function el(t, cls, txt) {
     var n = document.createElement(t);
     if (cls) n.className = cls;
@@ -688,7 +713,7 @@ details.ap-dossier[open]{padding-bottom:12px}
       var fila = el('div', 'item');
       fila.dataset.k = k;
       var lin = el('div', 'item-l');
-      if ((ej.items || []).length > 1) lin.appendChild(el('span', 'letra', letra(i) + ')'));
+      if (it.num || (ej.items || []).length > 1) lin.appendChild(el('span', 'letra', rotulo(it, i)));
       var enun = el('div', 'enun');
       enun.innerHTML = it.enun || it.palabra || '';
       enun.id = 'enun-' + n + '-' + k;
@@ -830,9 +855,9 @@ details.ap-dossier[open]{padding-bottom:12px}
     (ej.items || []).forEach(function (it, i) {
       /* una clave con varias respuestas válidas las separa con «|» en el JSON;
          en pantalla van con « / », que se lee y deja cada palabra entera */
-      if (it.sol) sc.appendChild(el('p', null, '<b>' + letra(i) + ')</b> ' +
+      if (it.sol) sc.appendChild(el('p', null, '<b>' + rotulo(it, i) + '</b> ' +
         String(it.sol).split('|').join(' / ')));
-      else if (it.modelo) sc.appendChild(el('p', null, '<b>' + letra(i) + ')</b> ' + it.modelo));
+      else if (it.modelo) sc.appendChild(el('p', null, '<b>' + rotulo(it, i) + '</b> ' + it.modelo));
     });
     (ej.modelos || []).forEach(function (m) { sc.appendChild(el('div', 'modelo', m)); });
     if (ej.criterio) sc.appendChild(el('div', 'crit', '<b>Criterio:</b> ' + ej.criterio));
