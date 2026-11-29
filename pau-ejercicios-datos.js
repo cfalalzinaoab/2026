@@ -219,14 +219,6 @@ const PAU_EJERCICIOS = {
    "Cara de pan, de Sara Mesa",
    "Tanda mixta, segunda: los siete tipos en diez minutos"
   ]
- },
- "2026-12-17": {
-  "dia": 23,
-  "pagina": "pau/dia-23.html",
-  "ejercicios": 4,
-  "carriles": [
-   "El examen del trimestre: qué entra, cómo se puntúa y cómo se reparte el tiempo"
-  ]
  }
 };
 const PAU_VACACIONES = {
