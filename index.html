@@ -3922,10 +3922,16 @@ ol,ul{ margin:0; padding:0; list-style:none }
    comiéndose el contenido.                                                 */
 /* mismo filete grabado que las bandas de la portada: dos lineas, no una. */
 .parada{ border-top:1px solid var(--hilo); box-shadow:var(--filete) }
-.parada:last-child{
+.parada:last-child,
+.parada:has(+ .tramo){
   border-bottom:1px solid var(--hilo);
   box-shadow:var(--filete), var(--filete-pie);
 }
+/* el rotulo de cada trimestre en la lista de cuadernos de CAS (1-12-2026) */
+.tramo{ list-style:none; padding:0 0 .75rem }
+.tramo:not(:first-child){ padding-top:2.25rem }
+.tramo__t{ margin:0 }
+.tramo__p{ white-space:nowrap }
 
 .parada__cab{
   width:100%;
@@ -8917,7 +8923,11 @@ function entrar(id){
   poner(m.lamina, function(u){ cab.style.setProperty('--lam-materia', u); });
 
   elTrayecto.replaceChildren();
-  m.unidades.forEach(function(u, i){ elTrayecto.appendChild(pintarParada(m, u, i)); });
+  m.unidades.forEach(function(u, i){
+    const tramo = tramoDe(m, i);
+    if (tramo) elTrayecto.appendChild(tramo);
+    elTrayecto.appendChild(pintarParada(m, u, i));
+  });
   pintarAvance(m);
   pintarAdmin(m);
 
@@ -9074,6 +9084,30 @@ function lineaDadas(){
   }).join(', ') + ' };';
 }
 
+/* EL TRAMO DE CADA TRIMESTRE. Los cuadernos de CAS salen de dos tomos del
+   dossier (Osky, 1-12-2026: «separar la lista por trimestre»), y cada tomo los
+   numera desde el uno, como el papel: «Cuaderno 1 de 16». Delante del primero
+   de cada trimestre va su rotulo; si todos son del mismo, no se pinta ninguno.
+   El `term` lo pone publicar-web.py en cas-ejercicios-datos.js. */
+const TRAMOS = ['Primer trimestre · el primer dossier',
+                'Segundo trimestre · el segundo dossier',
+                'Tercer trimestre'];
+function tramoDe(m, i){
+  const c = m.cuadernos;
+  if (!c || !c[i] || c[i].term === undefined) return null;
+  if (!c.some(function(x){ return x.term !== c[0].term; })) return null;
+  if (i > 0 && c[i - 1].term === c[i].term) return null;
+  const li = document.createElement('li');
+  li.className = 'tramo';
+  /* en estrecho el rotulo va en dos renglones: que corte en el punto medio y
+     no a media frase */
+  li.innerHTML = '<h3 class="tramo__t rotulo">' +
+    (TRAMOS[c[i].term] || '').split(' · ').map(function(p){
+      return '<span class="tramo__p">' + p + '</span>';
+    }).join(' · ') + '</h3>';
+  return li;
+}
+
 function pintarParada(m, u, i){
   const li = document.createElement('li');
   li.className = 'parada';
@@ -9091,7 +9125,9 @@ function pintarParada(m, u, i){
      puntos: el mismo vacio de antes, movido. */
   cab.innerHTML =
     '<span class="cajetin cajetin--tipo">' +
-      '<span class="parada__n">' + String(i + 1).padStart(2,'0') + '</span></span>' +
+      '<span class="parada__n">' +
+        String((m.cuadernos && m.cuadernos[i] && m.cuadernos[i].orden) || i + 1).padStart(2,'0') +
+      '</span></span>' +
     /* EL SUBTITULO SOLO SI LO HAY. Mientras los titulos reales no estén
        escritos, `u[1]` va vacío: pintar el <span> igual dejaba su margen
        superior debajo de cada renglón, o sea un hueco de 4 px que no era
@@ -9143,7 +9179,8 @@ function pintarCuerpo(m, i){
     ap.className = 'apuntes';
     ap.innerHTML = '<h4>Lo que te llevas</h4>' +
       '<p>' + (f.length
-        ? 'Las páginas ' + f[0] + ' a ' + f[1] + ' del dossier impreso, con los mismos números'
+        ? 'Las páginas ' + f[0] + ' a ' + f[1] + ' del ' +
+          (cuad.term ? 'segundo dossier' : 'dossier') + ' impreso, con los mismos números'
         : 'Este cuaderno del dossier') +
       (cuad.soluciones
         ? ': la teoría y los ejercicios con espacio para contestarlos a mano. ' +

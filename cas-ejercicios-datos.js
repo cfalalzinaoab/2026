@@ -390,6 +390,7 @@ const CAS_CUADERNOS = [
   },
   "paginas": 8,
   "peso": "460 KB",
+  "term": 0,
   "ruta": "pdf/cas/01-Nudo-1-La-silaba-y-el-acento.pdf"
  },
  {
@@ -414,6 +415,7 @@ const CAS_CUADERNOS = [
   },
   "paginas": 10,
   "peso": "483 KB",
+  "term": 0,
   "ruta": "pdf/cas/02-Nudo-2-Vocales-en-contacto-y-la-dieresis.pdf"
  },
  {
@@ -438,6 +440,7 @@ const CAS_CUADERNOS = [
   },
   "paginas": 7,
   "peso": "459 KB",
+  "term": 0,
   "ruta": "pdf/cas/03-Nudo-3-La-tilde-diacritica.pdf"
  },
  {
@@ -462,6 +465,7 @@ const CAS_CUADERNOS = [
   },
   "paginas": 8,
   "peso": "495 KB",
+  "term": 0,
   "ruta": "pdf/cas/04-Nudo-4-Las-letras-B-V-y-J-G.pdf"
  },
  {
@@ -486,6 +490,7 @@ const CAS_CUADERNOS = [
   },
   "paginas": 9,
   "peso": "505 KB",
+  "term": 0,
   "ruta": "pdf/cas/05-Nudo-4-bis-Corregir-lo-que-escribes.pdf"
  },
  {
@@ -510,6 +515,7 @@ const CAS_CUADERNOS = [
   },
   "paginas": 23,
   "peso": "525 KB",
+  "term": 0,
   "ruta": "pdf/cas/06-Nudo-17-Leer-y-sintetizar.pdf"
  },
  {
@@ -534,6 +540,7 @@ const CAS_CUADERNOS = [
   },
   "paginas": 20,
   "peso": "576 KB",
+  "term": 0,
   "ruta": "pdf/cas/07-Nudo-18-Escribir-el-criterio.pdf"
  },
  {
@@ -558,6 +565,7 @@ const CAS_CUADERNOS = [
   },
   "paginas": 7,
   "peso": "471 KB",
+  "term": 0,
   "ruta": "pdf/cas/08-Nudo-15-Los-conectores.pdf"
  },
  {
@@ -582,6 +590,7 @@ const CAS_CUADERNOS = [
   },
   "paginas": 8,
   "peso": "430 KB",
+  "term": 0,
   "ruta": "pdf/cas/09-Herramienta-La-tabla-de-las-nueve-clases-de-palabras.pdf"
  },
  {
@@ -606,6 +615,7 @@ const CAS_CUADERNOS = [
   },
   "paginas": 25,
   "peso": "581 KB",
+  "term": 0,
   "ruta": "pdf/cas/10-Nudo-8-Las-variables-nominales-sustantivo-adjetivo-determi.pdf"
  },
  {
@@ -630,6 +640,7 @@ const CAS_CUADERNOS = [
   },
   "paginas": 10,
   "peso": "492 KB",
+  "term": 0,
   "ruta": "pdf/cas/11-Nudo-9-Los-pronombres-y-la-sustitucion.pdf"
  },
  {
@@ -654,6 +665,7 @@ const CAS_CUADERNOS = [
   },
   "paginas": 27,
   "peso": "624 KB",
+  "term": 0,
   "ruta": "pdf/cas/12-Nudo-10-El-verbo.pdf"
  },
  {
@@ -678,6 +690,7 @@ const CAS_CUADERNOS = [
   },
   "paginas": 14,
   "peso": "508 KB",
+  "term": 0,
   "ruta": "pdf/cas/13-Nudo-11-Las-palabras-invariables-adverbio-preposicion-conj.pdf"
  },
  {
@@ -702,6 +715,7 @@ const CAS_CUADERNOS = [
   },
   "paginas": 15,
   "peso": "490 KB",
+  "term": 0,
   "ruta": "pdf/cas/14-Nudo-5-Las-relaciones-de-significado.pdf"
  },
  {
@@ -717,6 +731,7 @@ const CAS_CUADERNOS = [
   "soluciones": null,
   "paginas": 4,
   "peso": "420 KB",
+  "term": 0,
   "ruta": "pdf/cas/15-Anexo-A-1-Hoja-de-revision-de-la-redaccion.pdf"
  },
  {
@@ -732,6 +747,7 @@ const CAS_CUADERNOS = [
   "soluciones": null,
   "paginas": 8,
   "peso": "447 KB",
+  "term": 0,
   "ruta": "pdf/cas/16-Anexo-A-2-El-resumen-resuelto-paso-a-paso.pdf"
  },
  {
@@ -747,6 +763,407 @@ const CAS_CUADERNOS = [
   "soluciones": null,
   "paginas": 4,
   "peso": "397 KB",
+  "term": 0,
   "ruta": "pdf/cas/17-Anexo-A-3-Texto-de-partida-Un-influencer-agricola.pdf"
+ },
+ {
+  "orden": 1,
+  "titulo": "Nudo 14 · La frontera de la oración",
+  "etiqueta": "Nudo 14",
+  "parte": "Parte 1 · Ortografía",
+  "archivo": "T2-01-Nudo-14-La-frontera-de-la-oracion.pdf",
+  "folios": [
+   3,
+   24
+  ],
+  "soluciones": {
+   "archivo": "T2-01-Nudo-14-La-frontera-de-la-oracion-soluciones.pdf",
+   "folios": [
+    222,
+    229
+   ],
+   "paginas": 9,
+   "peso": "444 KB",
+   "ruta": "pdf/cas/T2-01-Nudo-14-La-frontera-de-la-oracion-soluciones.pdf"
+  },
+  "paginas": 23,
+  "peso": "538 KB",
+  "term": 1,
+  "ruta": "pdf/cas/T2-01-Nudo-14-La-frontera-de-la-oracion.pdf"
+ },
+ {
+  "orden": 2,
+  "titulo": "Nudo 17 · Las preguntas del bloque 1",
+  "etiqueta": "Nudo 17",
+  "parte": "Parte 2 · El texto",
+  "archivo": "T2-02-Nudo-17-Las-preguntas-del-bloque-1.pdf",
+  "folios": [
+   25,
+   49
+  ],
+  "soluciones": {
+   "archivo": "T2-02-Nudo-17-Las-preguntas-del-bloque-1-soluciones.pdf",
+   "folios": [
+    229,
+    234
+   ],
+   "paginas": 7,
+   "peso": "407 KB",
+   "ruta": "pdf/cas/T2-02-Nudo-17-Las-preguntas-del-bloque-1-soluciones.pdf"
+  },
+  "paginas": 26,
+  "peso": "542 KB",
+  "term": 1,
+  "ruta": "pdf/cas/T2-02-Nudo-17-Las-preguntas-del-bloque-1.pdf"
+ },
+ {
+  "orden": 3,
+  "titulo": "Nudo 18 · El argumentativo, segunda vuelta",
+  "etiqueta": "Nudo 18",
+  "parte": "Parte 2 · El texto",
+  "archivo": "T2-03-Nudo-18-El-argumentativo-segunda-vuelta.pdf",
+  "folios": [
+   50,
+   69
+  ],
+  "soluciones": {
+   "archivo": "T2-03-Nudo-18-El-argumentativo-segunda-vuelta-soluciones.pdf",
+   "folios": [
+    234,
+    238
+   ],
+   "paginas": 6,
+   "peso": "400 KB",
+   "ruta": "pdf/cas/T2-03-Nudo-18-El-argumentativo-segunda-vuelta-soluciones.pdf"
+  },
+  "paginas": 21,
+  "peso": "501 KB",
+  "term": 1,
+  "ruta": "pdf/cas/T2-03-Nudo-18-El-argumentativo-segunda-vuelta.pdf"
+ },
+ {
+  "orden": 4,
+  "titulo": "Nudo 18 bis · Las funciones del lenguaje",
+  "etiqueta": "Nudo 18 bis",
+  "parte": "Parte 2 · El texto",
+  "archivo": "T2-04-Nudo-18-bis-Las-funciones-del-lenguaje.pdf",
+  "folios": [
+   70,
+   72
+  ],
+  "soluciones": {
+   "archivo": "T2-04-Nudo-18-bis-Las-funciones-del-lenguaje-soluciones.pdf",
+   "folios": [
+    239,
+    239
+   ],
+   "paginas": 2,
+   "peso": "351 KB",
+   "ruta": "pdf/cas/T2-04-Nudo-18-bis-Las-funciones-del-lenguaje-soluciones.pdf"
+  },
+  "paginas": 4,
+  "peso": "378 KB",
+  "term": 1,
+  "ruta": "pdf/cas/T2-04-Nudo-18-bis-Las-funciones-del-lenguaje.pdf"
+ },
+ {
+  "orden": 5,
+  "titulo": "Nudo 18 B · El texto narrativo",
+  "etiqueta": "Nudo 18 B",
+  "parte": "Parte 2 · El texto",
+  "archivo": "T2-05-Nudo-18-B-El-texto-narrativo.pdf",
+  "folios": [
+   73,
+   95
+  ],
+  "soluciones": {
+   "archivo": "T2-05-Nudo-18-B-El-texto-narrativo-soluciones.pdf",
+   "folios": [
+    239,
+    244
+   ],
+   "paginas": 7,
+   "peso": "412 KB",
+   "ruta": "pdf/cas/T2-05-Nudo-18-B-El-texto-narrativo-soluciones.pdf"
+  },
+  "paginas": 24,
+  "peso": "518 KB",
+  "term": 1,
+  "ruta": "pdf/cas/T2-05-Nudo-18-B-El-texto-narrativo.pdf"
+ },
+ {
+  "orden": 6,
+  "titulo": "Nudo 15 · La cohesión del texto",
+  "etiqueta": "Nudo 15",
+  "parte": "Parte 2 · El texto",
+  "archivo": "T2-06-Nudo-15-La-cohesion-del-texto.pdf",
+  "folios": [
+   96,
+   115
+  ],
+  "soluciones": {
+   "archivo": "T2-06-Nudo-15-La-cohesion-del-texto-soluciones.pdf",
+   "folios": [
+    244,
+    248
+   ],
+   "paginas": 6,
+   "peso": "394 KB",
+   "ruta": "pdf/cas/T2-06-Nudo-15-La-cohesion-del-texto-soluciones.pdf"
+  },
+  "paginas": 21,
+  "peso": "545 KB",
+  "term": 1,
+  "ruta": "pdf/cas/T2-06-Nudo-15-La-cohesion-del-texto.pdf"
+ },
+ {
+  "orden": 7,
+  "titulo": "Nudo 6 · Una forma, varios significados",
+  "etiqueta": "Nudo 6",
+  "parte": "Parte 3 · Lengua",
+  "archivo": "T2-07-Nudo-6-Una-forma-varios-significados.pdf",
+  "folios": [
+   116,
+   124
+  ],
+  "soluciones": {
+   "archivo": "T2-07-Nudo-6-Una-forma-varios-significados-soluciones.pdf",
+   "folios": [
+    249,
+    251
+   ],
+   "paginas": 4,
+   "peso": "379 KB",
+   "ruta": "pdf/cas/T2-07-Nudo-6-Una-forma-varios-significados-soluciones.pdf"
+  },
+  "paginas": 10,
+  "peso": "454 KB",
+  "term": 1,
+  "ruta": "pdf/cas/T2-07-Nudo-6-Una-forma-varios-significados.pdf"
+ },
+ {
+  "orden": 8,
+  "titulo": "Nudo 7 · Lo no literal",
+  "etiqueta": "Nudo 7",
+  "parte": "Parte 3 · Lengua",
+  "archivo": "T2-08-Nudo-7-Lo-no-literal.pdf",
+  "folios": [
+   125,
+   141
+  ],
+  "soluciones": {
+   "archivo": "T2-08-Nudo-7-Lo-no-literal-soluciones.pdf",
+   "folios": [
+    251,
+    253
+   ],
+   "paginas": 4,
+   "peso": "386 KB",
+   "ruta": "pdf/cas/T2-08-Nudo-7-Lo-no-literal-soluciones.pdf"
+  },
+  "paginas": 18,
+  "peso": "496 KB",
+  "term": 1,
+  "ruta": "pdf/cas/T2-08-Nudo-7-Lo-no-literal.pdf"
+ },
+ {
+  "orden": 9,
+  "titulo": "Nudo 13 · La oración simple",
+  "etiqueta": "Nudo 13",
+  "parte": "Parte 3 · Lengua",
+  "archivo": "T2-09-Nudo-13-La-oracion-simple.pdf",
+  "folios": [
+   142,
+   162
+  ],
+  "soluciones": {
+   "archivo": "T2-09-Nudo-13-La-oracion-simple-soluciones.pdf",
+   "folios": [
+    253,
+    258
+   ],
+   "paginas": 7,
+   "peso": "423 KB",
+   "ruta": "pdf/cas/T2-09-Nudo-13-La-oracion-simple-soluciones.pdf"
+  },
+  "paginas": 22,
+  "peso": "545 KB",
+  "term": 1,
+  "ruta": "pdf/cas/T2-09-Nudo-13-La-oracion-simple.pdf"
+ },
+ {
+  "orden": 10,
+  "titulo": "Nudo 16 · La oración compuesta",
+  "etiqueta": "Nudo 16",
+  "parte": "Parte 3 · Lengua",
+  "archivo": "T2-10-Nudo-16-La-oracion-compuesta.pdf",
+  "folios": [
+   163,
+   184
+  ],
+  "soluciones": {
+   "archivo": "T2-10-Nudo-16-La-oracion-compuesta-soluciones.pdf",
+   "folios": [
+    258,
+    262
+   ],
+   "paginas": 6,
+   "peso": "412 KB",
+   "ruta": "pdf/cas/T2-10-Nudo-16-La-oracion-compuesta-soluciones.pdf"
+  },
+  "paginas": 23,
+  "peso": "522 KB",
+  "term": 1,
+  "ruta": "pdf/cas/T2-10-Nudo-16-La-oracion-compuesta.pdf"
+ },
+ {
+  "orden": 11,
+  "titulo": "Anexo A-5 · El gimnasio del bloque 2",
+  "etiqueta": "Anexo A-5",
+  "parte": "Anexos",
+  "archivo": "T2-11-Anexo-A-5-El-gimnasio-del-bloque-2.pdf",
+  "folios": [
+   185,
+   189
+  ],
+  "soluciones": {
+   "archivo": "T2-11-Anexo-A-5-El-gimnasio-del-bloque-2-soluciones.pdf",
+   "folios": [
+    263,
+    265
+   ],
+   "paginas": 4,
+   "peso": "386 KB",
+   "ruta": "pdf/cas/T2-11-Anexo-A-5-El-gimnasio-del-bloque-2-soluciones.pdf"
+  },
+  "paginas": 6,
+  "peso": "414 KB",
+  "term": 1,
+  "ruta": "pdf/cas/T2-11-Anexo-A-5-El-gimnasio-del-bloque-2.pdf"
+ },
+ {
+  "orden": 12,
+  "titulo": "Anexo A-6 · El aspecto del verbo",
+  "etiqueta": "Anexo A-6",
+  "parte": "Anexos",
+  "archivo": "T2-12-Anexo-A-6-El-aspecto-del-verbo.pdf",
+  "folios": [
+   190,
+   194
+  ],
+  "soluciones": {
+   "archivo": "T2-12-Anexo-A-6-El-aspecto-del-verbo-soluciones.pdf",
+   "folios": [
+    265,
+    265
+   ],
+   "paginas": 2,
+   "peso": "346 KB",
+   "ruta": "pdf/cas/T2-12-Anexo-A-6-El-aspecto-del-verbo-soluciones.pdf"
+  },
+  "paginas": 6,
+  "peso": "430 KB",
+  "term": 1,
+  "ruta": "pdf/cas/T2-12-Anexo-A-6-El-aspecto-del-verbo.pdf"
+ },
+ {
+  "orden": 13,
+  "titulo": "Anexo A-7 · Los registros",
+  "etiqueta": "Anexo A-7",
+  "parte": "Anexos",
+  "archivo": "T2-13-Anexo-A-7-Los-registros.pdf",
+  "folios": [
+   195,
+   200
+  ],
+  "soluciones": {
+   "archivo": "T2-13-Anexo-A-7-Los-registros-soluciones.pdf",
+   "folios": [
+    266,
+    267
+   ],
+   "paginas": 3,
+   "peso": "379 KB",
+   "ruta": "pdf/cas/T2-13-Anexo-A-7-Los-registros-soluciones.pdf"
+  },
+  "paginas": 7,
+  "peso": "407 KB",
+  "term": 1,
+  "ruta": "pdf/cas/T2-13-Anexo-A-7-Los-registros.pdf"
+ },
+ {
+  "orden": 14,
+  "titulo": "Anexo A-8 · Los tiempos verbales",
+  "etiqueta": "Anexo A-8",
+  "parte": "Anexos",
+  "archivo": "T2-14-Anexo-A-8-Los-tiempos-verbales.pdf",
+  "folios": [
+   201,
+   209
+  ],
+  "soluciones": {
+   "archivo": "T2-14-Anexo-A-8-Los-tiempos-verbales-soluciones.pdf",
+   "folios": [
+    267,
+    268
+   ],
+   "paginas": 3,
+   "peso": "375 KB",
+   "ruta": "pdf/cas/T2-14-Anexo-A-8-Los-tiempos-verbales-soluciones.pdf"
+  },
+  "paginas": 10,
+  "peso": "434 KB",
+  "term": 1,
+  "ruta": "pdf/cas/T2-14-Anexo-A-8-Los-tiempos-verbales.pdf"
+ },
+ {
+  "orden": 15,
+  "titulo": "Anexo A-9 · El pronombre se, el dequeísmo y el leísmo",
+  "etiqueta": "Anexo A-9",
+  "parte": "Anexos",
+  "archivo": "T2-15-Anexo-A-9-El-pronombre-se-el-dequeismo-y-el-leismo.pdf",
+  "folios": [
+   210,
+   218
+  ],
+  "soluciones": {
+   "archivo": "T2-15-Anexo-A-9-El-pronombre-se-el-dequeismo-y-el-leismo-soluciones.pdf",
+   "folios": [
+    268,
+    271
+   ],
+   "paginas": 5,
+   "peso": "391 KB",
+   "ruta": "pdf/cas/T2-15-Anexo-A-9-El-pronombre-se-el-dequeismo-y-el-leismo-soluciones.pdf"
+  },
+  "paginas": 10,
+  "peso": "462 KB",
+  "term": 1,
+  "ruta": "pdf/cas/T2-15-Anexo-A-9-El-pronombre-se-el-dequeismo-y-el-leismo.pdf"
+ },
+ {
+  "orden": 16,
+  "titulo": "Anexo A-10 · Usos incorrectos frecuentes",
+  "etiqueta": "Anexo A-10",
+  "parte": "Anexos",
+  "archivo": "T2-16-Anexo-A-10-Usos-incorrectos-frecuentes.pdf",
+  "folios": [
+   219,
+   221
+  ],
+  "soluciones": {
+   "archivo": "T2-16-Anexo-A-10-Usos-incorrectos-frecuentes-soluciones.pdf",
+   "folios": [
+    271,
+    271
+   ],
+   "paginas": 2,
+   "peso": "344 KB",
+   "ruta": "pdf/cas/T2-16-Anexo-A-10-Usos-incorrectos-frecuentes-soluciones.pdf"
+  },
+  "paginas": 4,
+  "peso": "364 KB",
+  "term": 1,
+  "ruta": "pdf/cas/T2-16-Anexo-A-10-Usos-incorrectos-frecuentes.pdf"
  }
 ];
