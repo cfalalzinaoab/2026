@@ -210,7 +210,19 @@ const CAS_DAYS = [
     "date": "2026-11-26",
     "number": 18,
     "parts": [
-      "EXAMEN 1 — la palabra: comprensión y resumen · léxico · acentuación y letras · las nueve clases · CD, CI, atributo y régimen",
+      "REPASO — el examen de repaso, con sus soluciones",
+      "",
+      ""
+    ],
+    "special": true,
+    "title": "REPASO"
+  },
+  {
+    "term": 0,
+    "date": "2026-12-01",
+    "number": 19,
+    "parts": [
+      "EXAMEN 1 — la palabra: comprensión y resumen · léxico · acentuación · las nueve clases · los pronombres y su antecedente · el cuadro derivativo",
       "",
       ""
     ],
@@ -219,39 +231,27 @@ const CAS_DAYS = [
   },
   {
     "term": 0,
-    "date": "2026-12-01",
-    "number": 19,
-    "parts": [
-      "sin asignar",
-      "sin asignar",
-      "sin asignar"
-    ],
-    "special": false,
-    "title": "sin asignar"
-  },
-  {
-    "term": 0,
     "date": "2026-12-03",
     "number": 20,
     "parts": [
-      "sin asignar",
-      "sin asignar",
-      "sin asignar"
+      "",
+      "",
+      "Las perífrasis y el complemento de régimen, con el primer dossier"
     ],
     "special": false,
-    "title": "sin asignar"
+    "title": ""
   },
   {
     "term": 1,
     "date": "2026-12-10",
     "number": 21,
     "parts": [
-      "Devolución del examen 1",
       "",
-      ""
+      "Devolución del examen 1",
+      "El aspecto del verbo · los registros · se empieza el segundo dossier"
     ],
-    "special": true,
-    "title": "Devolución del examen 1"
+    "special": false,
+    "title": ""
   },
   {
     "term": 1,
@@ -259,8 +259,8 @@ const CAS_DAYS = [
     "number": 22,
     "parts": [
       "Corrección",
-      "Cuarto texto del carril",
-      "Polisemia · homonimia y paronimia"
+      "Cuarto texto del carril, opción A",
+      "Una forma, varios significados: polisemia, homonimia y parónimos"
     ],
     "special": false,
     "title": "Corrección"
@@ -272,7 +272,7 @@ const CAS_DAYS = [
     "parts": [
       "Corrección",
       "Devolución del cuarto texto",
-      "Lo no literal: denotación, sentido figurado, locuciones, refranes, tabú"
+      "Lo no literal: connotación, sentido figurado, locuciones, refranes y eufemismo"
     ],
     "special": false,
     "title": "Corrección"
@@ -282,24 +282,24 @@ const CAS_DAYS = [
     "date": "2027-01-12",
     "number": 24,
     "parts": [
-      "Corrección",
-      "El argumentativo, segunda vuelta",
-      "Cohesión I: deícticos y anáfora"
+      "Los tiempos verbales I: el indicativo",
+      "El argumentativo, segunda vuelta: qué es argumentar y la estructura",
+      "La cohesión I: la deixis, la anáfora y la catáfora"
     ],
     "special": false,
-    "title": "Corrección"
+    "title": "Los tiempos verbales I: el indicativo"
   },
   {
     "term": 1,
     "date": "2027-01-14",
     "number": 25,
     "parts": [
-      "Corrección",
-      "Quinto texto del carril",
-      "Cohesión II: los conectores por función"
+      "Los tiempos verbales II: el subjuntivo",
+      "Quinto texto del carril, opción A",
+      "La cohesión II: los conectores"
     ],
     "special": false,
-    "title": "Corrección"
+    "title": "Los tiempos verbales II: el subjuntivo"
   },
   {
     "term": 1,
@@ -307,7 +307,7 @@ const CAS_DAYS = [
     "number": 26,
     "parts": [
       "Corrección",
-      "Devolución del quinto texto",
+      "Devolución del quinto texto · los tipos de argumentos, las falacias, la concesión y la refutación",
       "La oración: sujeto y predicado"
     ],
     "special": false,
@@ -319,8 +319,8 @@ const CAS_DAYS = [
     "number": 27,
     "parts": [
       "Corrección",
-      "Las preguntas abiertas: según-⁠X, causa, efectos",
-      "Los sintagmas y sus funciones"
+      "Las preguntas del bloque 1: las clases de pregunta",
+      "Los sintagmas"
     ],
     "special": false,
     "title": "Corrección"
@@ -331,8 +331,8 @@ const CAS_DAYS = [
     "number": 28,
     "parts": [
       "Corrección",
-      "Sexto texto del carril",
-      "CD y atributo"
+      "Sexto texto del carril, opción A",
+      "El complemento directo, el indirecto y el atributo"
     ],
     "special": false,
     "title": "Corrección"
@@ -343,8 +343,8 @@ const CAS_DAYS = [
     "number": 29,
     "parts": [
       "Corrección",
-      "Devolución del sexto texto",
-      "Complemento de régimen y circunstancial"
+      "Devolución del sexto texto · el texto de partida como documentación",
+      "El predicativo, el complemento de régimen y el circunstancial"
     ],
     "special": false,
     "title": "Corrección"
@@ -354,72 +354,72 @@ const CAS_DAYS = [
     "date": "2027-02-02",
     "number": 30,
     "parts": [
-      "La puntuación I: el punto y la coma",
-      "El resumen con los enunciados reales",
-      "CI y predicativo · arranca R5 y R4"
+      "La puntuación I: dónde termina una oración",
+      "Las voces del texto, del enunciado a la respuesta y el resumen",
+      "La pasiva y las reflexivas · arranca el gimnasio: cuadro derivativo y expresión equivalente"
     ],
     "special": false,
-    "title": "La puntuación I: el punto y la coma"
+    "title": "La puntuación I: dónde termina una oración"
   },
   {
     "term": 1,
     "date": "2027-02-04",
     "number": 31,
     "parts": [
-      "Puntuación II: punto y coma, dos puntos",
-      "Séptimo texto del carril",
-      "Práctica de funciones · R1"
+      "La puntuación II: la coma",
+      "Séptimo texto del carril, opción B expositiva",
+      "El procedimiento de la función sintáctica · gimnasio: la función sintáctica"
     ],
     "special": false,
-    "title": "Puntuación II: punto y coma, dos puntos"
+    "title": "La puntuación II: la coma"
   },
   {
     "term": 1,
     "date": "2027-02-09",
     "number": 32,
     "parts": [
-      "Puntuación III: comillas, paréntesis, raya",
+      "La puntuación III: punto y coma, dos puntos, comillas, paréntesis y raya",
       "Devolución del séptimo texto",
-      "R3 — el antecedente, sobre textos reales"
+      "La cohesión III: otras palabras para lo ya nombrado, la elipsis y los fallos de referencia · gimnasio: a qué sustituye"
     ],
     "special": false,
-    "title": "Puntuación III: comillas, paréntesis, raya"
+    "title": "La puntuación III: punto y coma, dos puntos, comillas, paréntesis y raya"
   },
   {
     "term": 1,
     "date": "2027-02-11",
     "number": 33,
     "parts": [
-      "Puntuación IV: la mayúscula",
-      "El texto narrativo: narrador y trama",
+      "La puntuación IV: la mayúscula",
+      "El texto narrativo: qué pide la opción B, el narrador y la estructura",
       "La oración compuesta: yuxtaposición y coordinación"
     ],
     "special": false,
-    "title": "Puntuación IV: la mayúscula"
+    "title": "La puntuación IV: la mayúscula"
   },
   {
     "term": 1,
     "date": "2027-02-16",
     "number": 34,
     "parts": [
-      "Usos incorrectos y errores comunes",
-      "Octavo texto del carril, opción B",
-      "La oración compuesta: subordinación"
+      "Usos incorrectos frecuentes",
+      "Los tiempos de la narración · octavo texto del carril, opción B narrativa",
+      "La oración compuesta: la subordinación"
     ],
     "special": false,
-    "title": "Usos incorrectos y errores comunes"
+    "title": "Usos incorrectos frecuentes"
   },
   {
     "term": 1,
     "date": "2027-02-18",
     "number": 35,
     "parts": [
-      "Corrección de textos mal puntuados",
-      "Devolución del octavo texto",
-      "La compuesta como variación sintáctica de la rúbrica"
+      "Cómo se repasa un texto propio · corrección de textos mal puntuados",
+      "Devolución del octavo texto · los personajes y sus palabras",
+      "La oración compuesta: el análisis y la redacción"
     ],
     "special": false,
-    "title": "Corrección de textos mal puntuados"
+    "title": "Cómo se repasa un texto propio · corrección de textos mal puntuados"
   },
   {
     "term": 1,
@@ -427,8 +427,8 @@ const CAS_DAYS = [
     "number": 36,
     "parts": [
       "Corrección",
-      "Práctica de comprensión",
-      "R5 · R4"
+      "Práctica de comprensión: el bloque 1 de 2020 con reloj",
+      "Gimnasio: cuadro derivativo y expresión equivalente"
     ],
     "special": false,
     "title": "Corrección"
@@ -439,8 +439,8 @@ const CAS_DAYS = [
     "number": 37,
     "parts": [
       "Corrección",
-      "Pasada: funciones del lenguaje y el ensayo",
-      "Pasada: dequeísmo, queísmo, leísmo, laísmo, loísmo"
+      "Pasada: los rasgos y los géneros del argumentativo y las funciones del lenguaje",
+      "Pasada: el pronombre se, el dequeísmo y el leísmo"
     ],
     "special": false,
     "title": "Corrección"
@@ -452,7 +452,7 @@ const CAS_DAYS = [
     "parts": [
       "Repaso",
       "Comprensión oral: ejercicio que evalúa la parte oral de C1, con respuestas escritas breves",
-      "Repaso"
+      "Repaso del gimnasio · la oración según la actitud del hablante"
     ],
     "special": false,
     "title": "Repaso"

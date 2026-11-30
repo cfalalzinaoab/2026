@@ -187,6 +187,14 @@ const CAS_DOSSIER = [
   "term": 0,
   "paginas": 14,
   "peso": "0,4 MB"
+ },
+ {
+  "archivo": "pdf/Dossier-lengua-castellana-2026-27-tomo-2-alumnado.pdf",
+  "titulo": "El segundo dossier de lengua castellana",
+  "detalle": "La teoría del segundo trimestre, los ejercicios con espacio para contestarlos a mano y las soluciones al final, ordenados por materias.",
+  "term": 1,
+  "paginas": 271,
+  "peso": "3,2 MB"
  }
 ];
 const CAS_CUADERNOS = [
