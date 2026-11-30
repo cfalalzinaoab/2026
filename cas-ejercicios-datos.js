@@ -664,7 +664,7 @@ const CAS_CUADERNOS = [
    "ruta": "pdf/cas/12-Nudo-10-El-verbo-soluciones.pdf"
   },
   "paginas": 27,
-  "peso": "624 KB",
+  "peso": "625 KB",
   "term": 0,
   "ruta": "pdf/cas/12-Nudo-10-El-verbo.pdf"
  },
@@ -746,7 +746,7 @@ const CAS_CUADERNOS = [
   ],
   "soluciones": null,
   "paginas": 8,
-  "peso": "447 KB",
+  "peso": "446 KB",
   "term": 0,
   "ruta": "pdf/cas/16-Anexo-A-2-El-resumen-resuelto-paso-a-paso.pdf"
  },
