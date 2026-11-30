@@ -10025,3 +10025,18 @@ medirse();
   }
 })();
 </script>
+<script>
+/* LA VUELTA DE «LOS DIAS DE CLASE» (Osky, 1-12-2026: «no se puede volver para
+   atras»). Los cajones de cas-trimestres.html y pau-trimestres.html llevan
+   «← Volver a CAS Castellano» o «← Volver a PAU +25 Castellano», que apuntan
+   a index.html#cas e index.html#pau. Si la puerta de esa materia ya esta
+   abierta en este navegador —para llegar a los dias hubo que abrirla—, se
+   entra derecho en ella; si no, se ve la portada, como siempre. El # se
+   quita para que recargar no vuelva a entrar.                              */
+(function vueltaDeLosDias(){
+  const id = location.hash.slice(1);
+  if (!/^(cas|pau)$/.test(id)) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  if (esAdmin() || leer(K_ABIERTAS).includes(id)) entrar(id);
+})();
+</script>
