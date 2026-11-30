@@ -436,8 +436,20 @@ details.ap-dossier[open]{padding-bottom:12px}
       .replace(/\s+/g, ' ').trim();             /* el guion y la coma SÍ deciden */
   }
   /* acepta variantes separadas por | y compara normalizado */
-  function coincide(dado, esperado, estricto) {
-    var f = estricto ? normT : norm;
+  /* "signos": true compara con todos los signos y con las mayusculas: para
+     los ejercicios de puntuar, donde el punto y coma y los dos puntos son la
+     respuesta y normT los quitaria (30-11-2026). Solo se igualan los espacios
+     junto a los signos y las comillas rectas y curvas. */
+  function normS(s) {
+    return (s || '').toString().normalize('NFC')
+      .replace(/[“”]/g, '"').replace(/[‘’]/g, "'")
+      .replace(/\s+/g, ' ')
+      .replace(/\s+([,.;:?!»)…])/g, '$1')
+      .replace(/([¿¡«(])\s+/g, '$1')
+      .trim();
+  }
+  function coincide(dado, esperado, estricto, signos) {
+    var f = signos ? normS : estricto ? normT : norm;
     var d = f(dado);
     if (!d) return false;
     return String(esperado).split('|').some(function (v) { return f(v) === d; });
@@ -858,10 +870,17 @@ details.ap-dossier[open]{padding-bottom:12px}
 
         if (ej.tipo === 'cazar') {
           var faltas2 = it.faltas || {};
-          var pal = {}, dianas = [];
+          /* una clave «palabra» marca todas sus apariciones; «palabra#2», solo
+             la segunda: en un texto que se puntúa o se subraya, la misma
+             palabra puede ser diana en un sitio y no en otro (30-11-2026) */
+          var pal = {}, dianas = [], llave = {}, vez = {};
+          var tiene2 = function (x) { return Object.prototype.hasOwnProperty.call(faltas2, x); };
           fila.querySelectorAll('.tk').forEach(function (w) {
-            pal[w.dataset.i] = w.dataset.p;
-            if (Object.prototype.hasOwnProperty.call(faltas2, w.dataset.p)) dianas.push(w.dataset.i);
+            var p = w.dataset.p;
+            pal[w.dataset.i] = p;
+            vez[p] = (vez[p] || 0) + 1;
+            var kk = tiene2(p + '#' + vez[p]) ? p + '#' + vez[p] : (tiene2(p) ? p : null);
+            if (kk) { dianas.push(w.dataset.i); llave[w.dataset.i] = kk; }
           });
           var marcadas = String(dado || '').split('|').filter(Boolean);
           var aciertan = marcadas.filter(function (x) { return dianas.indexOf(x) !== -1; });
@@ -883,8 +902,12 @@ details.ap-dossier[open]{padding-bottom:12px}
           var puntos = Math.max(0, aciertan.length - sobran.length);
           tot += dianas.length; ok += puntos;
           var msg = '<b>' + puntos + ' de ' + dianas.length + '.</b> Aciertos: ' + aciertan.length + '. Selecciones de más: ' + sobran.length + '. ';
-          if (faltan.length) msg += 'Se te han escapado: ' + voces(faltan).map(function (x) {
-            return '<b>' + x + '</b> → ' + faltas2[x]; }).join(' · ') + '. ';
+          if (faltan.length) {
+            var vistas2 = [];
+            faltan.forEach(function (x) { if (vistas2.indexOf(llave[x]) === -1) vistas2.push(llave[x]); });
+            msg += 'Se te han escapado: ' + vistas2.map(function (kk) {
+              return '<b>' + kk.split('#')[0] + '</b> → ' + faltas2[kk]; }).join(' · ') + '. ';
+          }
           if (sobran.length) msg += 'No correspondía marcar: ' + voces(sobran).join(', ') + '.';
           if (!faltan.length && !sobran.length) msg = '<b>Las ' + dianas.length + '.</b> Ni una de más.';
           fila.appendChild(el('div', 'dice ' + (faltan.length || sobran.length ? 'h' : 'b'), msg));
@@ -916,7 +939,7 @@ details.ap-dossier[open]{padding-bottom:12px}
 
         var espera = it.sol_c != null ? it.sol_c : it.sol;
         var estricto = !!(ej.estricto || it.estricto);
-        var bien = coincide(dado, espera, estricto);
+        var bien = coincide(dado, espera, estricto, !!(ej.signos || it.signos));
         e.r[k] = bien ? 1 : 0;
         if (bien) { ok++; fila.classList.add('ok'); }
         else {

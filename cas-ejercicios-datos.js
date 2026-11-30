@@ -169,6 +169,176 @@ const CAS_EJERCICIOS = {
    "Corrección mixta y relectura",
    "Simulacro del bloque 1"
   ]
+ },
+ "2026-12-03": {
+  "dia": 20,
+  "pagina": "cas/dia-20.html",
+  "ejercicios": 7,
+  "carriles": [
+   "Las perífrasis y el complemento de régimen"
+  ]
+ },
+ "2026-12-10": {
+  "dia": 21,
+  "pagina": "cas/dia-21.html",
+  "ejercicios": 9,
+  "carriles": [
+   "El aspecto del verbo y los registros"
+  ]
+ },
+ "2026-12-15": {
+  "dia": 22,
+  "pagina": "cas/dia-22.html",
+  "ejercicios": 8,
+  "carriles": [
+   "Una forma, varios significados"
+  ]
+ },
+ "2026-12-17": {
+  "dia": 23,
+  "pagina": "cas/dia-23.html",
+  "ejercicios": 11,
+  "carriles": [
+   "Lo no literal"
+  ]
+ },
+ "2027-01-12": {
+  "dia": 24,
+  "pagina": "cas/dia-24.html",
+  "ejercicios": 11,
+  "carriles": [
+   "Los tiempos verbales I: el indicativo",
+   "El argumentativo, segunda vuelta",
+   "La cohesión I: la deixis, la anáfora y la catáfora"
+  ]
+ },
+ "2027-01-14": {
+  "dia": 25,
+  "pagina": "cas/dia-25.html",
+  "ejercicios": 9,
+  "carriles": [
+   "Los tiempos verbales II: el subjuntivo",
+   "La cohesión II: los conectores"
+  ]
+ },
+ "2027-01-19": {
+  "dia": 26,
+  "pagina": "cas/dia-26.html",
+  "ejercicios": 6,
+  "carriles": [
+   "Los tipos de argumentos, las falacias y la concesión",
+   "La oración: sujeto y predicado"
+  ]
+ },
+ "2027-01-21": {
+  "dia": 27,
+  "pagina": "cas/dia-27.html",
+  "ejercicios": 5,
+  "carriles": [
+   "Las preguntas del bloque 1: las clases de pregunta",
+   "Los sintagmas"
+  ]
+ },
+ "2027-01-26": {
+  "dia": 28,
+  "pagina": "cas/dia-28.html",
+  "ejercicios": 2,
+  "carriles": [
+   "El complemento directo, el indirecto y el atributo"
+  ]
+ },
+ "2027-01-28": {
+  "dia": 29,
+  "pagina": "cas/dia-29.html",
+  "ejercicios": 7,
+  "carriles": [
+   "El texto de partida como documentación",
+   "El predicativo, el complemento de régimen y el circunstancial"
+  ]
+ },
+ "2027-02-02": {
+  "dia": 30,
+  "pagina": "cas/dia-30.html",
+  "ejercicios": 13,
+  "carriles": [
+   "La puntuación I: dónde termina una oración",
+   "Las voces del texto, del enunciado a la respuesta y el resumen",
+   "La pasiva y las reflexivas · arranca el gimnasio"
+  ]
+ },
+ "2027-02-04": {
+  "dia": 31,
+  "pagina": "cas/dia-31.html",
+  "ejercicios": 9,
+  "carriles": [
+   "La puntuación II: la coma",
+   "El procedimiento de la función sintáctica · gimnasio"
+  ]
+ },
+ "2027-02-09": {
+  "dia": 32,
+  "pagina": "cas/dia-32.html",
+  "ejercicios": 8,
+  "carriles": [
+   "La puntuación III: punto y coma, dos puntos, comillas, paréntesis y raya",
+   "La cohesión III: lo ya nombrado, la elipsis y los fallos · gimnasio"
+  ]
+ },
+ "2027-02-11": {
+  "dia": 33,
+  "pagina": "cas/dia-33.html",
+  "ejercicios": 12,
+  "carriles": [
+   "La puntuación IV: la mayúscula",
+   "El texto narrativo: qué pide la opción B, el narrador y la estructura",
+   "La oración compuesta: yuxtaposición y coordinación"
+  ]
+ },
+ "2027-02-16": {
+  "dia": 34,
+  "pagina": "cas/dia-34.html",
+  "ejercicios": 7,
+  "carriles": [
+   "Usos incorrectos frecuentes",
+   "Los tiempos de la narración",
+   "La oración compuesta: la subordinación"
+  ]
+ },
+ "2027-02-18": {
+  "dia": 35,
+  "pagina": "cas/dia-35.html",
+  "ejercicios": 16,
+  "carriles": [
+   "Cómo se repasa un texto propio",
+   "Los personajes y sus palabras",
+   "La oración compuesta: el análisis y la redacción"
+  ]
+ },
+ "2027-02-23": {
+  "dia": 36,
+  "pagina": "cas/dia-36.html",
+  "ejercicios": 4,
+  "carriles": [
+   "El bloque 1 de 2020, con reloj",
+   "El gimnasio del bloque 2"
+  ]
+ },
+ "2027-02-25": {
+  "dia": 37,
+  "pagina": "cas/dia-37.html",
+  "ejercicios": 12,
+  "carriles": [
+   "Los rasgos del argumentativo y las funciones del lenguaje",
+   "El se, el dequeísmo y el leísmo"
+  ]
+ },
+ "2027-03-02": {
+  "dia": 38,
+  "pagina": "cas/dia-38.html",
+  "ejercicios": 7,
+  "carriles": [
+   "Repaso del gimnasio · la actitud del hablante"
+  ]
  }
 };
 const CAS_DOSSIER = [
