@@ -363,8 +363,8 @@ const CAS_DOSSIER = [
   "titulo": "El segundo dossier de lengua castellana",
   "detalle": "La teoría del segundo trimestre, los ejercicios con espacio para contestarlos a mano y las soluciones al final, ordenados por materias.",
   "term": 1,
-  "paginas": 272,
-  "peso": "3,2 MB"
+  "paginas": 273,
+  "peso": "3,3 MB"
  }
 ];
 const CAS_CUADERNOS = [
@@ -774,20 +774,20 @@ const CAS_CUADERNOS = [
   "archivo": "T2-01-Nudo-14-La-frontera-de-la-oracion.pdf",
   "folios": [
    3,
-   24
+   25
   ],
   "soluciones": {
    "archivo": "T2-01-Nudo-14-La-frontera-de-la-oracion-soluciones.pdf",
    "folios": [
-    222,
-    229
+    223,
+    230
    ],
    "paginas": 9,
    "peso": "444 KB",
    "ruta": "pdf/cas/T2-01-Nudo-14-La-frontera-de-la-oracion-soluciones.pdf"
   },
-  "paginas": 23,
-  "peso": "538 KB",
+  "paginas": 24,
+  "peso": "556 KB",
   "term": 1,
   "ruta": "pdf/cas/T2-01-Nudo-14-La-frontera-de-la-oracion.pdf"
  },
@@ -798,21 +798,21 @@ const CAS_CUADERNOS = [
   "parte": "Parte 2 · El texto",
   "archivo": "T2-02-Nudo-17-Las-preguntas-del-bloque-1.pdf",
   "folios": [
-   25,
+   26,
    49
   ],
   "soluciones": {
    "archivo": "T2-02-Nudo-17-Las-preguntas-del-bloque-1-soluciones.pdf",
    "folios": [
-    229,
-    234
+    230,
+    235
    ],
    "paginas": 7,
    "peso": "407 KB",
    "ruta": "pdf/cas/T2-02-Nudo-17-Las-preguntas-del-bloque-1-soluciones.pdf"
   },
-  "paginas": 26,
-  "peso": "542 KB",
+  "paginas": 25,
+  "peso": "549 KB",
   "term": 1,
   "ruta": "pdf/cas/T2-02-Nudo-17-Las-preguntas-del-bloque-1.pdf"
  },
@@ -829,15 +829,15 @@ const CAS_CUADERNOS = [
   "soluciones": {
    "archivo": "T2-03-Nudo-18-El-argumentativo-segunda-vuelta-soluciones.pdf",
    "folios": [
-    234,
-    238
+    235,
+    239
    ],
    "paginas": 6,
    "peso": "400 KB",
    "ruta": "pdf/cas/T2-03-Nudo-18-El-argumentativo-segunda-vuelta-soluciones.pdf"
   },
   "paginas": 21,
-  "peso": "501 KB",
+  "peso": "519 KB",
   "term": 1,
   "ruta": "pdf/cas/T2-03-Nudo-18-El-argumentativo-segunda-vuelta.pdf"
  },
@@ -854,15 +854,15 @@ const CAS_CUADERNOS = [
   "soluciones": {
    "archivo": "T2-04-Nudo-18-bis-Las-funciones-del-lenguaje-soluciones.pdf",
    "folios": [
-    239,
-    239
+    240,
+    240
    ],
    "paginas": 2,
    "peso": "351 KB",
    "ruta": "pdf/cas/T2-04-Nudo-18-bis-Las-funciones-del-lenguaje-soluciones.pdf"
   },
   "paginas": 4,
-  "peso": "378 KB",
+  "peso": "386 KB",
   "term": 1,
   "ruta": "pdf/cas/T2-04-Nudo-18-bis-Las-funciones-del-lenguaje.pdf"
  },
@@ -874,20 +874,20 @@ const CAS_CUADERNOS = [
   "archivo": "T2-05-Nudo-18-B-El-texto-narrativo.pdf",
   "folios": [
    73,
-   95
+   94
   ],
   "soluciones": {
    "archivo": "T2-05-Nudo-18-B-El-texto-narrativo-soluciones.pdf",
    "folios": [
-    239,
-    244
+    240,
+    245
    ],
    "paginas": 7,
    "peso": "412 KB",
    "ruta": "pdf/cas/T2-05-Nudo-18-B-El-texto-narrativo-soluciones.pdf"
   },
-  "paginas": 24,
-  "peso": "518 KB",
+  "paginas": 23,
+  "peso": "534 KB",
   "term": 1,
   "ruta": "pdf/cas/T2-05-Nudo-18-B-El-texto-narrativo.pdf"
  },
@@ -898,21 +898,21 @@ const CAS_CUADERNOS = [
   "parte": "Parte 2 · El texto",
   "archivo": "T2-06-Nudo-15-La-cohesion-del-texto.pdf",
   "folios": [
-   96,
+   95,
    115
   ],
   "soluciones": {
    "archivo": "T2-06-Nudo-15-La-cohesion-del-texto-soluciones.pdf",
    "folios": [
-    244,
-    248
+    245,
+    249
    ],
    "paginas": 6,
    "peso": "394 KB",
    "ruta": "pdf/cas/T2-06-Nudo-15-La-cohesion-del-texto-soluciones.pdf"
   },
-  "paginas": 21,
-  "peso": "545 KB",
+  "paginas": 22,
+  "peso": "553 KB",
   "term": 1,
   "ruta": "pdf/cas/T2-06-Nudo-15-La-cohesion-del-texto.pdf"
  },
@@ -929,15 +929,15 @@ const CAS_CUADERNOS = [
   "soluciones": {
    "archivo": "T2-07-Nudo-6-Una-forma-varios-significados-soluciones.pdf",
    "folios": [
-    249,
-    251
+    250,
+    252
    ],
    "paginas": 4,
    "peso": "379 KB",
    "ruta": "pdf/cas/T2-07-Nudo-6-Una-forma-varios-significados-soluciones.pdf"
   },
   "paginas": 10,
-  "peso": "454 KB",
+  "peso": "456 KB",
   "term": 1,
   "ruta": "pdf/cas/T2-07-Nudo-6-Una-forma-varios-significados.pdf"
  },
@@ -954,15 +954,15 @@ const CAS_CUADERNOS = [
   "soluciones": {
    "archivo": "T2-08-Nudo-7-Lo-no-literal-soluciones.pdf",
    "folios": [
-    251,
-    253
+    252,
+    254
    ],
    "paginas": 4,
    "peso": "386 KB",
    "ruta": "pdf/cas/T2-08-Nudo-7-Lo-no-literal-soluciones.pdf"
   },
   "paginas": 18,
-  "peso": "496 KB",
+  "peso": "499 KB",
   "term": 1,
   "ruta": "pdf/cas/T2-08-Nudo-7-Lo-no-literal.pdf"
  },
@@ -974,20 +974,20 @@ const CAS_CUADERNOS = [
   "archivo": "T2-09-Nudo-13-La-oracion-simple.pdf",
   "folios": [
    142,
-   162
+   163
   ],
   "soluciones": {
    "archivo": "T2-09-Nudo-13-La-oracion-simple-soluciones.pdf",
    "folios": [
-    253,
-    258
+    254,
+    259
    ],
    "paginas": 7,
    "peso": "423 KB",
    "ruta": "pdf/cas/T2-09-Nudo-13-La-oracion-simple-soluciones.pdf"
   },
-  "paginas": 22,
-  "peso": "545 KB",
+  "paginas": 23,
+  "peso": "565 KB",
   "term": 1,
   "ruta": "pdf/cas/T2-09-Nudo-13-La-oracion-simple.pdf"
  },
@@ -998,21 +998,21 @@ const CAS_CUADERNOS = [
   "parte": "Parte 3 · Lengua",
   "archivo": "T2-10-Nudo-16-La-oracion-compuesta.pdf",
   "folios": [
-   163,
-   184
+   164,
+   185
   ],
   "soluciones": {
    "archivo": "T2-10-Nudo-16-La-oracion-compuesta-soluciones.pdf",
    "folios": [
-    258,
-    262
+    259,
+    263
    ],
    "paginas": 6,
    "peso": "412 KB",
    "ruta": "pdf/cas/T2-10-Nudo-16-La-oracion-compuesta-soluciones.pdf"
   },
   "paginas": 23,
-  "peso": "522 KB",
+  "peso": "531 KB",
   "term": 1,
   "ruta": "pdf/cas/T2-10-Nudo-16-La-oracion-compuesta.pdf"
  },
@@ -1023,21 +1023,21 @@ const CAS_CUADERNOS = [
   "parte": "Anexos",
   "archivo": "T2-11-Anexo-A-5-El-gimnasio-del-bloque-2.pdf",
   "folios": [
-   185,
-   189
+   186,
+   190
   ],
   "soluciones": {
    "archivo": "T2-11-Anexo-A-5-El-gimnasio-del-bloque-2-soluciones.pdf",
    "folios": [
-    263,
-    265
+    264,
+    266
    ],
    "paginas": 4,
    "peso": "386 KB",
    "ruta": "pdf/cas/T2-11-Anexo-A-5-El-gimnasio-del-bloque-2-soluciones.pdf"
   },
   "paginas": 6,
-  "peso": "414 KB",
+  "peso": "431 KB",
   "term": 1,
   "ruta": "pdf/cas/T2-11-Anexo-A-5-El-gimnasio-del-bloque-2.pdf"
  },
@@ -1048,21 +1048,21 @@ const CAS_CUADERNOS = [
   "parte": "Anexos",
   "archivo": "T2-12-Anexo-A-6-El-aspecto-del-verbo.pdf",
   "folios": [
-   190,
-   194
+   191,
+   195
   ],
   "soluciones": {
    "archivo": "T2-12-Anexo-A-6-El-aspecto-del-verbo-soluciones.pdf",
    "folios": [
-    265,
-    265
+    266,
+    266
    ],
    "paginas": 2,
    "peso": "346 KB",
    "ruta": "pdf/cas/T2-12-Anexo-A-6-El-aspecto-del-verbo-soluciones.pdf"
   },
   "paginas": 6,
-  "peso": "430 KB",
+  "peso": "432 KB",
   "term": 1,
   "ruta": "pdf/cas/T2-12-Anexo-A-6-El-aspecto-del-verbo.pdf"
  },
@@ -1073,21 +1073,21 @@ const CAS_CUADERNOS = [
   "parte": "Anexos",
   "archivo": "T2-13-Anexo-A-7-Los-registros.pdf",
   "folios": [
-   195,
-   200
+   196,
+   201
   ],
   "soluciones": {
    "archivo": "T2-13-Anexo-A-7-Los-registros-soluciones.pdf",
    "folios": [
-    266,
-    267
+    267,
+    268
    ],
    "paginas": 3,
    "peso": "379 KB",
    "ruta": "pdf/cas/T2-13-Anexo-A-7-Los-registros-soluciones.pdf"
   },
   "paginas": 7,
-  "peso": "407 KB",
+  "peso": "415 KB",
   "term": 1,
   "ruta": "pdf/cas/T2-13-Anexo-A-7-Los-registros.pdf"
  },
@@ -1098,21 +1098,21 @@ const CAS_CUADERNOS = [
   "parte": "Anexos",
   "archivo": "T2-14-Anexo-A-8-Los-tiempos-verbales.pdf",
   "folios": [
-   201,
-   209
+   202,
+   210
   ],
   "soluciones": {
    "archivo": "T2-14-Anexo-A-8-Los-tiempos-verbales-soluciones.pdf",
    "folios": [
-    267,
-    268
+    268,
+    269
    ],
    "paginas": 3,
    "peso": "375 KB",
    "ruta": "pdf/cas/T2-14-Anexo-A-8-Los-tiempos-verbales-soluciones.pdf"
   },
   "paginas": 10,
-  "peso": "434 KB",
+  "peso": "445 KB",
   "term": 1,
   "ruta": "pdf/cas/T2-14-Anexo-A-8-Los-tiempos-verbales.pdf"
  },
@@ -1123,21 +1123,21 @@ const CAS_CUADERNOS = [
   "parte": "Anexos",
   "archivo": "T2-15-Anexo-A-9-El-pronombre-se-el-dequeismo-y-el-leismo.pdf",
   "folios": [
-   210,
-   218
+   211,
+   219
   ],
   "soluciones": {
    "archivo": "T2-15-Anexo-A-9-El-pronombre-se-el-dequeismo-y-el-leismo-soluciones.pdf",
    "folios": [
-    268,
-    271
+    269,
+    272
    ],
    "paginas": 5,
    "peso": "391 KB",
    "ruta": "pdf/cas/T2-15-Anexo-A-9-El-pronombre-se-el-dequeismo-y-el-leismo-soluciones.pdf"
   },
   "paginas": 10,
-  "peso": "462 KB",
+  "peso": "464 KB",
   "term": 1,
   "ruta": "pdf/cas/T2-15-Anexo-A-9-El-pronombre-se-el-dequeismo-y-el-leismo.pdf"
  },
@@ -1148,21 +1148,21 @@ const CAS_CUADERNOS = [
   "parte": "Anexos",
   "archivo": "T2-16-Anexo-A-10-Usos-incorrectos-frecuentes.pdf",
   "folios": [
-   219,
-   221
+   220,
+   222
   ],
   "soluciones": {
    "archivo": "T2-16-Anexo-A-10-Usos-incorrectos-frecuentes-soluciones.pdf",
    "folios": [
-    271,
-    271
+    272,
+    272
    ],
    "paginas": 2,
    "peso": "344 KB",
    "ruta": "pdf/cas/T2-16-Anexo-A-10-Usos-incorrectos-frecuentes-soluciones.pdf"
   },
   "paginas": 4,
-  "peso": "364 KB",
+  "peso": "400 KB",
   "term": 1,
   "ruta": "pdf/cas/T2-16-Anexo-A-10-Usos-incorrectos-frecuentes.pdf"
  }
