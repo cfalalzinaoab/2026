@@ -3403,7 +3403,7 @@ ol,ul{ margin:0; padding:0; list-style:none }
    propia noche en los dos temas, porque un neón solo brilla a oscuras. Tres
    tubos —el rosa del marco, el cian del título y el lima del botón— que
    parpadean al encenderse y luego respiran.                               */
-#neonZona{ margin-bottom:var(--e-6) }
+#neonZona{ display:grid; gap:var(--e-5); margin-bottom:var(--e-6) }
 #neonZona:empty{ display:none }
 .neon{
   --rosa:#ff2bd6;
@@ -6272,8 +6272,8 @@ try{
     <!-- EL NEÓN, lo primero de la materia nada más entrar (Osky, 28-11-2026),
          encima incluso de la cabecera: en el móvil la descripción ocupa una
          pantalla y media, y debajo de ella el neón ya no sería lo primero.
-         Lo pinta entrar() desde NEON; la materia que no tiene ninguno deja
-         la zona vacía, y vacía no ocupa. -->
+         Lo pinta entrar() desde NEON, uno o varios, el más nuevo arriba; la
+         materia que no tiene ninguno deja la zona vacía, y vacía no ocupa. -->
     <div id="neonZona"></div>
 
     <header class="materia__cab">
@@ -8344,7 +8344,13 @@ const VIDEOS = {
    Castellano 2 tiene el suyo desde el 4-12-2026: un examen de práctica
    como el de Vitamina A2 (versión 4), sin la comprensión oral, y el
    solucionario al final, en un solo PDF de 10 páginas. Vale 8,4 puntos;
-   la primera página dice cómo pasarlo a nota sobre 10.                   */
+   la primera página dice cómo pasarlo a nota sobre 10.
+   Una materia puede tener un letrero o una lista; la lista se pinta en
+   orden, el primero arriba. CAS tiene dos desde el 4-12-2026: encima, el
+   repaso del 3 de diciembre sobre el texto del examen, «El miedo a
+   Frankenstein» (la ficha del alumnado y, al final, las soluciones
+   sacadas de la guía docente, sin el guion de la sesión ni las notas
+   para el docente: 11 páginas numeradas de corrido); debajo, el del 26.  */
 const NEON = {
   c2:{
     rotulo:'Nuevo · Para practicar',
@@ -8354,14 +8360,21 @@ const NEON = {
     boton:'Abrir el PDF',
     url:'pdf/repaso/Castellano-2-Examen-de-practica-con-soluciones.pdf'
   },
-  cas:{
+  cas:[{
+    rotulo:'Nuevo · Repaso del primer trimestre',
+    titulo:'Repaso del examen con soluciones',
+    pie:'«El miedo a Frankenstein» · Repaso del 3&nbsp;de&nbsp;diciembre · ' +
+        'PDF de 11&nbsp;páginas: las actividades y, al final, las soluciones',
+    boton:'Abrir el PDF',
+    url:'pdf/repaso/CAS-Repaso-3-diciembre-con-soluciones.pdf'
+  }, {
     rotulo:'Nuevo · Para preparar el examen',
     titulo:'Examen de repaso con soluciones',
     pie:'«El sábado de las reparaciones» · Repaso del 26&nbsp;de&nbsp;noviembre · ' +
         'PDF de 7&nbsp;páginas: las actividades y, al final, las soluciones',
     boton:'Abrir el PDF',
     url:'pdf/repaso/CAS-Repaso-26-noviembre-con-soluciones.pdf'
-  }
+  }]
 };
 
 /* LA PRACTICA PARA EL EXAMEN · encima de los dias de clase y lo primero de
@@ -8874,10 +8887,10 @@ function entrar(id){
      plomo; aqui ha entrado en registro y lleva su tinta. */
   document.getElementById('m-marca').innerHTML = svgMarca(m.marca, 'meta__reg');
 
-  /* el neón, lo primero de la materia nada más entrar */
+  /* el neón, lo primero de la materia nada más entrar: uno o varios */
   const zn = document.getElementById('neonZona');
   zn.replaceChildren();
-  if (NEON[m.id]) zn.appendChild(pintarNeon(NEON[m.id]));
+  [].concat(NEON[m.id] || []).forEach(function(d){ zn.appendChild(pintarNeon(d)); });
 
   /* los repasos de unidad, justo debajo del progreso del curso */
   const zr = document.getElementById('repasoZona');
