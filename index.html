@@ -3569,6 +3569,56 @@ ol,ul{ margin:0; padding:0; list-style:none }
   .neon, .neon__boton, .neon .flecha{ transition:none }
   .neon:hover{ transform:none }
 }
+/* EL NEÓN CON DOS PDF (PAU +25, 09-12-2026): el mismo rectángulo, con un
+   renglón por PDF separado por un hilo rosa. Cada renglón es un enlace y
+   solo se enciende el botón del que se señala.                            */
+.neon--doble{ grid-template-columns:auto minmax(0, 1fr) }
+.neon--doble:hover{ transform:none }
+.neon--doble .neon__txt{ gap:0 }
+.neon__fila{
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) auto;
+  align-items:center;
+  gap:var(--e-3) var(--e-5);
+  padding-top:var(--e-4);
+  color:inherit;
+  text-decoration:none;
+  transition:transform .3s var(--paso-ease);
+}
+.neon__fila + .neon__fila{
+  margin-top:var(--e-4);
+  border-top:1px solid rgba(255,43,214,.6);
+}
+.neon__fila:hover{ text-decoration:none; transform:translateY(-2px) }
+.neon__fila:focus-visible{ outline:3px solid var(--lima); outline-offset:6px; border-radius:10px }
+.neon__filatxt{ display:grid; gap:7px; min-width:0 }
+.neon--doble .neon__tit{ font-size:var(--t-xl) }
+.neon__fila + .neon__fila .neon__tit{ animation-delay:5.5s }
+.neon--doble:hover .neon__boton{
+  box-shadow:
+    0 0 8px var(--lima),
+    0 0 24px rgba(200,255,46,.75),
+    0 0 52px rgba(200,255,46,.45);
+}
+.neon--doble .neon__fila:hover .neon__boton{
+  box-shadow:
+    0 0 12px var(--lima),
+    0 0 34px rgba(200,255,46,.9),
+    0 0 80px rgba(200,255,46,.6);
+}
+.neon--doble:hover .flecha{ transform:none }
+.neon--doble .neon__fila:hover .flecha{ transform:translateX(3px) }
+/* en el móvil, los renglones ocupan todo lo ancho, debajo del icono */
+@media (max-width:640px){
+  .neon--doble .neon__txt{ display:contents }
+  .neon--doble .neon__rot{ align-self:center }
+  .neon__fila{ grid-column:1 / -1; grid-template-columns:minmax(0, 1fr); padding-top:0 }
+  .neon__fila + .neon__fila{ margin-top:0; padding-top:var(--e-4) }
+}
+@media (prefers-reduced-motion:reduce){
+  .neon__fila{ transition:none }
+  .neon__fila:hover{ transform:none }
+}
 
 /* LOS REPASOS DE UNIDAD, justo debajo del progreso del curso: un rectángulo
    por unidad, dos en fila mientras quepan y uno debajo de otro en el móvil.
@@ -8376,7 +8426,23 @@ const NEON = {
         'PDF de 7&nbsp;páginas: las actividades y, al final, las soluciones',
     boton:'Abrir el PDF',
     url:'pdf/repaso/CAS-Repaso-26-noviembre-con-soluciones.pdf'
-  }]
+  }],
+  /* PAU +25 (Osky, 09-12-2026): los dos repasos del primer trimestre que
+     hizo Astra, tal como salieron de su carpeta de Codex. Con `enlaces`, el
+     letrero lleva un renglón y un botón por PDF.                         */
+  pau:{
+    rotulo:'Nuevo · Para preparar el examen',
+    enlaces:[
+      { titulo:'Repaso del primer trimestre',
+        pie:'La teoría del trimestre en un resumen visual&nbsp;· PDF&nbsp;de&nbsp;31&nbsp;páginas',
+        boton:'Abrir el PDF',
+        url:'pdf/repaso/PAU-Repaso-del-primer-trimestre.pdf' },
+      { titulo:'Ejercicios de repaso del primer trimestre',
+        pie:'Las actividades y, al final, las soluciones comentadas&nbsp;· PDF&nbsp;de&nbsp;7&nbsp;páginas',
+        boton:'Abrir el PDF',
+        url:'pdf/repaso/PAU-Ejercicios-de-repaso-del-primer-trimestre-con-soluciones.pdf' }
+    ]
+  }
 };
 
 /* LA PRACTICA PARA EL EXAMEN · encima de los dias de clase y lo primero de
@@ -9003,8 +9069,28 @@ function pintarVideo(m, v){
 }
 
 /* EL LETRERO DE NEÓN: un solo enlace con el icono, los tres renglones y el
-   botón. Se abre en otra pestaña, como los demás PDF de la materia. */
+   botón. Se abre en otra pestaña, como los demás PDF de la materia. Si trae
+   `enlaces`, el rectángulo no es un enlace: lleva el rótulo y, debajo, un
+   renglón por PDF con su título, su pie y su botón. */
 function pintarNeon(d){
+  if (d.enlaces) {
+    const caja = document.createElement('div');
+    caja.className = 'neon neon--doble';
+    caja.innerHTML = '<span class="neon__icono">' + ICONOS.examen + '</span>' +
+      '<span class="neon__txt">' +
+        '<span class="neon__rot">' + d.rotulo + '</span>' +
+        d.enlaces.map(function(e){
+          return '<a class="neon__fila" href="' + e.url + '" target="_blank" rel="noopener">' +
+            '<span class="neon__filatxt">' +
+              '<span class="neon__tit">' + e.titulo + '</span>' +
+              '<small>' + e.pie + '</small>' +
+            '</span>' +
+            '<span class="neon__boton">' + e.boton + FLECHA + '</span>' +
+          '</a>';
+        }).join('') +
+      '</span>';
+    return caja;
+  }
   const a = document.createElement('a');
   a.className = 'neon';
   a.href = d.url;
