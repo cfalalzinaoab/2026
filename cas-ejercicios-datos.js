@@ -170,35 +170,29 @@ const CAS_EJERCICIOS = {
    "Simulacro del bloque 1"
   ]
  },
- "2026-12-03": {
-  "dia": 20,
-  "pagina": "cas/dia-20.html",
-  "ejercicios": 7,
-  "carriles": [
-   "Las perífrasis y el complemento de régimen"
-  ]
- },
  "2026-12-10": {
   "dia": 21,
   "pagina": "cas/dia-21.html",
-  "ejercicios": 9,
+  "ejercicios": 3,
   "carriles": [
-   "El aspecto del verbo y los registros"
+   "Las perífrasis"
   ]
  },
  "2026-12-15": {
   "dia": 22,
   "pagina": "cas/dia-22.html",
-  "ejercicios": 8,
+  "ejercicios": 4,
   "carriles": [
-   "Una forma, varios significados"
+   "El complemento de régimen"
   ]
  },
  "2026-12-17": {
   "dia": 23,
   "pagina": "cas/dia-23.html",
-  "ejercicios": 11,
+  "ejercicios": 28,
   "carriles": [
+   "El aspecto del verbo y los registros",
+   "Una forma, varios significados",
    "Lo no literal"
   ]
  },

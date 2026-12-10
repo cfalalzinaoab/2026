@@ -234,12 +234,12 @@ const CAS_DAYS = [
     "date": "2026-12-03",
     "number": 20,
     "parts": [
+      "REPASO — el examen, con «El miedo a Frankenstein»: tildes, clases de palabras, formas verbales, referentes, vocabulario y argumentos",
       "",
-      "",
-      "Las perífrasis y el complemento de régimen, con el primer dossier"
+      ""
     ],
-    "special": false,
-    "title": ""
+    "special": true,
+    "title": "REPASO"
   },
   {
     "term": 1,
@@ -247,8 +247,8 @@ const CAS_DAYS = [
     "number": 21,
     "parts": [
       "",
-      "Devolución del examen 1",
-      "El aspecto del verbo · los registros · se empieza el segundo dossier"
+      "",
+      "Las perífrasis, con el primer dossier · el mapa del salto con pértiga y los ejercicios extra"
     ],
     "special": false,
     "title": ""
@@ -258,24 +258,24 @@ const CAS_DAYS = [
     "date": "2026-12-15",
     "number": 22,
     "parts": [
-      "Corrección",
-      "Cuarto texto del carril, opción A",
-      "Una forma, varios significados: polisemia, homonimia y parónimos"
+      "",
+      "Se empieza el cuarto texto del carril, opción A",
+      "El complemento de régimen, con el primer dossier"
     ],
     "special": false,
-    "title": "Corrección"
+    "title": ""
   },
   {
     "term": 1,
     "date": "2026-12-17",
     "number": 23,
     "parts": [
-      "Corrección",
-      "Devolución del cuarto texto",
-      "Lo no literal: connotación, sentido figurado, locuciones, refranes y eufemismo"
+      "",
+      "Para casa en Navidad: los nudos 6 y 7 del segundo dossier, que se entregan el 12 de enero",
+      "El aspecto del verbo · los registros · se empieza el segundo dossier"
     ],
     "special": false,
-    "title": "Corrección"
+    "title": ""
   },
   {
     "term": 1,
@@ -283,7 +283,7 @@ const CAS_DAYS = [
     "number": 24,
     "parts": [
       "Los tiempos verbales I: el indicativo",
-      "El argumentativo, segunda vuelta: qué es argumentar y la estructura",
+      "El argumentativo, segunda vuelta: qué es argumentar y la estructura · se entregan los nudos 6 y 7",
       "La cohesión I: la deixis, la anáfora y la catáfora"
     ],
     "special": false,
