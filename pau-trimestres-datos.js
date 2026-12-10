@@ -259,8 +259,8 @@ const PAU_DAYS = [
   "number": 22,
   "parts": [
    "Gimnasio: set propio 8, el último antes del examen · cinco gerundios",
-   "Texto 2019t, Cara de pan, de Sara Mesa · séptima redacción corta, con el enunciado de 2019s · devolución del comentario de 2026s · microtarea: un argumento a favor y otro en contra",
-   "Segunda tanda mixta: seis ítems propios de opción múltiple, uno por tipo, y tres preguntas de lista de cinco palabras"
+   "Corrección del comentario 2026s, «El libro y la memoria», hecho en casa · el texto 2019t, Cara de pan, pasa a la clase extra del viernes 18",
+   "Sigue el repaso del trimestre, con los ejercicios que queden del día 10 · segunda tanda mixta: seis ítems propios de opción múltiple, uno por tipo, y tres preguntas de lista de cinco palabras"
   ],
   "special": false,
   "title": "Gimnasio"
@@ -606,6 +606,11 @@ const PAU_DAYS = [
  }
 ];
 const PAU_NOTAS = [
+ {
+  "term": 0,
+  "cuando": "vie 18 dic",
+  "texto": "Clase extra: texto 2019t, Cara de pan, de Sara Mesa, con la séptima redacción corta (enunciado de 2019s) y la microtarea de un argumento a favor y otro en contra"
+ },
  {
   "term": 1,
   "cuando": "",
