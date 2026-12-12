@@ -258,6 +258,18 @@ const CAS_DAYS = [
     "date": "2026-12-15",
     "number": 22,
     "parts": [
+      "RECUPERACIÓN — examen de recuperación; no hay clase",
+      "",
+      ""
+    ],
+    "special": true,
+    "title": "RECUPERACIÓN"
+  },
+  {
+    "term": 1,
+    "date": "2026-12-17",
+    "number": 23,
+    "parts": [
       "",
       "Se empieza el cuarto texto del carril, opción A",
       "El complemento de régimen, con el primer dossier"
@@ -267,15 +279,42 @@ const CAS_DAYS = [
   },
   {
     "term": 1,
-    "date": "2026-12-17",
-    "number": 23,
+    "date": "2026-12-21",
+    "number": null,
     "parts": [
       "",
-      "Para casa en Navidad: los nudos 6 y 7 del segundo dossier, que se entregan el 12 de enero",
-      "El aspecto del verbo · los registros · se empieza el segundo dossier"
+      "",
+      "Nudo 6 · Una forma, varios significados: la polisemia, la homonimia y los parónimos · en casa, se entrega el martes 12 de enero"
     ],
     "special": false,
-    "title": ""
+    "title": "Vacaciones",
+    "hasta": "2026-12-27"
+  },
+  {
+    "term": 1,
+    "date": "2026-12-28",
+    "number": null,
+    "parts": [
+      "",
+      "",
+      "Nudo 7 · Lo no literal: la connotación, el sentido figurado, las locuciones, los refranes y el eufemismo · en casa, se entrega el martes 12 de enero"
+    ],
+    "special": false,
+    "title": "Vacaciones",
+    "hasta": "2027-01-03"
+  },
+  {
+    "term": 1,
+    "date": "2027-01-04",
+    "number": null,
+    "parts": [
+      "",
+      "",
+      "Anexos A-⁠6 y A-⁠7 · El aspecto del verbo y los registros: perfectivo e imperfectivo, el aspecto de cada tiempo y el de las perífrasis, los cinco registros y el vulgarismo · en casa, se entregan el martes 12 de enero"
+    ],
+    "special": false,
+    "title": "Vacaciones",
+    "hasta": "2027-01-10"
   },
   {
     "term": 1,
@@ -283,7 +322,7 @@ const CAS_DAYS = [
     "number": 24,
     "parts": [
       "Los tiempos verbales I: el indicativo",
-      "El argumentativo, segunda vuelta: qué es argumentar y la estructura · se entregan los nudos 6 y 7",
+      "El argumentativo, segunda vuelta: qué es argumentar y la estructura · se entregan los deberes de Navidad: los nudos 6 y 7 y los anexos A-⁠6 y A-⁠7",
       "La cohesión I: la deixis, la anáfora y la catáfora"
     ],
     "special": false,

@@ -1,0 +1,1224 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Navidad · Nudo 7 · CAS Castellà</title>
+<style>
+:root{
+  --tinta:#1b1a17; --tinta2:#44403a; --tinta3:#6b655c;
+  --fondo:#faf8f4; --papel:#fff; --linea:#e3ded4;
+  --acento:#8a3324; --acento2:#f4ece4;
+  --bien:#2f6b45; --bienf:#e8f3ec;
+  --mal:#a33b2a; --malf:#fbecea;
+  --medio:#946200; --mediof:#fdf3e0;
+  --r:10px; --sombra:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --tinta:#efeae2; --tinta2:#c6bfb4; --tinta3:#9c9489;
+    --fondo:#16150f; --papel:#1f1e18; --linea:#33312a;
+    --acento:#e0866f; --acento2:#2a231f;
+    --bien:#7fc79b; --bienf:#1c2a22;
+    --mal:#e29184; --malf:#2c1e1b;
+    --medio:#d9ac5a; --mediof:#2a2317;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);
+  font:16px/1.65 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;
+  font-variant-numeric:lining-nums;
+  -webkit-text-size-adjust:100%}
+/* El texto corrido va justificado y sin partir palabras (lo pidió Osky el
+   24-09-2026): sin partición, el renglón se iguala abriendo el espacio entre
+   palabras. A la izquierda se quedan los títulos, las tablas, los botones,
+   los campos que se rellenan y los textos de examen con las líneas
+   numeradas, porque cada fila copia un renglón del cuadernillo. */
+body{text-align:justify;hyphens:none;-webkit-hyphens:none}
+h1,h2,h3,h4,h5,h6,.kicker,.sub,.meta,.ej-t,.lec-t,.lec-f,.textoexamen,nav,summary,
+button,input,textarea,select,.ops,.chapa,.conv,.pie{text-align:left}
+.env{max-width:860px;margin:0 auto;padding:0 18px 90px}
+
+/* cabecera */
+/* vuelta al indice del sitio: sin esto las paginas de dia quedan sueltas */
+.volver{margin:0 0 14px;font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+.volver a{display:inline-block;color:var(--tinta3);text-decoration:none;
+  border:1px solid var(--linea);border-radius:100px;padding:7px 13px 7px 10px;
+  background:var(--papel);transition:border-color .13s,color .13s}
+.volver a::before{content:"← "}
+.volver a:hover,.volver a:focus-visible{color:var(--acento);border-color:var(--acento);outline:0}
+@media print{.volver{display:none}}
+header.top{padding:26px 0 20px;border-bottom:2px solid var(--tinta);margin-bottom:26px}
+.kicker{font:700 11px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--acento);margin-bottom:10px}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--tinta2);margin:0;font-size:14px}
+
+/* carriles */
+.carril{background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);
+  padding:22px 22px 8px;margin:0 0 24px;box-shadow:var(--sombra)}
+.carril>h2{margin:0 0 4px;font-size:19px;font-weight:600;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.chapa{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--acento);color:#fff;padding:5px 9px;border-radius:100px;white-space:nowrap}
+.carril>.meta{color:var(--tinta3);font-size:13px;margin:0 0 18px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+/* de donde sale el carril en el dossier de papel, con su pagina */
+.carril>.cuaderno{font-size:13px;color:var(--tinta2);background:var(--acento2);
+  border-left:3px solid var(--acento);border-radius:0 6px 6px 0;
+  padding:9px 13px;margin:-8px 0 18px;line-height:1.5}
+.carril>.cuaderno b{color:var(--acento)}
+@media print{.carril>.cuaderno{background:transparent;border-left-color:var(--linea)}}
+
+/* teoría */
+.nota{background:var(--acento2);border-left:3px solid var(--acento);
+  padding:13px 16px;border-radius:0 8px 8px 0;margin:16px 0;font-size:14px}
+.nota p:first-child{margin-top:0}.nota p:last-child{margin-bottom:0}
+.nota b,.nota strong{color:var(--acento)}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+th,td{border:1px solid var(--linea);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--acento2);font-weight:600;font-size:13px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.02em}
+.tabla-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* ejercicio: cada uno arranca con una regla que se ve, del color del acento al del papel */
+.ej{position:relative;margin-top:30px;padding:26px 0 6px}
+.ej::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--acento) 0,var(--acento) 34px,color-mix(in srgb,var(--acento) 45%,var(--linea)) 160px,var(--linea) 100%)}
+.ej-h{display:flex;gap:11px;align-items:flex-start;margin-bottom:6px}
+.num{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--acento);color:#fff;
+  display:grid;place-items:center;font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;margin-top:0}
+.ej-t{flex:1;font-weight:700;font-size:16px;padding-top:3px}
+/* los iconos de cada ejercicio: texto y teoría, en una pseudoventana */
+.ej-icos{flex:0 0 auto;display:flex;gap:6px;align-self:flex-start}
+.ej-ico{display:inline-flex;align-items:center;gap:6px;font:700 11px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;
+  color:var(--tinta2);background:var(--fondo);border:1px solid var(--linea);border-radius:100px;
+  padding:6px 10px 6px 8px;cursor:pointer;transition:border-color .13s,color .13s,background .13s}
+.ej-ico svg{flex:0 0 auto}
+.ej-ico:hover,.ej-ico:focus-visible{border-color:var(--acento);color:var(--acento);outline:0}
+@media(max-width:560px){.ej-ico span{display:none}.ej-ico{padding:7px}}
+/* la pseudoventana */
+.velo{position:fixed;inset:0;z-index:40;background:rgba(20,18,12,.46);backdrop-filter:blur(3px);
+  display:flex;align-items:center;justify-content:center;padding:22px;opacity:0;transition:opacity .18s}
+.velo.on{opacity:1}
+.velo[hidden]{display:none}   /* el atributo hidden pierde contra display:flex si no se dice aquí */
+.ventana{background:var(--papel);color:var(--tinta);width:min(780px,100%);max-height:min(86vh,900px);
+  border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden;
+  transform:translateY(8px) scale(.985);transition:transform .18s}
+.velo.on .ventana{transform:none}
+.v-cab{display:flex;align-items:flex-start;gap:14px;padding:18px 20px 14px 24px;border-bottom:1px solid var(--linea);
+  background:var(--papel)}
+.v-txt{flex:1;min-width:0}
+.v-k{font:700 11px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--acento);margin-bottom:7px}
+.v-cab h2{margin:0;font-size:19px;font-weight:600;line-height:1.25}
+.v-x{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--linea);background:var(--fondo);
+  color:var(--tinta2);display:grid;place-items:center;cursor:pointer;margin:-4px -4px 0 0}
+.v-x:hover,.v-x:focus-visible{border-color:var(--acento);color:var(--acento);outline:0}
+.v-cuerpo{overflow:auto;padding:6px 24px 24px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.ventana::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;pointer-events:none;opacity:0;
+  background:linear-gradient(to bottom,transparent,var(--papel));transition:opacity .2s}
+.ventana{position:relative}
+.ventana.sigue::after{opacity:1}
+.v-cuerpo .lectura{margin:14px 0 0;border:0;padding:0;background:transparent}
+.v-bloque>h3:first-child{margin-top:18px}
+.v-bloque>p:first-child{margin-top:16px}
+details.v-todo{margin-top:22px;border-top:1px solid var(--linea);padding-top:8px}
+details.v-todo>summary{cursor:pointer;font:700 12px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);
+  padding:8px 0;list-style:none;user-select:none}
+details.v-todo>summary::-webkit-details-marker{display:none}
+details.v-todo>summary::before{content:"▸ ";color:var(--acento)}
+details.v-todo[open]>summary::before{content:"▾ "}
+details.v-todo>summary:hover{color:var(--tinta)}
+body.con-ventana{overflow:hidden}
+@media(max-width:560px){
+  .velo{padding:0;align-items:stretch}
+  .ventana{width:100%;max-height:none;height:100%;border-radius:0}
+  .v-cab{padding:14px 14px 12px 18px}
+  .v-cuerpo{padding:4px 18px 28px}
+}
+@media(prefers-reduced-motion:reduce){.velo,.ventana{transition:none}}
+nav.carriles{position:sticky;top:0;z-index:20;display:flex;gap:6px;flex-wrap:wrap;padding:8px 0;margin:0 0 6px;background:var(--fondo);border-bottom:1px solid var(--linea)}
+@media(max-width:560px){nav.carriles{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px 6px;padding:8px 18px}
+  nav.carriles::-webkit-scrollbar{display:none} nav.carriles a{white-space:nowrap;flex:0 0 auto}}
+nav.carriles a{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);text-decoration:none;border:1px solid var(--linea);border-radius:100px;padding:7px 11px;background:var(--fondo)}
+nav.carriles a:hover{border-color:var(--acento);color:var(--acento)}
+.carril{scroll-margin-top:52px}.lectura{scroll-margin-top:52px}
+.ej-ayuda{color:var(--tinta2);font-size:14px;margin:2px 0 12px 37px}
+.items{margin-left:37px}
+@media(max-width:560px){.ej-ayuda,.items{margin-left:0}}
+
+.item{padding:9px 0;border-bottom:1px dotted var(--linea)}
+.item:last-child{border-bottom:0}
+.item-l{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+.letra{color:var(--tinta2);font-weight:700;min-width:22px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;font-size:13px}
+.enun{flex:1;min-width:180px}
+.conv{font:700 11px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.06em;
+  color:var(--acento);background:var(--acento2);padding:3px 7px;border-radius:100px;white-space:nowrap}
+
+input[type=text],textarea,select{font:inherit;font-size:14px;color:var(--tinta);
+  background:var(--fondo);border:1px solid var(--linea);border-radius:7px;padding:7px 10px;
+  transition:border-color .15s,box-shadow .15s;max-width:100%}
+input[type=text]{width:190px}
+input[type=text].corto{width:120px}
+textarea{width:100%;min-height:74px;resize:vertical;line-height:1.55;margin-top:7px}
+textarea.larga{min-height:150px}
+.cuenta{font:700 12px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);margin:4px 0 2px;text-align:right}
+.cuenta.fuera{color:var(--mal)}
+select{width:auto;min-width:150px;cursor:pointer}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--acento);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--acento) 16%,transparent)}
+.ok input,.ok textarea,.ok select{border-color:var(--bien);background:var(--bienf)}
+.ko input,.ko textarea,.ko select{border-color:var(--mal);background:var(--malf)}
+.medio input,.medio textarea{border-color:var(--medio);background:var(--mediof)}
+
+/* opciones */
+.ops{display:flex;gap:7px;flex-wrap:wrap;margin-top:5px}
+.op{font:inherit;font-size:14px;padding:6px 13px;border:1px solid var(--linea);
+  background:var(--fondo);color:var(--tinta);border-radius:100px;cursor:pointer;
+  transition:all .13s}
+.op:hover{border-color:var(--acento)}
+.op[aria-pressed=true]{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+.ok .op[aria-pressed=true]{background:var(--bien);border-color:var(--bien);color:#fff}
+.ko .op[aria-pressed=true]{background:var(--mal);border-color:var(--mal);color:#fff}
+
+/* veredicto por ítem */
+.dice{font-size:13px;margin:7px 0 0;padding:7px 11px;border-radius:7px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;line-height:1.5}
+.dice.b{background:var(--bienf);color:var(--bien)}
+.dice.m{background:var(--malf);color:var(--mal)}
+.dice.h{background:var(--mediof);color:var(--medio)}
+.dice b{font-weight:700}
+
+/* botonera */
+.bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:16px 0 6px 37px}
+@media(max-width:560px){.bar{margin-left:0}}
+button.acc{font:700 13px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;padding:9px 17px;border-radius:100px;
+  border:1px solid var(--tinta);background:var(--tinta);color:var(--fondo);cursor:pointer;transition:opacity .13s}
+button.acc:hover{opacity:.84}
+button.gh{background:transparent;color:var(--tinta2);border-color:var(--linea)}
+button.gh:hover{color:var(--tinta);border-color:var(--tinta2)}
+.marca{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);margin-left:auto}
+.marca .mejor{color:var(--acento)}
+
+/* solución desplegable */
+details.sol{margin:12px 0 0 37px;border:1px solid var(--linea);border-radius:8px;
+  background:var(--fondo);overflow:hidden}
+@media(max-width:560px){details.sol{margin-left:0}}
+details.sol>summary{cursor:pointer;padding:9px 14px;font:700 12px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;
+  color:var(--tinta2);list-style:none;user-select:none}
+details.sol>summary::-webkit-details-marker{display:none}
+details.sol>summary::before{content:"▸ ";color:var(--acento)}
+details.sol[open]>summary::before{content:"▾ "}
+details.sol>summary:hover{color:var(--tinta)}
+.sol-c{padding:2px 14px 14px;font-size:14px;border-top:1px solid var(--linea)}
+.sol-c p:first-child{margin-top:11px}
+.crit{background:var(--acento2);border-left:3px solid var(--acento);padding:10px 13px;
+  border-radius:0 7px 7px 0;margin:11px 0;font-size:14px}
+.crit b:first-child{color:var(--acento)}
+.modelo{border-left:2px solid var(--linea);padding:2px 0 2px 13px;margin:9px 0;color:var(--tinta2);font-style:italic}
+
+/* pie / progreso */
+.pie{position:sticky;bottom:0;background:color-mix(in srgb,var(--fondo) 94%,transparent);
+  backdrop-filter:blur(8px);border-top:1px solid var(--linea);padding:11px 18px;
+  display:flex;gap:11px;align-items:center;flex-wrap:wrap;z-index:9;margin-top:26px}
+.pie .env2{max-width:860px;margin:0 auto;width:100%;display:flex;gap:11px;align-items:center;flex-wrap:wrap}
+.barra{flex:1;min-width:110px;height:7px;background:var(--linea);border-radius:100px;overflow:hidden}
+.barra>i{display:block;height:100%;background:var(--acento);width:0;transition:width .35s}
+.pie .txt{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);white-space:nowrap}
+.pie button{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;padding:7px 12px;border-radius:100px;
+  border:1px solid var(--linea);background:transparent;color:var(--tinta2);cursor:pointer}
+.pie button:hover{color:var(--tinta);border-color:var(--tinta2)}
+
+footer.fin{margin-top:30px;padding-top:18px;border-top:1px solid var(--linea);
+  color:var(--tinta3);font-size:13px;font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;line-height:1.6}
+
+.aviso{position:fixed;left:50%;bottom:74px;transform:translateX(-50%) translateY(14px);
+  background:var(--tinta);color:var(--fondo);padding:11px 19px;border-radius:100px;
+  font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;opacity:0;pointer-events:none;
+  transition:opacity .22s,transform .22s;z-index:30;box-shadow:0 6px 22px rgba(0,0,0,.19)}
+.aviso.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media print{
+  .pie,.bar,.aviso,nav.carriles,.ej-icos,.velo,.cuenta{display:none!important}
+  .ej::before{background:#999}
+  textarea{min-height:120px;border:1px solid #bbb}
+  .ej,.lectura{break-inside:avoid}
+  body{background:#fff}
+  .carril{break-inside:avoid;box-shadow:none;border-color:#ccc}
+  details.sol{display:none}
+}
+
+/* cazar faltas */
+.caza{margin-top:9px;line-height:1.95;font-size:15px}
+.tk{cursor:pointer;padding:2px 3px;border-radius:5px;border-bottom:2px solid transparent;white-space:nowrap;
+  transition:background .12s,border-color .12s}
+.tk:hover{background:var(--acento2)}
+.tk.sel{background:var(--acento2);border-bottom-color:var(--acento);font-weight:600}
+.tk.bien{background:var(--bienf);border-bottom-color:var(--bien);color:var(--bien);font-weight:600}
+.tk.perdida{background:var(--malf);border-bottom-color:var(--mal);color:var(--mal);font-weight:600}
+.tk.sobra{background:var(--mediof);border-bottom-color:var(--medio);color:var(--medio)}
+.ok .caza .tk,.ko .caza .tk,.medio .caza .tk{cursor:default}
+
+/* el texto de partida del carril B, en el formato de la prueba */
+.lectura{border:1px solid var(--linea);border-radius:8px;padding:17px 19px;
+  margin:18px 0 22px;background:var(--fondo)}
+.lec-t{font-weight:700;font-size:16px;margin-bottom:3px}
+.lec-f{color:var(--tinta3);font-size:13px;margin-bottom:13px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+.lec-c{font-size:15px;line-height:1.75}
+.lec-l{display:flex;gap:11px;align-items:baseline}
+.lec-n{flex:0 0 22px;text-align:right;color:var(--tinta3);user-select:none;
+  border-right:1px solid var(--linea);padding-right:9px;
+  font:400 11px/1.75 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+.lec-x{flex:1;text-align:left;hyphens:none}
+.lec-l.blanco{height:9px}
+.lec-p{color:var(--tinta3);font-size:13px;margin-top:14px;text-align:right;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+@media(max-width:560px){.lec-c{font-size:14px}.lec-n{flex-basis:17px}}
+
+/* la teoría que sale del dossier (_teoria_web.py): los mismos elementos que el
+   PDF —apartados, subapartados, recuadros, la línea «En el examen», versalitas
+   y los textos de examen con las líneas numeradas— con los colores de la web.
+   Los recuadros van también en la ventana de teoría de cada ejercicio. */
+:root{--verde:#3d7400;--verdef:#eef4e4}
+@media (prefers-color-scheme:dark){:root{--verde:#a4d17a;--verdef:#1e2717}}
+.teoria.dossier>h3,.teoria.dossier>details.ap-dossier:first-of-type{margin-top:26px}
+.teoria.dossier>h3{padding-top:16px;border-top:1px solid var(--linea)}
+.teoria h3,.v-bloque h3{font-size:17px;line-height:1.3;margin:24px 0 8px}
+.teoria h4,.v-bloque h4{font-size:15px;line-height:1.35;margin:20px 0 6px;color:var(--tinta2)}
+.teoria h5,.v-bloque h5{font-size:15px;margin:16px 0 4px}
+.teoria h6,.v-bloque h6{font-size:14px;margin:14px 0 4px;color:var(--tinta2)}
+.teoria ul,.teoria ol,.v-bloque ul,.v-bloque ol{padding-left:22px}
+.teoria li,.v-bloque li{margin-bottom:5px}
+.teoria hr,.v-bloque hr{border:0;border-top:1px solid var(--linea);margin:22px 18%}
+.teoria blockquote,.v-bloque blockquote{margin:14px 0;padding:11px 15px;background:var(--verdef);
+  border-left:3px solid var(--verde);border-radius:0 8px 8px 0;font-size:15px}
+.teoria blockquote p,.v-bloque blockquote p{margin:0 0 7px}
+.teoria blockquote p:last-child,.v-bloque blockquote p:last-child{margin-bottom:0}
+.teoria blockquote strong:first-child,.v-bloque blockquote strong:first-child{color:var(--verde)}
+.teoria blockquote.criterio,.v-bloque blockquote.criterio{background:var(--acento2);border-left-color:var(--acento)}
+.teoria blockquote.criterio strong:first-child,.v-bloque blockquote.criterio strong:first-child{color:var(--acento)}
+.teoria blockquote.juego,.v-bloque blockquote.juego{background:var(--fondo);border-left-color:var(--tinta3);font-size:14px}
+.teoria blockquote.juego strong:first-child,.v-bloque blockquote.juego strong:first-child{color:var(--tinta2)}
+.enelexamen{font-size:14px;line-height:1.55;background:var(--acento2);border-left:3px solid var(--acento);
+  padding:10px 14px;border-radius:0 8px 8px 0;margin:6px 0 18px}
+.enelexamen strong{color:var(--acento)}
+.vs{font-variant:small-caps;letter-spacing:.03em;font-weight:600}
+.teoria .hueco,.v-bloque .hueco{display:inline-block;border-bottom:1px solid var(--tinta3);height:.9em;
+  margin:0 .12em -.1em;vertical-align:baseline;max-width:40%}
+th.vacia,td.vacia{border:0;background:transparent;width:14px;padding:0}
+/* un texto de examen dentro de la teoría: una fila por línea, como la lectura */
+.textoexamen{border:1px solid var(--linea);border-radius:8px;padding:14px 17px;margin:14px 0 18px;
+  background:var(--fondo);font-size:14px;line-height:1.75}
+.textoexamen .ln{display:flex;gap:11px;align-items:baseline}
+.textoexamen .ln.blanca{height:9px}
+.textoexamen .n{flex:0 0 22px;text-align:right;color:var(--tinta3);user-select:none;
+  border-right:1px solid var(--linea);padding-right:9px;
+  font:400 11px/1.75 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+/* una línea del examen que no cabe sigue debajo con sangría: sin ella, el trozo
+   partido parece otra línea y la numeración de cinco en cinco se descoloca */
+.textoexamen .t{flex:1;white-space:pre-wrap;hyphens:none;min-width:0;padding-left:1.6em;text-indent:-1.6em}
+@media(max-width:560px){.textoexamen{padding:12px 12px;font-size:13px}.textoexamen .n{flex-basis:17px}}
+/* por encima de mil doscientas palabras, cada apartado se pliega bajo su título */
+details.ap-dossier{border-top:1px solid var(--linea)}
+details.ap-dossier+details.ap-dossier{margin-top:0}
+details.ap-dossier:last-of-type{border-bottom:1px solid var(--linea);margin-bottom:10px}
+details.ap-dossier>summary{cursor:pointer;list-style:none;display:flex;gap:9px;align-items:baseline;padding:13px 0;user-select:none}
+details.ap-dossier>summary::-webkit-details-marker{display:none}
+details.ap-dossier>summary::before{content:"▸";color:var(--acento);font-size:14px;flex:0 0 auto}
+details.ap-dossier[open]>summary::before{content:"▾"}
+details.ap-dossier>summary>h3{margin:0;padding:0;border:0;font-size:16px}
+details.ap-dossier>summary:hover>h3{color:var(--acento)}
+details.ap-dossier[open]{padding-bottom:12px}
+@media print{details.ap-dossier>summary::before{display:none}}
+/* de qué ejercicio del dossier sale el de la web */
+.ej-dossier{margin:-2px 0 8px 37px;font:700 11px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--tinta3)}
+@media(max-width:560px){.ej-dossier{margin-left:0}}
+/* el rótulo que separa los ejercicios del dossier de la práctica que solo está en la web */
+.solo-web{margin:38px 0 0;padding-top:14px;border-top:2px dashed var(--linea);
+  font:700 11px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--tinta3)}
+/* la terna de un ejercicio de huecos: las tres formas entre paréntesis */
+.terna{color:var(--tinta2);white-space:nowrap}
+/* una palabra con guion, barra o raya no se parte de un renglón a otro:
+   motor.js la mete en un <span class="nb"> (sinPartir) */
+.nb{white-space:nowrap}
+
+</style>
+</head>
+<body>
+<div class="env">
+  <header class="top">
+    <p class="volver"><a href="../cas-trimestres.html#sesion/2026-12-28">Volver a la semana</a></p>
+    <div class="kicker">CAS Castellà 26-27 · deberes de Navidad</div>
+    <h1>Nudo 7 · Lo no literal</h1>
+    <p class="sub">La connotación, el sentido figurado, las locuciones, los refranes y el eufemismo · en casa, la semana del 28 de diciembre · se entrega el martes 12 de enero</p>
+  </header>
+</div>
+<div class="pie">
+  <div class="env2">
+    <span class="txt" id="progtxt">—</span>
+    <span class="barra"><i></i></span>
+    <button type="button" id="bexp">Guardar progreso</button>
+    <button type="button" id="bimp">Cargar</button>
+    <button type="button" id="bres">Borrar</button>
+  </div>
+</div>
+<div class="aviso" id="aviso"></div>
+<script>window.DIA = {"dia": "invierno-2", "semana": "2026-12-28", "entrega": "2027-01-12", "tab": "Navidad · Nudo 7 · CAS Castellà", "kicker": "CAS Castellà 26-27 · deberes de Navidad", "chapa_portada": "Nudo 7", "h1": "Nudo 7 · Lo no literal", "sub": "La connotación, el sentido figurado, las locuciones, los refranes y el eufemismo · en casa, la semana del 28 de diciembre · se entrega el martes 12 de enero", "barras": true, "carriles": [{"chapa": "Apartados 1 a 5", "titulo": "Lo no literal", "meta": "En casa · la denotación y la connotación, el sentido literal y el figurado, las locuciones y las frases hechas, los refranes, y el tabú, el eufemismo y el disfemismo", "cuaderno": {"nudo": 7, "apartados": [1, 2, 3, 4, 5], "ejercicios": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}, "ejercicios": [{"tipo": "abierta", "titulo": "La palabra que valora", "dossier": {"cuaderno": "7", "ejercicio": 1}, "ayuda": "Estas seis oraciones proceden de resúmenes. En cada una, el texto resumido usaba una palabra sin valoración y el resumen la sustituyó por otra palabra o expresión que añade un juicio. Localízala y escribe la oración con una palabra sin valoración.", "items": [{"enun": "«La autora cuenta que los vecinos montaron un escándalo por el cierre del ambulatorio.»", "modelo": "<i>montaron un escándalo<\/i> → «La autora cuenta que los vecinos <b>protestaron<\/b> por el cierre del ambulatorio.»"}, {"enun": "«Según el texto, el ayuntamiento despilfarró dos millones de euros en la reforma de la plaza.»", "modelo": "<i>despilfarró<\/i> → «…el ayuntamiento <b>gastó<\/b> dos millones de euros en la reforma de la plaza.»"}, {"enun": "«El autor explica que los jóvenes huyen del pueblo al terminar los estudios.»", "modelo": "<i>huyen<\/i> → «…los jóvenes <b>se marchan<\/b> del pueblo al terminar los estudios.»"}, {"enun": "«La columna recoge las excusas de la constructora sobre el retraso de las obras.»", "modelo": "<i>excusas<\/i> → «La columna recoge las <b>explicaciones<\/b> de la constructora…»"}, {"enun": "«El reportaje describe el cuchitril en el que vive la familia desde 2019.»", "modelo": "<i>cuchitril<\/i> → «El reportaje describe <b>el piso<\/b> en el que vive la familia desde 2019.»"}, {"enun": "«La periodista afirma que la empresa se ha librado de cuarenta trabajadores.»", "modelo": "<i>se ha librado de<\/i> → «…la empresa <b>ha despedido a<\/b> cuarenta trabajadores.»"}], "criterio": "vale cualquier palabra que nombre el mismo hecho sin juzgarlo. En lugar de <i>cuchitril<\/i> valen también <i>la vivienda<\/i> y <i>la casa<\/i>. Para <i>excusas<\/i>, <i>justificaciones<\/i> conserva parte del juicio, porque presupone una falta; <i>explicaciones<\/i> no lo presupone.", "apoyo": ["1 · Denotación y connotación"], "dossier_txt": "Del segundo dossier: nudo 7, ejercicio 1"}, {"tipo": "clasificar", "titulo": "¿Literal o figurado?", "dossier": {"cuaderno": "7", "ejercicio": 2, "parte": "la clase"}, "ayuda": "Indica si la palabra en negrita está usada en sentido literal o en sentido figurado.", "items": [{"enun": "«El negocio <b>despegó<\/b> cuando abrieron la tienda en internet.»", "sol": "figurado", "porque": "empezó a crecer, a obtener buenos resultados"}, {"enun": "«Guarda las mantas debajo del <b>colchón<\/b> de la cama de invitados.»", "sol": "literal"}, {"enun": "«El albañil tapó la <b>brecha<\/b> del muro con cemento.»", "sol": "literal"}, {"enun": "«La enfermera dejó el <b>termómetro<\/b> en la mesilla.»", "sol": "literal"}, {"enun": "«El finiquito le sirvió de <b>colchón<\/b> hasta que encontró otro empleo.»", "sol": "figurado", "porque": "reserva de dinero para un periodo sin ingresos"}, {"enun": "«El avión <b>despegó<\/b> con cuarenta minutos de retraso.»", "sol": "literal"}, {"enun": "«La encuesta es un <b>termómetro<\/b> del malestar de la plantilla.»", "sol": "figurado", "porque": "indicador, medida"}, {"enun": "«La <b>brecha<\/b> entre los sueldos de la dirección y los del taller ha crecido.»", "sol": "figurado", "porque": "diferencia, distancia"}], "criterio": "la prueba es el terreno. Un negocio no se separa del suelo, un finiquito no es una pieza de la cama, una encuesta no mide la temperatura y entre dos sueldos no hay una abertura en una pared. Cuando la palabra no admite su significado de origen en esa oración, el sentido es figurado.", "apoyo": ["2 · Sentido literal y sentido figurado"], "ops": ["literal", "figurado"], "dossier_txt": "Del segundo dossier: nudo 7, ejercicio 2 · la clase"}, {"tipo": "abierta", "titulo": "Lo que significan las figuradas", "dossier": {"cuaderno": "7", "ejercicio": 2, "parte": "el significado"}, "ayuda": "Explica el significado de las que están en sentido figurado.", "items": [{"enun": "«El negocio <b>despegó<\/b> cuando abrieron la tienda en internet.»", "modelo": "empezó a crecer, a obtener buenos resultados"}, {"enun": "«El finiquito le sirvió de <b>colchón<\/b> hasta que encontró otro empleo.»", "modelo": "reserva de dinero para un periodo sin ingresos"}, {"enun": "«La encuesta es un <b>termómetro<\/b> del malestar de la plantilla.»", "modelo": "indicador, medida"}, {"enun": "«La <b>brecha<\/b> entre los sueldos de la dirección y los del taller ha crecido.»", "modelo": "diferencia, distancia"}], "criterio": "la prueba es el terreno. Un negocio no se separa del suelo, un finiquito no es una pieza de la cama, una encuesta no mide la temperatura y entre dos sueldos no hay una abertura en una pared. Cuando la palabra no admite su significado de origen en esa oración, el sentido es figurado.", "apoyo": ["2 · Sentido literal y sentido figurado"], "dossier_txt": "Del segundo dossier: nudo 7, ejercicio 2 · el significado"}, {"tipo": "abierta", "titulo": "Cuatro ítems reales de léxico", "dossier": {"cuaderno": "7", "ejercicio": 3}, "ayuda": "Explica el significado de la expresión en negrita en su oración. Cuatro ítems reales de examen.", "items": [{"enun": "«Dentro de aquella caja iba el infierno personal que instalaría en mi casa para destruir, para anular al otro, el descomunal <b>infierno de los hombres<\/b>.» (2012)", "modelo": "«se refiere a la vida cotidiana y a sus sufrimientos»"}, {"enun": "«Cuando desaparece, no sé si lo ha devorado la migala o algún otro <b>inocente huésped<\/b> de la casa.» (2012)", "modelo": "«se refiere a cualquier otro pequeño animal que pudiera habitar en la casa y que no fuera la migala»"}, {"enun": "«Nuestras bibliotecas y nuestros libros, los reales, no sus variantes electrónicas, eran sumamente <b>navegables<\/b>.» (2013)", "modelo": "«cualidad de los libros que permite que el lector se pueda desplazar con facilidad por ellos»"}, {"enun": "«Era un lugar, en fin, que te ponía enferma y que evidenciaba una <b>escala de valores<\/b> contraria a todo en lo que yo creo.» (2020)", "modelo": "«son los valores morales y éticos que rigen la vida de una persona»."}], "criterio": "las respuestas de <i>el infierno de los hombres<\/i> y de <i>inocente huésped<\/i> empiezan con «se refiere a» y solo se entienden con el texto delante: <i>huésped<\/i>, en un diccionario, es la persona alojada en casa ajena, y en ese cuento es un animal. En <i>navegables<\/i>, la clave explica el rasgo trasladado: <i>navegar<\/i> por un libro es desplazarse por él. <i>Escala de valores<\/i> es una expresión fija, y la clave explica el conjunto sin definir <i>escala<\/i> ni <i>valores<\/i> por separado.", "apoyo": ["2 · Sentido literal y sentido figurado", "3 · Locuciones y frases hechas"], "dossier_txt": "Del segundo dossier: nudo 7, ejercicio 3"}, {"tipo": "emparejar", "titulo": "La locución que falta", "dossier": {"cuaderno": "7", "ejercicio": 4}, "ayuda": "Completa cada oración con una locución del recuadro.", "items": [{"enun": "Después de tres suspensos en el examen práctico, <i>______<\/i> y dejó la autoescuela.", "sol": "tiró la toalla"}, {"enun": "Compró un taladro <i>______<\/i> que se rompió en la segunda pared.", "sol": "de pacotilla"}, {"enun": "La dirección buscó un <i>______<\/i> y despidió al técnico más joven.", "sol": "cabeza de turco"}, {"enun": "El encargado <i>______<\/i> con los retrasos de su sobrino y sancionó los de los demás.", "sol": "hizo la vista gorda"}, {"enun": "Aceptó el traslado <i>______<\/i>, porque lo alejaba de su familia.", "sol": "a regañadientes"}, {"enun": "La única ventanilla abierta es el <i>______<\/i> de la oficina: todos los trámites pasan por ella.", "sol": "cuello de botella"}, {"enun": "Los vecinos <i>______<\/i> y limpiaron el solar en una mañana.", "sol": "arrimaron el hombro"}, {"enun": "En esa cocina, las normas de higiene se cumplen <i>______<\/i>.", "sol": "a rajatabla"}], "apoyo": ["3 · Locuciones y frases hechas"], "ops": ["a rajatabla", "a regañadientes", "arrimaron el hombro", "cabeza de turco", "cuello de botella", "de pacotilla", "hizo la vista gorda", "tiró la toalla"], "dossier_txt": "Del segundo dossier: nudo 7, ejercicio 4"}, {"tipo": "hueco", "titulo": "Una expresión equivalente", "dossier": {"cuaderno": "7", "ejercicio": 5}, "ayuda": "Sustituye la locución en negrita por una palabra o una expresión equivalente, como en el ejercicio de expresión equivalente del examen.", "items": [{"enun": "«Buscó el interruptor <b>a tientas<\/b> porque se había ido la luz en la escalera.»", "sol": "palpando|guiándose por el tacto", "corto": false}, {"enun": "«El ayuntamiento reparte <b>de balde<\/b> las bolsas para el reciclaje.»", "sol": "gratis|gratuitamente", "corto": false}, {"enun": "«Con ese presupuesto, exigir un polideportivo es <b>pedir peras al olmo<\/b>.»", "sol": "pretender algo imposible|esperar lo que no se puede conseguir", "corto": false}, {"enun": "«Las heladerías del paseo <b>hacen el agosto<\/b> durante las fiestas.»", "sol": "obtienen grandes ganancias", "corto": false}, {"enun": "«En esa negociación, el banco <b>tiene la sartén por el mango<\/b>.»", "sol": "domina la situación|tiene el control", "corto": false}, {"enun": "«El recibo de la luz ya está pagado; el del gas <b>es harina de otro costal<\/b>.»", "sol": "es un asunto distinto", "corto": false}, {"enun": "«El comité <b>echó las campanas al vuelo<\/b> antes de la firma del acuerdo.»", "sol": "celebró con júbilo", "corto": false}, {"enun": "«El horario de tarde le viene <b>como anillo al dedo<\/b> para recoger a los niños.»", "sol": "muy bien|de forma muy oportuna", "corto": false}], "criterio": "la respuesta tiene que poder ocupar el sitio de la locución sin que la oración cambie de sentido: «Buscó el interruptor palpando», «El ayuntamiento reparte gratis las bolsas».", "apoyo": ["3 · Locuciones y frases hechas"], "dossier_txt": "Del segundo dossier: nudo 7, ejercicio 5"}, {"tipo": "emparejar", "titulo": "El refrán de cada situación", "dossier": {"cuaderno": "7", "ejercicio": 6}, "ayuda": "Indica qué refrán del recuadro corresponde a cada situación.", "items": [{"enun": "Una mujer de cincuenta y dos años se matricula en el curso de acceso y supera la prueba.", "sol": "Nunca es tarde si la dicha es buena"}, {"enun": "Dos operarios no consiguen mover un armario a empujones; una compañera lo desplaza sola con una manta debajo de las patas.", "sol": "Más vale maña que fuerza"}, {"enun": "Un vecino insiste en opinar sobre el reparto de una herencia que no es de su familia.", "sol": "Agua que no has de beber, déjala correr"}, {"enun": "Un autónomo acepta cinco encargos para la misma semana y entrega tarde los cinco.", "sol": "Quien mucho abarca, poco aprieta"}, {"enun": "Una familia lleva dos años con deudas y este mes paga el último plazo.", "sol": "No hay mal que cien años dure"}, {"enun": "Un conductor que nunca cede el paso se queja de que nadie se lo cede a él.", "sol": "Donde las dan, las toman"}], "apoyo": ["4 · Los refranes"], "ops": ["Donde las dan, las toman", "Quien mucho abarca, poco aprieta", "Más vale maña que fuerza", "No hay mal que cien años dure", "Agua que no has de beber, déjala correr", "Nunca es tarde si la dicha es buena"], "dossier_txt": "Del segundo dossier: nudo 7, ejercicio 6"}, {"tipo": "abierta", "titulo": "Un argumento en lugar del refrán", "dossier": {"cuaderno": "7", "ejercicio": 7}, "ayuda": "En estas tres oraciones de redacción, un refrán ocupa el sitio del argumento. Reescribe cada una con un argumento desarrollado: un hecho, una causa o una consecuencia.", "items": [{"enun": "«Hay que revisar la instalación eléctrica de los pisos antiguos, porque más vale prevenir que curar.»", "modelo": "«Hay que revisar la instalación eléctrica de los pisos antiguos, porque una revisión detecta los cables deteriorados antes de que provoquen un incendio.»"}, {"enun": "«No conviene que el ayuntamiento abra tres obras a la vez: quien mucho abarca, poco aprieta.»", "modelo": "«No conviene que el ayuntamiento abra tres obras a la vez: con tres calles cortadas, el tráfico del barrio se queda sin recorrido alternativo y las brigadas se reparten entre las tres.»"}, {"enun": "«Las ayudas al alquiler se pagaron en diciembre. A buenas horas, mangas verdes.»", "modelo": "«Las ayudas al alquiler se pagaron en diciembre, cuatro meses después de que vencieran los contratos, y las familias que las habían pedido ya habían dejado el piso.»"}], "criterio": "la oración reescrita no conserva el refrán y contiene un hecho que se podría comprobar: qué detecta la revisión, qué ocurre con el tráfico, cuántos meses de retraso. Sustituir el refrán por otra frase general —«porque es mejor anticiparse a los problemas»— deja el argumento igual de vacío.", "apoyo": ["4 · Los refranes"], "dossier_txt": "Del segundo dossier: nudo 7, ejercicio 7"}, {"tipo": "justificar", "titulo": "¿Eufemismo o disfemismo?", "dossier": {"cuaderno": "7", "ejercicio": 8}, "ayuda": "Indica si la expresión en negrita es un eufemismo o un disfemismo y escribe la forma directa.", "items": [{"enun": "«El abuelo <b>nos dejó<\/b> en marzo.»", "requiere": [["eufemism"], ["murió"]], "modelo": "eufemismo: murió"}, {"enun": "«Los niños pasan la tarde delante de <b>la caja tonta<\/b>.»", "requiere": [["disfemis"], ["televi"]], "modelo": "disfemismo: el televisor"}, {"enun": "«No vuelvo a la consulta de ese <b>sacamuelas<\/b>.»", "requiere": [["disfemis"], ["dentis"]], "modelo": "disfemismo: dentista"}, {"enun": "«Si el camión no hubiera frenado, ahora estaría <b>criando malvas<\/b>.»", "requiere": [["disfemis"], ["muerto"]], "modelo": "disfemismo: muerto"}, {"enun": "«El barrio tiene dos centros de día para <b>la tercera edad<\/b>.»", "requiere": [["eufemism"], ["vejez", "ancian"]], "modelo": "eufemismo: la vejez, los ancianos"}, {"enun": "«Los vecinos están cansados de <b>politicastros<\/b>.»", "requiere": [["disfemis"], ["políti"]], "modelo": "disfemismo: políticos"}, {"enun": "«El plan destina ayudas a los barrios <b>desfavorecidos<\/b>.»", "requiere": [["eufemism"], ["pobres"]], "modelo": "eufemismo: pobres"}, {"enun": "«El comunicado lamenta los <b>daños colaterales<\/b> del bombardeo.»", "requiere": [["eufemism"], ["víctim", "civile"]], "modelo": "eufemismo: víctimas civiles."}], "criterio": "<i>nos dejó<\/i> y <i>criando malvas<\/i> nombran el mismo hecho, la muerte, una con una forma más suave que la directa y otra con una más dura. La prueba consiste en comparar la expresión con la forma directa: si la suaviza, es un eufemismo; si la endurece o añade desprecio, un disfemismo.", "apoyo": ["5 · Tabú, eufemismo y disfemismo"], "pide": "eufemismo o disfemismo, y la forma directa", "dossier_txt": "Del segundo dossier: nudo 7, ejercicio 8"}, {"tipo": "abierta", "titulo": "En el registro de la redacción", "dossier": {"cuaderno": "7", "ejercicio": 9}, "ayuda": "Reescribe cada oración en el registro de una redacción de examen.", "items": [{"enun": "«El ayuntamiento escurre el bulto cada vez que los vecinos protestan por el ruido.»", "modelo": "«El ayuntamiento elude su responsabilidad cada vez que los vecinos protestan por el ruido.»"}, {"enun": "«La empresa metió la pata con el calendario de turnos.»", "modelo": "«La empresa se equivocó con el calendario de turnos.»"}, {"enun": "«Un piso de dos habitaciones cuesta un ojo de la cara.»", "modelo": "«Un piso de dos habitaciones tiene un precio excesivo.»"}, {"enun": "«A los jóvenes les toman el pelo con los contratos de prácticas.»", "modelo": "«A los jóvenes los engañan con los contratos de prácticas.»"}, {"enun": "«Mucha gente está hasta las narices de las esperas en urgencias.»", "modelo": "«Mucha gente ha perdido la paciencia con las esperas en urgencias.»"}, {"enun": "«El transporte público de mi ciudad es una porquería.»", "modelo": "«El transporte público de mi ciudad funciona mal: los autobuses pasan cada cuarenta minutos.»"}], "criterio": "la oración conserva lo que afirmaba y pierde la expresión coloquial. Para <i>porquería<\/i> no basta con <i>deficiente<\/i>: un juicio sin dato sigue sin ser un argumento, y el modelo añade el hecho que lo sostiene.", "apoyo": ["3 · Locuciones y frases hechas", "5 · Tabú, eufemismo y disfemismo"], "dossier_txt": "Del segundo dossier: nudo 7, ejercicio 9"}, {"tipo": "clasificar", "titulo": "La figura", "dossier": {"cuaderno": "7", "ejercicio": 10, "parte": "la figura"}, "ayuda": "Indica qué figura es cada expresión en negrita. Al corregir, compara tu explicación del significado con la de la clave.", "items": [{"enun": "«La reunión de vecinos fue un <b>campo de batalla<\/b>: nadie dejó terminar una frase al presidente.»", "sol": "metáfora", "porque": "la reunión fue una discusión muy tensa, con enfrentamientos"}, {"enun": "«La impresora <b>se niega<\/b> a imprimir en color desde el lunes.»", "sol": "personificación", "porque": "la impresora no funciona, no imprime en color"}, {"enun": "«En agosto, la playa del pueblo <b>no tiene ni un centímetro libre<\/b>.»", "sol": "hipérbole", "porque": "la playa está muy llena"}, {"enun": "«El nuevo encargado es <b>frío como el mármol<\/b> con la plantilla.»", "sol": "comparación", "porque": "trata a la plantilla con distancia, sin mostrar afecto"}, {"enun": "«<b>El hospital<\/b> ha pedido calma a las familias de los pacientes.»", "sol": "metonimia", "porque": "la dirección del hospital, sus responsables"}, {"enun": "«Tras cuatro meses sin respuesta, el vecino comentó: “<b>Qué rapidez la de este ayuntamiento<\/b>”.»", "sol": "ironía", "porque": "critica la lentitud del ayuntamiento"}, {"enun": "«La deuda del piso era <b>una losa<\/b> para toda la familia.»", "sol": "metáfora", "porque": "una carga que agobiaba a la familia"}, {"enun": "«Esta mañana, la cola del ambulatorio <b>daba la vuelta al barrio<\/b>.»", "sol": "hipérbole", "porque": "la cola era muy larga"}, {"enun": "«La familia tiene cuatro <b>bocas<\/b> que alimentar con un solo sueldo.»", "sol": "sinécdoque", "porque": "cuatro personas que comen de ese sueldo"}, {"enun": "«El pueblo no llega a las trescientas <b>almas<\/b>.»", "sol": "sinécdoque", "porque": "trescientos habitantes"}], "criterio": "puntúa la explicación; el nombre de la figura sirve para saber qué tiene que llevar. Para <i>el hospital<\/i>, la respuesta nombra a las personas que hablan en nombre del hospital, y para <i>bocas<\/i> y <i>almas<\/i>, a las personas enteras, de las que la palabra nombra una parte. Para <i>qué rapidez<\/i>, nombra la lentitud que el vecino critica; «quiere expresar lo contrario» no basta. No sirve repetir la palabra de la expresión («la reunión fue una batalla») ni explicar el sentido literal («la impresora no quiere»).", "apoyo": ["2 · Sentido literal y sentido figurado"], "ops": ["metáfora", "comparación", "personificación", "hipérbole", "metonimia", "sinécdoque", "ironía"], "dossier_txt": "Del segundo dossier: nudo 7, ejercicio 10 · la figura"}], "cuaderno_txt": "Nudo 7 · Lo no literal — apartados 1, 2, 3, 4 y 5: Denotación y connotación; Sentido literal y sentido figurado; Locuciones y frases hechas; Los refranes; Tabú, eufemismo y disfemismo · ejercicios 1, 2, 3, 4, 5, 6, 7, 8, 9 y 10", "teoria": "<h3>1 · Denotación y connotación<\/h3>\n<p>La <strong>denotación<\/strong> es el significado que una palabra tiene para todos los hablantes, el que recoge el diccionario. La <strong>connotación<\/strong> es el conjunto de valores subjetivos, emocionales o culturales que los hablantes asocian a la palabra, además de ese significado. <em>Rata<\/em> denota un mamífero roedor; en «es un rata: nunca invita a nadie», la palabra lleva los valores que se asocian al animal y significa tacaño.<\/p>\n<p>Uno de esos valores es el juicio favorable o desfavorable de quien habla. <em>Casa<\/em> y <em>casucha<\/em> nombran una vivienda; <em>casucha<\/em> añade que quien habla la considera pequeña y mal construida.<\/p>\n<table>\n<thead>\n<tr>\n<th>sin valoración<\/th>\n<th>con valoración favorable<\/th>\n<th>con valoración desfavorable<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>casa<\/td>\n<td>hogar<\/td>\n<td>casucha<\/td>\n<\/tr>\n<tr>\n<td>olor<\/td>\n<td>aroma<\/td>\n<td>tufo<\/td>\n<\/tr>\n<tr>\n<td>delgado<\/td>\n<td>esbelto<\/td>\n<td>escuálido<\/td>\n<\/tr>\n<tr>\n<td>que gasta poco<\/td>\n<td>ahorrador<\/td>\n<td>tacaño<\/td>\n<\/tr>\n<tr>\n<td>que no abandona<\/td>\n<td>constante<\/td>\n<td>terco<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>El diccionario señala parte de las valoraciones desfavorables con la marca <em>despectivo<\/em>: la llevan <em>casucha<\/em>, <em>libraco<\/em> y <em>chupatintas<\/em>.<\/p>\n<p><strong>En el resumen, una palabra con valoración cuenta como opinión.<\/strong> En un resumen de 1,5 puntos, la rúbrica da la banda más alta al texto sin subjetividad, y el que no mantiene la objetividad baja a 0,5. Si el texto informa de que el concejal no respondió a las preguntas de la prensa y el resumen escribe que las <em>esquivó<\/em>, el resumen le atribuye una intención, la de evitarlas a propósito, que el texto no contenía. En el resumen se elige la palabra sin valoración.<\/p>\n<h3>2 · Sentido literal y sentido figurado<\/h3>\n<p>Una palabra se usa en <strong>sentido literal<\/strong>, o propio, cuando designa la realidad que le corresponde en su terreno de origen. Se usa en <strong>sentido figurado<\/strong> cuando pasa a designar otra realidad, por un parecido, real o imaginado, o por una relación de proximidad entre las dos. Un <em>filtro<\/em> es la pieza que deja pasar el líquido y retiene las partículas. En «la entrevista es el primer filtro de la selección», <em>filtro<\/em> es la prueba que deja pasar a una parte de los candidatos y retiene al resto: el parecido está en esa función.<\/p>\n<p><strong>Cómo se reconoce.<\/strong> Tomada al pie de la letra, la oración resulta falsa o imposible: una entrevista no retiene partículas. Cuando el significado de origen encaja en la oración, el sentido es literal.<\/p>\n<p><strong>Dos grados de sentido figurado.<\/strong> Parte de los sentidos figurados ya está en el diccionario como una acepción más de la palabra:<\/p>\n<table>\n<thead>\n<tr>\n<th>palabra<\/th>\n<th>sentido literal<\/th>\n<th>sentido figurado<\/th>\n<th>el parecido<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>puente<\/strong><\/td>\n<td>construcción que une dos orillas<\/td>\n<td>«el puente de diciembre»: día laborable entre dos festivos que se aprovecha para vacaciones<\/td>\n<td>une dos extremos<\/td>\n<\/tr>\n<tr>\n<td><strong>techo<\/strong><\/td>\n<td>parte superior de una habitación<\/td>\n<td>«el techo de gasto»: límite máximo<\/td>\n<td>marca el punto más alto<\/td>\n<\/tr>\n<tr>\n<td><strong>fideo<\/strong><\/td>\n<td>pasta en forma de hilo<\/td>\n<td>«está hecho un fideo»: persona muy delgada<\/td>\n<td>la forma delgada<\/td>\n<\/tr>\n<tr>\n<td><strong>lince<\/strong><\/td>\n<td>felino de vista aguda<\/td>\n<td>«es un lince para las cuentas»: persona aguda, sagaz<\/td>\n<td>la agudeza de la vista<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>Estos sentidos se resuelven como cualquier palabra con varios significados: se elige la acepción que encaja en la oración, y la respuesta puede ser un sinónimo. En 2019, la clave oficial responde a «engancharse» con «aficionarse», una acepción que el diccionario registra. Otros sentidos los crea el autor para su texto y no están en ningún diccionario: «el motor del universo» (2016) solo se entiende leyendo la oración en la que aparece, y la respuesta es una explicación. El examen pregunta los dos.<\/p>\n<p><strong>Sentido figurado o connotación.<\/strong> La connotación acompaña al significado sin cambiarlo: <em>casucha<\/em> sigue nombrando una vivienda. En el sentido figurado, la palabra pasa a nombrar otra realidad: <em>lince<\/em>, aplicado a una persona, ya no nombra un felino. Los dos fenómenos coinciden a menudo: <em>rata<\/em>, aplicado a una persona, la llama tacaña y la desprecia a la vez.<\/p>\n<h4>Siete figuras<\/h4>\n<p>Los sentidos figurados más frecuentes proceden de siete figuras retóricas. El nombre de la figura indica qué tiene que llevar la respuesta del ejercicio de léxico.<\/p>\n<p><strong>La metáfora<\/strong> nombra una realidad con el nombre de otra que se le parece, sin escribir la comparación. «Ese contrato es una cárcel: no permite cambiar de turno ni de centro» atribuye al contrato el rasgo de la cárcel que el texto necesita, la falta de libertad. Se reconoce porque una realidad recibe el nombre de otra y la oración, al pie de la letra, es falsa. La respuesta explica el rasgo: el contrato limita la libertad del trabajador.<\/p>\n<p><strong>La comparación<\/strong>, o símil, escribe las dos realidades y el parecido, unidos por <em>como<\/em>, <em>igual que<\/em> o <em>parecer<\/em>. «Está delgado como un fideo» es una comparación; «está hecho un fideo», una metáfora. En la comparación, las palabras conservan su sentido literal (<em>fideo<\/em> sigue nombrando la pasta), y la respuesta explica el rasgo común: muy delgado.<\/p>\n<p><strong>La personificación<\/strong> atribuye a un objeto, a una idea o a un animal acciones o cualidades propias de las personas. En «la vieja caldera se quejaba cada mañana antes de arrancar», la caldera hace una acción humana. Se reconoce porque el sujeto no es una persona y el verbo o el adjetivo exigen una. La respuesta explica la acción en términos literales: la caldera hacía ruido y arrancaba con dificultad.<\/p>\n<p><strong>La hipérbole<\/strong> exagera una cantidad, un tamaño o una intensidad. En «he llamado mil veces al servicio técnico», <em>mil<\/em> expresa que las llamadas fueron muchas. Se reconoce porque la cifra o la intensidad, tomada al pie de la letra, es imposible o increíble. Parte de las hipérboles ya está en el diccionario: <em>siglo<\/em> tiene la acepción coloquial 'mucho o muy largo tiempo' («tardó un siglo en contestar»). La respuesta da la magnitud sin exagerar: muchas veces, mucho tiempo.<\/p>\n<p><strong>La metonimia<\/strong> nombra una realidad con el nombre de otra que no se le parece, pero que está unida a ella por una relación de causa, de proximidad o de pertenencia. Los casos más frecuentes son el autor por su obra («leer a Galdós»), el lugar por la institución que tiene allí su sede («la Moncloa anunció nuevas ayudas»), el recipiente por su contenido («se tomó dos copas»), el signo por lo que representa («la Corona suspendió el viaje», por la monarquía) y el efecto por la causa («respeta sus canas», por su vejez). Se reconoce porque las dos realidades no se parecen y, aun así, una lleva a pensar en la otra: un libro no se parece a quien lo escribió. La respuesta nombra la realidad a la que se refiere el texto: las novelas de Galdós, el Gobierno.<\/p>\n<p><strong>La sinécdoque<\/strong> designa una realidad con el nombre de otra, como la metonimia, pero la relación entre las dos es de parte y todo: nombra un todo con el nombre de una de sus partes, o una parte con el nombre del todo, y también un objeto con el nombre de la materia de que está hecho. «En el almacén faltan <strong>brazos<\/strong> para la campaña de Navidad» nombra a los trabajadores por la parte del cuerpo con la que trabajan, y en las crónicas deportivas el <strong>cuero<\/strong> es el balón, por el material con que se fabricaba. Se reconoce porque la palabra nombra una parte o una materia y la oración habla de la realidad entera: en el almacén no faltan brazos sueltos, faltan personas. La respuesta nombra esa realidad entera: trabajadores, el balón.<\/p>\n<p><strong>La ironía<\/strong> da a entender lo contrario de lo que afirman las palabras. Quien llega una hora tarde y oye «¡Qué puntual!» recibe un reproche. Se reconoce porque lo que se afirma contradice la situación que el texto describe: leído al pie de la letra, el enunciado sería un elogio sin motivo. La respuesta explica lo que se da a entender y con qué intención, en este caso criticar el retraso.<\/p>\n<table>\n<thead>\n<tr>\n<th>figura<\/th>\n<th>se reconoce porque<\/th>\n<th>la respuesta explica<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>metáfora<\/strong><\/td>\n<td>una realidad recibe el nombre de otra que se le parece<\/td>\n<td>el rasgo que comparten<\/td>\n<\/tr>\n<tr>\n<td><strong>comparación<\/strong><\/td>\n<td>las dos realidades están escritas, unidas por <em>como<\/em> o <em>igual que<\/em><\/td>\n<td>el rasgo común<\/td>\n<\/tr>\n<tr>\n<td><strong>personificación<\/strong><\/td>\n<td>un objeto, una idea o un animal hace o siente lo que hace o siente una persona<\/td>\n<td>la acción en términos literales<\/td>\n<\/tr>\n<tr>\n<td><strong>hipérbole<\/strong><\/td>\n<td>la cantidad o la intensidad es imposible o increíble<\/td>\n<td>la magnitud sin exagerar<\/td>\n<\/tr>\n<tr>\n<td><strong>metonimia<\/strong><\/td>\n<td>una realidad recibe el nombre de otra relacionada con ella sin parecerse: el autor, el lugar, el recipiente, el signo, el efecto<\/td>\n<td>la realidad a la que se refiere el texto<\/td>\n<\/tr>\n<tr>\n<td><strong>sinécdoque<\/strong><\/td>\n<td>una parte nombra el todo, el todo nombra una parte o la materia nombra el objeto<\/td>\n<td>la realidad entera<\/td>\n<\/tr>\n<tr>\n<td><strong>ironía<\/strong><\/td>\n<td>lo que se afirma contradice la situación<\/td>\n<td>lo contrario de lo que se afirma y la intención<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h4>Cómo se explica una expresión figurada, en tres pasos<\/h4>\n<ol>\n<li><strong>Identifica qué nombra la expresión en su terreno de origen.<\/strong><\/li>\n<li><strong>Selecciona el rasgo que el texto traslada.<\/strong> El tema del párrafo indica cuál. En una hipérbole, el rasgo es la magnitud; en una ironía, lo contrario de lo que se afirma.<\/li>\n<li><strong>Redacta la explicación con ese rasgo y con el tema del texto, sin repetir las palabras de la expresión.<\/strong> La clave oficial empieza a menudo con «se refiere a», y la respuesta puede empezar igual. A veces la clave anota además el sentido con las palabras «en sentido figurado» (2026) o «de forma figurada» (2019).<\/li>\n<\/ol>\n<blockquote>\n<p><strong>Un ejemplo resuelto, de examen.<\/strong> «A finales de la dictadura franquista, muchos de los habitantes <strong>en edad de volar<\/strong> empezaron a abandonar sus casas por largas temporadas» (2015, línea 18).<\/p>\n<ol>\n<li><em>Volar<\/em>, en su terreno, es la acción del ave; la cría que ya vuela deja el nido.<\/li>\n<li>El texto trata de un pueblo que pierde población: el rasgo trasladado es la salida de la casa familiar.<\/li>\n<li>Respuesta de la clave oficial: «se refiere a la edad de empezar uno a ser autónomo y llevar una vida propia».<\/li>\n<\/ol>\n<\/blockquote>\n<h3>3 · Locuciones y frases hechas<\/h3>\n<p>Una <strong>locución<\/strong> es un grupo fijo de palabras que funciona como una sola palabra y que el diccionario registra como una unidad. <em>De repente<\/em> ocupa el lugar del adverbio <em>repentinamente<\/em>; <em>a causa de<\/em>, el de la preposición <em>por<\/em>, y <em>echar de menos<\/em>, el del verbo <em>añorar<\/em>. Tres propiedades separan la locución de un grupo de palabras formado libremente, y cada una se comprueba con una prueba:<\/p>\n<table>\n<thead>\n<tr>\n<th>propiedad<\/th>\n<th>prueba<\/th>\n<th>ejemplo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>El significado pertenece al conjunto<\/strong> y no resulta de sumar el de las palabras<\/td>\n<td>se comprueba si la oración habla de lo que nombran las palabras<\/td>\n<td><em>tirar la toalla<\/em> significa abandonar, y la oración en la que aparece no habla de ninguna toalla<\/td>\n<\/tr>\n<tr>\n<td><strong>Las palabras son fijas<\/strong><\/td>\n<td>se cambia una palabra por un sinónimo o se altera el orden<\/td>\n<td><em>hacer la vista gorda<\/em> significa fingir que no se ha advertido algo; ⊗<em>hacer la vista gruesa<\/em> y ⊗<em>hacer la mirada gorda<\/em> ya no significan lo mismo<\/td>\n<\/tr>\n<tr>\n<td><strong>Equivale a una clase de palabra<\/strong><\/td>\n<td>se sustituye la locución por una palabra de esa clase<\/td>\n<td><em>de repente<\/em> → <em>repentinamente<\/em> · <em>de cuidado<\/em> → <em>peligroso<\/em> · <em>caer en la cuenta<\/em> → <em>comprender<\/em><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>La fijación tiene grados. <em>A oscuras<\/em>, <em>a pie<\/em> y <em>de poca monta<\/em> no admiten ningún cambio. En las locuciones verbales, el verbo se conjuga y puede entrar un adverbio entre sus palabras: <em>echó de menos<\/em>, <em>echaremos de menos<\/em>, <em>echó mucho de menos<\/em>. Algunas variantes están en el diccionario: <em>tirar la toalla<\/em> admite <em>arrojar<\/em> en lugar de <em>tirar<\/em>. El significado tampoco se aleja siempre en la misma medida del de las palabras: <em>de antemano<\/em> ('con anticipación') contiene una palabra que no existe fuera de la locución, y <em>perder el tiempo<\/em> se entiende palabra por palabra, aunque el diccionario la registra como locución.<\/p>\n<p><strong>Las frases hechas.<\/strong> El diccionario llama <em>frase hecha<\/em> a dos clases de expresiones fijas de uso común: las que expresan una sentencia, a modo de proverbio (<em>en el medio está la virtud<\/em>), y las que, en sentido figurado, no contienen ninguna sentencia (<em>sin pena ni gloria<\/em>). Las primeras se acercan al refrán; las segundas funcionan como locuciones.<\/p>\n<h4>Las siete clases de locuciones<\/h4>\n<p>Cada clase recibe el nombre de la clase de palabra cuya función desempeña:<\/p>\n<table>\n<thead>\n<tr>\n<th>clase<\/th>\n<th>funciona como<\/th>\n<th>ejemplos<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>nominal<\/strong> o sustantiva<\/td>\n<td>un sustantivo<\/td>\n<td><em>media naranja<\/em>, <em>cabo suelto<\/em>, <em>cortina de humo<\/em>, <em>tira y afloja<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>adjetiva<\/strong><\/td>\n<td>un adjetivo<\/td>\n<td><em>de fiar<\/em>, <em>de cuidado<\/em>, <em>de segunda mano<\/em>, <em>sano y salvo<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>adverbial<\/strong><\/td>\n<td>un adverbio<\/td>\n<td><em>de repente<\/em>, <em>a menudo<\/em>, <em>a ciegas<\/em>, <em>en un santiamén<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>verbal<\/strong><\/td>\n<td>un verbo<\/td>\n<td><em>echar de menos<\/em>, <em>dar en el clavo<\/em>, <em>llevar a cabo<\/em>, <em>darse cuenta<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>preposicional<\/strong><\/td>\n<td>una preposición<\/td>\n<td><em>a causa de<\/em>, <em>a pesar de<\/em>, <em>gracias a<\/em>, <em>en vez de<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>conjuntiva<\/strong><\/td>\n<td>una conjunción<\/td>\n<td><em>ya que<\/em>, <em>puesto que<\/em>, <em>así que<\/em>, <em>si bien<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>interjectiva<\/strong><\/td>\n<td>una interjección<\/td>\n<td><em>ni hablar<\/em>, <em>cómo no<\/em>, <em>vaya por Dios<\/em>, <em>no faltaba más<\/em><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>Las cuatro primeras nombran, califican o expresan una acción, y su significado suele alejarse del de sus palabras. Las tres últimas enlazan palabras u oraciones o expresan una reacción de quien habla.<\/p>\n<p><strong>La locución nominal<\/strong> funciona como un sustantivo: nombra una persona, un objeto o una idea, y lleva determinante (<em>un cabo suelto<\/em>, <em>su media naranja<\/em>). Se forma casi siempre con uno de estos tres esquemas; <em>el qué dirán<\/em>, la opinión ajena, tiene otra forma.<\/p>\n<table>\n<thead>\n<tr>\n<th>esquema<\/th>\n<th>ejemplos<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>sustantivo + adjetivo<\/td>\n<td><em>media naranja<\/em>: pareja sentimental · <em>cabo suelto<\/em>: asunto pendiente · <em>mesa redonda<\/em>: debate entre especialistas · <em>mosquita muerta<\/em>: persona que aparenta timidez o bondad y aprovecha cualquier ocasión en su favor<\/td>\n<\/tr>\n<tr>\n<td>sustantivo + <em>de<\/em> + sustantivo<\/td>\n<td><em>cabeza de turco<\/em>: persona a la que se culpa de lo que han hecho otros · <em>cortina de humo<\/em>: maniobra para desviar la atención · <em>cajón de sastre<\/em>: conjunto de elementos diversos y desordenados · <em>cuello de botella<\/em>: punto en el que un proceso se retrasa<\/td>\n<\/tr>\n<tr>\n<td>dos palabras coordinadas<\/td>\n<td><em>tira y afloja<\/em>: negociación con concesiones de las dos partes · <em>toma y daca<\/em>: intercambio de favores<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>El adjetivo acompaña a la locución entera y no entra entre sus palabras: <em>un verdadero cajón de sastre<\/em>, y no ⊗<em>un cajón verdadero de sastre<\/em>. En un grupo formado libremente sí entra: <em>un cajón grande de madera<\/em>.<\/p>\n<p><strong>La locución adjetiva<\/strong> funciona como un adjetivo: acompaña a un sustantivo o hace de atributo (<em>un fontanero de fiar<\/em>, «Ese fontanero es de fiar»). La mayoría empieza por la preposición <em>de<\/em>:<\/p>\n<table>\n<thead>\n<tr>\n<th>locución<\/th>\n<th>equivale a<\/th>\n<th>ejemplo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><em>de fiar<\/em><\/td>\n<td>fiable<\/td>\n<td><em>un fontanero de fiar<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>de cuidado<\/em><\/td>\n<td>peligroso<\/td>\n<td><em>una curva de cuidado<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>de segunda mano<\/em><\/td>\n<td>usado<\/td>\n<td><em>un coche de segunda mano<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>de poca monta<\/em><\/td>\n<td>de poca importancia<\/td>\n<td><em>un negocio de poca monta<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>de tomo y lomo<\/em><\/td>\n<td>de mucha importancia<\/td>\n<td><em>un error de tomo y lomo<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>de armas tomar<\/em><\/td>\n<td>de carácter enérgico<\/td>\n<td><em>una encargada de armas tomar<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>de pacotilla<\/em><\/td>\n<td>de mala calidad<\/td>\n<td><em>unos muebles de pacotilla<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>de película<\/em><\/td>\n<td>fuera de lo común<\/td>\n<td><em>un final de película<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>de perros<\/em><\/td>\n<td>muy desagradable<\/td>\n<td><em>una noche de perros<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>del montón<\/em><\/td>\n<td>común, sin nada que lo distinga<\/td>\n<td><em>un piso del montón<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>de relumbrón<\/em><\/td>\n<td>de mejor apariencia que calidad<\/td>\n<td><em>un cargo de relumbrón<\/em><\/td>\n<\/tr>\n<tr>\n<td><em>sano y salvo<\/em><\/td>\n<td>ileso<\/td>\n<td>«Los excursionistas volvieron sanos y salvos»<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><em>Sano y salvo<\/em> concuerda con el sustantivo como un adjetivo: <em>sana y salva<\/em>, <em>sanos y salvos<\/em>. Algunas locuciones son adverbiales o adjetivas según la palabra a la que acompañan: con un verbo son adverbiales, y con un sustantivo, adjetivas. «Reparten <strong>a domicilio<\/strong>» y «un servicio <strong>a domicilio<\/strong>»; «Analizaron el contrato <strong>en profundidad<\/strong>» y «un análisis <strong>en profundidad<\/strong>».<\/p>\n<p><strong>La locución adverbial<\/strong> funciona como un adverbio: acompaña a un verbo como complemento circunstancial o modifica a la oración entera. Es la clase más numerosa. Casi todas tienen la forma de una preposición seguida de un sustantivo o de un sintagma nominal, y se clasifican por el significado, como los adverbios:<\/p>\n<table>\n<thead>\n<tr>\n<th>clase<\/th>\n<th>locuciones<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>modo<\/strong><\/td>\n<td><em>de repente<\/em>, <em>poco a poco<\/em>, <em>a ciegas<\/em>, <em>a escondidas<\/em>, <em>a propósito<\/em>, <em>a la fuerza<\/em>, <em>de memoria<\/em>, <em>de golpe<\/em>, <em>en serio<\/em>, <em>a rajatabla<\/em> (con todo rigor), <em>a regañadientes<\/em> (de mala gana)<\/td>\n<\/tr>\n<tr>\n<td><strong>tiempo<\/strong><\/td>\n<td><em>a menudo<\/em>, <em>de vez en cuando<\/em>, <em>de inmediato<\/em>, <em>en un santiamén<\/em>, <em>por ahora<\/em>, <em>de antemano<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>lugar<\/strong><\/td>\n<td><em>a lo lejos<\/em>, <em>al lado<\/em>, <em>en medio<\/em>, <em>a distancia<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>cantidad<\/strong><\/td>\n<td><em>al menos<\/em>, <em>a lo sumo<\/em>, <em>de sobra<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>afirmación<\/strong><\/td>\n<td><em>por supuesto<\/em>, <em>desde luego<\/em>, <em>sin duda<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>negación<\/strong><\/td>\n<td><em>en absoluto<\/em>, <em>de ninguna manera<\/em>, <em>ni en broma<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>duda<\/strong><\/td>\n<td><em>a lo mejor<\/em>, <em>tal vez<\/em><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>Muchas equivalen a un adverbio en <em>-mente<\/em>: <em>en secreto<\/em> es <em>secretamente<\/em>; <em>a propósito<\/em>, <em>deliberadamente<\/em>, y <em>de inmediato<\/em>, <em>inmediatamente<\/em>. Algunas acompañan solo a unos pocos verbos: <em>a pierna suelta<\/em> va con <em>dormir<\/em>, y <em>a quemarropa<\/em>, con <em>disparar<\/em>.<\/p>\n<p>Muchos conectores son locuciones adverbiales: <em>sin embargo<\/em>, <em>no obstante<\/em>, <em>por tanto<\/em>, <em>en cambio<\/em>, <em>en definitiva<\/em>. Van entre comas y pueden cambiar de lugar dentro de la oración: «El alquiler, <strong>sin embargo<\/strong>, no ha bajado». La conjunción <em>pero<\/em> no admite ese cambio: ⊗«El alquiler, pero, no ha bajado».<\/p>\n<p>El castellano usa sin traducir algunas locuciones adverbiales latinas: <em>a priori<\/em> ('antes de examinar el asunto'), <em>a posteriori<\/em> ('después de examinarlo'), <em>in situ<\/em> ('en el lugar'). Tres tienen una sola forma correcta: <em>grosso modo<\/em> ('a grandes rasgos'), y no ⊗<em>a grosso modo<\/em>; <em>motu proprio<\/em> ('por propia iniciativa'), y no ⊗<em>de motu propio<\/em>; <em>ipso facto<\/em> ('inmediatamente'), y no ⊗<em>de ipso facto<\/em>.<\/p>\n<p><strong>La locución verbal<\/strong> funciona como un verbo. El verbo de la locución se conjuga y las demás palabras se mantienen: <em>doy en el clavo<\/em>, <em>diste en el clavo<\/em>, <em>darán en el clavo<\/em>.<\/p>\n<table>\n<thead>\n<tr>\n<th>locución<\/th>\n<th>significado<\/th>\n<th>ejemplo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><em>echar de menos<\/em><\/td>\n<td>notar la falta de alguien o de algo<\/td>\n<td>«Echa de menos el turno de mañana»<\/td>\n<\/tr>\n<tr>\n<td><em>echar una mano<\/em><\/td>\n<td>ayudar<\/td>\n<td>«Su cuñado le echó una mano con la mudanza»<\/td>\n<\/tr>\n<tr>\n<td><em>echar a perder<\/em><\/td>\n<td>estropear<\/td>\n<td>«El calor echó a perder la compra»<\/td>\n<\/tr>\n<tr>\n<td><em>dar en el clavo<\/em><\/td>\n<td>acertar<\/td>\n<td>«El técnico dio en el clavo con la avería»<\/td>\n<\/tr>\n<tr>\n<td><em>hacer las paces<\/em><\/td>\n<td>reconciliarse<\/td>\n<td>«Los dos socios hicieron las paces»<\/td>\n<\/tr>\n<tr>\n<td><em>arreglárselas<\/em><\/td>\n<td>encontrar la manera de resolver algo con pocos medios<\/td>\n<td>«Se las arregla con un solo sueldo»<\/td>\n<\/tr>\n<tr>\n<td><em>correr prisa<\/em><\/td>\n<td>ser urgente<\/td>\n<td>«Esa factura corre prisa»<\/td>\n<\/tr>\n<tr>\n<td><em>andarse por las ramas<\/em><\/td>\n<td>detenerse en lo secundario y dejar lo principal<\/td>\n<td>«El concejal se anduvo por las ramas en la rueda de prensa»<\/td>\n<\/tr>\n<tr>\n<td><em>poner el grito en el cielo<\/em><\/td>\n<td>protestar con indignación<\/td>\n<td>«Los usuarios pusieron el grito en el cielo por la subida del billete»<\/td>\n<\/tr>\n<tr>\n<td><em>estar en las nubes<\/em><\/td>\n<td>estar distraído<\/td>\n<td>«Estaba en las nubes y se pasó de parada»<\/td>\n<\/tr>\n<tr>\n<td><em>darse cuenta<\/em><\/td>\n<td>advertir<\/td>\n<td>«Se dio cuenta del error en la factura»<\/td>\n<\/tr>\n<tr>\n<td><em>llevar a cabo<\/em><\/td>\n<td>realizar<\/td>\n<td>«Llevaron a cabo la reforma en agosto»<\/td>\n<\/tr>\n<tr>\n<td><em>tener lugar<\/em><\/td>\n<td>ocurrir<\/td>\n<td>«La reunión tuvo lugar el lunes»<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>Unas locuciones verbales forman el predicado completo: <em>hacer las paces<\/em>, <em>estar en las nubes<\/em>. Otras piden un complemento que no pertenece a la locución: <em>echar de menos<\/em> <strong>algo<\/strong>, <em>echar una mano<\/em> <strong>a alguien<\/strong>, <em>darse cuenta<\/em> <strong>de algo<\/strong>. Delante de una oración con <em>que<\/em>, <em>darse cuenta<\/em> y <em>caer en la cuenta<\/em> llevan <em>de<\/em>, y <em>tener en cuenta<\/em> no lo lleva: «Me di cuenta <strong>de que<\/strong> faltaba una firma», «Ten en cuenta <strong>que<\/strong> el plazo acaba el viernes».<\/p>\n<p><strong>La locución verbal y la perífrasis.<\/strong> Las dos construcciones reúnen varias palabras en un solo verbo. La <strong>perífrasis verbal<\/strong> une un verbo auxiliar conjugado con un infinitivo, un gerundio o un participio: <em>vuelve a llamar<\/em>, <em>tiene que firmar<\/em>, <em>está lloviendo<\/em>. El auxiliar pierde su significado propio y aporta un matiz: en <em>vuelve a llamar<\/em>, <em>volver<\/em> ya no significa 'regresar' y aporta la repetición de la acción. Por eso el infinitivo se puede cambiar por otro sin que el auxiliar cambie su aportación: <em>volvió a llamar<\/em>, <em>volvió a firmar<\/em>, <em>volvió a reclamar<\/em>. En la locución verbal, las palabras son fijas: <em>echar a perder<\/em> significa 'estropear', y con otro infinitivo pierde ese significado (⊗<em>echar a ganar<\/em>). Si al cambiar el infinitivo el resultado tiene sentido y el auxiliar aporta lo mismo, la construcción es una perífrasis; si pierde el significado, es una locución.<\/p>\n<p><strong>La locución verbal y el verbo de apoyo.<\/strong> <em>Dar un paseo<\/em>, <em>tomar una decisión<\/em> y <em>tener miedo<\/em> equivalen a un verbo (<em>pasear<\/em>, <em>decidir<\/em>, <em>temer<\/em>) y no son locuciones: su sustantivo conserva el significado y admite un adjetivo (<em>dio un largo paseo<\/em>), el plural (<em>dio dos paseos<\/em>) y el cambio por otro sustantivo (<em>dio una vuelta<\/em>). La locución rechaza las tres operaciones: ⊗<em>dio en el clavo largo<\/em>, ⊗<em>dio en los clavos<\/em>.<\/p>\n<h4>Lo que no es una locución<\/h4>\n<table>\n<thead>\n<tr>\n<th>construcción<\/th>\n<th>ejemplo<\/th>\n<th>en qué se diferencia de la locución<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>refrán<\/strong><\/td>\n<td><em>No es oro todo lo que reluce<\/em><\/td>\n<td>es un enunciado completo, que se usa solo y transmite una enseñanza general; la locución es una parte de la oración<\/td>\n<\/tr>\n<tr>\n<td><strong>combinación frecuente de palabras<\/strong><\/td>\n<td><em>plantear un problema<\/em>, <em>suscitar interés<\/em><\/td>\n<td>cada palabra conserva su significado y alterna con otras: <em>plantear una objeción<\/em>, <em>suscitar curiosidad<\/em><\/td>\n<\/tr>\n<tr>\n<td><strong>adverbio con complemento<\/strong><\/td>\n<td><em>delante de la puerta<\/em>, <em>antes de la cena<\/em><\/td>\n<td>el adverbio se mantiene sin el complemento: «Se sentó delante», «Llegaron antes»<\/td>\n<\/tr>\n<tr>\n<td><strong>construcción con verbo de apoyo<\/strong><\/td>\n<td><em>dar un paseo<\/em>, <em>tomar una decisión<\/em><\/td>\n<td>el sustantivo admite un adjetivo, el plural y el cambio por otro sustantivo<\/td>\n<\/tr>\n<tr>\n<td><strong>perífrasis verbal<\/strong><\/td>\n<td><em>volvió a llamar<\/em>, <em>tiene que firmar<\/em><\/td>\n<td>el infinitivo se sustituye por otro y la construcción conserva el sentido<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>En el ejercicio de léxico<\/strong> se contesta de una de dos maneras: con un equivalente o con una explicación. Si la locución tiene un equivalente, basta con escribirlo: «en boga» (2018) tiene en la clave oficial la respuesta «de moda, de actualidad». Si no lo tiene, se explica: «se han puesto las pilas» (2020) tiene la respuesta «empezar a trabajar activamente para resolver un problema o afrontar una situación».<\/p>\n<h3>4 · Los refranes<\/h3>\n<p>Un <strong>refrán<\/strong> es un enunciado completo, fijo y anónimo que transmite un consejo o un juicio general. A diferencia de la locución, el refrán se usa solo, sin formar parte de otra oración. Como la locución, casi nunca significa lo que nombran sus palabras. Muchos tienen dos partes que riman o se contraponen, una forma que los hace fáciles de recordar: <em>Perro ladrador, poco mordedor<\/em>; <em>Quien mucho abarca, poco aprieta<\/em>.<\/p>\n<table>\n<thead>\n<tr>\n<th>refrán<\/th>\n<th>qué significa<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><em>No por mucho madrugar amanece más temprano.<\/em><\/td>\n<td>Adelantar el esfuerzo no adelanta lo que tiene su plazo.<\/td>\n<\/tr>\n<tr>\n<td><em>A quien madruga, Dios le ayuda.<\/em><\/td>\n<td>La diligencia tiene recompensa.<\/td>\n<\/tr>\n<tr>\n<td><em>Camarón que se duerme se lo lleva la corriente.<\/em><\/td>\n<td>Quien se descuida pierde la oportunidad o lo que tenía.<\/td>\n<\/tr>\n<tr>\n<td><em>A buenas horas, mangas verdes.<\/em><\/td>\n<td>La ayuda llega cuando ya no sirve.<\/td>\n<\/tr>\n<tr>\n<td><em>Quien mucho abarca, poco aprieta.<\/em><\/td>\n<td>Quien emprende demasiadas tareas a la vez no termina bien ninguna.<\/td>\n<\/tr>\n<tr>\n<td><em>Más vale maña que fuerza.<\/em><\/td>\n<td>La habilidad resuelve lo que la fuerza no consigue.<\/td>\n<\/tr>\n<tr>\n<td><em>Más vale pájaro en mano que ciento volando.<\/em><\/td>\n<td>Es preferible algo seguro, aunque sea poco, a mucho que no es seguro.<\/td>\n<\/tr>\n<tr>\n<td><em>A caballo regalado no le mires el diente.<\/em><\/td>\n<td>Lo que se recibe sin dar nada a cambio se acepta sin buscarle defectos.<\/td>\n<\/tr>\n<tr>\n<td><em>Cría cuervos y te sacarán los ojos.<\/em><\/td>\n<td>Quien favorece a un desagradecido recibe daño a cambio.<\/td>\n<\/tr>\n<tr>\n<td><em>Dios los cría y ellos se juntan.<\/em><\/td>\n<td>Las personas de costumbres parecidas acaban reuniéndose.<\/td>\n<\/tr>\n<tr>\n<td><em>De tal palo, tal astilla.<\/em><\/td>\n<td>Los hijos se parecen a sus padres en el carácter o en las costumbres.<\/td>\n<\/tr>\n<tr>\n<td><em>El ojo del amo engorda al caballo.<\/em><\/td>\n<td>Un negocio prospera cuando su dueño lo vigila en persona.<\/td>\n<\/tr>\n<tr>\n<td><em>En casa del herrero, cuchillo de palo.<\/em><\/td>\n<td>Falta algo justo donde más fácil sería tenerlo, como el oficio que alguien descuida en su propia casa.<\/td>\n<\/tr>\n<tr>\n<td><em>Agua que no has de beber, déjala correr.<\/em><\/td>\n<td>Conviene no intervenir en lo que no afecta a uno.<\/td>\n<\/tr>\n<tr>\n<td><em>Zapatero, a tus zapatos.<\/em><\/td>\n<td>Cada uno debe opinar o actuar solo en lo que conoce.<\/td>\n<\/tr>\n<tr>\n<td><em>Perro ladrador, poco mordedor.<\/em><\/td>\n<td>Quien amenaza mucho suele hacer poco.<\/td>\n<\/tr>\n<tr>\n<td><em>No es oro todo lo que reluce.<\/em><\/td>\n<td>Las apariencias pueden engañar.<\/td>\n<\/tr>\n<tr>\n<td><em>Ojos que no ven, corazón que no siente.<\/em><\/td>\n<td>Lo que no se conoce no causa pena.<\/td>\n<\/tr>\n<tr>\n<td><em>No hay mal que por bien no venga.<\/em><\/td>\n<td>Una desgracia puede traer después algo bueno.<\/td>\n<\/tr>\n<tr>\n<td><em>A mal tiempo, buena cara.<\/em><\/td>\n<td>Ante las dificultades conviene mantener el ánimo.<\/td>\n<\/tr>\n<tr>\n<td><em>Quien siembra vientos recoge tempestades.<\/em><\/td>\n<td>Quien provoca conflictos acaba sufriendo otros mayores.<\/td>\n<\/tr>\n<tr>\n<td><em>El que avisa no es traidor.<\/em><\/td>\n<td>Quien advierte de una consecuencia no puede ser acusado después de haber engañado.<\/td>\n<\/tr>\n<tr>\n<td><em>Quien calla, otorga.<\/em><\/td>\n<td>Quien no se opone a algo da a entender que lo acepta.<\/td>\n<\/tr>\n<tr>\n<td><em>Donde fueres, haz lo que vieres.<\/em><\/td>\n<td>Conviene adaptarse a las costumbres del lugar donde se está.<\/td>\n<\/tr>\n<tr>\n<td><em>Cuando el río suena, agua lleva.<\/em><\/td>\n<td>Un rumor suele tener algún fundamento.<\/td>\n<\/tr>\n<tr>\n<td><em>Más sabe el diablo por viejo que por diablo.<\/em><\/td>\n<td>La experiencia enseña más que el talento.<\/td>\n<\/tr>\n<tr>\n<td><em>Piensa el ladrón que todos son de su condición.<\/em><\/td>\n<td>Quien obra mal cree que los demás obran como él.<\/td>\n<\/tr>\n<tr>\n<td><em>Obras son amores, que no buenas razones.<\/em><\/td>\n<td>El cariño se demuestra con hechos.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>Las muletillas<\/strong> son voces que alguien repite mucho por hábito al hablar, sin la función que tienen en la oración: <em>bueno<\/em> al empezar cada intervención, <em>¿no?<\/em> al final de cada frase, <em>o sea<\/em> sin reformular nada. En un texto escrito son marcas de oralidad.<\/p>\n<h3>5 · Tabú, eufemismo y disfemismo<\/h3>\n<p>Los hablantes evitan una <strong>palabra tabú<\/strong> porque nombra de forma directa una realidad dura o porque se considera malsonante: la muerte, la enfermedad, la vejez, el dinero que falta. El <strong>eufemismo<\/strong> es la palabra o la expresión que la sustituye con un efecto más suave.<\/p>\n<table>\n<thead>\n<tr>\n<th>forma directa<\/th>\n<th>eufemismo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>morir<\/td>\n<td>fallecer · pasar a mejor vida<\/td>\n<\/tr>\n<tr>\n<td>borracho<\/td>\n<td>ebrio<\/td>\n<\/tr>\n<tr>\n<td>ciego<\/td>\n<td>invidente<\/td>\n<\/tr>\n<tr>\n<td>viejo<\/td>\n<td>persona mayor · de edad avanzada<\/td>\n<\/tr>\n<tr>\n<td>guerra<\/td>\n<td>conflicto armado<\/td>\n<\/tr>\n<tr>\n<td>despido<\/td>\n<td>ajuste de plantilla<\/td>\n<\/tr>\n<tr>\n<td>subida de precios<\/td>\n<td>actualización de tarifas<\/td>\n<\/tr>\n<tr>\n<td>cárcel<\/td>\n<td>centro penitenciario<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>El eufemismo tiene dos usos, y un lector los distingue por quién sale favorecido:<\/p>\n<ul>\n<li><strong>Por cortesía<\/strong>, para no herir a quien escucha: <em>fallecer<\/em>, <em>persona mayor<\/em>, <em>invidente<\/em>.<\/li>\n<li><strong>Para suavizar un hecho que perjudica a quien habla<\/strong>: una empresa anuncia un <em>ajuste de plantilla<\/em> y una compañía eléctrica, una <em>actualización de tarifas<\/em>. El hecho es el mismo que nombran <em>despido<\/em> y <em>subida de precios<\/em>. Este eufemismo se reconoce porque omite a quien sufre el hecho: <em>ajuste de plantilla<\/em> no menciona a los trabajadores despedidos.<\/li>\n<\/ul>\n<p>El <strong>disfemismo<\/strong> es el procedimiento contrario: nombra una realidad con una palabra más dura o despectiva que la neutra. <em>Matasanos<\/em> por <em>médico<\/em>, <em>picapleitos<\/em> por <em>abogado<\/em>, <em>chupatintas<\/em> por <em>oficinista<\/em>, <em>estirar la pata<\/em> por <em>morir<\/em>.<\/p>\n<p><strong>Cómo se distinguen.<\/strong> Se compara la expresión con la forma directa: si la suaviza, es un eufemismo; si la endurece o le añade desprecio, un disfemismo.<\/p>", "teoria_dossier": true}], "pie": "Ejercicios del CAS Castellà del CFA L'Alzina, curso 2026-27. Las palabras y frases marcadas con un año están tomadas literalmente de las <i>Proves d'accés a cicles formatius de grau superior<\/i> de la Generalitat de Catalunya, documentos públicos. Las demás son inventadas.", "revision": "2026-12-12"};</script>
+<script>
+/* Motor de ejercicios · CAS Castellà 26-27
+   Formato de estado compatible con castellano 2:
+   {unidad, fecha, estado:{ "n": {v:{}, r:{}, hecho, aciertos, total, mejor} }} */
+(function () {
+  'use strict';
+
+  var DIA = window.DIA;
+  var LLAVE = 'cas2627-dia-' + String(DIA.dia).padStart(2, '0');
+  var estado = {};
+  var ejercicios = [];
+
+  /* ---------- utilidades ---------- */
+  function norm(s) {
+    return (s || '').toString().toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^\wñ\s\/-]/g, ' ')
+      .replace(/-/g, '')          /* el guion de «vocal más -n» no debe decidir nada */
+      .replace(/\s+/g, ' ').trim();
+  }
+  /* la letra del ítem. Antes era una tabla de doce y el ítem 13 salía «undefined» */
+  var AB = 'abcdefghijklmnopqrstuvwxyz';
+  function letra(i) { return i < AB.length ? AB[i] : String(i + 1); }
+  function el(t, cls, txt) {
+    var n = document.createElement(t);
+    if (cls) n.className = cls;
+    if (txt != null) n.innerHTML = txt;
+    return n;
+  }
+  function aviso(txt) {
+    var a = document.getElementById('aviso');
+    a.textContent = txt; a.classList.add('on');
+    clearTimeout(aviso._t);
+    aviso._t = setTimeout(function () { a.classList.remove('on'); }, 2100);
+  }
+  /* ¿aparece el concepto «v» en el texto? Por palabra entera, no por subcadena:
+     «en -l» no puede darse por bueno dentro de «en la penúltima sílaba».
+     Cola flexible si la última palabra es larga: «hiato» acepta «hiatos». */
+  function tiene(texto, v) {
+    var t = norm(texto), q = norm(v);
+    if (!q || !t) return false;
+    var cola = q.split(' ').pop().length >= 5 ? '[a-zñ]{0,3}' : '';
+    /* norm() ya ha dejado solo letras, cifras, espacios y barras: nada que escapar */
+    var re = new RegExp('(^| )' + q + cola + '( |$)', 'g'), m;
+    while ((m = re.exec(t)) !== null) {
+      if (!negado(t.slice(0, m.index))) return true;
+      re.lastIndex = m.index + 1;
+    }
+    return false;
+  }
+  /* «no es aguda, es llana» no puede dar por dicho «aguda»: si en las tres
+     palabras anteriores hay una negación, esa aparición no cuenta. La
+     comprobación sigue siendo orientativa —busca conceptos, no entiende la
+     frase—, y la página lo dice junto al ejercicio. */
+  function negado(antes) {
+    var w = antes.trim().split(' ').slice(-3);
+    return w.some(function (x) { return x === 'no' || x === 'ni' || x === 'nunca' || x === 'tampoco'; });
+  }
+  /* como norm(), pero SIN quitar tildes ni diéresis. Para los ejercicios en que
+     el signo es la respuesta: si ahí se normaliza, «hacia» y «hacía» valen lo
+     mismo y el ejercicio no se puede fallar. Se activa con "estricto": true. */
+  function normT(s) {
+    return (s || '').toString().normalize('NFC').toLowerCase()
+      .replace(/[^0-9a-zñáéíóúü\s,\/-]/g, ' ')  /* fuera comillas y punto final */
+      .replace(/\s*,\s*/g, ', ')                 /* el espacio junto a la coma da igual */
+      .replace(/\s+/g, ' ').trim();             /* el guion y la coma SÍ deciden */
+  }
+  /* acepta variantes separadas por | y compara normalizado */
+  /* "signos": true compara con todos los signos y con las mayusculas: para
+     los ejercicios de puntuar, donde el punto y coma y los dos puntos son la
+     respuesta y normT los quitaria (30-11-2026). Solo se igualan los espacios
+     junto a los signos y las comillas rectas y curvas. */
+  function normS(s) {
+    return (s || '').toString().normalize('NFC')
+      .replace(/[“”]/g, '"').replace(/[‘’]/g, "'")
+      .replace(/\s+/g, ' ')
+      .replace(/\s+([,.;:?!»)…])/g, '$1')
+      .replace(/([¿¡«(])\s+/g, '$1')
+      .trim();
+  }
+  function coincide(dado, esperado, estricto, signos) {
+    var f = signos ? normS : estricto ? normT : norm;
+    var d = f(dado);
+    if (!d) return false;
+    return String(esperado).split('|').some(function (v) { return f(v) === d; });
+  }
+
+  /* ---------- la pseudoventana: el texto o la teoría, sin perder el sitio ----------
+     Una sola, reutilizada. Se cierra con la cruz, con Escape o pinchando fuera.
+     Mientras está abierta, la página de detrás no se desplaza. */
+  var ventana = null, disparador = null;
+  function creaVentana() {
+    var velo = el('div', 'velo');
+    velo.hidden = true;
+    var caja = el('div', 'ventana');
+    caja.setAttribute('role', 'dialog');
+    caja.setAttribute('aria-modal', 'true');
+    caja.setAttribute('aria-labelledby', 'v-titulo');
+    var cab = el('header', 'v-cab');
+    var txt = el('div', 'v-txt');
+    txt.appendChild(el('div', 'v-k', ''));
+    var h = el('h2', null, ''); h.id = 'v-titulo';
+    txt.appendChild(h);
+    cab.appendChild(txt);
+    var x = el('button', 'v-x', ICONO.cruz);
+    x.type = 'button';
+    x.setAttribute('aria-label', 'Cerrar');
+    x.onclick = cierraVentana;
+    cab.appendChild(x);
+    caja.appendChild(cab);
+    caja.appendChild(el('div', 'v-cuerpo'));
+    velo.appendChild(caja);
+    velo.addEventListener('click', function (ev) { if (ev.target === velo) cierraVentana(); });
+    document.addEventListener('keydown', function (ev) {
+      if (velo.hidden) return;
+      if (ev.key === 'Escape') { cierraVentana(); return; }
+      if (ev.key === 'Tab') {
+        /* el tabulador no sale de la ventana mientras está abierta */
+        var f = caja.querySelectorAll('button, [href], input, textarea, select, summary, [tabindex]:not([tabindex="-1"])');
+        if (!f.length) return;
+        var primero = f[0], ultimo = f[f.length - 1];
+        if (ev.shiftKey && document.activeElement === primero) { ultimo.focus(); ev.preventDefault(); }
+        else if (!ev.shiftKey && document.activeElement === ultimo) { primero.focus(); ev.preventDefault(); }
+      }
+    });
+    var cuerpo0 = caja.querySelector('.v-cuerpo');
+    function sigue() { caja.classList.toggle('sigue', cuerpo0.scrollTop + cuerpo0.clientHeight < cuerpo0.scrollHeight - 6); }
+    cuerpo0.addEventListener('scroll', sigue);
+    velo._sigue = sigue;
+    document.body.appendChild(velo);
+    ventana = velo;
+  }
+  function abreVentana(kicker, titulo, contenido, desde) {
+    if (!ventana) creaVentana();
+    disparador = desde || document.activeElement;
+    ventana.querySelector('.v-k').textContent = kicker;
+    ventana.querySelector('#v-titulo').innerHTML = titulo;
+    var cuerpo = ventana.querySelector('.v-cuerpo');
+    cuerpo.innerHTML = '';
+    cuerpo.appendChild(contenido);
+    cuerpo.scrollTop = 0;
+    ventana.hidden = false;
+    document.body.classList.add('con-ventana');
+    requestAnimationFrame(function () { ventana.classList.add('on'); ventana._sigue(); });
+    ventana.querySelector('.v-x').focus();
+  }
+  function cierraVentana() {
+    if (!ventana || ventana.hidden) return;
+    ventana.classList.remove('on');
+    ventana.hidden = true;
+    document.body.classList.remove('con-ventana');
+    if (disparador && disparador.focus) disparador.focus();
+  }
+  /* iconos en línea: se ven igual en cualquier pantalla y no dependen de ninguna fuente */
+  var ICONO = {
+    cruz: '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    texto: '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 2.5h7l3.5 3.5V17.5H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 9h5M7.5 12h5M7.5 15h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    teoria: '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2.5 4.5c2.5-1 5-1 7.5.5 2.5-1.5 5-1.5 7.5-.5v11c-2.5-1-5-1-7.5.5-2.5-1.5-5-1.5-7.5-.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 5v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+  };
+  function envuelveTablas(nodo) {
+    nodo.querySelectorAll('table').forEach(function (tb) {
+      if (tb.parentNode.classList && tb.parentNode.classList.contains('tabla-scroll')) return;
+      var w = el('div', 'tabla-scroll');
+      tb.parentNode.insertBefore(w, tb); w.appendChild(tb);
+    });
+    return nodo;
+  }
+  /* La teoría que sale del dossier trae un h3 por apartado, y una sesión puede
+     traer más de mil palabras: los ejercicios quedaban a varias pantallas del
+     título del carril. Por encima de PLIEGUE palabras, cada apartado se pliega
+     bajo su título; por debajo, la teoría se lee seguida, como en el papel. */
+  var PLIEGUE = 1200;
+  function pliegaApartados(nodo) {
+    var h3s = Array.prototype.slice.call(nodo.children).filter(function (x) { return x.tagName === 'H3'; });
+    if (!h3s.length) return nodo;
+    if ((nodo.textContent.match(/\S+/g) || []).length <= PLIEGUE) return nodo;
+    h3s.forEach(function (h) {
+      var det = el('details', 'ap-dossier');
+      var sum = el('summary');
+      nodo.insertBefore(det, h);
+      sum.appendChild(h);
+      det.appendChild(sum);
+      while (det.nextSibling && det.nextSibling.tagName !== 'H3') det.appendChild(det.nextSibling);
+    });
+    return nodo;
+  }
+  /* la teoría del carril partida en bloques: lo anterior al primer encabezado y
+     un bloque por cada <h3> o <h4>. La teoría que sale del dossier trae un h3 por
+     apartado y un h4 por subapartado; el bloque de un h3 lleva dentro sus h4, y
+     el de un h4 sabe de qué h3 es. "apoyo" del ejercicio dice cuáles enseñar.
+     _teoria_web.py hace el mismo corte en Python. */
+  function bloquesTeoria(html) {
+    var partes = (html || '').split(/(<h[34][^>]*>[\s\S]*?<\/h[34]>)/);
+    var out = [{ titulo: '', html: partes[0], padre: null }], h3 = null;
+    for (var i = 1; i < partes.length; i += 2) {
+      var tit = partes[i].replace(/<[^>]+>/g, '').trim();
+      var cuerpo = partes[i] + (partes[i + 1] || '');
+      var es3 = /^<h3/i.test(partes[i]);
+      if (es3) {
+        for (var j = i + 2; j < partes.length && !/^<h3/i.test(partes[j]); j += 2)
+          cuerpo += partes[j] + (partes[j + 1] || '');
+        h3 = tit;
+      }
+      out.push({ titulo: tit, html: cuerpo, padre: es3 ? null : h3 });
+    }
+    return out;
+  }
+  function teoriaDe(c, ej) {
+    var frag = el('div', 'v-teoria');
+    if (ej.apoyo_html) {
+      /* el ejercicio trae su propia explicación; la teoría del carril queda debajo, plegada */
+      frag.appendChild(el('div', 'v-bloque', ej.apoyo_html));
+      var det0 = el('details', 'v-todo');
+      det0.appendChild(el('summary', null, 'Toda la teoría de este carril'));
+      det0.appendChild(el('div', 'v-bloque', c.teoria));
+      frag.appendChild(det0);
+      return envuelveTablas(frag);
+    }
+    var bs = bloquesTeoria(c.teoria), ap = ej.apoyo;
+    var parcial = ap && ap !== 'todo' && bs.length > 1;
+    if (parcial) {
+      var elegidos = bs.filter(function (b) {
+        return (b.titulo === '' && ap.indexOf('intro') >= 0) || (b.titulo && ap.indexOf(b.titulo) >= 0);
+      }).filter(function (b) {
+        /* un subapartado cuyo apartado también se enseña ya va dentro de él */
+        return !(b.padre && ap.indexOf(b.padre) >= 0);
+      });
+      if (!elegidos.length) parcial = false;
+      else {
+        elegidos.forEach(function (b) { frag.appendChild(el('div', 'v-bloque', b.html)); });
+        var det = el('details', 'v-todo');
+        det.appendChild(el('summary', null, 'Toda la teoría de este carril'));
+        det.appendChild(el('div', 'v-bloque', c.teoria));
+        frag.appendChild(det);
+      }
+    }
+    if (!parcial) frag.appendChild(el('div', 'v-bloque', c.teoria));
+    return envuelveTablas(frag);
+  }
+  function botonIcono(clase, icono, etiqueta, titulo) {
+    var b = el('button', 'ej-ico ' + clase, icono + '<span>' + etiqueta + '</span>');
+    b.type = 'button';
+    b.title = titulo;
+    b.setAttribute('aria-label', titulo);
+    return b;
+  }
+  /* ¿el ejercicio pregunta por el texto del día? Se miran el título, la ayuda y
+     los enunciados: la línea, el párrafo, el autor, «el texto». Los martes de
+     PAU el texto va en su propio carril y las preguntas sobre él, en otros; sin
+     esto, esas preguntas no llevaban el icono. "usa_texto" en el JSON manda. */
+  var RE_TEXTO = /(qu[ée] l[íi]nea|la l[íi]nea \d|las l[íi]neas \d|l[íi]neas? \d+|p[áa]rrafo|el texto|del texto|en el texto|fragmento|seg[úu]n (el|la) autor|la autora|el autor|el narrador|la columna)/i;
+  function hablaDelTexto(ej) {
+    if (ej.usa_texto === true || ej.usa_texto === false) return ej.usa_texto;
+    if (ej.tipo === 'cazar') return false;   /* lleva su propio texto */
+    var todo = [ej.titulo || '', ej.ayuda || ''];
+    (ej.items || []).forEach(function (it) { todo.push(it.enun || ''); });
+    return RE_TEXTO.test(todo.join(' ').replace(/<[^>]+>/g, ' '));
+  }
+
+  /* ---------- persistencia ---------- */
+  function carga() {
+    try {
+      var x = localStorage.getItem(LLAVE);
+      estado = x ? JSON.parse(x) : {};
+    } catch (e) { estado = {}; }
+    estado = compatible(estado);
+  }
+  /* Si la página ha cambiado de versión (DIA.revision), los ejercicios ya no
+     están en el mismo orden y el progreso guardado apuntaría a otro sitio:
+     se descarta. Sin revisión declarada, se acepta todo, como antes. */
+  function compatible(e) {
+    if (!e || typeof e !== 'object') return {};
+    if (DIA.revision && e._rev !== DIA.revision) return {};
+    return e;
+  }
+  function guarda() {
+    try {
+      if (DIA.revision) estado._rev = DIA.revision;
+      localStorage.setItem(LLAVE, JSON.stringify(estado));
+    } catch (e) { }
+  }
+  function est(n) {
+    if (!estado[n]) estado[n] = { v: {}, r: {}, hecho: false };
+    return estado[n];
+  }
+
+  /* ---------- render de un ejercicio ---------- */
+  function pinta(ej, idx) {
+    var n = idx + 1;
+    var box = el('div', 'ej');
+    box.id = 'ej' + n;
+
+    var h = el('div', 'ej-h');
+    h.appendChild(el('div', 'num', String(n)));
+    h.appendChild(el('div', 'ej-t', ej.titulo));
+    box.appendChild(h);
+    /* de qué ejercicio del dossier sale: el mismo que el alumno tiene en papel */
+    if (ej.dossier_txt) box.appendChild(el('p', 'ej-dossier', ej.dossier_txt));
+    if (ej.ayuda) box.appendChild(el('p', 'ej-ayuda', ej.ayuda));
+
+    var cont = el('div', 'items');
+    box.appendChild(cont);
+    var e = est(n);
+    if (ej.tipo === 'cazar' && e.versionCaza !== 2) {
+      delete e.mejor;
+      e.versionCaza = 2;
+    }
+
+    function cambio() {
+      e.hecho = false;
+      e.r = {};
+      cont.querySelectorAll('.item').forEach(function (f) {
+        f.classList.remove('ok', 'ko', 'medio');
+        var d = f.querySelector('.dice'); if (d) d.remove();
+      });
+      guarda(); marcaTxt(); progreso();
+    }
+
+    (ej.items || []).forEach(function (it, i) {
+      var k = String(i + 1);
+      var fila = el('div', 'item');
+      fila.dataset.k = k;
+      var lin = el('div', 'item-l');
+      if ((ej.items || []).length > 1) lin.appendChild(el('span', 'letra', letra(i) + ')'));
+      var enun = el('div', 'enun');
+      enun.innerHTML = it.enun || it.palabra || '';
+      enun.id = 'enun-' + n + '-' + k;
+      lin.appendChild(enun);
+      if (it.conv) lin.appendChild(el('span', 'conv', it.conv));
+      fila.appendChild(lin);
+
+      var campo;
+      if (ej.tipo === 'opcion') {
+        campo = el('div', 'ops');
+        (it.ops || ej.ops || []).forEach(function (o) {
+          var b = el('button', 'op', o);
+          b.type = 'button';
+          b.setAttribute('aria-pressed', e.v[k] === o ? 'true' : 'false');
+          b.onclick = function () {
+            campo.querySelectorAll('.op').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+            b.setAttribute('aria-pressed', 'true');
+            e.v[k] = o; cambio();
+          };
+          campo.appendChild(b);
+        });
+        lin.appendChild(campo);
+
+      } else if (ej.tipo === 'clasificar' || ej.tipo === 'emparejar') {
+        campo = el('select');
+        campo.appendChild(new Option('—', ''));
+        (ej.ops || []).forEach(function (o) { campo.appendChild(new Option(o, o)); });
+        campo.value = e.v[k] || '';
+        campo.onchange = function () { e.v[k] = campo.value; cambio(); };
+        lin.appendChild(campo);
+
+      } else if (ej.tipo === 'justificar' || ej.tipo === 'abierta' || ej.tipo === 'orden') {
+        campo = el('textarea');
+        campo.value = e.v[k] || '';
+        campo.placeholder = ej.pide || (ej.tipo === 'justificar' ? 'Explica por qué…' : 'Escribe aquí tu respuesta…');
+        var cuenta = null;
+        /* la consigna de extensión puede ir en el ítem: el mismo plan, en 50-80 y en 150-200 */
+        var P0 = it.palabras || ej.palabras;
+        if (ej.tipo === 'abierta' && P0) {
+          /* consigna de extensión: {min, max} o {objetivo}. Se cuenta lo escrito,
+             que es lo que el alumno tiene que hacer en el examen antes de entregar */
+          campo.classList.add('larga');
+          cuenta = el('div', 'cuenta', '');
+          var pintaCuenta = function () {
+            var n = (campo.value.match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu) || []).length;
+            var P = P0, t = n + (n === 1 ? ' palabra' : ' palabras'), fuera = false;
+            if (P.min != null && P.max != null) {
+              t += ' · consigna: entre ' + P.min + ' y ' + P.max;
+              fuera = n > 0 && (n < P.min || n > P.max);
+            } else if (P.objetivo != null) {
+              t += ' · consigna: unas ' + P.objetivo;
+              fuera = n > 0 && n < 50;   /* por debajo de cincuenta, la redacción es cero */
+            }
+            cuenta.textContent = t;
+            cuenta.classList.toggle('fuera', fuera);
+          };
+          pintaCuenta();
+        }
+        campo.oninput = function () { e.v[k] = campo.value; if (cuenta) pintaCuenta(); cambio(); };
+        fila.appendChild(campo);
+        if (cuenta) fila.appendChild(cuenta);
+
+      } else if (ej.tipo === 'cazar') {
+        /* cada palabra se identifica por su POSICIÓN, no por cómo se escribe:
+           si «había» sale dos veces, son dos dianas distintas */
+        campo = el('div', 'caza');
+        var trozos = (it.texto || '').split(/(\s+)/);
+        var limpios = [];
+        trozos.forEach(function (tk) {
+          if (tk.trim()) limpios.push(tk.replace(/^[¿¡(«"']+|[.,;:!?)»"']+$/g, ''));
+        });
+        /* progreso antiguo: guardaba palabras. Se traduce a posiciones */
+        var marcadas0 = String(e.v[k] || '').split('|').filter(Boolean);
+        if (marcadas0.some(function (x) { return !/^\d+$/.test(x); })) {
+          var conv = [];
+          marcadas0.forEach(function (pal0) {
+            limpios.forEach(function (l, n) { if (l === pal0) conv.push(String(n)); });
+          });
+          marcadas0 = conv; e.v[k] = conv.join('|'); guarda();
+        }
+        var j = 0;
+        trozos.forEach(function (tk) {
+          if (!tk.trim()) { campo.appendChild(document.createTextNode(tk)); return; }
+          var limpio = tk.replace(/^[¿¡(«"']+|[.,;:!?)»"']+$/g, '');
+          var ix = String(j++);
+          var w = el('span', 'tk');
+          w.textContent = tk;
+          w.dataset.p = limpio;
+          w.dataset.i = ix;
+          w.setAttribute('role', 'button');
+          w.tabIndex = 0;
+          w.setAttribute('aria-pressed', marcadas0.indexOf(ix) !== -1 ? 'true' : 'false');
+          if (marcadas0.indexOf(ix) !== -1) w.classList.add('sel');
+          w.onclick = function () {
+            if (/(^| )(ok|ko|medio)( |$)/.test(fila.className)) return;
+            var lista = String(e.v[k] || '').split('|').filter(Boolean);
+            var i2 = lista.indexOf(ix);
+            if (i2 === -1) { lista.push(ix); w.classList.add('sel'); }
+            else { lista.splice(i2, 1); w.classList.remove('sel'); }
+            w.setAttribute('aria-pressed', lista.indexOf(ix) !== -1 ? 'true' : 'false');
+            e.v[k] = lista.join('|'); guarda();
+          };
+          w.onkeydown = function (event) {
+            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); w.click(); }
+          };
+          campo.appendChild(w);
+        });
+        fila.appendChild(campo);
+
+      } else { /* hueco */
+        campo = el('input');
+        campo.type = 'text';
+        if (it.corto !== false) campo.className = 'corto';
+        campo.value = e.v[k] || '';
+        campo.oninput = function () { e.v[k] = campo.value; cambio(); };
+        lin.appendChild(campo);
+      }
+      if (campo && /^(INPUT|TEXTAREA|SELECT)$/.test(campo.tagName)) campo.setAttribute('aria-labelledby', enun.id);
+      cont.appendChild(fila);
+    });
+
+    /* botonera */
+    var bar = el('div', 'bar');
+    var bC = el('button', 'acc', ej.tipo === 'abierta' || ej.tipo === 'orden' ? 'Ver la clave' : 'Corregir');
+    bC.type = 'button';
+    var bR = el('button', 'acc gh', 'Borrar');
+    bR.type = 'button';
+    var marca = el('span', 'marca', '');
+    marca.setAttribute('aria-live', 'polite');
+    bar.appendChild(bC); bar.appendChild(bR); bar.appendChild(marca);
+    box.appendChild(bar);
+    if (ej.tipo === 'cazar') box.insertBefore(el('p', 'ej-ayuda', 'Puntuación de práctica: cada palabra que debías marcar suma 1; cada selección de más resta 1. El mínimo es 0.'), cont);
+    if (ej.tipo === 'justificar') box.insertBefore(el('p', 'ej-ayuda', 'Comprobación orientativa: el programa busca en tu frase los conceptos de la clave y descuenta los que niegas; no entiende la frase entera. Compara siempre con el modelo.'), cont);
+
+    /* solución */
+    var sol = el('details', 'sol');
+    sol.appendChild(el('summary', null, 'La clave' + (ej.criterio ? ' y el criterio' : '')));
+    var sc = el('div', 'sol-c');
+    (ej.items || []).forEach(function (it, i) {
+      /* una clave con varias respuestas válidas las separa con «|» en el JSON;
+         en pantalla van con « / », que se lee y deja cada palabra entera */
+      if (it.sol) sc.appendChild(el('p', null, '<b>' + letra(i) + ')</b> ' +
+        String(it.sol).split('|').join(' / ')));
+      else if (it.modelo) sc.appendChild(el('p', null, '<b>' + letra(i) + ')</b> ' + it.modelo));
+    });
+    (ej.modelos || []).forEach(function (m) { sc.appendChild(el('div', 'modelo', m)); });
+    if (ej.criterio) sc.appendChild(el('div', 'crit', '<b>Criterio:</b> ' + ej.criterio));
+    if (ej.remate) sc.appendChild(el('p', null, ej.remate));
+    sol.appendChild(sc);
+    box.appendChild(sol);
+
+    function marcaTxt() {
+      if (ej.tipo === 'abierta' || ej.tipo === 'orden') { marca.textContent = e.hecho ? 'Revisión manual: compara con la clave' : ''; return; }
+      if (!e.hecho) { marca.innerHTML = e.mejor != null ? 'mejor: <span class="mejor">' + e.mejor + '/' + e.total + '</span>' : ''; return; }
+      var t = e.aciertos + '/' + e.total;
+      if (e.mejor != null && e.mejor > e.aciertos) t += ' · mejor: <span class="mejor">' + e.mejor + '/' + e.total + '</span>';
+      marca.innerHTML = t;
+    }
+
+    function corrige() {
+      var ok = 0, tot = 0;
+      cont.querySelectorAll('.item').forEach(function (fila, i) {
+        var k = fila.dataset.k, it = ej.items[i];
+        fila.classList.remove('ok', 'ko', 'medio');
+        var vieja = fila.querySelector('.dice'); if (vieja) vieja.remove();
+        var dado = e.v[k] || '';
+
+        if (ej.tipo === 'abierta' || ej.tipo === 'orden') {
+          if (it.modelo) {
+            var d0 = el('div', 'dice h', '<b>Modelo:</b> ' + it.modelo);
+            fila.appendChild(d0);
+          }
+          return;
+        }
+        if (ej.tipo !== 'cazar') tot++;   /* en «cazar» cada falta cuenta como un punto */
+
+        if (ej.tipo === 'cazar') {
+          var faltas2 = it.faltas || {};
+          /* una clave «palabra» marca todas sus apariciones; «palabra#2», solo
+             la segunda: en un texto que se puntúa o se subraya, la misma
+             palabra puede ser diana en un sitio y no en otro (30-11-2026) */
+          var pal = {}, dianas = [], llave = {}, vez = {};
+          var tiene2 = function (x) { return Object.prototype.hasOwnProperty.call(faltas2, x); };
+          fila.querySelectorAll('.tk').forEach(function (w) {
+            var p = w.dataset.p;
+            pal[w.dataset.i] = p;
+            vez[p] = (vez[p] || 0) + 1;
+            var kk = tiene2(p + '#' + vez[p]) ? p + '#' + vez[p] : (tiene2(p) ? p : null);
+            if (kk) { dianas.push(w.dataset.i); llave[w.dataset.i] = kk; }
+          });
+          var marcadas = String(dado || '').split('|').filter(Boolean);
+          var aciertan = marcadas.filter(function (x) { return dianas.indexOf(x) !== -1; });
+          var sobran = marcadas.filter(function (x) { return dianas.indexOf(x) === -1; });
+          var faltan = dianas.filter(function (x) { return marcadas.indexOf(x) === -1; });
+          fila.querySelectorAll('.tk').forEach(function (w) {
+            var esFalta = dianas.indexOf(w.dataset.i) !== -1,
+                marcada = marcadas.indexOf(w.dataset.i) !== -1;
+            w.classList.remove('sel');
+            if (esFalta && marcada) w.classList.add('bien');
+            else if (esFalta) w.classList.add('perdida');
+            else if (marcada) w.classList.add('sobra');
+          });
+          var voces = function (lista) {
+            var vistas = [];
+            lista.forEach(function (x) { if (vistas.indexOf(pal[x]) === -1) vistas.push(pal[x]); });
+            return vistas;
+          };
+          var puntos = Math.max(0, aciertan.length - sobran.length);
+          tot += dianas.length; ok += puntos;
+          var msg = '<b>' + puntos + ' de ' + dianas.length + '.</b> Aciertos: ' + aciertan.length + '. Selecciones de más: ' + sobran.length + '. ';
+          if (faltan.length) {
+            var vistas2 = [];
+            faltan.forEach(function (x) { if (vistas2.indexOf(llave[x]) === -1) vistas2.push(llave[x]); });
+            msg += 'Se te han escapado: ' + vistas2.map(function (kk) {
+              return '<b>' + kk.split('#')[0] + '</b> → ' + faltas2[kk]; }).join(' · ') + '. ';
+          }
+          if (sobran.length) msg += 'No correspondía marcar: ' + voces(sobran).join(', ') + '.';
+          if (!faltan.length && !sobran.length) msg = '<b>Las ' + dianas.length + '.</b> Ni una de más.';
+          fila.appendChild(el('div', 'dice ' + (faltan.length || sobran.length ? 'h' : 'b'), msg));
+          fila.classList.add(faltan.length || sobran.length ? 'medio' : 'ok');
+          e.r[k] = puntos;
+          return;
+        }
+
+        if (ej.tipo === 'justificar') {
+          var faltan = (it.requiere || []).filter(function (grupo) {
+            return !grupo.some(function (v) { return tiene(dado, v); });
+          });
+          if (!dado.trim()) {
+            fila.classList.add('ko');
+            fila.appendChild(el('div', 'dice m', 'Sin contestar.'));
+          } else if (faltan.length === 0) {
+            ok++; fila.classList.add('ok');
+            fila.appendChild(el('div', 'dice b', '<b>Completa.</b> Están las dos mitades.'));
+          } else {
+            fila.classList.add('medio');
+            var pistas = faltan.map(function (g) { return '<b>' + g[0] + '</b>'; }).join(' · ');
+            fila.appendChild(el('div', 'dice h',
+              'Falta una parte: ' + pistas +
+              '. Compara con el modelo: la respuesta completa lleva las dos.'));
+          }
+          e.r[k] = faltan.length === 0 ? 1 : 0;
+          return;
+        }
+
+        var espera = it.sol_c != null ? it.sol_c : it.sol;
+        var estricto = !!(ej.estricto || it.estricto);
+        var bien = coincide(dado, espera, estricto, !!(ej.signos || it.signos));
+        e.r[k] = bien ? 1 : 0;
+        if (bien) { ok++; fila.classList.add('ok'); }
+        else {
+          fila.classList.add('ko');
+          var t = dado.trim() ? '<b>No.</b> ' : 'Sin contestar. ';
+          /* la palabra es la buena y solo falla el signo: eso se dice aparte */
+          if (dado.trim() && estricto && coincide(dado, espera, false))
+            t = '<b>Casi.</b> La palabra es esa; lo que está mal puesto es el signo. Va así: ';
+          t += String(espera).split('|')[0];
+          if (it.porque) t += ' — ' + it.porque;
+          fila.appendChild(el('div', 'dice m', t));
+        }
+      });
+
+      e.hecho = true; e.aciertos = ok; e.total = tot;
+      e.mejor = (e.mejor == null) ? ok : Math.max(e.mejor, ok);
+      guarda(); marcaTxt(); sol.open = true; progreso();
+      if (tot) aviso(ok + ' de ' + tot);
+    }
+
+    bC.onclick = corrige;
+    bR.onclick = function () {
+      e.v = {}; e.r = {}; e.hecho = false; e.aciertos = 0;
+      guarda();
+      cont.querySelectorAll('.item').forEach(function (f) {
+        f.classList.remove('ok', 'ko', 'medio');
+        var d = f.querySelector('.dice'); if (d) d.remove();
+        f.querySelectorAll('input,textarea').forEach(function (x) { x.value = ''; });
+        f.querySelectorAll('select').forEach(function (x) { x.value = ''; });
+        f.querySelectorAll('.op').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        f.querySelectorAll('.tk').forEach(function (x) { x.classList.remove('sel', 'bien', 'perdida', 'sobra'); x.setAttribute('aria-pressed', 'false'); });
+      });
+      sol.open = false; marcaTxt(); progreso();
+    };
+
+    marcaTxt();
+    if (e.hecho) corrige();
+    ejercicios.push({ n: n, ej: ej });
+    return box;
+  }
+
+  /* ---------- progreso ---------- */
+  function progreso() {
+    var hechos = 0, tot = 0, ac = 0, punt = 0;
+    ejercicios.forEach(function (x) {
+      var e = estado[x.n];
+      if (x.ej.tipo === 'abierta' || x.ej.tipo === 'orden') return;
+      tot++;
+      if (e && e.hecho) { hechos++; ac += e.aciertos; punt += e.total; }
+    });
+    var pc = tot ? Math.round(hechos / tot * 100) : 0;
+    document.querySelector('.barra>i').style.width = pc + '%';
+    document.getElementById('progtxt').innerHTML =
+      hechos + ' de ' + tot + ' corregidos' + (punt ? ' · <b>' + ac + '/' + punt + '</b>' : '');
+  }
+
+  /* ---------- exportar / importar ---------- */
+  function exporta() {
+    var datos = { unidad: DIA.dia, fecha: DIA.fecha, curso: 'CAS Castellà 26-27', estado: estado };
+    var b = new Blob([JSON.stringify(datos, null, 1)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = 'cas-dia-' + String(DIA.dia).padStart(2, '0') + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    aviso('Progreso descargado');
+  }
+  function importa() {
+    var i = document.createElement('input');
+    i.type = 'file'; i.accept = '.json,application/json';
+    i.onchange = function () {
+      var f = i.files[0]; if (!f) return;
+      var fr = new FileReader();
+      fr.onload = function () {
+        try {
+          var d = JSON.parse(fr.result);
+          var e2 = d.estado || d;
+          if (d.unidad != null && String(d.unidad) !== String(DIA.dia)) {
+            aviso('Ese archivo es del día ' + d.unidad + ', no de este'); return;
+          }
+          if (DIA.revision && e2._rev && e2._rev !== DIA.revision) {
+            aviso('Ese progreso es de otra versión de esta página y no se puede cargar'); return;
+          }
+          if (typeof e2 !== 'object' || e2 === null) { aviso('Ese archivo no se puede leer'); return; }
+          estado = e2;
+          guarda(); location.reload();
+        } catch (e) { aviso('Ese archivo no se puede leer'); }
+      };
+      fr.readAsText(f);
+    };
+    i.click();
+  }
+
+  /* ---------- arranque ---------- */
+  function arranca() {
+    carga();
+    var env = document.querySelector('.env');
+    /* accesos a los carriles, fijos arriba: la página es larga y en móvil más */
+    if (DIA.carriles.length > 1) {
+      var nav = el('nav', 'carriles');
+      DIA.carriles.forEach(function (c, i) {
+        var a = el('a', null, c.chapa.replace('Carril ', '') + ' · ' + c.titulo);
+        a.href = '#carril-' + (i + 1);
+        nav.appendChild(a);
+      });
+      env.appendChild(nav);
+    }
+    /* el primer carril del día que lleva texto, para los ejercicios de otros
+       carriles que preguntan por él */
+    var lecturaDelDia = -1;
+    DIA.carriles.forEach(function (x, i) { if (lecturaDelDia < 0 && x.lectura) lecturaDelDia = i; });
+    DIA.carriles.forEach(function (c, ci) {
+      var sec = el('section', 'carril');
+      sec.id = 'carril-' + (ci + 1);
+      var h2 = el('h2', null, '');
+      h2.appendChild(el('span', 'chapa', c.chapa));
+      h2.appendChild(el('span', null, c.titulo));
+      sec.appendChild(h2);
+      if (c.meta) sec.appendChild(el('p', 'meta', c.meta));
+      /* de donde sale esto en el dossier de papel, con su pagina: es lo que
+         contesta «abran el cuaderno, pero por donde» cuando alguien llega a
+         clase con el dossier impreso y no con la pagina */
+      if (c.cuaderno_txt) {
+        sec.appendChild(el('p', 'cuaderno',
+          '<b>En el dossier:</b> ' + c.cuaderno_txt));
+      }
+      /* el texto de partida, con las líneas numeradas como en el examen */
+      if (c.lectura) {
+        var L = c.lectura;
+        var caja = el('div', 'lectura');
+        caja.id = 'lectura-' + (ci + 1);
+        if (L.titulo) caja.appendChild(el('div', 'lec-t', L.titulo));
+        if (L.entrada) caja.appendChild(el('div', 'lec-f', L.entrada));
+        var cuerpo = el('div', 'lec-c'), nlin = 0;
+        (L.lineas || []).forEach(function (t) {
+          if (!t) { cuerpo.appendChild(el('div', 'lec-l blanco')); return; }  /* el hueco entre
+                                                       párrafos no gasta número, como en la prueba */
+          nlin++;
+          var fila = el('div', 'lec-l');
+          fila.appendChild(el('span', 'lec-n', String(nlin)));   /* todas numeradas */
+          fila.appendChild(el('span', 'lec-x', t));
+          cuerpo.appendChild(fila);
+        });
+        caja.appendChild(cuerpo);
+        /* el pie de los textos de examen acaba con el nombre del cuadernillo
+           —Exámenes/2019_general_llengua_castellana_titular.pdf—: un <wbr> detrás
+           de cada barra y de cada guion bajo deja partir el renglón por ahí, y no
+           por dentro de una palabra. Las etiquetas no se tocan. */
+        if (L.pie) caja.appendChild(el('div', 'lec-p', L.pie.split(/(<[^>]+>)/).map(function (s, i) {
+          return i % 2 ? s : s.replace(/([\/_])/g, '$1<wbr>');
+        }).join('')));
+        sec.appendChild(caja);
+      }
+      if (c.teoria) {
+        var t = el('div', c.teoria_dossier ? 'teoria dossier' : 'teoria', c.teoria);
+        if (c.teoria_dossier) pliegaApartados(t);
+        envuelveTablas(t);
+        sec.appendChild(t);
+      }
+      var yaWeb = false;
+      (c.ejercicios || []).forEach(function (ej) {
+        /* los ejercicios del dossier van primero; los que no están en papel,
+           detrás de un rótulo que lo dice */
+        if (ej.solo_web && !yaWeb) {
+          sec.appendChild(el('p', 'solo-web', 'Práctica que solo está en la web'));
+          yaWeb = true;
+        }
+        var box = pinta(ej, ejercicios.length);
+        var cab = box.querySelector('.ej-h');
+        var iconos = el('div', 'ej-icos');
+        /* las preguntas van sobre el texto: se abre encima, sin perder el sitio.
+           Si el carril no tiene texto pero el día sí, en otro carril, y el
+           ejercicio pregunta por él, el icono abre ese */
+        /* "usa_texto": false quita el icono también en el carril del texto: lo
+           llevan las preguntas que van sobre otro texto, el que trae la teoría */
+        var li = ej.usa_texto === false || ej.texto_html ? -1 :
+          (c.lectura ? ci : (hablaDelTexto(ej) ? lecturaDelDia : -1));
+        /* el ejercicio que pregunta por un texto del dossier que hoy no está en
+           la página (el de 2026 después del 20 de octubre) trae el suyo */
+        if (ej.texto_html) {
+          var btx = botonIcono('ico-texto', ICONO.texto, 'texto', 'Ver el texto');
+          btx.onclick = function () {
+            var caja = envuelveTablas(el('div', 'teoria dossier', ej.texto_html));
+            abreVentana(c.chapa + ' · el texto', ej.texto_titulo || 'El texto', caja, btx);
+          };
+          iconos.appendChild(btx);
+        }
+        if (li >= 0) {
+          var bt = botonIcono('ico-texto', ICONO.texto, 'texto', 'Ver el texto');
+          bt.onclick = function () {
+            var copia = document.getElementById('lectura-' + (li + 1)).cloneNode(true);
+            copia.removeAttribute('id');
+            var t0 = copia.querySelector('.lec-t');   /* el título ya va en la cabecera de la ventana */
+            if (t0) t0.remove();
+            abreVentana(c.chapa + ' · el texto', DIA.carriles[li].lectura.titulo || 'El texto', copia, bt);
+          };
+          iconos.appendChild(bt);
+        }
+        if (c.teoria) {
+          var bq = botonIcono('ico-teoria', ICONO.teoria, 'teoría', 'Ver la teoría que ayuda con este ejercicio');
+          bq.onclick = function () {
+            abreVentana(c.chapa + ' · teoría para este ejercicio', ej.titulo, teoriaDe(c, ej), bq);
+          };
+          iconos.appendChild(bq);
+        }
+        if (iconos.children.length) cab.appendChild(iconos);
+        sec.appendChild(box);
+      });
+      env.appendChild(sec);
+    });
+    if (DIA.pie) {
+      var f = el('footer', 'fin', DIA.pie);
+      env.appendChild(f);
+    }
+    document.getElementById('bexp').onclick = exporta;
+    document.getElementById('bimp').onclick = importa;
+    document.getElementById('bres').onclick = function () {
+      if (!confirm('¿Borrar todo el progreso de este día?')) return;
+      localStorage.removeItem(LLAVE); location.reload();
+    };
+    progreso();
+    vigilaCortes();
+  }
+
+  /* Ninguna palabra se parte de un renglón a otro (lo pidió Osky el
+     24-09-2026). El navegador admite un corte detrás de un guion, de una
+     barra o de unos puntos suspensivos, y a los dos lados de una raya: «-aba»
+     podía quedar con el guion al final de una línea y «aba» al principio de
+     la siguiente, y una raya de cierre podía abrir renglón. Cada palabra que
+     lleva uno de esos signos va
+     en un <span class="nb">, que no se parte. Las de más de treinta
+     caracteres, como un nombre de archivo o un enlace, se dejan partir,
+     porque en un móvil no caben en un renglón. Los textos de «cazar» no se
+     tocan: cada palabra ya es su propio <span class="tk">. */
+  var PARTIBLE = /[-\u2010\u2011\u2013\u2014\u2026\/]/;
+  function partible(t) { return t.length > 1 && t.length <= 30 && PARTIBLE.test(t); }
+  function sinPartir(raiz) {
+    var w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentElement;
+        if (!p || !PARTIBLE.test(n.data)) return NodeFilter.FILTER_REJECT;
+        if (p.closest('script,style,textarea,.caza,.nb')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodos = [];
+    while (w.nextNode()) nodos.push(w.currentNode);
+    nodos.forEach(function (n) {
+      var trozos = n.data.split(/(\s+)/);
+      if (!trozos.some(partible)) return;
+      var frag = document.createDocumentFragment();
+      trozos.forEach(function (t) {
+        if (partible(t)) {
+          var s = document.createElement('span');
+          s.className = 'nb';
+          s.textContent = t;
+          frag.appendChild(s);
+        } else if (t) frag.appendChild(document.createTextNode(t));
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
+  /* la página se pinta entera al arrancar, pero la ventana de teoría, las
+     soluciones y los veredictos se escriben después: se vigila el cuerpo */
+  function vigilaCortes() {
+    sinPartir(document.body);
+    new MutationObserver(function (cambios) {
+      cambios.forEach(function (c) {
+        c.addedNodes.forEach(function (n) {
+          if (n.nodeType === 1) sinPartir(n);
+          else if (n.nodeType === 3 && n.parentElement) sinPartir(n.parentElement);
+        });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arranca);
+  else arranca();
+})();
+
+</script>
+</body>
+</html>

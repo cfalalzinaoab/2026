@@ -1,5 +1,6 @@
 // Generado por _analisis-libro/publicar-web.py. No se edita a mano:
-// sale de los datos/dia-NN.json y de lo que haya en salida/.
+// sale de los datos/dia-NN.json e invierno-*.json, de las semanas
+// de vacaciones de la temporalización y de lo que haya en salida/.
 const CAS_EJERCICIOS = {
  "2026-09-24": {
   "dia": 1,
@@ -178,22 +179,12 @@ const CAS_EJERCICIOS = {
    "Las perífrasis"
   ]
  },
- "2026-12-15": {
-  "dia": 22,
-  "pagina": "cas/dia-22.html",
-  "ejercicios": 4,
-  "carriles": [
-   "El complemento de régimen"
-  ]
- },
  "2026-12-17": {
   "dia": 23,
   "pagina": "cas/dia-23.html",
-  "ejercicios": 28,
+  "ejercicios": 4,
   "carriles": [
-   "El aspecto del verbo y los registros",
-   "Una forma, varios significados",
-   "Lo no literal"
+   "El complemento de régimen"
   ]
  },
  "2027-01-12": {
@@ -335,6 +326,29 @@ const CAS_EJERCICIOS = {
   ]
  }
 };
+const CAS_VACACIONES = {
+ "2026-12-21": [
+  {
+   "pagina": "cas/invierno-1.html",
+   "titulo": "Nudo 6 · Una forma, varios significados",
+   "ejercicios": 8
+  }
+ ],
+ "2026-12-28": [
+  {
+   "pagina": "cas/invierno-2.html",
+   "titulo": "Nudo 7 · Lo no literal",
+   "ejercicios": 11
+  }
+ ],
+ "2027-01-04": [
+  {
+   "pagina": "cas/invierno-3.html",
+   "titulo": "Anexos A-6 y A-7 · El aspecto del verbo y los registros",
+   "ejercicios": 9
+  }
+ ]
+};
 const CAS_DOSSIER = [
  {
   "archivo": "pdf/Dossier-lengua-castellana-2026-27-alumnado.pdf",
@@ -359,6 +373,14 @@ const CAS_DOSSIER = [
   "term": 1,
   "paginas": 273,
   "peso": "3,3 MB"
+ },
+ {
+  "archivo": "pdf/Dossier-lengua-castellana-2026-27-tomo-2-hoja-de-cambios.pdf",
+  "titulo": "Las fechas del segundo dossier que han cambiado",
+  "detalle": "Para grapar delante del segundo dossier impreso el 2 de diciembre: los nudos 6 y 7 y los anexos A-6 y A-7 pasan a los deberes de Navidad, y la hoja da, página por página, la fecha que vale ahora.",
+  "term": 1,
+  "paginas": 1,
+  "peso": "0,1 MB"
  }
 ];
 const CAS_CUADERNOS = [
@@ -1081,7 +1103,7 @@ const CAS_CUADERNOS = [
    "ruta": "pdf/cas/T2-13-Anexo-A-7-Los-registros-soluciones.pdf"
   },
   "paginas": 7,
-  "peso": "415 KB",
+  "peso": "410 KB",
   "term": 1,
   "ruta": "pdf/cas/T2-13-Anexo-A-7-Los-registros.pdf"
  },
