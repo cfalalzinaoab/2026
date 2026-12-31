@@ -321,60 +321,60 @@ const PAU_DAYS = [
   "date": "2027-01-12",
   "number": 24,
   "parts": [
-   "Gimnasio: cinco formas verbales del censo y la lista de fallos",
-   "Devolución del examen 1 con la clave y el baremo delante; lo que más falló · la hoja de la fase general: las fechas de la prueba (10 y 17 de abril), media de los cuatro exámenes, 4 por fase y 5 final, entregar todos los exámenes de una fase, reserva de nota",
-   "Tanda: los seis ítems de reflexión del examen 1, rehechos"
+   "Repaso verbal: cinco formas irregulares (anexo A5, 1; pieza 16, 1d)",
+   "Marcadores del discurso I: ocho marcadores y qué aporta cada uno (anexo A8, 1)",
+   "Repaso de invierno: el fragmento de La buena suerte, de Rosa Montero, con sus preguntas de test, dos respuestas breves y seis ítems de reflexión (Inicio, 1 y 2) · en casa, los seis contrastes (Inicio, 3)"
   ],
   "special": false,
-  "title": "Gimnasio"
+  "title": "Repaso verbal"
  },
  {
   "term": 1,
   "date": "2027-01-14",
   "number": 25,
   "parts": [
+   "Puntuación: el aviso de la emisora (anexo A9, 1 y 2) · el infinitivo (pieza 16, 2b y c)",
    "",
-   "",
-   "Repaso del dossier de invierno (15 min): las dudas sobre los sintagmas y los tipos de oración · Las funciones I: las etiquetas del ítem; el sujeto por concordancia, también pospuesto (les gustan los coches) y elíptico; el sujeto de infinitivo (Madrugar cansa) · sus ítems reales de sujeto · la catáfora (10 min): el pronombre que va delante de su antecedente, con un ítem propio; corrige la pieza 8"
+   "Dudas del repaso de invierno (15 min) · Las funciones I: el sujeto por concordancia, también pospuesto, tácito y de infinitivo; el referente del pronombre y la catáfora (pieza 13, 1 y 2)"
   ],
   "special": false,
-  "title": ""
+  "title": "Puntuación"
  },
  {
   "term": 1,
   "date": "2027-01-19",
   "number": 26,
   "parts": [
-   "Gimnasio: set propio 9 de tildes, cinco formas verbales del censo y la lista de fallos",
-   "Comentario propio 1 (ensayo de 650 palabras): test y las tres preguntas fijas —⁠título, resumen de un párrafo y explicación de una frase⁠—⁠. Redacción corta (2020t: comunicación directa o con rodeos)",
-   "Tanda: sujeto, seis ítems reales"
+   "Indicativo y tildes (anexo A5, 2)",
+   "Comentario 1 (tribunal ordinario de 2022, sobre las emociones): la lectura, el test y las tres respuestas breves; la redacción, en casa · escrito breve de opinión (anexo A7, 1)",
+   "Tanda: el sujeto (anexo A6, 1)"
   ],
   "special": false,
-  "title": "Gimnasio"
+  "title": "Indicativo y tildes (anexo A5, 2)"
  },
  {
   "term": 1,
   "date": "2027-01-21",
   "number": 27,
   "parts": [
-   "",
-   "Se encarga la redacción larga, que se entrega el 26 de enero",
-   "Las funciones II: CD y CI con la pronominalización en femenino; el CD de infinitivo (quiero cambiar de turno → lo quiero) y el de haber (los hay); el complemento duplicado (le di las llaves a Marta); el régimen, con la preposición que exige el verbo; argumento y adjunto, muy por encima, para separar el régimen del circunstancial, y el complemento de lugar (viajó a Lisboa), solo nombrado · los seis ítems reales de régimen no reservados"
+   "Puntuación: las comas que sobran y las que faltan (anexo A9, 3 y 4)",
+   "Se encarga la redacción sobre la biblioteca, que se entrega el 26 de enero (anexo A7, 2)",
+   "Las funciones II: CD y CI con la pronominalización; el complemento de régimen, con la preposición que exige el verbo; argumentos y adjuntos (pieza 13, 3 y 4)"
   ],
   "special": false,
-  "title": ""
+  "title": "Puntuación"
  },
  {
   "term": 1,
   "date": "2027-01-26",
   "number": 28,
   "parts": [
-   "Gimnasio: cinco formas verbales del censo y la lista de fallos",
-   "Redacción corta (2020s: neologismos y extranjerismos) · microtarea: definir",
-   "Los complementos circunstanciales (30 min): sus clases (lugar, tiempo, modo, causa, finalidad, compañía, instrumento y cantidad) y la regla de descarte del examen: el circunstancial es opción en 14 de los 24 exámenes y en ninguno es la respuesta · tanda: CD, CI y régimen, seis ítems reales, y uno propio de antecedente y función con el pronombre delante de su antecedente"
+   "Los pasados (anexo A5, 3; pieza 16, 1a, b y f)",
+   "Se recoge la redacción de la biblioteca · respuestas breves: definir y explicar (anexo A7, 3 y 4)",
+   "Los complementos circunstanciales (pieza 13, 5) · tanda: CD, CI y régimen (anexo A6, 2 y 3)"
   ],
   "special": false,
-  "title": "Gimnasio"
+  "title": "Los pasados (anexo A5, 3; pieza 16, 1a, b y f)"
  },
  {
   "term": 1,
@@ -383,7 +383,7 @@ const PAU_DAYS = [
   "parts": [
    "",
    "",
-   "Las funciones III: atributo (la prueba de lo, la extensión del sintagma y permanecer) y predicativo (la concordancia doble y la prueba de quitar el adjetivo); la oración intransitiva (brillar, resplandecer) · sus ítems reales"
+   "Las funciones III: el atributo, el predicativo y la sustitución del CD; la transitividad y los cambios de sentido (pasar, subir) (pieza 13, 6 y 7)"
   ],
   "special": false,
   "title": ""
@@ -393,36 +393,36 @@ const PAU_DAYS = [
   "date": "2027-02-02",
   "number": 30,
   "parts": [
-   "Gimnasio: set propio 10 de tildes, cinco formas verbales del censo y la lista de fallos",
-   "Redacción corta (2021t: por qué compramos objetos caros) · devolución de la redacción larga del 26 de enero",
-   "La pasiva (30 min): la pasiva con ser y el complemento agente; el paso de activa a pasiva, que sirve también de prueba del CD · tanda: atributo, predicativo e intransitivo, seis ítems reales"
+   "Participios y tildes (anexo A5, 4)",
+   "Devolución de la redacción de la biblioteca · Marcadores II (anexo A8, 2) · redacción corta sobre el consumo (anexo A7, 5)",
+   "La voz activa y la pasiva, con el complemento agente (pieza 13, 8) · tanda: atributo, predicativo e intransitivo (anexo A6, 4)"
   ],
   "special": false,
-  "title": "Gimnasio"
+  "title": "Participios y tildes (anexo A5, 4)"
  },
  {
   "term": 1,
   "date": "2027-02-04",
   "number": 31,
   "parts": [
+   "Puntuación: la coma y la elipsis en un informe (anexo A9, 5) · la invitación, opcional (6)",
    "",
-   "",
-   "Las funciones IV: el análisis completo de la oración simple, con los pares mínimos de función como contraste (Dejó el libro enfadado / cerrado) · la yuxtaposición y la coordinación: copulativas, disyuntivas —⁠con las distributivas (bien… bien, ya… ya)⁠— y adversativas"
+   "El análisis completo de una oración · la yuxtaposición y la coordinación (pieza 13, 9 y 10)"
   ],
   "special": false,
-  "title": ""
+  "title": "Puntuación"
  },
  {
   "term": 1,
   "date": "2027-02-09",
   "number": 32,
   "parts": [
-   "Gimnasio: cinco formas verbales del censo y la lista de fallos",
-   "Comentario propio 2: entero. Redacción larga en clase",
-   "Tanda: función sintáctica, seis ítems mezclados, reales y propios; los propios reproducen la estructura de los seis ítems reservados"
+   "En casa: los presentes irregulares (anexo A5, 5)",
+   "Comentario 2 (tribunal especial de 2023, sobre la ciencia): completo, con la redacción, en 90 minutos",
+   "En casa, tanda: seis preguntas de función sintáctica (anexo A6, 5)"
   ],
   "special": false,
-  "title": "Gimnasio"
+  "title": "En casa"
  },
  {
   "term": 1,
@@ -431,7 +431,7 @@ const PAU_DAYS = [
   "parts": [
    "",
    "",
-   "Se I: los siete tipos en seis preguntas; se de CI (se lo dio); la pasiva refleja, que tiene sujeto, frente a la impersonal con se*; «¿cuál NO es impersonal?» · sus ítems reales"
+   "Se I: el CI ante lo, el reflexivo y el recíproco, los usos pronominales, la voz media, la pasiva refleja y la impersonal (pieza 14, 1 a 4)"
   ],
   "special": false,
   "title": ""
@@ -441,36 +441,36 @@ const PAU_DAYS = [
   "date": "2027-02-16",
   "number": 34,
   "parts": [
-   "Gimnasio: set propio 11 de tildes, cinco formas verbales del censo y la lista de fallos",
-   "Redacción corta (2021s: ventajas e inconvenientes del estrés) · devolución del comentario propio 2",
-   "Se II (30 min): práctica con las seis preguntas · tanda: se e impersonal, más función, seis ítems reales, y uno propio de antecedente y función con le* de persona masculina"
+   "El modo y las tildes (anexo A5, 6; pieza 16, 1c y e)",
+   "Devolución del comentario 2 · escrito sobre el estrés (anexo A7, 6)",
+   "Se II: las impersonales, los usos pronominales con cambio de sentido y los pronombres contiguos (pieza 14, 5 a 9) · tanda: se e impersonales (anexo A6, 6 y 7)"
   ],
   "special": false,
-  "title": "Gimnasio"
+  "title": "El modo y las tildes (anexo A5, 6; pieza 16, 1c y e)"
  },
  {
   "term": 1,
   "date": "2027-02-18",
   "number": 35,
   "parts": [
-   "",
-   "Se encarga la redacción larga, que se entrega el 23 de febrero",
-   "Que I: las sustantivas, sus funciones y la prueba de sustituirlas por eso; los valores de que: completiva, relativo, el que causal tras imperativo (Ponte el chubasquero, que llueve); la interrogativa indirecta con para qué* (2021s = 2025s) · sus ítems reales"
+   "Puntuación: las citas y las preguntas (anexo A9, 7 y 8)",
+   "Se encarga la redacción sobre el polideportivo, que se entrega el 23 de febrero (anexo A7, 7)",
+   "Que I: las subordinadas sustantivas y su función; que, qué y si; las preguntas indirectas (pieza 15, 1 a 4)"
   ],
   "special": false,
-  "title": ""
+  "title": "Puntuación"
  },
  {
   "term": 1,
   "date": "2027-02-23",
   "number": 36,
   "parts": [
-   "Gimnasio: cinco formas verbales del censo y la lista de fallos",
-   "Redacción corta (2025s: si la cultura distingue a las personas) · microtarea: a favor y en contra",
-   "Las relativas I (30 min): el antecedente; especificativas y explicativas · tanda: valor de que, seis ítems reales"
+   "Infinitivo y gerundio (anexo A5, 7; pieza 16, 2a)",
+   "Se recoge la redacción del polideportivo · escrito sobre la cultura (anexo A7, 8 y 9)",
+   "Las relativas I: el antecedente, las especificativas y las explicativas (pieza 15, 5 y 6) · tanda: los valores de que (anexo A6, 8)"
   ],
   "special": false,
-  "title": "Gimnasio"
+  "title": "Infinitivo y gerundio (anexo A5, 7; pieza 16, 2a)"
  },
  {
   "term": 1,
@@ -479,7 +479,7 @@ const PAU_DAYS = [
   "parts": [
    "",
    "",
-   "Las relativas II: la función del relativo; las relativas sin antecedente (quien, donde, cuando, como) · sus ítems reales"
+   "Las relativas II: la función del relativo, el relativo con preposición y cuyo, las libres y semilibres, y las de tiempo, lugar y modo (pieza 15, 7 a 9)"
   ],
   "special": false,
   "title": ""
@@ -489,12 +489,12 @@ const PAU_DAYS = [
   "date": "2027-03-02",
   "number": 38,
   "parts": [
-   "Gimnasio: set propio 12 de tildes, cinco formas verbales del censo y la lista de fallos",
-   "Comentario 2026t: entero, cronometrado · devolución de la redacción larga del 23 de febrero, por escrito",
-   "Tanda: relativas, seis ítems reales y propios"
+   "En casa: verbos y tildes (anexo A5, 8)",
+   "Comentario 3 (tribunal ordinario de 2026, sobre la lectura): completo, con la redacción, en 90 minutos · devolución por escrito de la redacción del polideportivo",
+   "En casa, tanda: relativas sin antecedente (anexo A6, 9)"
   ],
   "special": false,
-  "title": "Gimnasio"
+  "title": "En casa"
  },
  {
   "term": 1,
@@ -503,7 +503,7 @@ const PAU_DAYS = [
   "parts": [
    "",
    "",
-   "Las adverbiales: sus clases y el tipo de subordinada entre cuatro opciones · sus ítems reales (como si, aunque, por más que)"
+   "Las relaciones de sentido entre oraciones: causa y finalidad, condición y concesión, comparación, consecuencia e ilación, y como si (pieza 15, 10 a 12)"
   ],
   "special": false,
   "title": ""
@@ -513,24 +513,24 @@ const PAU_DAYS = [
   "date": "2027-03-09",
   "number": 40,
   "parts": [
-   "Gimnasio: set propio 13 de tildes, cinco formas verbales del censo y la lista de fallos",
-   "Redacción corta (2025t: las diferencias de clase en el vestir) · devolución del comentario de 2026t",
-   "Transformar el texto I (30 min): tiempo (presente → pasado) y persona, con la tabla de pronombres y posesivos de cada persona; los cambios contados; una transformación real de tiempo y una de persona · tanda: tipo de subordinada y conectores, seis ítems reales"
+   "En casa: verbos y tildes (anexo A5, 9)",
+   "Devolución del comentario 3 · escrito sobre la ropa (anexo A7, 10) · revisar el enlace final (anexo A8)",
+   "Transformar un texto I: el tiempo del relato y la persona (pieza 16, 3a y 4 a 12) · en casa, tanda: subordinadas y conectores (anexo A6, 10) · ampliación voluntaria: anexos A6, 11 a 14; A7, 11 a 18, y A8, 3"
   ],
   "special": false,
-  "title": "Gimnasio"
+  "title": "En casa"
  },
  {
   "term": 1,
   "date": "2027-03-11",
   "number": 41,
   "parts": [
+   "Puntuación: el aviso del cineclub (anexo A9, 9) · la columna, de reserva (10)",
    "",
-   "",
-   "Transformar el texto II: estilo directo → indirecto; las 13 transformaciones del censo como modelos · con esto, toda la sintaxis y todo el bloque 3 están dados"
+   "Transformar un texto II: las peticiones y las preguntas, el diálogo al estilo indirecto, los cambios de lugar y tiempo y la revisión de un texto propio (pieza 16, 3b y c y 13 a 18)"
   ],
   "special": false,
-  "title": ""
+  "title": "Puntuación"
  },
  {
   "term": 1,

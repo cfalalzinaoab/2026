@@ -1,0 +1,1328 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Día 35 · 18 feb · PAU +25</title>
+<style>
+:root{
+  --tinta:#1b1a17; --tinta2:#44403a; --tinta3:#6b655c;
+  --fondo:#faf8f4; --papel:#fff; --linea:#e3ded4;
+  --acento:#8a3324; --acento2:#f4ece4; --sobre:#fff;
+  --bien:#2f6b45; --bienf:#e8f3ec;
+  --mal:#a33b2a; --malf:#fbecea;
+  --medio:#946200; --mediof:#fdf3e0;
+  --r:10px; --sombra:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --tinta:#efeae2; --tinta2:#c6bfb4; --tinta3:#9c9489;
+    --fondo:#16150f; --papel:#1f1e18; --linea:#33312a;
+    --acento:#e0866f; --acento2:#2a231f; --sobre:#1b1a17;
+    --bien:#7fc79b; --bienf:#1c2a22;
+    --mal:#e29184; --malf:#2c1e1b;
+    --medio:#d9ac5a; --mediof:#2a2317;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);
+  font:16px/1.65 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;
+  font-variant-numeric:lining-nums;
+  -webkit-text-size-adjust:100%}
+/* El texto corrido va justificado y sin partir palabras (lo pidió Osky el
+   24-09-2026): sin partición, el renglón se iguala abriendo el espacio entre
+   palabras. A la izquierda se quedan los títulos, las tablas, los botones,
+   los campos que se rellenan y los textos de examen con las líneas
+   numeradas, porque cada fila copia un renglón del cuadernillo. */
+body{text-align:justify;hyphens:none;-webkit-hyphens:none}
+h1,h2,h3,h4,h5,h6,.kicker,.sub,.meta,.ej-t,.lec-t,.lec-f,.textoexamen,nav,summary,
+button,input,textarea,select,.ops,.chapa,.conv,.pie{text-align:left}
+.env{max-width:860px;margin:0 auto;padding:0 18px 90px}
+
+/* cabecera */
+/* vuelta al indice del sitio: sin esto las paginas de dia quedan sueltas */
+.volver{margin:0 0 14px;font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+.volver a{display:inline-block;color:var(--tinta3);text-decoration:none;
+  border:1px solid var(--linea);border-radius:100px;padding:7px 13px 7px 10px;
+  background:var(--papel);transition:border-color .13s,color .13s}
+.volver a::before{content:"← "}
+.volver a:hover,.volver a:focus-visible{color:var(--acento);border-color:var(--acento);outline:0}
+@media print{.volver{display:none}}
+header.top{padding:26px 0 20px;border-bottom:2px solid var(--tinta);margin-bottom:26px}
+.kicker{font:700 11px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--acento);margin-bottom:10px}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--tinta2);margin:0;font-size:14px}
+
+/* carriles */
+.carril{background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);
+  padding:22px 22px 8px;margin:0 0 24px;box-shadow:var(--sombra)}
+.carril>h2{margin:0 0 4px;font-size:19px;font-weight:600;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.chapa{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--acento);color:var(--sobre);padding:5px 9px;border-radius:100px;white-space:nowrap}
+.carril>.meta{color:var(--tinta3);font-size:13px;margin:0 0 18px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+/* de donde sale el carril en el dossier de papel, con su pagina */
+.carril>.cuaderno{font-size:13px;color:var(--tinta2);background:var(--acento2);
+  border-left:3px solid var(--acento);border-radius:0 6px 6px 0;
+  padding:9px 13px;margin:-8px 0 18px;line-height:1.5}
+.carril>h2+.cuaderno{margin-top:12px}
+.carril>.cuaderno b{color:var(--acento)}
+@media print{.carril>.cuaderno{background:transparent;border-left-color:var(--linea)}}
+
+/* teoría */
+.nota{background:var(--acento2);border-left:3px solid var(--acento);
+  padding:13px 16px;border-radius:0 8px 8px 0;margin:16px 0;font-size:14px}
+.nota p:first-child{margin-top:0}.nota p:last-child{margin-bottom:0}
+.nota b,.nota strong{color:var(--acento)}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+th,td{border:1px solid var(--linea);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--acento2);font-weight:600;font-size:13px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.02em}
+.tabla-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* ejercicio: cada uno arranca con una regla que se ve, del color del acento al del papel */
+.ej{position:relative;margin-top:30px;padding:26px 0 6px}
+.ej::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--acento) 0,var(--acento) 34px,color-mix(in srgb,var(--acento) 45%,var(--linea)) 160px,var(--linea) 100%)}
+.ej-h{display:flex;gap:11px;align-items:flex-start;margin-bottom:6px}
+.num{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--acento);color:var(--sobre);
+  display:grid;place-items:center;font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;margin-top:0}
+.ej-t{flex:1;font-weight:700;font-size:16px;padding-top:3px}
+/* los iconos de cada ejercicio: texto y teoría, en una pseudoventana */
+.ej-icos{flex:0 0 auto;display:flex;gap:6px;align-self:flex-start}
+.ej-ico{display:inline-flex;align-items:center;gap:6px;font:700 11px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;
+  color:var(--tinta2);background:var(--fondo);border:1px solid var(--linea);border-radius:100px;
+  padding:6px 10px 6px 8px;cursor:pointer;transition:border-color .13s,color .13s,background .13s}
+.ej-ico svg{flex:0 0 auto}
+.ej-ico:hover,.ej-ico:focus-visible{border-color:var(--acento);color:var(--acento);outline:0}
+@media(max-width:560px){.ej-ico span{display:none}.ej-ico{padding:7px}}
+/* la pseudoventana */
+.velo{position:fixed;inset:0;z-index:40;background:rgba(20,18,12,.46);backdrop-filter:blur(3px);
+  display:flex;align-items:center;justify-content:center;padding:22px;opacity:0;transition:opacity .18s}
+.velo.on{opacity:1}
+.velo[hidden]{display:none}   /* el atributo hidden pierde contra display:flex si no se dice aquí */
+.ventana{background:var(--papel);color:var(--tinta);width:min(780px,100%);max-height:min(86vh,900px);
+  border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden;
+  transform:translateY(8px) scale(.985);transition:transform .18s}
+.velo.on .ventana{transform:none}
+.v-cab{display:flex;align-items:flex-start;gap:14px;padding:18px 20px 14px 24px;border-bottom:1px solid var(--linea);
+  background:var(--papel)}
+.v-txt{flex:1;min-width:0}
+.v-k{font:700 11px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--acento);margin-bottom:7px}
+.v-cab h2{margin:0;font-size:19px;font-weight:600;line-height:1.25}
+.v-x{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--linea);background:var(--fondo);
+  color:var(--tinta2);display:grid;place-items:center;cursor:pointer;margin:-4px -4px 0 0}
+.v-x:hover,.v-x:focus-visible{border-color:var(--acento);color:var(--acento);outline:0}
+.v-cuerpo{overflow:auto;padding:6px 24px 24px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.ventana::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;pointer-events:none;opacity:0;
+  background:linear-gradient(to bottom,transparent,var(--papel));transition:opacity .2s}
+.ventana{position:relative}
+.ventana.sigue::after{opacity:1}
+.v-cuerpo .lectura{margin:14px 0 0;border:0;padding:0;background:transparent}
+.v-bloque>h3:first-child{margin-top:18px}
+.v-bloque>p:first-child{margin-top:16px}
+details.v-todo{margin-top:22px;border-top:1px solid var(--linea);padding-top:8px}
+details.v-todo>summary{cursor:pointer;font:700 12px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);
+  padding:8px 0;list-style:none;user-select:none}
+details.v-todo>summary::-webkit-details-marker{display:none}
+details.v-todo>summary::before{content:"▸ ";color:var(--acento)}
+details.v-todo[open]>summary::before{content:"▾ "}
+details.v-todo>summary:hover{color:var(--tinta)}
+body.con-ventana{overflow:hidden}
+@media(max-width:560px){
+  .velo{padding:0;align-items:stretch}
+  .ventana{width:100%;max-height:none;height:100%;border-radius:0}
+  .v-cab{padding:14px 14px 12px 18px}
+  .v-cuerpo{padding:4px 18px 28px}
+}
+@media(prefers-reduced-motion:reduce){.velo,.ventana{transition:none}}
+nav.carriles{position:sticky;top:0;z-index:20;display:flex;gap:6px;flex-wrap:wrap;padding:8px 0;margin:0 0 6px;background:var(--fondo);border-bottom:1px solid var(--linea)}
+@media(max-width:560px){nav.carriles{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px 6px;padding:8px 18px}
+  nav.carriles::-webkit-scrollbar{display:none} nav.carriles a{white-space:nowrap;flex:0 0 auto}}
+nav.carriles a{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);text-decoration:none;border:1px solid var(--linea);border-radius:100px;padding:7px 11px;background:var(--fondo)}
+nav.carriles a:hover{border-color:var(--acento);color:var(--acento)}
+.carril{scroll-margin-top:52px}.lectura{scroll-margin-top:52px}
+.ej-ayuda{color:var(--tinta2);font-size:14px;margin:2px 0 12px 37px}
+.items{margin-left:37px}
+@media(max-width:560px){.ej-ayuda,.items{margin-left:0}}
+
+.item{padding:9px 0;border-bottom:1px dotted var(--linea)}
+.item:last-child{border-bottom:0}
+.item-l{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+.letra{color:var(--tinta2);font-weight:700;min-width:22px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;font-size:13px}
+.enun{flex:1;min-width:180px}
+.conv{font:700 11px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.06em;
+  color:var(--acento);background:var(--acento2);padding:3px 7px;border-radius:100px;white-space:nowrap}
+
+input[type=text],textarea,select{font:inherit;font-size:14px;color:var(--tinta);
+  background:var(--fondo);border:1px solid var(--linea);border-radius:7px;padding:7px 10px;
+  transition:border-color .15s,box-shadow .15s;max-width:100%}
+input[type=text]{width:190px}
+input[type=text].corto{width:120px}
+input[type=text].ancho{flex:1 1 100%;width:100%;margin-top:3px}
+textarea{width:100%;min-height:74px;resize:vertical;line-height:1.55;margin-top:7px}
+textarea.larga{min-height:150px}
+.cuenta{font:700 12px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);margin:4px 0 2px;text-align:right}
+.cuenta.fuera{color:var(--mal)}
+select{width:auto;min-width:150px;cursor:pointer}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--acento);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--acento) 16%,transparent)}
+.ok input,.ok textarea,.ok select{border-color:var(--bien);background:var(--bienf)}
+.ko input,.ko textarea,.ko select{border-color:var(--mal);background:var(--malf)}
+.medio input,.medio textarea{border-color:var(--medio);background:var(--mediof)}
+
+/* opciones */
+.ops{display:flex;gap:7px;flex-wrap:wrap;margin-top:5px}
+.op{font:inherit;font-size:14px;padding:6px 13px;border:1px solid var(--linea);
+  background:var(--fondo);color:var(--tinta);border-radius:100px;cursor:pointer;
+  transition:all .13s}
+.op:hover{border-color:var(--acento)}
+.op[aria-pressed=true]{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+.ok .op[aria-pressed=true]{background:var(--bien);border-color:var(--bien);color:var(--sobre)}
+.ko .op[aria-pressed=true]{background:var(--mal);border-color:var(--mal);color:var(--sobre)}
+
+/* veredicto por ítem */
+.dice{font-size:13px;margin:7px 0 0;padding:7px 11px;border-radius:7px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;line-height:1.5}
+.dice.b{background:var(--bienf);color:var(--bien)}
+.dice.m{background:var(--malf);color:var(--mal)}
+.dice.h{background:var(--mediof);color:var(--medio)}
+.dice b{font-weight:700}
+
+/* botonera */
+.bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:16px 0 6px 37px}
+@media(max-width:560px){.bar{margin-left:0}}
+button.acc{font:700 13px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;padding:9px 17px;border-radius:100px;
+  border:1px solid var(--tinta);background:var(--tinta);color:var(--fondo);cursor:pointer;transition:opacity .13s}
+button.acc:hover{opacity:.84}
+button.gh{background:transparent;color:var(--tinta2);border-color:var(--linea)}
+button.gh:hover{color:var(--tinta);border-color:var(--tinta2)}
+.marca{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);margin-left:auto}
+.marca .mejor{color:var(--acento)}
+
+/* solución desplegable */
+details.sol{margin:12px 0 0 37px;border:1px solid var(--linea);border-radius:8px;
+  background:var(--fondo);overflow:hidden}
+@media(max-width:560px){details.sol{margin-left:0}}
+details.sol>summary{cursor:pointer;padding:9px 14px;font:700 12px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;
+  color:var(--tinta2);list-style:none;user-select:none}
+details.sol>summary::-webkit-details-marker{display:none}
+details.sol>summary::before{content:"▸ ";color:var(--acento)}
+details.sol[open]>summary::before{content:"▾ "}
+details.sol>summary:hover{color:var(--tinta)}
+.sol-c{padding:2px 14px 14px;font-size:14px;border-top:1px solid var(--linea)}
+.sol-c p:first-child{margin-top:11px}
+/* la explicación que sigue a cada respuesta de la clave (segundo dossier) */
+.sol-c .razon{color:var(--tinta2)}
+.sol-c .razon::before{content:"· "}
+.crit{background:var(--acento2);border-left:3px solid var(--acento);padding:10px 13px;
+  border-radius:0 7px 7px 0;margin:11px 0;font-size:14px}
+.crit b:first-child{color:var(--acento)}
+.modelo{border-left:2px solid var(--linea);padding:2px 0 2px 13px;margin:9px 0;color:var(--tinta2);font-style:italic}
+
+/* pie / progreso */
+.pie{position:sticky;bottom:0;background:color-mix(in srgb,var(--fondo) 94%,transparent);
+  backdrop-filter:blur(8px);border-top:1px solid var(--linea);padding:11px 18px;
+  display:flex;gap:11px;align-items:center;flex-wrap:wrap;z-index:9;margin-top:26px}
+.pie .env2{max-width:860px;margin:0 auto;width:100%;display:flex;gap:11px;align-items:center;flex-wrap:wrap}
+.barra{flex:1;min-width:110px;height:7px;background:var(--linea);border-radius:100px;overflow:hidden}
+.barra>i{display:block;height:100%;background:var(--acento);width:0;transition:width .35s}
+.pie .txt{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);white-space:nowrap}
+.pie button{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;padding:7px 12px;border-radius:100px;
+  border:1px solid var(--linea);background:transparent;color:var(--tinta2);cursor:pointer}
+.pie button:hover{color:var(--tinta);border-color:var(--tinta2)}
+
+footer.fin{margin-top:30px;padding-top:18px;border-top:1px solid var(--linea);
+  color:var(--tinta3);font-size:13px;font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;line-height:1.6}
+
+.aviso{position:fixed;left:50%;bottom:74px;transform:translateX(-50%) translateY(14px);
+  background:var(--tinta);color:var(--fondo);padding:11px 19px;border-radius:100px;
+  font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;opacity:0;pointer-events:none;
+  transition:opacity .22s,transform .22s;z-index:30;box-shadow:0 6px 22px rgba(0,0,0,.19)}
+.aviso.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media print{
+  .pie,.bar,.aviso,nav.carriles,.ej-icos,.velo,.cuenta{display:none!important}
+  .ej::before{background:#999}
+  textarea{min-height:120px;border:1px solid #bbb}
+  .ej,.lectura{break-inside:avoid}
+  body{background:#fff}
+  .carril{break-inside:avoid;box-shadow:none;border-color:#ccc}
+  details.sol{display:none}
+}
+
+/* cazar faltas */
+.caza{margin-top:9px;line-height:1.95;font-size:15px}
+.tk{cursor:pointer;padding:2px 3px;border-radius:5px;border-bottom:2px solid transparent;white-space:nowrap;
+  transition:background .12s,border-color .12s}
+.tk:hover{background:var(--acento2)}
+.tk.sel{background:var(--acento2);border-bottom-color:var(--acento);font-weight:600}
+.tk.bien{background:var(--bienf);border-bottom-color:var(--bien);color:var(--bien);font-weight:600}
+.tk.perdida{background:var(--malf);border-bottom-color:var(--mal);color:var(--mal);font-weight:600}
+.tk.sobra{background:var(--mediof);border-bottom-color:var(--medio);color:var(--medio)}
+.ok .caza .tk,.ko .caza .tk,.medio .caza .tk{cursor:default}
+
+/* el texto de partida del carril B, en el formato de la prueba */
+.lectura{border:1px solid var(--linea);border-radius:8px;padding:17px 19px;
+  margin:18px 0 22px;background:var(--fondo)}
+.lec-t{font-weight:700;font-size:16px;margin-bottom:3px}
+.lec-f{color:var(--tinta3);font-size:13px;margin-bottom:13px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+.lec-c{font-size:15px;line-height:1.75}
+.lec-l{display:flex;gap:11px;align-items:baseline}
+.lec-n{flex:0 0 22px;text-align:right;color:var(--tinta3);user-select:none;
+  border-right:1px solid var(--linea);padding-right:9px;
+  font:400 11px/1.75 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+.lec-x{flex:1;text-align:left;hyphens:none}
+.lec-l.blanco{height:9px}
+/* el pie de la lectura termina con el nombre del cuadernillo oficial
+   —Exámenes/2016_general_llengua_castellana_titular.pdf—, que mide 425 px y
+   en un móvil de 390 desplazaba de lado la página entera. Hasta el 24-09-2026
+   lo partía overflow-wrap:anywhere, por cualquier letra; ahora motor.js pone
+   un <wbr> detrás de cada barra y cada guion bajo, y se parte por ahí */
+.lec-p{color:var(--tinta3);font-size:13px;margin-top:14px;text-align:right;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+@media(max-width:560px){.lec-c{font-size:14px}.lec-n{flex-basis:17px}}
+
+/* la teoría que sale del dossier (_teoria_web.py): los mismos elementos que el
+   PDF —apartados, subapartados, recuadros, la línea «En el examen», versalitas
+   y los textos de examen con las líneas numeradas— con los colores de la web.
+   Los recuadros van también en la ventana de teoría de cada ejercicio. */
+:root{--verde:#3d7400;--verdef:#eef4e4}
+@media (prefers-color-scheme:dark){:root{--verde:#a4d17a;--verdef:#1e2717}}
+.teoria.dossier>h3,.teoria.dossier>details.ap-dossier:first-of-type{margin-top:26px}
+.teoria.dossier>h3{padding-top:16px;border-top:1px solid var(--linea)}
+.teoria h3,.v-bloque h3{font-size:17px;line-height:1.3;margin:24px 0 8px}
+.teoria h4,.v-bloque h4{font-size:15px;line-height:1.35;margin:20px 0 6px;color:var(--tinta2)}
+.teoria h5,.v-bloque h5{font-size:15px;margin:16px 0 4px}
+.teoria h6,.v-bloque h6{font-size:14px;margin:14px 0 4px;color:var(--tinta2)}
+.teoria ul,.teoria ol,.v-bloque ul,.v-bloque ol{padding-left:22px}
+.teoria li,.v-bloque li{margin-bottom:5px}
+.teoria hr,.v-bloque hr{border:0;border-top:1px solid var(--linea);margin:22px 18%}
+.teoria blockquote,.v-bloque blockquote{margin:14px 0;padding:11px 15px;background:var(--verdef);
+  border-left:3px solid var(--verde);border-radius:0 8px 8px 0;font-size:15px}
+.teoria blockquote p,.v-bloque blockquote p{margin:0 0 7px}
+.teoria blockquote p:last-child,.v-bloque blockquote p:last-child{margin-bottom:0}
+.teoria blockquote strong:first-child,.v-bloque blockquote strong:first-child{color:var(--verde)}
+.teoria blockquote.criterio,.v-bloque blockquote.criterio{background:var(--acento2);border-left-color:var(--acento)}
+.teoria blockquote.criterio strong:first-child,.v-bloque blockquote.criterio strong:first-child{color:var(--acento)}
+.teoria blockquote.juego,.v-bloque blockquote.juego{background:var(--fondo);border-left-color:var(--tinta3);font-size:14px}
+.teoria blockquote.juego strong:first-child,.v-bloque blockquote.juego strong:first-child{color:var(--tinta2)}
+.enelexamen{font-size:14px;line-height:1.55;background:var(--acento2);border-left:3px solid var(--acento);
+  padding:10px 14px;border-radius:0 8px 8px 0;margin:6px 0 18px}
+.enelexamen strong{color:var(--acento)}
+.vs{font-variant:small-caps;letter-spacing:.03em;font-weight:600}
+.teoria .hueco,.v-bloque .hueco{display:inline-block;border-bottom:1px solid var(--tinta3);height:.9em;
+  margin:0 .12em -.1em;vertical-align:baseline;max-width:40%}
+th.vacia,td.vacia{border:0;background:transparent;width:14px;padding:0}
+/* un texto de examen dentro de la teoría: una fila por línea, como la lectura */
+.textoexamen{border:1px solid var(--linea);border-radius:8px;padding:14px 17px;margin:14px 0 18px;
+  background:var(--fondo);font-size:14px;line-height:1.75}
+.textoexamen .ln{display:flex;gap:11px;align-items:baseline}
+.textoexamen .ln.blanca{height:9px}
+.textoexamen .n{flex:0 0 22px;text-align:right;color:var(--tinta3);user-select:none;
+  border-right:1px solid var(--linea);padding-right:9px;
+  font:400 11px/1.75 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+/* una línea del examen que no cabe sigue debajo con sangría: sin ella, el trozo
+   partido parece otra línea y la numeración de cinco en cinco se descoloca */
+.textoexamen .t{flex:1;white-space:pre-wrap;hyphens:none;min-width:0;padding-left:1.6em;text-indent:-1.6em}
+@media(max-width:560px){.textoexamen{padding:12px 12px;font-size:13px}.textoexamen .n{flex-basis:17px}}
+/* por encima de mil doscientas palabras, cada apartado se pliega bajo su título */
+details.ap-dossier{border-top:1px solid var(--linea)}
+details.ap-dossier+details.ap-dossier{margin-top:0}
+details.ap-dossier:last-of-type{border-bottom:1px solid var(--linea);margin-bottom:10px}
+details.ap-dossier>summary{cursor:pointer;list-style:none;display:flex;gap:9px;align-items:baseline;padding:13px 0;user-select:none}
+details.ap-dossier>summary::-webkit-details-marker{display:none}
+details.ap-dossier>summary::before{content:"▸";color:var(--acento);font-size:14px;flex:0 0 auto}
+details.ap-dossier[open]>summary::before{content:"▾"}
+details.ap-dossier>summary>h3{margin:0;padding:0;border:0;font-size:16px}
+details.ap-dossier>summary:hover>h3{color:var(--acento)}
+details.ap-dossier[open]{padding-bottom:12px}
+@media print{details.ap-dossier>summary::before{display:none}}
+/* de qué ejercicio del dossier sale el de la web */
+.ej-dossier{margin:-2px 0 8px 37px;font:700 11px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--tinta3)}
+@media(max-width:560px){.ej-dossier{margin-left:0}}
+/* el rótulo que separa los ejercicios del dossier de la práctica que solo está en la web */
+.solo-web{margin:38px 0 0;padding-top:14px;border-top:2px dashed var(--linea);
+  font:700 11px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--tinta3)}
+/* la terna de un ejercicio de huecos: las tres formas entre paréntesis */
+.terna{color:var(--tinta2);white-space:nowrap}
+/* una palabra con guion, barra o raya no se parte de un renglón a otro:
+   motor.js la mete en un <span class="nb"> (sinPartir) */
+.nb{white-space:nowrap}
+/* tres marcas del dossier de invierno (29-11-2026), con los colores de la web:
+   la notación de corchetes, que no se parte; el subrayado sencillo y el doble
+   de la tabla de la pasiva, y el esquema de la pasiva de la parte 3, un SVG
+   que en un móvil se desplaza dentro de su recuadro en lugar de encogerse */
+.corchetes{white-space:nowrap}
+.seg-suj{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.seg-cd{text-decoration:underline double;text-decoration-thickness:1px;text-underline-offset:3px}
+.esquema{margin:14px 0 18px;overflow-x:auto}
+.esquema svg{display:block;width:100%;max-width:640px;min-width:520px;height:auto}
+.esquema text{font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;font-size:15px;fill:var(--tinta)}
+.esquema .esq-rot{font-size:12px;fill:var(--tinta2)}
+.esquema .esq-fila{font-size:11px;font-weight:700;letter-spacing:.12em;fill:var(--tinta3)}
+.esquema .esq-caja{stroke-width:1.2}
+.esquema .esq-suj{fill:var(--verdef);stroke:var(--verde)}
+.esquema .esq-cd{fill:var(--acento2);stroke:var(--acento);stroke-dasharray:5 3}
+.esquema .esq-ver{fill:var(--fondo);stroke:var(--tinta3)}
+.esquema .flecha{stroke-width:1.6;fill:none}
+.esquema .flecha-suj{stroke:var(--verde)}
+.esquema .flecha-cd{stroke:var(--acento);stroke-dasharray:6 4}
+.esquema .punta-suj{fill:var(--verde)}
+.esquema .punta-cd{fill:var(--acento)}
+
+</style>
+</head>
+<body>
+<div class="env">
+  <header class="top">
+    <p class="volver"><a href="../pau-trimestres.html#sesion/2027-02-18">Volver a la sesión</a></p>
+    <div class="kicker">PAU +25 · segundo trimestre · día 35</div>
+    <h1>Jueves 18 de febrero</h1>
+    <p class="sub">Las subordinadas sustantivas, una redacción y la puntuación de las citas.</p>
+  </header>
+</div>
+<div class="pie">
+  <div class="env2">
+    <span class="txt" id="progtxt">—</span>
+    <span class="barra"><i></i></span>
+    <button type="button" id="bexp">Guardar progreso</button>
+    <button type="button" id="bimp">Cargar</button>
+    <button type="button" id="bres">Borrar</button>
+  </div>
+</div>
+<div class="aviso" id="aviso"></div>
+<script>window.DIA = {"dia": 35, "fecha": "2027-02-18", "tab": "Día 35 · 18 feb · PAU +25", "kicker": "PAU +25 · segundo trimestre · día 35", "h1": "Jueves 18 de febrero", "sub": "Las subordinadas sustantivas, una redacción y la puntuación de las citas.", "carriles": [{"chapa": "Pieza 15", "titulo": "Sustantivas", "meta": "", "cuaderno": {"pieza": "15", "apartados": [1, 2, 3], "ejercicios": [1, 2, 3, 4]}, "ejercicios": [{"tipo": "clasificar", "titulo": "La función de la sustantiva", "dossier": {"cuaderno": "15", "ejercicio": 1, "parte": "la función"}, "ayuda": "Di qué función desempeña la subordinada sustantiva. Si va detrás de una preposición, precisa qué complemento forma con ella.<br><b>En clase:<\/b> h, i y j.", "items": [{"num": "a)", "enun": "Me urge que revisen el contador.", "sol": "sujeto", "porque": "<i>Que revisen el contador<\/i>, sujeto. «Me urgen dos revisiones»."}, {"num": "b)", "enun": "La empresa anunció que abriría otra oficina.", "sol": "CD", "porque": "<i>Que abriría otra oficina<\/i>, CD. «La empresa lo anunció»."}, {"num": "c)", "enun": "Se alegró de que encontraras trabajo.", "sol": "término de un complemento de régimen", "porque": "<i>Que encontraras trabajo<\/i>, término de <i>de<\/i>. El grupo con <i>de<\/i> es de régimen. «Se alegró de eso»."}, {"num": "d)", "enun": "Tengo la esperanza de que el proyecto continúe.", "sol": "término de un complemento del nombre", "porque": "<i>Que el proyecto continúe<\/i>, término de <i>de<\/i>. <i>De que…<\/i> es CN de <i>esperanza<\/i>. «Tengo la esperanza de una prórroga». Se mantiene <i>de<\/i> al sustituir la subordinada por un grupo nominal."}, {"num": "e)", "enun": "La portavoz está convencida de que habrá acuerdo.", "sol": "término de un complemento del adjetivo", "porque": "<i>Que habrá acuerdo<\/i>, término de <i>de<\/i>. <i>De que…<\/i> complementa a <i>convencida<\/i>. «Convencida de eso»."}, {"num": "f)", "enun": "Mi hermano prefiere salir temprano.", "sol": "CD", "porque": "<i>Salir temprano<\/i>, CD. «Mi hermano lo prefiere»."}, {"num": "g)", "enun": "Nos conviene llegar con tiempo.", "sol": "sujeto", "porque": "<i>Llegar con tiempo<\/i>, sujeto. «Nos conviene eso». En plural, «Nos convienen otros horarios»."}, {"num": "i)", "enun": "Aún no se sabe si habrá una segunda votación.", "sol": "sujeto", "porque": "<i>Si habrá una segunda votación<\/i>, sujeto. «Se sabe eso». En plural, «Se saben los resultados»."}, {"num": "h)", "enun": "El encargado preguntó si funcionaba la calefacción.", "sol": "CD", "porque": "<i>Si funcionaba la calefacción<\/i>, CD. «El encargado lo preguntó»."}, {"num": "j)", "enun": "El precio depende de si se incluye el transporte.", "sol": "término de un complemento de régimen", "porque": "<i>Si se incluye el transporte<\/i>, término de <i>de<\/i>. El grupo con <i>de<\/i> es de régimen. «Depende de eso»."}, {"num": "k)", "enun": "<b>Que se venda la casa<\/b> no significa que debas irte hoy.", "sol": "sujeto", "porque": "<i>Que se venda la casa<\/i>, sujeto. <i>Que debas irte hoy<\/i>, CD. «La venta de la casa no significa eso»."}, {"num": "k)", "enun": "Que se venda la casa no significa <b>que debas irte hoy<\/b>.", "sol": "CD", "porque": "<i>Que se venda la casa<\/i>, sujeto. <i>Que debas irte hoy<\/i>, CD. «La venta de la casa no significa eso»."}, {"num": "l)", "enun": "A Irene le sorprendió cuánto había cambiado el barrio.", "sol": "sujeto", "porque": "<i>Cuánto había cambiado el barrio<\/i>, exclamativa indirecta de sujeto. «A Irene le sorprendieron los cambios»."}], "ops": ["sujeto", "CD", "término de un complemento de régimen", "término de un complemento del nombre", "término de un complemento del adjetivo"], "razones": true, "apoyo": ["1 · Qué depende de qué", "Quién cambia de número y qué puede ser sujeto"], "dossier_txt": "Del segundo dossier: pieza 15, ejercicio 1 · la función"}, {"tipo": "hueco", "titulo": "Dónde empieza y dónde acaba", "dossier": {"cuaderno": "15", "ejercicio": 1, "parte": "la delimitación"}, "ayuda": "Copia la subordinada sustantiva entera, con la palabra que la introduce. Si delante hay una preposición, déjala fuera.", "items": [{"num": "a)", "enun": "Me urge que revisen el contador.", "sol": "que revisen el contador", "ancho": true}, {"num": "b)", "enun": "La empresa anunció que abriría otra oficina.", "sol": "que abriría otra oficina", "ancho": true}, {"num": "c)", "enun": "Se alegró de que encontraras trabajo.", "sol": "que encontraras trabajo", "ancho": true}, {"num": "d)", "enun": "Tengo la esperanza de que el proyecto continúe.", "sol": "que el proyecto continúe", "ancho": true}, {"num": "e)", "enun": "La portavoz está convencida de que habrá acuerdo.", "sol": "que habrá acuerdo", "corto": false}, {"num": "f)", "enun": "Mi hermano prefiere salir temprano.", "sol": "salir temprano", "corto": false}, {"num": "g)", "enun": "Nos conviene llegar con tiempo.", "sol": "llegar con tiempo", "corto": false}, {"num": "h)", "enun": "El encargado preguntó si funcionaba la calefacción.", "sol": "si funcionaba la calefacción", "ancho": true}, {"num": "i)", "enun": "Aún no se sabe si habrá una segunda votación.", "sol": "si habrá una segunda votación", "ancho": true}, {"num": "j)", "enun": "El precio depende de si se incluye el transporte.", "sol": "si se incluye el transporte", "ancho": true}, {"num": "l)", "enun": "A Irene le sorprendió cuánto había cambiado el barrio.", "sol": "cuánto había cambiado el barrio", "ancho": true}], "razones": false, "apoyo": ["El «si» que introduce una pregunta"], "dossier_txt": "Del segundo dossier: pieza 15, ejercicio 1 · la delimitación"}, {"tipo": "hueco", "titulo": "La sustitución", "dossier": {"cuaderno": "15", "ejercicio": 1, "parte": "la prueba"}, "ayuda": "Escribe la oración con <i>lo<\/i> o con <i>eso<\/i> en lugar de la subordinada. Ejemplo: <i>Quiero que vengas<\/i> → <i>lo quiero<\/i>. Si hay preposición, consérvala.", "items": [{"num": "b)", "enun": "La empresa anunció que abriría otra oficina.", "sol": "la empresa lo anunció", "sol_c": "la empresa lo anunció|lo anunció|la empresa anunció eso|anunció eso|eso anunció la empresa|eso lo anunció la empresa|lo anunció la empresa", "ancho": true}, {"num": "c)", "enun": "Se alegró de que encontraras trabajo.", "sol": "se alegró de eso", "sol_c": "se alegró de eso|se alegró de ello", "corto": false}, {"num": "f)", "enun": "Mi hermano prefiere salir temprano.", "sol": "mi hermano lo prefiere", "sol_c": "mi hermano lo prefiere|lo prefiere|mi hermano prefiere eso|prefiere eso|eso prefiere mi hermano|eso lo prefiere mi hermano|lo prefiere mi hermano", "ancho": true}, {"num": "h)", "enun": "El encargado preguntó si funcionaba la calefacción.", "sol": "el encargado lo preguntó", "sol_c": "el encargado lo preguntó|lo preguntó|el encargado preguntó eso|preguntó eso|eso preguntó el encargado|eso lo preguntó el encargado|lo preguntó el encargado", "ancho": true}, {"num": "j)", "enun": "El precio depende de si se incluye el transporte.", "sol": "el precio depende de eso", "sol_c": "el precio depende de eso|depende de eso|depende de ello|el precio depende de ello", "ancho": true}], "razones": false, "apoyo": ["1 · Qué depende de qué", "El «si» que introduce una pregunta"], "dossier_txt": "Del segundo dossier: pieza 15, ejercicio 1 · la prueba"}, {"tipo": "hueco", "titulo": "Con preposición o sin ella", "dossier": {"cuaderno": "15", "ejercicio": 2}, "ayuda": "Reescribe la oración si hay que añadir, quitar o cambiar la preposición. Si es correcta, escribe <i>correcta<\/i>. En b) y en g), reescribe solo la primera oración.<br>Para practicar por tu cuenta.", "items": [{"num": "a)", "enun": "Insistió que cerráramos.", "sol": "insistió en que cerráramos", "porque": "<i>Insistió en eso<\/i>.", "ancho": true}, {"num": "b)", "enun": "Sospecho de que faltan documentos. Quiero decir que lo deduzco de varios indicios.", "sol": "sospecho que faltan documentos", "porque": "<i>Sospecho eso<\/i>. Distinto de <i>sospechar de alguien<\/i>.", "ancho": true}, {"num": "c)", "enun": "La traductora está convencida de que falta una página.", "sol": "correcta", "sol_c": "correcta|es correcta|está bien|correcto|bien|es correcto|está correcta|la traductora está convencida de que falta una página", "corto": false, "porque": "<i>Convencida de eso<\/i>."}, {"num": "d)", "enun": "Se quejó de que no lo escuchaban.", "sol": "correcta", "sol_c": "correcta|es correcta|está bien|correcto|bien|es correcto|está correcta|se quejó de que no lo escuchaban", "corto": false, "porque": "<i>Se quejó de eso<\/i>."}, {"num": "e)", "enun": "Recuerdo de que era jueves.", "sol": "recuerdo que era jueves", "porque": "<i>Recuerdo eso<\/i>.", "ancho": true}, {"num": "f)", "enun": "Me alegra que estés aquí.", "sol": "correcta", "sol_c": "correcta|es correcta|está bien|correcto|bien|es correcto|está correcta|me alegra que estés aquí", "corto": false, "porque": "<i>Eso me alegra<\/i>. La subordinada es sujeto."}, {"num": "g)", "enun": "Contamos de que vendrías a ayudarnos. Confiábamos en tu ayuda.", "sol": "contamos con que vendrías a ayudarnos", "porque": "<i>Contamos con tu ayuda<\/i>.", "ancho": true}, {"num": "h)", "enun": "El retraso impidió de que llegasen a tiempo.", "sol": "el retraso impidió que llegasen a tiempo", "porque": "<i>Impidió eso<\/i>.", "ancho": true}, {"num": "i)", "enun": "Tengo la impresión que ya nos conocemos.", "sol": "tengo la impresión de que ya nos conocemos", "porque": "<i>La impresión de algo<\/i>.", "ancho": true}, {"num": "j)", "enun": "La campaña consiste en que cada vecino adopte un árbol.", "sol": "correcta", "sol_c": "correcta|es correcta|está bien|correcto|bien|es correcto|está correcta|la campaña consiste en que cada vecino adopte un árbol", "corto": false, "porque": "<i>Consiste en eso<\/i>."}], "razones": true, "apoyo": ["Quién cambia de número y qué puede ser sujeto"], "dossier_txt": "Del segundo dossier: pieza 15, ejercicio 2"}, {"tipo": "hueco", "titulo": "La prueba con eso", "dossier": {"cuaderno": "15", "ejercicio": 2, "parte": "la prueba"}, "ayuda": "¿Qué se pondría detrás del verbo o del adjetivo? Escribe <i>eso<\/i> con la preposición que toque o sin ella.", "items": [{"num": "a)", "enun": "Insistió ______.", "sol": "en eso", "sol_c": "en eso|insistió en eso|en ello"}, {"num": "b)", "enun": "Sospecho ______.", "sol": "eso", "sol_c": "eso|sospecho eso|lo sospecho"}, {"num": "c)", "enun": "Está convencida ______.", "sol": "de eso", "sol_c": "de eso|convencida de eso|de ello"}, {"num": "d)", "enun": "Se quejó ______.", "sol": "de eso", "sol_c": "de eso|se quejó de eso|de ello"}, {"num": "e)", "enun": "Recuerdo ______.", "sol": "eso", "sol_c": "eso|recuerdo eso|lo recuerdo"}, {"num": "g)", "enun": "Contamos ______.", "sol": "con eso", "sol_c": "con eso|contamos con eso|con ello"}, {"num": "h)", "enun": "El retraso impidió ______.", "sol": "eso", "sol_c": "eso|impidió eso|lo impidió"}, {"num": "j)", "enun": "La campaña consiste ______.", "sol": "en eso", "sol_c": "en eso|consiste en eso|en ello"}], "razones": false, "apoyo": ["La extensión del subrayado en una prueba real"], "dossier_txt": "Del segundo dossier: pieza 15, ejercicio 2 · la prueba"}, {"tipo": "hueco", "titulo": "De la pregunta directa a la indirecta", "dossier": {"cuaderno": "15", "ejercicio": 3, "parte": "de directa a indirecta"}, "ayuda": "Empieza por «No sé». Conserva la persona y el tiempo del verbo. Cuenta la tilde.<br>Para practicar por tu cuenta.", "items": [{"num": "a)", "enun": "¿A quién pertenece este móvil?", "sol": "no sé a quién pertenece este móvil", "ancho": true}, {"num": "b)", "enun": "¿Ha cerrado ya el mercado?", "sol": "no sé si ha cerrado ya el mercado", "sol_c": "no sé si ha cerrado ya el mercado|no sé si ya ha cerrado el mercado|no sé si el mercado ha cerrado ya", "ancho": true}, {"num": "c)", "enun": "¿Hay billetes de vuelta?", "sol": "no sé si hay billetes de vuelta", "ancho": true}, {"num": "d)", "enun": "¿Dónde empieza la ruta?", "sol": "no sé dónde empieza la ruta", "ancho": true}, {"num": "e)", "enun": "¿Para qué sirve esta pieza?", "sol": "no sé para qué sirve esta pieza", "ancho": true}, {"num": "f)", "enun": "¿Cuánto cuesta el seguro?", "sol": "no sé cuánto cuesta el seguro", "ancho": true}], "estricto": true, "razones": false, "apoyo": ["De la pregunta directa a la indirecta"], "dossier_txt": "Del segundo dossier: pieza 15, ejercicio 3 · de directa a indirecta"}, {"tipo": "hueco", "titulo": "De la indirecta a la pregunta directa", "dossier": {"cuaderno": "15", "ejercicio": 3, "parte": "de indirecta a directa"}, "ayuda": "Escribe la pregunta directa. Cuentan la tilde, la mayúscula y los dos signos de interrogación.", "items": [{"num": "g)", "enun": "No sé para qué sirve el resguardo.", "sol": "¿Para qué sirve el resguardo?", "ancho": true}, {"num": "h)", "enun": "Ignoro quién organizó la visita.", "sol": "¿Quién organizó la visita?", "ancho": true}, {"num": "i)", "enun": "Quiero saber si queda sitio.", "sol": "¿Queda sitio?", "corto": false}, {"num": "j)", "enun": "Comprueba si la llave gira bien.", "sol": "¿Gira bien la llave?", "sol_c": "¿Gira bien la llave?|¿La llave gira bien?", "corto": false}, {"num": "k)", "enun": "Sé cómo se enciende el proyector.", "sol": "¿Cómo se enciende el proyector?", "ancho": true}, {"num": "l)", "enun": "Averigua cuántas plazas faltan.", "sol": "¿Cuántas plazas faltan?", "ancho": true}], "estricto": true, "signos": true, "razones": false, "apoyo": ["De la pregunta directa a la indirecta"], "dossier_txt": "Del segundo dossier: pieza 15, ejercicio 3 · de indirecta a directa"}, {"tipo": "clasificar", "titulo": "Total o parcial", "dossier": {"cuaderno": "15", "ejercicio": 3, "parte": "la clasificación"}, "ayuda": "Es total si se responde con <i>sí<\/i> o <i>no<\/i>. Es parcial si pregunta por un dato: quién, dónde, cuánto…", "items": [{"num": "a)", "enun": "¿A quién pertenece este móvil?", "sol": "parcial"}, {"num": "b)", "enun": "¿Ha cerrado ya el mercado?", "sol": "total"}, {"num": "c)", "enun": "¿Hay billetes de vuelta?", "sol": "total"}, {"num": "i)", "enun": "Quiero saber si queda sitio.", "sol": "total"}, {"num": "e)", "enun": "¿Para qué sirve esta pieza?", "sol": "parcial"}, {"num": "h)", "enun": "Ignoro quién organizó la visita.", "sol": "parcial"}, {"num": "j)", "enun": "Comprueba si la llave gira bien.", "sol": "total"}, {"num": "l)", "enun": "Averigua cuántas plazas faltan.", "sol": "parcial"}], "ops": ["total", "parcial"], "razones": false, "apoyo": ["El «si» que introduce una pregunta", "De la pregunta directa a la indirecta"], "dossier_txt": "Del segundo dossier: pieza 15, ejercicio 3 · la clasificación"}, {"tipo": "clasificar", "titulo": "La categoría de que, qué y si", "dossier": {"cuaderno": "15", "ejercicio": 4, "parte": "la categoría"}, "ayuda": "Di a qué categoría pertenece la palabra en negrita y qué valor tiene.<br><b>En clase:<\/b> b, g, i y j.", "items": [{"num": "a)", "enun": "Guarda la ropa, <b>que<\/b> va a llover.", "sol": "conjunción causal", "porque": "La previsión justifica la orden."}, {"num": "b)", "enun": "Afirmó <b>que<\/b> mañana abrirían.", "sol": "conjunción completiva", "porque": "«Lo afirmó»."}, {"num": "c)", "enun": "La ropa <b>que<\/b> tendiste se ha secado.", "sol": "pronombre relativo", "porque": "Pronombre relativo, CD. «Tendiste la ropa»."}, {"num": "d)", "enun": "¿<b>Qué<\/b> compraste?", "sol": "pronombre interrogativo", "porque": "Pronombre interrogativo, CD de <i>compraste<\/i>."}, {"num": "e)", "enun": "La circular <b>que<\/b> llegó ayer anuncia un cambio.", "sol": "pronombre relativo", "porque": "Pronombre relativo, sujeto de <i>llegó<\/i>."}, {"num": "f)", "enun": "Me molesta <b>que<\/b> griten.", "sol": "conjunción completiva", "porque": "La sustantiva es sujeto de <i>molesta<\/i>."}, {"num": "g)", "enun": "Dime <b>qué<\/b> autobús pasa por el hospital.", "sol": "determinante interrogativo", "porque": "Determinante interrogativo de <i>autobús<\/i>. <i>Qué autobús<\/i> es sujeto de <i>pasa<\/i>."}, {"num": "h)", "enun": "¿<b>Qué<\/b> película eligió el jurado?", "sol": "determinante interrogativo", "porque": "<i>Qué película<\/i> es CD de <i>eligió<\/i>."}, {"num": "i)", "enun": "Dime <b>si<\/b> te apetece salir.", "sol": "conjunción de interrogativa indirecta total", "porque": "«Dímelo»."}, {"num": "j)", "enun": "<b>Si<\/b> te apetece salir, llámame.", "sol": "conjunción condicional", "porque": "«En caso de que te apetezca…»."}, {"num": "k)", "enun": "Se acercó al mostrador ante el <b>que<\/b> esperábamos.", "sol": "pronombre relativo", "porque": "Pronombre relativo dentro de <i>el que<\/i>. <i>El que<\/i> es término de <i>ante<\/i> y <i>ante el que<\/i> expresa lugar."}, {"num": "l)", "enun": "¡<b>Qué<\/b> bien canta!", "sol": "adverbio exclamativo", "porque": "Adverbio exclamativo que modifica a <i>bien<\/i>."}, {"num": "m)", "enun": "Me sorprendió <b>qué<\/b> pocos se presentaron.", "sol": "adverbio exclamativo", "porque": "Adverbio exclamativo que modifica a <i>pocos<\/i>."}, {"num": "n)", "enun": "Apártate, <b>que<\/b> pueda abrir la puerta.", "sol": "conjunción de sentido final", "porque": "«Para que pueda abrir la puerta»."}], "ops": ["conjunción completiva", "conjunción causal", "conjunción de interrogativa indirecta total", "conjunción condicional", "conjunción de sentido final", "pronombre relativo", "pronombre interrogativo", "determinante interrogativo", "adverbio exclamativo"], "razones": true, "apoyo": ["Un pronombre, un determinante y un adverbio", "3 · Tres valores de que y el interrogativo qué"], "dossier_txt": "Del segundo dossier: pieza 15, ejercicio 4 · la categoría"}, {"tipo": "clasificar", "titulo": "La función dentro de la subordinada", "dossier": {"cuaderno": "15", "ejercicio": 4, "parte": "la función"}, "ayuda": "Estas palabras tienen una función en su propia oración. Si es un determinante, cuenta el grupo entero.", "items": [{"num": "c)", "enun": "La ropa <b>que<\/b> tendiste se ha secado.", "sol": "CD", "porque": "Pronombre relativo, CD. «Tendiste la ropa»."}, {"num": "d)", "enun": "¿<b>Qué<\/b> compraste?", "sol": "CD", "porque": "Pronombre interrogativo, CD de <i>compraste<\/i>."}, {"num": "e)", "enun": "La circular <b>que<\/b> llegó ayer anuncia un cambio.", "sol": "sujeto", "porque": "Pronombre relativo, sujeto de <i>llegó<\/i>."}, {"num": "g)", "enun": "Dime <b>qué autobús<\/b> pasa por el hospital.", "sol": "sujeto", "porque": "Determinante interrogativo de <i>autobús<\/i>. <i>Qué autobús<\/i> es sujeto de <i>pasa<\/i>."}, {"num": "h)", "enun": "¿<b>Qué película<\/b> eligió el jurado?", "sol": "CD", "porque": "Determinante interrogativo. <i>Qué película<\/i> es CD de <i>eligió<\/i>."}, {"num": "k)", "enun": "Se acercó al mostrador ante <b>el que<\/b> esperábamos.", "sol": "término de una preposición", "porque": "Pronombre relativo dentro de <i>el que<\/i>. <i>El que<\/i> es término de <i>ante<\/i> y <i>ante el que<\/i> expresa lugar."}, {"num": "l)", "enun": "¡<b>Qué<\/b> bien canta!", "sol": "modificador de un adverbio o de un cuantificador", "porque": "Adverbio exclamativo que modifica a <i>bien<\/i>."}, {"num": "m)", "enun": "Me sorprendió <b>qué<\/b> pocos se presentaron.", "sol": "modificador de un adverbio o de un cuantificador", "porque": "Adverbio exclamativo que modifica a <i>pocos<\/i>."}], "ops": ["sujeto", "CD", "término de una preposición", "modificador de un adverbio o de un cuantificador"], "razones": true, "apoyo": ["Un pronombre, un determinante y un adverbio"], "dossier_txt": "Del segundo dossier: pieza 15, ejercicio 4 · la función"}, {"tipo": "justificar", "titulo": "La misma palabra, dos categorías", "dossier": {"cuaderno": "15", "ejercicio": 4, "parte": "la justificación"}, "ayuda": "Explica en qué se diferencian las dos palabras de cada par.", "items": [{"num": "i) y j)", "enun": "Dime <b>si<\/b> te apetece salir. / <b>Si<\/b> te apetece salir, llámame.", "requiere": [["interrogativa", "dímelo", "pregunta", "CD"], ["condicional", "condición", "en caso de"]], "modelo": "En i) introduce una interrogativa indirecta total, CD de <i>di<\/i>: «Dímelo». En j) introduce una condición: «En caso de que te apetezca, llámame»."}, {"num": "b) y e)", "enun": "Afirmó <b>que<\/b> mañana abrirían. / La circular <b>que<\/b> llegó ayer anuncia un cambio.", "requiere": [["conjunción", "completiva", "lo afirmó", "nexo"], ["relativo", "antecedente", "la circular llegó", "pronombre"]], "modelo": "En b) es una conjunción completiva: solo une y la subordinada entera es CD, «Lo afirmó». En e) es un pronombre relativo: representa <i>la circular<\/i> y es sujeto de <i>llegó<\/i>."}], "razones": false, "apoyo": ["Quién cambia de número y qué puede ser sujeto"], "dossier_txt": "Del segundo dossier: pieza 15, ejercicio 4 · la justificación"}], "cuaderno_txt": "Pieza 15 · Que y las oraciones subordinadas — apartados 1, 2 y 3: Qué depende de qué; Las subordinadas sustantivas; Tres valores de que y el interrogativo qué (p. 79, 82 y 86) · ejercicios 1, 2, 3 y 4", "teoria": "<div class=\"enelexamen\"><strong>En el examen.<\/strong> «Espero que llames». «El teléfono que compré se ha roto». La palabra <em>que<\/em> se escribe igual en las dos frases. En la segunda puedo reconstruir «Compré el teléfono» porque el relativo <em>que<\/em> representa al teléfono. En la primera, ¿qué nombre podría recuperar? Ninguno. La conjunción <em>que<\/em> introduce lo que espero.<\/div>\n<h3>1 · Qué depende de qué<\/h3>\n<p>En una oración puede haber varios verbos con sujetos distintos. En el ejemplo siguiente, los corchetes delimitan la <strong>subordinada<\/strong>, una oración que tiene su propio predicado y que, a su vez, forma parte de otra construcción.<\/p>\n<blockquote>\n<p>Me preocupa [que aumenten los alquileres].<\/p>\n<\/blockquote>\n<p>¿Por qué decimos <em>preocupa<\/em> en singular y <em>aumenten<\/em> en plural? Lo que me preocupa es un hecho, <em>que aumenten los alquileres<\/em>. Toda la subordinada es el sujeto de <em>preocupa<\/em>. Dentro de los corchetes, lo que aumenta son <em>los alquileres<\/em>. Ese es el sujeto de <em>aumenten<\/em>.<\/p>\n<p>En «Espero [que arreglen la puerta]» también puedo sustituir la subordinada por <em>eso<\/em>. «Me preocupa eso». «Espero eso». Esta coincidencia explica por qué la sustitución suele ser útil y, a la vez, insuficiente. En la primera oración <em>eso<\/em> es sujeto. En la segunda es CD, como se aprecia en «Lo espero».<\/p>\n<table>\n<thead>\n<tr>\n<th>Construcción<\/th>\n<th>Qué se sustituye<\/th>\n<th>Función<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Conviene [que descanses].<\/td>\n<td><em>Conviene eso. Convienen unas vacaciones.<\/em><\/td>\n<td>Sujeto de <em>conviene<\/em>.<\/td>\n<\/tr>\n<tr>\n<td>Sonia prometió [enviar los recibos].<\/td>\n<td><em>Sonia prometió eso. Sonia lo prometió.<\/em><\/td>\n<td>CD de <em>prometió<\/em>. Sonia es el sujeto.<\/td>\n<\/tr>\n<tr>\n<td>Laura insiste en [que la escuchen].<\/td>\n<td><em>Insiste en eso.<\/em><\/td>\n<td>La oración es término de <em>en<\/em>. El grupo <em>en que la escuchen<\/em> es régimen de <em>insiste<\/em>.<\/td>\n<\/tr>\n<tr>\n<td>Yo tengo la certeza de [que vendrá].<\/td>\n<td><em>La certeza de eso.<\/em><\/td>\n<td>Término de <em>de<\/em>. El grupo con <em>de<\/em> complementa al nombre <em>certeza<\/em>.<\/td>\n<\/tr>\n<tr>\n<td>Yo estoy segura de [que vendrá].<\/td>\n<td><em>Segura de eso.<\/em><\/td>\n<td>Término de <em>de<\/em>. El grupo con <em>de<\/em> complementa al adjetivo <em>segura<\/em>.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h4>Quién cambia de número y qué puede ser sujeto<\/h4>\n<p>«Me preocupa <strong>que cambien el turno<\/strong>». «La encargada ha pedido <strong>que cambien el turno<\/strong>». En las dos oraciones cabe sustituir la subordinada por <em>eso<\/em>. ¿En qué se diferencian?<\/p>\n<table>\n<thead>\n<tr>\n<th>Sustitución<\/th>\n<th>Qué ocurre con el verbo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Me preocupa eso. Me preocupan esas cosas.<\/td>\n<td>Al cambiar el número del grupo cambia el verbo. El sujeto es lo que preocupa.<\/td>\n<\/tr>\n<tr>\n<td>La encargada ha pedido eso. La encargada ha pedido esas cosas.<\/td>\n<td>Cambia lo que pide, pero el verbo sigue en singular. <em>Esas cosas<\/em> es el CD.<\/td>\n<\/tr>\n<tr>\n<td>Las encargadas han pedido esas cosas. Ellas las han pedido.<\/td>\n<td>El verbo pasa a plural cuando son varias las personas que hacen la petición. <em>Ellas<\/em> es sujeto y <em>las<\/em> es CD.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>Volvamos a la segunda frase. «La encargada <strong>lo<\/strong> ha pedido». El pronombre neutro <em>lo<\/em> recoge una petición entera, <em>que cambien el turno<\/em>. Con un grupo en plural diríamos «La encargada ha pedido dos cambios. Los ha pedido por escrito».<\/p>\n<p><strong>Si el sujeto es un pronombre personal, tiene que ser tónico.<\/strong> En «A mí me preocupa eso», <em>me<\/em> es átono y no puede ser el sujeto. <em>Mí<\/em> es tónico, pero es el término de la preposición <em>a<\/em>. El sujeto es el demostrativo <em>eso<\/em>. En «Yo me preocupo por ti», <em>yo<\/em> sí es sujeto. Fíjate en lo que cambia al pasar a «Nosotros nos preocupamos por ti».<\/p>\n<p><strong>La extensión del subrayado.<\/strong> En «Confío en que vuelvas», si se pregunta por <em>que vuelvas<\/em>, la respuesta es «subordinada sustantiva, término de la preposición». Si se pregunta por <em>en que vuelvas<\/em>, la respuesta es «complemento de régimen». Es la preposición la que permite distinguir los dos segmentos.<\/p>\n<h4>Confiar en alguien y confiarle algo a alguien<\/h4>\n<p>«La encargada confía en Julia». «La encargada confía en que Julia llegue a tiempo». En ambas, <em>confiar en<\/em> significa tener confianza. Podemos decir «Confía en ella» y «Confía en eso». El grupo con <em>en<\/em> es complemento de régimen.<\/p>\n<p>«La encargada confió el secreto a Julia». Esta vez le contó algo. <em>El secreto<\/em> es CD y <em>a Julia<\/em> es CI. Podemos recuperar primero a la destinataria, «Le confió el secreto», y luego también el contenido, «Se lo confió». <em>Se<\/em> equivale a <em>le<\/em> ante <em>lo<\/em>. Cambiar la construcción ha cambiado el significado del verbo.<\/p>\n<h4>Queísmo y dequeísmo<\/h4>\n<p>Reconstruye la expresión con un grupo nominal. <em>Me acuerdo de la cita<\/em> conserva <em>de<\/em> en «Me acuerdo de que tenemos cita». Suprimirla produce queísmo. <em>Pienso eso<\/em> da «Pienso que tienes razón». Añadir <em>de<\/em> en esta construcción produce dequeísmo. La prueba debe conservar el verbo y su significado. <em>Acordar una fecha<\/em> y <em>acordarse de una fecha<\/em> tienen construcciones distintas.<\/p>\n<table>\n<thead>\n<tr>\n<th>Punto de partida<\/th>\n<th>Versión con oración<\/th>\n<th>Qué decide la preposición<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Me alegro <strong>de<\/strong> tu vuelta.<\/td>\n<td>Me alegro <strong>de que<\/strong> hayas vuelto.<\/td>\n<td>El verbo pronominal selecciona <em>de<\/em>. Omitirla aquí es queísmo.<\/td>\n<\/tr>\n<tr>\n<td>Me alegra tu vuelta.<\/td>\n<td>Me alegra <strong>que<\/strong> hayas vuelto.<\/td>\n<td>El sujeto se sustituye por <em>eso<\/em>. Añadir <em>de<\/em> sería dequeísmo.<\/td>\n<\/tr>\n<tr>\n<td>Tengo miedo <strong>de<\/strong> la tormenta.<\/td>\n<td>Tengo miedo <strong>de que<\/strong> caiga un rayo.<\/td>\n<td><em>De que caiga un rayo<\/em> complementa al nombre <em>miedo<\/em>.<\/td>\n<\/tr>\n<tr>\n<td>Estoy pendiente <strong>de<\/strong> la llamada.<\/td>\n<td>Estoy pendiente <strong>de que<\/strong> me llamen.<\/td>\n<td>El grupo con <em>de<\/em> complementa al adjetivo <em>pendiente<\/em>.<\/td>\n<\/tr>\n<tr>\n<td>Confío <strong>en<\/strong> el equipo.<\/td>\n<td>Confío <strong>en que<\/strong> el equipo responda.<\/td>\n<td><em>Confío en eso<\/em>. También puede faltar una preposición distinta de <em>de<\/em>.<\/td>\n<\/tr>\n<tr>\n<td>Creo tu versión.<\/td>\n<td>Creo <strong>que<\/strong> dices la verdad.<\/td>\n<td><em>Lo creo<\/em>. El contenido es CD.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>Cómo decidir si falta una preposición.<\/strong> Compara «Estoy seguro de que vendrá» con «Es seguro que vendrá». La primera admite «Estoy seguro de eso». En la segunda, «Eso es seguro» permite reconocer el sujeto. También «Esas dos cosas son seguras». Una misma palabra, <em>seguro<\/em>, aparece en dos construcciones distintas.<\/p>\n<table>\n<thead>\n<tr>\n<th>Si alguien escribe…<\/th>\n<th>Prueba<\/th>\n<th>Revisión<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><em>Me olvidé que cerraban antes.<\/em><\/td>\n<td>Me olvidé de la cita.<\/td>\n<td>Me olvidé <strong>de que<\/strong> cerraban antes.<\/td>\n<\/tr>\n<tr>\n<td><em>Olvidé de que cerraban antes.<\/em><\/td>\n<td>Olvidé la cita.<\/td>\n<td>Olvidé <strong>que<\/strong> cerraban antes.<\/td>\n<\/tr>\n<tr>\n<td><em>Contamos que podréis venir<\/em>, con el sentido de confiar en vuestra presencia.<\/td>\n<td>Contamos con vosotros.<\/td>\n<td>Contamos <strong>con que<\/strong> podréis venir.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>En «Nos contaron que llegaste tarde», en cambio, <em>contar<\/em> significa relatar. Basta con «Nos lo contaron». Antes de aplicar la sustitución conviene cerciorarse de que seguimos hablando de lo mismo.<\/p>\n<h3>2 · Las subordinadas sustantivas<\/h3>\n<p>«Elena sabe que el tren ha salido». «Elena sabe si el tren ha salido». «Elena sabe cuándo ha salido el tren». En las tres se puede responder «Elena lo sabe». Lo que Elena conoce cambia de una a otra. En la primera se afirma un hecho. En la segunda se conoce la respuesta a una pregunta de sí o no. En la tercera se conoce la hora de salida.<\/p>\n<table>\n<thead>\n<tr>\n<th>Forma de la subordinada<\/th>\n<th>Ejemplo<\/th>\n<th>Cómo se interpreta<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Declarativa con <em>que<\/em><\/td>\n<td>Dicen <strong>que habrá huelga<\/strong>.<\/td>\n<td>Se comunica una noticia. <em>Lo dicen<\/em>.<\/td>\n<\/tr>\n<tr>\n<td>Infinitivo<\/td>\n<td>Luis prefiere <strong>viajar de noche<\/strong>.<\/td>\n<td>Se expresa una preferencia. <em>Lo prefiere<\/em>.<\/td>\n<\/tr>\n<tr>\n<td>Interrogativa total con <em>si<\/em><\/td>\n<td>Averigua <strong>si quedan entradas<\/strong>.<\/td>\n<td>¿Quedan entradas? Cabe contestar <em>sí<\/em> o <em>no<\/em>.<\/td>\n<\/tr>\n<tr>\n<td>Interrogativa parcial<\/td>\n<td>Averigua <strong>quién ha llamado<\/strong>.<\/td>\n<td>¿Quién ha llamado? Se pregunta por una persona.<\/td>\n<\/tr>\n<tr>\n<td>Exclamativa indirecta<\/td>\n<td>Me sorprende <strong>cuánto ha subido la cuota<\/strong>.<\/td>\n<td>Se destaca la magnitud de la subida.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h4>El «si» que introduce una pregunta<\/h4>\n<p>«No sé <strong>si vendrá<\/strong>». La conjunción <em>si<\/em> introduce una interrogativa indirecta total, una subordinada sustantiva de CD. «No lo sé». Se llama también <em>si<\/em> completivo en sentido amplio. La conjunción carece de tilde. «Sí, vendrá» lleva tilde porque es una afirmación.<\/p>\n<p>«<strong>Si viene<\/strong>, le daré la carta». Darle la carta depende de una condición. Aquí podemos decir «En caso de que venga, le daré la carta». Al sustituir <em>si viene<\/em> por <em>eso<\/em> se pierde la condición.<\/p>\n<p>«Dime <strong>si vendrás<\/strong>» admite futuro. «<strong>Si vienes<\/strong> mañana, avísame» lleva presente para una condición abierta referida al futuro. Esta diferencia también ayuda a reconocer la construcción. En «Dime si vendrás si deja de llover», el segundo <em>si<\/em> introduce una condición dentro de la pregunta.<\/p>\n<h4>De la pregunta directa a la indirecta<\/h4>\n<p>«¿Qué sucedió?». «Explícame qué sucedió». «No sé qué sucedió». «Sé qué sucedió». En la primera se hace una pregunta independiente. Las tres últimas incorporan esa pregunta a una petición, una declaración de desconocimiento y una afirmación de conocimiento. En todas, <em>qué<\/em> es interrogativo y conserva la tilde.<\/p>\n<p><strong>¿Sabes qué sucedió?<\/strong> La pregunta completa admite «Sí, lo sé». Dentro de ella, <em>qué sucedió<\/em> es una interrogativa indirecta parcial. Para responder a esa pregunta interior tendríamos que contar el suceso. Hay dos niveles incluso cuando solo vemos dos verbos.<\/p>\n<table>\n<thead>\n<tr>\n<th>Oración<\/th>\n<th>Función del conjunto<\/th>\n<th>Dentro de la subordinada<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Ignoro <strong>quién rompió el vaso<\/strong>.<\/td>\n<td>CD. <em>Lo ignoro<\/em>.<\/td>\n<td><em>Quién<\/em> es sujeto de <em>rompió<\/em>.<\/td>\n<\/tr>\n<tr>\n<td>Me preocupa <strong>qué decidirán<\/strong>.<\/td>\n<td>Sujeto. <em>Me preocupan sus decisiones<\/em>.<\/td>\n<td><em>Qué<\/em> es CD de <em>decidirán<\/em>.<\/td>\n<\/tr>\n<tr>\n<td>Depende de <strong>cuántas plazas queden<\/strong>.<\/td>\n<td>Término de <em>de<\/em>. El grupo con <em>de<\/em> es de régimen.<\/td>\n<td><em>Cuántas<\/em> es determinante. <em>Cuántas plazas<\/em> es sujeto.<\/td>\n<\/tr>\n<tr>\n<td>No sé <strong>por dónde entraron<\/strong>.<\/td>\n<td>CD. <em>No lo sé<\/em>.<\/td>\n<td><em>Por dónde<\/em> expresa el lugar de paso.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h4>La extensión del subrayado en una prueba real<\/h4>\n<p><strong>2021 · Tribunal especial · 3.2.<\/strong> Indique qué tipo de oración es la que aparece subrayada a continuación. «Siempre se preguntaba <u>para qué necesitaban personal en un sitio tan mecanizado<\/u>».<\/p>\n<table>\n<thead>\n<tr>\n<th>Opciones de 2021<\/th>\n<th>Opciones de 2025 · Tribunal especial · 3.2<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>a) Subordinada adverbial.<\/td>\n<td>a) Oración subordinada adverbial.<\/td>\n<\/tr>\n<tr>\n<td>b) Coordinada consecutiva.<\/td>\n<td>b) Oración coordinada consecutiva.<\/td>\n<\/tr>\n<tr>\n<td>c) Subordinada sustantiva.<\/td>\n<td>c) Oración subordinada sustantiva.<\/td>\n<\/tr>\n<tr>\n<td>d) Subordinada comparativa.<\/td>\n<td>d) Oración subordinada comparativa.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>Las dos claves dan la <strong>c)<\/strong>. «Siempre se preguntaba eso». Lo subrayado es una interrogativa indirecta de CD. Dentro de ella, <em>para qué<\/em> pregunta por la finalidad y <em>qué<\/em> es un pronombre interrogativo, término de <em>para<\/em>. Si contestamos por esas dos palabras, dejamos sin analizar el resto.<\/p>\n<h4>Interrogativas y exclamativas indirectas<\/h4>\n<p>En el vídeo sobre las interrogativas indirectas distinguimos la pregunta que se hace de la que se incorpora a otra oración. Con una exclamación ocurre algo parecido. «¡Cuánto pesa la maleta!» se puede incorporar a «Me asombra cuánto pesa la maleta».<\/p>\n<p>«Averigua cuánto pesa la maleta». Hace falta una cifra. «¡Es increíble cuánto pesa la maleta!». La persona puede conocer la cifra y asombrarse de que sea tan alta. La tilde de <em>cuánto<\/em> se mantiene en ambos casos.<\/p>\n<table>\n<thead>\n<tr>\n<th>Se pide un dato<\/th>\n<th>Se valora el grado o la cantidad<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Dime qué edad tiene.<\/td>\n<td>Es increíble qué joven parece.<\/td>\n<\/tr>\n<tr>\n<td>Calcula cuántos kilómetros faltan.<\/td>\n<td>Me asombra cuántos kilómetros has hecho a pie.<\/td>\n<\/tr>\n<tr>\n<td>Preguntó cómo habían subido el piano.<\/td>\n<td>¡Hay que ver cómo ha cambiado el barrio!<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>En «Dime qué edad tiene», <em>qué<\/em> determina a <em>edad<\/em>. En «Es increíble qué joven parece», <em>qué<\/em> modifica a <em>joven<\/em> e intensifica la cualidad. Es un adverbio exclamativo. El grupo <em>qué joven<\/em> es atributo de <em>parece<\/em>. El contexto permite reconocer si alguien espera una respuesta o está ponderando una cualidad.<\/p>\n<h4>Un pronombre, un determinante y un adverbio<\/h4>\n<table>\n<thead>\n<tr>\n<th>Contraste<\/th>\n<th>Qué palabra o grupo cumple la función<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Dime <strong>qué<\/strong> reservaste.<\/td>\n<td><em>Qué<\/em> es un pronombre y desempeña la función de CD.<\/td>\n<\/tr>\n<tr>\n<td>Dime <strong>qué<\/strong> habitación reservaste.<\/td>\n<td>El determinante acompaña a <em>habitación<\/em>. El CD es <em>qué habitación<\/em>.<\/td>\n<\/tr>\n<tr>\n<td>¡<strong>Qué<\/strong> lejos queda el hotel!<\/td>\n<td>El adverbio exclamativo modifica a <em>lejos<\/em>.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>En las dos primeras oraciones, la interrogativa entera es CD de <em>dime<\/em>. Dentro de ella hay que localizar qué se reservó. La misma función puede aparecer dos veces si depende de verbos distintos.<\/p>\n<p><strong>Una subordinada dentro de otra.<\/strong> En «Adoptar un animal exige tiempo», <em>adoptar un animal<\/em> es el sujeto. En «Alicia prometió encargarse de vacunarlo», ¿qué prometió Alicia? <em>Encargarse de vacunarlo<\/em>. Todo ese grupo es CD de <em>prometió<\/em>. Dentro de él hay otra subordinada, <em>vacunarlo<\/em>, que es el término de la preposición <em>de<\/em>. Los corchetes permiten ver cómo se encajan. «Alicia prometió [encargarse de [vacunarlo]]».<\/p>\n<p>«Deseo salir» admite «Lo deseo». «Tengo que salir» expresa obligación. Si lo cambiamos por «Lo tengo», desaparece el sentido de obligación. Antes de contar subordinadas, hay que comprobar si varios verbos forman una perífrasis.<\/p>\n<h4>Dos infinitivos seguidos<\/h4>\n<blockquote>\n<p>La empresa prometió dejar de cobrar la comisión.<\/p>\n<\/blockquote>\n<p>Empieza por la promesa. ¿Qué prometió la empresa? <em>Dejar de cobrar la comisión<\/em>. Compruébalo con «La empresa lo prometió». Esta vez <em>lo<\/em> recoge todo lo que sigue a <em>prometió<\/em>, incluida la idea de que el cobro va a cesar.<\/p>\n<p>¿Qué es lo que la empresa va a dejar de hacer? Cobrar la comisión. En <em>dejar de cobrar<\/em>, el primer verbo indica que cesa la actividad expresada por el segundo. Juntos forman una perífrasis, el núcleo del predicado de la subordinada. En «La empresa prometió dejar de cobrarla», <em>la<\/em> representa únicamente la comisión. El contraste con «La empresa <strong>lo<\/strong> prometió» permite ver los dos niveles de análisis.<\/p>\n<p>En la frase hay dos infinitivos y una sola subordinada. Contar las formas verbales sin comprobar antes si alguna pertenece a una perífrasis llevaría a proponer una subordinada de más.<\/p>\n<table>\n<thead>\n<tr>\n<th>Enunciado<\/th>\n<th>Análisis de la secuencia<\/th>\n<th>Prueba<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>No sé <strong>si han salido<\/strong>.<\/td>\n<td>Interrogativa total, CD.<\/td>\n<td><em>¿Han salido?<\/em> Respuesta posible, <em>sí<\/em>.<\/td>\n<\/tr>\n<tr>\n<td>Averiguó <strong>por qué fallaba el motor<\/strong>.<\/td>\n<td>Interrogativa parcial, CD.<\/td>\n<td><em>¿Por qué fallaba?<\/em> Se busca la causa.<\/td>\n<\/tr>\n<tr>\n<td>Me asombró <strong>qué bien cantaba<\/strong>.<\/td>\n<td>Exclamativa indirecta, sujeto.<\/td>\n<td><em>¡Qué bien cantaba!<\/em> Se valora el grado.<\/td>\n<\/tr>\n<tr>\n<td>Decidí <strong>volver a estudiar<\/strong>.<\/td>\n<td>Sustantiva de infinitivo, CD.<\/td>\n<td><em>Lo decidí<\/em>. <em>Volver a estudiar<\/em> expresa la reanudación del estudio.<\/td>\n<\/tr>\n<tr>\n<td><strong>Tengo que volver a estudiar<\/strong>.<\/td>\n<td>Dos perífrasis encadenadas.<\/td>\n<td><em>Tener que<\/em> añade obligación y <em>volver a<\/em> indica repetición. No hay un CD oracional de <em>tengo<\/em>.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>Con infinitivo o con verbo en forma personal.<\/strong> Compara «Nuria espera <strong>aprobar<\/strong>» y «Nuria espera <strong>que su hijo apruebe<\/strong>». La primera admite «Nuria espera aprobar ella misma». En la segunda, el sujeto de <em>apruebe<\/em> se expresa dentro de la sustantiva. Los dos contenidos se recuperan con «Nuria lo espera».<\/p>\n<h3>3 · Tres valores de que y el interrogativo qué<\/h3>\n<table>\n<thead>\n<tr>\n<th>Ejemplo<\/th>\n<th>Prueba<\/th>\n<th>Clasificación<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Confirmó <strong>que<\/strong> venía.<\/td>\n<td><em>Lo confirmó.<\/em> No hay un nombre al que remita <em>que<\/em>.<\/td>\n<td>Conjunción que introduce una sustantiva.<\/td>\n<\/tr>\n<tr>\n<td>La carta <strong>que<\/strong> recibí era de Irene.<\/td>\n<td><em>Recibí la carta.<\/em><\/td>\n<td>Pronombre relativo con función de CD.<\/td>\n<\/tr>\n<tr>\n<td>Cierra la ventana, <strong>que<\/strong> entra frío.<\/td>\n<td>El frío justifica la petición de cerrar.<\/td>\n<td>Conjunción causal.<\/td>\n<\/tr>\n<tr>\n<td>Ignoro <strong>qué<\/strong> falta.<\/td>\n<td><em>¿Qué falta?<\/em><\/td>\n<td>Pronombre interrogativo, sujeto de <em>falta<\/em>.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>En «Se sabe que hay nutrientes que ayudan a acelerar la cicatrización de heridas», el primer <em>que<\/em> introduce el contenido conocido. El segundo recupera <em>nutrientes<\/em>. La prueba del tribunal ordinario de 2016, pregunta 3.1, pide las categorías en ese orden, conjunción y pronombre relativo.<\/p>\n<table>\n<thead>\n<tr>\n<th>Vuelve a leer la misma escena<\/th>\n<th>Qué hace la palabra destacada<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Me aseguró <strong>que<\/strong> había apagado el horno.<\/td>\n<td>Conjunción. <em>Me lo aseguró<\/em> recupera el contenido.<\/td>\n<\/tr>\n<tr>\n<td>El horno <strong>que<\/strong> compramos tiene temporizador.<\/td>\n<td>Relativo, CD. <em>Compramos el horno<\/em>.<\/td>\n<\/tr>\n<tr>\n<td>El horno <strong>que<\/strong> está junto al fregadero es nuevo.<\/td>\n<td>Relativo, sujeto. <em>Los hornos están junto al fregadero<\/em>.<\/td>\n<\/tr>\n<tr>\n<td>Apágalo, <strong>que<\/strong> se quema el pan.<\/td>\n<td>Conjunción causal. Da una razón para la orden.<\/td>\n<\/tr>\n<tr>\n<td>Nadie sabía <strong>qué<\/strong> se había quemado.<\/td>\n<td>Pronombre interrogativo. <em>¿Qué se había quemado?<\/em><\/td>\n<\/tr>\n<tr>\n<td>Dime <strong>qué<\/strong> bandeja saco.<\/td>\n<td>Determinante interrogativo de <em>bandeja<\/em>. El CD de <em>saco<\/em> es <em>qué bandeja<\/em>.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>Indicativo y subjuntivo.<\/strong> «Veo que sale humo» comunica una observación. «Temo que se queme el pan» presenta un riesgo. «Lamento que se haya quemado» expresa una valoración de un hecho ya ocurrido.<\/p>", "teoria_dossier": true}, {"chapa": "Anexo A7", "titulo": "Escribir para Comentario de Texto", "meta": "", "cuaderno": {"pieza": "A7", "apartados": [6], "ejercicios": [7]}, "ejercicios": [{"tipo": "abierta", "titulo": "Pagar en el polideportivo", "dossier": {"cuaderno": "A7", "ejercicio": 7}, "ayuda": "El polideportivo municipal se plantea aceptar únicamente pagos con tarjeta o teléfono. ¿Te parece una medida adecuada? Escribe entre 150 y 200 palabras. Incluye al menos dos argumentos y examina una objeción a tu postura.", "items": [{"enun": "Tu respuesta:", "modelo": "<b>Primer modelo · 159 palabras<\/b><br><br>El polideportivo debería mantener una forma de pago en efectivo, aunque la mayoría de los usuarios prefiera utilizar la tarjeta. El ayuntamiento ofrece un servicio a todo el barrio y tiene que facilitar el acceso también a quienes tienen dificultades para utilizar los medios de pago electrónicos.<br><br>En primer lugar, muchos adolescentes acuden solos a la piscina con el dinero justo para comprar una entrada. Si todavía no disponen de tarjeta, tendrían que pedir a otra persona que los acompañara. Una actividad que hasta ahora podían organizar por su cuenta pasaría a depender de los horarios de un adulto.<br><br>Además, una avería en el terminal puede interrumpir todas las ventas. La posibilidad de pagar en efectivo permitiría mantener abierta la taquilla mientras se resuelve el problema.<br><br>Entiendo que contar el dinero y cuadrar la caja lleva tiempo. Se podría concentrar el cobro en efectivo en una sola ventanilla y dejar los demás puntos de acceso para los pagos electrónicos.<br><br><b>Otro enfoque · 156 palabras<\/b><br><br>Aceptaría el pago exclusivamente electrónico en el polideportivo si el ayuntamiento ofreciera una tarjeta gratuita que se pudiera recargar con efectivo en otros puntos del barrio. Así sería posible entrar sin disponer de una cuenta bancaria ni de un teléfono.<br><br>La primera ventaja se vería en las tardes de entrenamiento. Cuando coinciden varios equipos en la entrada, los jugadores podrían pasar la tarjeta por el lector y entrar directamente. El personal de recepción tendría más tiempo para resolver las incidencias de las familias nuevas.<br><br>También sería más fácil recuperar el importe de una actividad cancelada. El centro podría devolver el saldo a cada tarjeta sin exigir que sus titulares se desplazaran a recoger el dinero.<br><br>Quedaría por resolver qué ocurre durante una avería. En esos casos permitiría el acceso con una lista de reservas y aplazaría el cobro. Si el centro carece de ese procedimiento o de puntos de recarga cercanos, mantendría provisionalmente la caja actual.", "palabras": {"min": 150, "max": 200}}], "criterio": "Comprueba que la postura aparece pronto, que hay al menos dos argumentos desarrollados y que cada párrafo trata una sola idea. Después repasa puntuación, tildes y repeticiones. En este tema tiene que aparecer una objeción a tu postura y tu respuesta.", "apoyo": ["6 · Responder a una objeción", "Qué cambia cuando te tomas en serio la objeción"], "dossier_txt": "Del segundo dossier: anexo A7, ejercicio 7"}], "cuaderno_txt": "Escribir para un lector — apartado 6: Responder a una objeción (p. 161) · ejercicio 7", "teoria": "<h3>6 · Responder a una objeción<\/h3>\n<p><strong>Entrega del 23 de febrero.<\/strong> Formula la objeción más razonable a tu propuesta. Si propones cerrar una calle al tráfico, piensa en quienes necesitan llegar en un vehículo adaptado. Responder a esa dificultad puede obligarte a precisar o limitar tu tesis.<\/p>\n<h4>Qué cambia cuando te tomas en serio la objeción<\/h4>\n<p><strong>Primer intento.<\/strong> «Hay que cerrar al tráfico la calle del colegio porque sería mejor que no pasaran coches». Acabas de decir dos veces lo que propones. Para dar una razón, piensa en un momento del día y en las personas que están allí. «A las cinco, las familias que esperan delante de la puerta ocupan la acera y algunos niños tienen que bajar a la calzada para pasar». Ahora se entiende qué problema resolverías.<\/p>\n<p><strong>La objeción de una vecina.<\/strong> «Mi madre vive en el número doce. A las cinco la traen a casa en la furgoneta del centro de día. ¿Dónde la dejarán si cierran la calle?». Responder «La seguridad es lo primero» deja intacta la dificultad. Para atenderla hay que volver a la propuesta inicial. ¿Hace falta cerrar la calle todo el día? ¿A todos los vehículos?<\/p>\n<p><strong>Segundo intento.<\/strong> «Limitaría el tráfico junto al colegio durante los veinte minutos que dura la salida. A esa hora las familias ocupan la acera y algunos niños tienen que bajar a la calzada para pasar. Dejaría que los vehículos de asistencia, como la furgoneta del centro de día, pudieran llegar hasta los portales con la ayuda de la persona que regula el paso».<\/p>\n<p>La objeción ha servido para precisar el horario y las excepciones. ¿Tenemos ya los dos argumentos que exige la redacción larga? De momento hemos explicado uno, el peligro de tener que caminar por la calzada. Podríamos añadir que, cuando los coches esperan en doble fila, quienes cruzan apenas ven si se acerca otro vehículo. Es un riesgo distinto, incluso para quienes disponen de una acera ancha.<\/p>\n<p><strong>Tres propuestas que cambian al escuchar una objeción.<\/strong> ¿Qué parte de la medida inicial se conserva en cada caso?<\/p>\n<table>\n<thead>\n<tr>\n<th>Propuesta<\/th>\n<th>Objeción que la pone a prueba<\/th>\n<th>Respuesta que la modifica<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Hacer todos los trámites por internet.<\/td>\n<td>Hay vecinos sin ordenador.<\/td>\n<td>Mantendría una mesa de atención dos mañanas por semana.<\/td>\n<\/tr>\n<tr>\n<td>Sustituir el aparcamiento por una zona peatonal.<\/td>\n<td>Los comercios necesitan recibir mercancías.<\/td>\n<td>Reservaría una franja de carga y descarga antes de abrir las tiendas.<\/td>\n<\/tr>\n<tr>\n<td>Grabar las clases.<\/td>\n<td>Una pregunta personal quedaría en la grabación.<\/td>\n<td>Grabaría la explicación y detendría la cámara antes de la ronda de dudas.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h4>Quién propone la medida<\/h4>\n<p>«Yo limitaría el tráfico» identifica a quien opina. Si la propuesta pertenece a otra persona, hace falta atribuírsela. Para describir lo que ocurre en la calle podemos prescindir de esa atribución. En cada versión cambia algo más que la terminación del verbo.<\/p>\n<table>\n<thead>\n<tr>\n<th>Versión<\/th>\n<th>Qué pone en primer plano<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>El ayuntamiento propone limitar el tráfico.<\/td>\n<td>El responsable de la propuesta. <em>El ayuntamiento<\/em> es sujeto y <em>propone<\/em> está en tercera persona.<\/td>\n<\/tr>\n<tr>\n<td>En esta calle se circula despacio.<\/td>\n<td>La forma de circular. La oración es impersonal. <em>En estas calles se circula despacio<\/em> mantiene el verbo en singular.<\/td>\n<\/tr>\n<tr>\n<td>A las cinco se avisa a los conductores.<\/td>\n<td>La actuación de alguien sin identificar. <em>A los conductores<\/em> es CD. La oración es impersonal.<\/td>\n<\/tr>\n<tr>\n<td>Se limitará el tráfico a la salida del colegio.<\/td>\n<td>La medida prevista. En la pasiva refleja, el sujeto paciente concuerda con el verbo. «Se limitarán los accesos».<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>En «Los vecinos piden que se limite el tráfico» hay una petición. Si un titular dice «Se limitará el tráfico», convierte esa petición en el anuncio de una medida. Antes de dar por buena una reescritura, comprueba si alguien ha tomado ya la decisión.<\/p>\n<p><strong>¿Cómo mantener la propuesta sin hablar en primera persona?<\/strong> «Yo ampliaría la acera» puede pasar a «Sería conveniente ampliar la acera». En esta última frase, <em>ampliar la acera<\/em> sigue siendo sujeto. Si escribimos «En esta calle se camina por la calzada», sí tenemos una impersonal. Se puede omitir la referencia a quien opina y seguir teniendo sujeto gramatical.<\/p>", "teoria_dossier": true}, {"chapa": "Anexo A9", "titulo": "Citas y preguntas", "meta": "", "cuaderno": {"pieza": "A9", "apartados": [4], "ejercicios": [7, 8]}, "ejercicios": [{"tipo": "clasificar", "titulo": "Estilo directo o indirecto", "dossier": {"cuaderno": "A9", "ejercicio": 7, "parte": "el estilo"}, "ayuda": "Si reproduce las palabras exactas, lleva comillas. Si las cuenta con <i>que<\/i>, <i>si<\/i> o un interrogativo, no las lleva.", "items": [{"num": "a)", "enun": "nos explicaron que la visita duraría una hora", "sol": "cuenta lo que alguien dijo o preguntó"}, {"num": "d)", "enun": "en el taller me preguntaron si había traído el recibo", "sol": "cuenta lo que alguien dijo o preguntó"}, {"num": "b)", "enun": "habéis visto mi casco preguntó Raúl", "sol": "reproduce las palabras exactas"}, {"num": "e)", "enun": "la locutora anunció el sorteo empieza a las seis", "sol": "reproduce las palabras exactas"}, {"num": "f)", "enun": "no quedan plazas respondió la secretaria", "sol": "reproduce las palabras exactas"}, {"num": "g)", "enun": "Julia quiso saber cuánto costaba el envío", "sol": "cuenta lo que alguien dijo o preguntó"}], "ops": ["reproduce las palabras exactas", "cuenta lo que alguien dijo o preguntó"], "razones": false, "apoyo": ["Cuando interviene quien cuenta la conversación"], "dossier_txt": "Del segundo dossier: anexo A9, ejercicio 7 · el estilo"}, {"tipo": "hueco", "titulo": "Citas y preguntas", "dossier": {"cuaderno": "A9", "ejercicio": 7, "parte": "la puntuación"}, "ayuda": "Escribe la frase puntuada, con mayúsculas y con comillas para las citas. Puedes usar «» o \"\". Cuentan los signos y las mayúsculas.<br><b>En clase:<\/b> b, c y g.", "items": [{"num": "a)", "enun": "nos explicaron que la visita duraría una hora", "sol": "Nos explicaron que la visita duraría una hora.", "sol_c": "Nos explicaron que la visita duraría una hora.|Nos explicaron que la visita duraría una hora", "porque": "Se cuenta lo dicho, sin citarlo: no lleva comillas ni dos puntos.", "ancho": true}, {"num": "b)", "enun": "habéis visto mi casco preguntó Raúl", "sol": "«¿Habéis visto mi casco?», preguntó Raúl.", "sol_c": "«¿Habéis visto mi casco?», preguntó Raúl.|«¿Habéis visto mi casco?», preguntó Raúl|\"¿Habéis visto mi casco?\", preguntó Raúl.|\"¿Habéis visto mi casco?\", preguntó Raúl", "porque": "La cita va delante. La pregunta se cierra dentro de las comillas y la coma se escribe detrás.", "ancho": true}, {"num": "c)", "enun": "el guía preguntó queda alguien en el patio", "sol": "El guía preguntó: «¿Queda alguien en el patio?».", "sol_c": "El guía preguntó: «¿Queda alguien en el patio?».|El guía preguntó: «¿Queda alguien en el patio?»|El guía preguntó: \"¿Queda alguien en el patio?\".|El guía preguntó: \"¿Queda alguien en el patio?\"", "porque": "Los dos puntos anuncian las palabras textuales, que empiezan con mayúscula. El signo de interrogación cierra la pregunta.", "ancho": true}, {"num": "d)", "enun": "en el taller me preguntaron si había traído el recibo", "sol": "En el taller me preguntaron si había traído el recibo.", "sol_c": "En el taller me preguntaron si había traído el recibo.|En el taller me preguntaron si había traído el recibo|En el taller, me preguntaron si había traído el recibo.|En el taller, me preguntaron si había traído el recibo", "porque": "Se cuenta lo dicho, sin citarlo: no lleva comillas ni dos puntos. <i>Si<\/i> va sin tilde.", "ancho": true}, {"num": "e)", "enun": "la locutora anunció el sorteo empieza a las seis", "sol": "La locutora anunció: «El sorteo empieza a las seis».", "sol_c": "La locutora anunció: «El sorteo empieza a las seis».|La locutora anunció: «El sorteo empieza a las seis»|La locutora anunció: \"El sorteo empieza a las seis\".|La locutora anunció: \"El sorteo empieza a las seis\"", "porque": "Los dos puntos anuncian las palabras textuales, que empiezan con mayúscula.", "ancho": true}, {"num": "f)", "enun": "no quedan plazas respondió la secretaria", "sol": "«No quedan plazas», respondió la secretaria.", "sol_c": "«No quedan plazas», respondió la secretaria.|«No quedan plazas», respondió la secretaria|\"No quedan plazas\", respondió la secretaria.|\"No quedan plazas\", respondió la secretaria", "porque": "La cita va delante y la coma se escribe después de las comillas.", "ancho": true}, {"num": "g)", "enun": "Julia quiso saber cuánto costaba el envío", "sol": "Julia quiso saber cuánto costaba el envío.", "sol_c": "Julia quiso saber cuánto costaba el envío.|Julia quiso saber cuánto costaba el envío", "porque": "Se cuenta lo dicho, sin citarlo: no lleva comillas ni dos puntos. <i>Cuánto<\/i> conserva la tilde.", "ancho": true}, {"num": "h)", "enun": "mi abuelo siempre decía lo barato sale caro", "sol": "Mi abuelo siempre decía: «Lo barato sale caro».", "sol_c": "Mi abuelo siempre decía: «Lo barato sale caro».|Mi abuelo siempre decía: «Lo barato sale caro»|Mi abuelo siempre decía: \"Lo barato sale caro\".|Mi abuelo siempre decía: \"Lo barato sale caro\"", "porque": "Los dos puntos anuncian las palabras textuales, que empiezan con mayúscula.", "ancho": true}], "signos": true, "razones": true, "apoyo": ["Cuando interviene quien cuenta la conversación"], "dossier_txt": "Del segundo dossier: anexo A9, ejercicio 7 · la puntuación"}, {"tipo": "hueco", "titulo": "La crónica del rescate", "dossier": {"cuaderno": "A9", "ejercicio": 8}, "ayuda": "<b>Para practicar.<\/b> Escribe cada intervención como en un diálogo publicado, con raya (—). Si no encuentras la raya en el teclado, usa un guion (-). El marinero pregunta y la piloto responde. La raya va pegada a las palabras que introduce o encierra. Cuentan los signos y las mayúsculas.", "items": [{"enun": "cómo supiste que seguíamos allí preguntó el marinero", "sol": "—¿Cómo supiste que seguíamos allí? —preguntó el marinero.", "porque": "El inciso empieza con minúscula y no necesita raya de cierre.", "sol_c": "—¿Cómo supiste que seguíamos allí? —preguntó el marinero.|—¿Cómo supiste que seguíamos allí? —preguntó el marinero|-¿Cómo supiste que seguíamos allí? -preguntó el marinero.|-¿Cómo supiste que seguíamos allí? -preguntó el marinero|–¿Cómo supiste que seguíamos allí? –preguntó el marinero.|–¿Cómo supiste que seguíamos allí? –preguntó el marinero", "ancho": true}, {"enun": "al principio respondió la piloto solo vi una luz después distinguí las dos bengalas", "sol": "—Al principio —respondió la piloto— solo vi una luz. Después distinguí las dos bengalas.", "porque": "Después del inciso se vuelve a la voz del personaje, y por eso se escribe la raya de cierre.", "sol_c": "—Al principio —respondió la piloto— solo vi una luz. Después distinguí las dos bengalas.|—Al principio —respondió la piloto— solo vi una luz. Después distinguí las dos bengalas|-Al principio -respondió la piloto- solo vi una luz. Después distinguí las dos bengalas.|-Al principio -respondió la piloto- solo vi una luz. Después distinguí las dos bengalas|–Al principio –respondió la piloto– solo vi una luz. Después distinguí las dos bengalas.|–Al principio –respondió la piloto– solo vi una luz. Después distinguí las dos bengalas|—Al principio —respondió la piloto—, solo vi una luz. Después distinguí las dos bengalas.|—Al principio —respondió la piloto—, solo vi una luz. Después distinguí las dos bengalas|-Al principio -respondió la piloto-, solo vi una luz. Después distinguí las dos bengalas.|-Al principio -respondió la piloto-, solo vi una luz. Después distinguí las dos bengalas|–Al principio –respondió la piloto–, solo vi una luz. Después distinguí las dos bengalas.|–Al principio –respondió la piloto–, solo vi una luz. Después distinguí las dos bengalas|—Al principio —respondió la piloto— solo vi una luz. Después, distinguí las dos bengalas.|—Al principio —respondió la piloto— solo vi una luz. Después, distinguí las dos bengalas|-Al principio -respondió la piloto- solo vi una luz. Después, distinguí las dos bengalas.|-Al principio -respondió la piloto- solo vi una luz. Después, distinguí las dos bengalas|–Al principio –respondió la piloto– solo vi una luz. Después, distinguí las dos bengalas.|–Al principio –respondió la piloto– solo vi una luz. Después, distinguí las dos bengalas|—Al principio —respondió la piloto— solo vi una luz; después distinguí las dos bengalas.|—Al principio —respondió la piloto— solo vi una luz; después distinguí las dos bengalas|-Al principio -respondió la piloto- solo vi una luz; después distinguí las dos bengalas.|-Al principio -respondió la piloto- solo vi una luz; después distinguí las dos bengalas|–Al principio –respondió la piloto– solo vi una luz; después distinguí las dos bengalas.|–Al principio –respondió la piloto– solo vi una luz; después distinguí las dos bengalas", "ancho": true}, {"enun": "por qué no bajaste enseguida insistió él", "sol": "—¿Por qué no bajaste enseguida? —insistió él.", "porque": "<i>Insistió<\/i> atribuye la pregunta y va en minúscula.", "sol_c": "—¿Por qué no bajaste enseguida? —insistió él.|—¿Por qué no bajaste enseguida? —insistió él|-¿Por qué no bajaste enseguida? -insistió él.|-¿Por qué no bajaste enseguida? -insistió él|–¿Por qué no bajaste enseguida? –insistió él.|–¿Por qué no bajaste enseguida? –insistió él", "ancho": true}, {"enun": "el viento nos empujaba contra las rocas explicó ella", "sol": "—El viento nos empujaba contra las rocas —explicó ella.", "porque": "El punto cierra el enunciado entero, detrás del inciso.", "sol_c": "—El viento nos empujaba contra las rocas —explicó ella.|—El viento nos empujaba contra las rocas —explicó ella|-El viento nos empujaba contra las rocas -explicó ella.|-El viento nos empujaba contra las rocas -explicó ella|–El viento nos empujaba contra las rocas –explicó ella.|–El viento nos empujaba contra las rocas –explicó ella", "ancho": true}], "signos": true, "razones": true, "apoyo": ["4 · La voz de otra persona en mi texto", "Cuando interviene quien cuenta la conversación"], "dossier_txt": "Del segundo dossier: anexo A9, ejercicio 8"}], "cuaderno_txt": "Anexo A9 · Puntuación y revisión del texto — apartado 4: La voz de otra persona en mi texto (p. 190) · ejercicios 7 y 8", "teoria": "<h3>4 · La voz de otra persona en mi texto<\/h3>\n<p>Antes de atribuir unas palabras a alguien, conviene saber qué se dijo literalmente. Imagina que una testigo declaró «Oí tres golpes, pero no vi a nadie». Es distinto reproducir sus palabras, resumir lo que contó o destacar una expresión concreta.<\/p>\n<table>\n<thead>\n<tr>\n<th>Redacción<\/th>\n<th>Qué indica la puntuación<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>La testigo dijo: «Oí tres golpes, pero no vi a nadie».<\/td>\n<td>Los dos puntos presentan una cita directa completa. Empieza con mayúscula. El punto final queda fuera de las comillas.<\/td>\n<\/tr>\n<tr>\n<td>La testigo dijo que había oído tres golpes, pero que no había visto a nadie.<\/td>\n<td><em>Que<\/em> introduce lo que contó. El cambio de persona y de tiempo permite leerlo desde la perspectiva del narrador.<\/td>\n<\/tr>\n<tr>\n<td>La testigo habló de «tres golpes».<\/td>\n<td>Solo citamos dos palabras. El fragmento se integra en la oración y conserva la minúscula.<\/td>\n<\/tr>\n<tr>\n<td>Le preguntaron: «¿Cuántos golpes oyó?».<\/td>\n<td>El signo de cierre pertenece a la pregunta. Después de las comillas, el punto cierra la oración de quien escribe.<\/td>\n<\/tr>\n<tr>\n<td>Le preguntaron cuántos golpes había oído.<\/td>\n<td>La pregunta indirecta conserva la tilde de <em>cuántos<\/em>. La oración completa informa de lo que le preguntaron.<\/td>\n<\/tr>\n<tr>\n<td>Le preguntaron si había visto a alguien.<\/td>\n<td>Se trata de una pregunta que podría responderse con <em>sí<\/em> o <em>no<\/em>. La conjunción <em>si<\/em> se escribe sin tilde.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>¿Basta con ver unas comillas para poner mayúscula?<\/strong> Compara «La médica aclaró: “Queda una prueba”» con «La médica calificó el resultado de “poco concluyente”». En el primer caso se reproduce un enunciado completo. En el segundo se cita una expresión dentro de la frase.<\/p>\n<h4>Cuando interviene quien cuenta la conversación<\/h4>\n<blockquote>\n<p>—¿Cuándo salimos? —preguntó Eva.<\/p>\n<p>—A las seis —contestó Leo—, pero llegad antes.<\/p>\n<\/blockquote>\n<p>La raya inicial se pega a la primera palabra o al signo de apertura. <em>Preguntó<\/em> y <em>contestó<\/em> empiezan con minúscula. Leo sigue hablando después del inciso. La coma de «A las seis, pero llegad antes» se escribe tras la raya de cierre.<\/p>\n<p>Podemos intercalar un dato entre rayas o paréntesis. «El tren —era el último— salió vacío». «El tren salió de Figueres (Girona)».<\/p>", "teoria_dossier": true}], "pie": "Ejercicios del curso de PAU +25 del CFA L'Alzina de Cerdanyola, 2026-27, sobre el segundo dossier de lengua castellana y comentario de texto. Las preguntas marcadas con un año están tomadas de las <i>Proves d'accés a la universitat per a més grans de 25 anys<\/i> de la Generalitat de Catalunya, documentos públicos. Las demás son de aula.", "revision": "2026-12-31"};</script>
+<script>
+/* Motor de ejercicios · PAU +25 Castellà 26-27
+   Formato de estado compatible con castellano 2:
+   {unidad, fecha, estado:{ "n": {v:{}, r:{}, hecho, aciertos, total, mejor} }} */
+(function () {
+  'use strict';
+
+  var DIA = window.DIA;
+  /* La llave lleva la materia delante. Las páginas de CAS y las de PAU +25 se
+     sirven desde el mismo sitio —cfalalzinaoab.github.io/2026/—, así que
+     comparten localStorage: con una llave común, el día 3 de CAS y el día 3 de
+     PAU se pisarían el progreso el uno al otro. */
+  var LLAVE = 'pau2627-dia-' + String(DIA.dia).padStart(2, '0');
+  var estado = {};
+  var ejercicios = [];
+
+  /* ---------- utilidades ---------- */
+  function norm(s) {
+    return (s || '').toString().toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^\wñ\s\/-]/g, ' ')
+      .replace(/-/g, '')          /* el guion de «vocal más -n» no debe decidir nada */
+      .replace(/\s+/g, ' ').trim();
+  }
+  /* la letra del ítem. Antes era una tabla de doce y el ítem 13 salía «undefined» */
+  var AB = 'abcdefghijklmnopqrstuvwxyz';
+  function letra(i) { return i < AB.length ? AB[i] : String(i + 1); }
+  /* el ítem que trae su número del cuadernillo («1.3», en `num`) lo lleva en
+     lugar de la letra, y así las opciones conservan las suyas, a) b) c) d), que
+     son las que citan las notas de corrección (parte 4 del dossier de invierno) */
+  function rotulo(it, i) { return it.num ? String(it.num) : letra(i) + ')'; }
+  function el(t, cls, txt) {
+    var n = document.createElement(t);
+    if (cls) n.className = cls;
+    if (txt != null) n.innerHTML = txt;
+    return n;
+  }
+  function aviso(txt) {
+    var a = document.getElementById('aviso');
+    a.textContent = txt; a.classList.add('on');
+    clearTimeout(aviso._t);
+    aviso._t = setTimeout(function () { a.classList.remove('on'); }, 2100);
+  }
+  /* ¿aparece el concepto «v» en el texto? Por palabra entera, no por subcadena:
+     «en -l» no puede darse por bueno dentro de «en la penúltima sílaba».
+     Cola flexible si la última palabra es larga: «hiato» acepta «hiatos». */
+  function tiene(texto, v) {
+    /* «=él»: la tilde es la respuesta, y «el» a secas no vale (31-12-2026) */
+    if (String(v).charAt(0) === '=')
+      return (' ' + normT(texto).replace(/,/g, ' ').replace(/\s+/g, ' ') + ' ').indexOf(' ' + normT(v.slice(1)) + ' ') !== -1;
+    return busca(norm(texto), norm(v)) || busca(siglas(norm(texto)), siglas(norm(v)));
+  }
+  /* «complemento directo», «objeto directo» y «CD» son lo mismo (31-12-2026) */
+  function siglas(s) {
+    return s.replace(/\b(complementos?|objetos?) directos?\b/g, 'cd')
+      .replace(/\b(complementos?|objetos?) indirectos?\b/g, 'ci')
+      .replace(/\bcomplementos? circunstanciales\b|\bcomplemento circunstancial\b/g, 'cc');
+  }
+  function busca(t, q) {
+    if (!q || !t) return false;
+    var cola = q.split(' ').pop().length >= 5 ? '[a-zñ]{0,3}' : '';
+    /* norm() ya ha dejado solo letras, cifras, espacios y barras: nada que escapar */
+    var re = new RegExp('(^| )' + q + cola + '( |$)', 'g'), m;
+    while ((m = re.exec(t)) !== null) {
+      if (!negado(t.slice(0, m.index))) return true;
+      re.lastIndex = m.index + 1;
+    }
+    return false;
+  }
+  /* «no es aguda, es llana» no puede dar por dicho «aguda»: si en las tres
+     palabras anteriores hay una negación, esa aparición no cuenta. La
+     comprobación sigue siendo orientativa —busca conceptos, no entiende la
+     frase—, y la página lo dice junto al ejercicio. */
+  function negado(antes) {
+    var w = antes.trim().split(' ').slice(-3);
+    return w.some(function (x) { return x === 'no' || x === 'ni' || x === 'nunca' || x === 'tampoco'; });
+  }
+  /* como norm(), pero SIN quitar tildes ni diéresis. Para los ejercicios en que
+     el signo es la respuesta: si ahí se normaliza, «hacia» y «hacía» valen lo
+     mismo y el ejercicio no se puede fallar. Se activa con "estricto": true. */
+  function normT(s) {
+    return (s || '').toString().normalize('NFC').toLowerCase()
+      .replace(/[^0-9a-zñáéíóúü\s,\/-]/g, ' ')  /* fuera comillas y punto final */
+      .replace(/\s*,\s*/g, ', ')                 /* el espacio junto a la coma da igual */
+      .replace(/\s+/g, ' ').trim();             /* el guion y la coma SÍ deciden */
+  }
+  /* copiar la pregunta no es contestarla: la respuesta que, quitados el
+     enunciado y la consigna, no añade nada, no se da por completa (31-12-2026) */
+  function copiado(dado, enun, ayuda) {
+    var llano = function (h) { return norm(String(h || '').replace(/<[^>]+>/g, ' ')); };
+    var d = norm(dado), e = llano(enun), a = llano(ayuda);
+    if (d.split(' ').length < 4) return false;
+    var r = d.split(e).join(' ').split(a).join(' ').trim();
+    if (!r) return true;
+    return (' ' + e + ' ').indexOf(' ' + r + ' ') !== -1 || (' ' + a + ' ').indexOf(' ' + r + ' ') !== -1;
+  }
+  /* acepta variantes separadas por | y compara normalizado */
+  /* "signos": true compara con todos los signos y con las mayusculas: para
+     los ejercicios de puntuar, donde el punto y coma y los dos puntos son la
+     respuesta y normT los quitaria (30-11-2026). Solo se igualan los espacios
+     junto a los signos y las comillas rectas y curvas. */
+  function normS(s) {
+    return (s || '').toString().normalize('NFC')
+      .replace(/[“”]/g, '"').replace(/[‘’]/g, "'")
+      .replace(/\s+/g, ' ')
+      .replace(/\s+([,.;:?!»)…])/g, '$1')
+      .replace(/([¿¡«(])\s+/g, '$1')
+      .trim();
+  }
+  function coincide(dado, esperado, estricto, signos) {
+    var f = signos ? normS : estricto ? normT : norm;
+    var d = f(dado);
+    if (!d) return false;
+    return String(esperado).split('|').some(function (v) { return f(v) === d; });
+  }
+
+  /* "trozos": los complementos van en cualquier orden, y se acepta la oración
+     que sale de juntarlos todos, una vez cada uno. Cada trozo trae sus variantes
+     separadas por «|»; una variante vacía lo hace opcional; el que empieza por
+     «^» va delante (31-12-2026) */
+  function encaja(dado, trozos, estricto) {
+    var f = function (s) { return (estricto ? normT(s).replace(/,/g, ' ') : norm(s)).replace(/\s+/g, ' ').trim(); };
+    var ts = trozos.map(function (t) {
+      return { fijo: t.charAt(0) === '^', v: t.replace(/^\^/, '').split('|').map(f) };
+    });
+    return (function prueba(d, quedan) {
+      if (!quedan.length) return d === '';
+      var fijos = quedan.filter(function (t) { return t.fijo; });
+      return (fijos.length ? [fijos[0]] : quedan).some(function (t) {
+        var resto = quedan.filter(function (x) { return x !== t; });
+        return t.v.some(function (v) {
+          if (v === '') return prueba(d, resto);
+          return (d + ' ').indexOf(v + ' ') === 0 && prueba(d.slice(v.length).trim(), resto);
+        });
+      });
+    })(f(dado), ts);
+  }
+
+  /* ---------- la pseudoventana: el texto o la teoría, sin perder el sitio ----------
+     Una sola, reutilizada. Se cierra con la cruz, con Escape o pinchando fuera.
+     Mientras está abierta, la página de detrás no se desplaza. */
+  var ventana = null, disparador = null;
+  function creaVentana() {
+    var velo = el('div', 'velo');
+    velo.hidden = true;
+    var caja = el('div', 'ventana');
+    caja.setAttribute('role', 'dialog');
+    caja.setAttribute('aria-modal', 'true');
+    caja.setAttribute('aria-labelledby', 'v-titulo');
+    var cab = el('header', 'v-cab');
+    var txt = el('div', 'v-txt');
+    txt.appendChild(el('div', 'v-k', ''));
+    var h = el('h2', null, ''); h.id = 'v-titulo';
+    txt.appendChild(h);
+    cab.appendChild(txt);
+    var x = el('button', 'v-x', ICONO.cruz);
+    x.type = 'button';
+    x.setAttribute('aria-label', 'Cerrar');
+    x.onclick = cierraVentana;
+    cab.appendChild(x);
+    caja.appendChild(cab);
+    caja.appendChild(el('div', 'v-cuerpo'));
+    velo.appendChild(caja);
+    velo.addEventListener('click', function (ev) { if (ev.target === velo) cierraVentana(); });
+    document.addEventListener('keydown', function (ev) {
+      if (velo.hidden) return;
+      if (ev.key === 'Escape') { cierraVentana(); return; }
+      if (ev.key === 'Tab') {
+        /* el tabulador no sale de la ventana mientras está abierta */
+        var f = caja.querySelectorAll('button, [href], input, textarea, select, summary, [tabindex]:not([tabindex="-1"])');
+        if (!f.length) return;
+        var primero = f[0], ultimo = f[f.length - 1];
+        if (ev.shiftKey && document.activeElement === primero) { ultimo.focus(); ev.preventDefault(); }
+        else if (!ev.shiftKey && document.activeElement === ultimo) { primero.focus(); ev.preventDefault(); }
+      }
+    });
+    var cuerpo0 = caja.querySelector('.v-cuerpo');
+    function sigue() { caja.classList.toggle('sigue', cuerpo0.scrollTop + cuerpo0.clientHeight < cuerpo0.scrollHeight - 6); }
+    cuerpo0.addEventListener('scroll', sigue);
+    velo._sigue = sigue;
+    document.body.appendChild(velo);
+    ventana = velo;
+  }
+  function abreVentana(kicker, titulo, contenido, desde) {
+    if (!ventana) creaVentana();
+    disparador = desde || document.activeElement;
+    ventana.querySelector('.v-k').textContent = kicker;
+    ventana.querySelector('#v-titulo').innerHTML = titulo;
+    var cuerpo = ventana.querySelector('.v-cuerpo');
+    cuerpo.innerHTML = '';
+    cuerpo.appendChild(contenido);
+    cuerpo.scrollTop = 0;
+    ventana.hidden = false;
+    document.body.classList.add('con-ventana');
+    requestAnimationFrame(function () { ventana.classList.add('on'); ventana._sigue(); });
+    ventana.querySelector('.v-x').focus();
+  }
+  function cierraVentana() {
+    if (!ventana || ventana.hidden) return;
+    ventana.classList.remove('on');
+    ventana.hidden = true;
+    document.body.classList.remove('con-ventana');
+    if (disparador && disparador.focus) disparador.focus();
+  }
+  /* iconos en línea: se ven igual en cualquier pantalla y no dependen de ninguna fuente */
+  var ICONO = {
+    cruz: '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    texto: '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 2.5h7l3.5 3.5V17.5H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 9h5M7.5 12h5M7.5 15h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    teoria: '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2.5 4.5c2.5-1 5-1 7.5.5 2.5-1.5 5-1.5 7.5-.5v11c-2.5-1-5-1-7.5.5-2.5-1.5-5-1.5-7.5-.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 5v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+  };
+  function envuelveTablas(nodo) {
+    nodo.querySelectorAll('table').forEach(function (tb) {
+      if (tb.parentNode.classList && tb.parentNode.classList.contains('tabla-scroll')) return;
+      var w = el('div', 'tabla-scroll');
+      tb.parentNode.insertBefore(w, tb); w.appendChild(tb);
+    });
+    return nodo;
+  }
+  /* La teoría que sale del dossier trae un h3 por apartado, y una sesión puede
+     traer más de mil palabras: los ejercicios quedaban a varias pantallas del
+     título del carril. Por encima de PLIEGUE palabras, cada apartado se pliega
+     bajo su título; por debajo, la teoría se lee seguida, como en el papel. */
+  var PLIEGUE = 1200;
+  function pliegaApartados(nodo) {
+    var h3s = Array.prototype.slice.call(nodo.children).filter(function (x) { return x.tagName === 'H3'; });
+    if (!h3s.length) return nodo;
+    if ((nodo.textContent.match(/\S+/g) || []).length <= PLIEGUE) return nodo;
+    h3s.forEach(function (h) {
+      var det = el('details', 'ap-dossier');
+      var sum = el('summary');
+      nodo.insertBefore(det, h);
+      sum.appendChild(h);
+      det.appendChild(sum);
+      while (det.nextSibling && det.nextSibling.tagName !== 'H3') det.appendChild(det.nextSibling);
+    });
+    return nodo;
+  }
+  /* la teoría del carril partida en bloques: lo anterior al primer encabezado y
+     un bloque por cada <h3> o <h4>. La teoría que sale del dossier trae un h3 por
+     apartado y un h4 por subapartado; el bloque de un h3 lleva dentro sus h4, y
+     el de un h4 sabe de qué h3 es. "apoyo" del ejercicio dice cuáles enseñar.
+     _teoria_web.py hace el mismo corte en Python. */
+  function bloquesTeoria(html) {
+    var partes = (html || '').split(/(<h[34][^>]*>[\s\S]*?<\/h[34]>)/);
+    var out = [{ titulo: '', html: partes[0], padre: null }], h3 = null;
+    for (var i = 1; i < partes.length; i += 2) {
+      var tit = partes[i].replace(/<[^>]+>/g, '').trim();
+      var cuerpo = partes[i] + (partes[i + 1] || '');
+      var es3 = /^<h3/i.test(partes[i]);
+      if (es3) {
+        for (var j = i + 2; j < partes.length && !/^<h3/i.test(partes[j]); j += 2)
+          cuerpo += partes[j] + (partes[j + 1] || '');
+        h3 = tit;
+      }
+      out.push({ titulo: tit, html: cuerpo, padre: es3 ? null : h3 });
+    }
+    return out;
+  }
+  function teoriaDe(c, ej) {
+    var frag = el('div', 'v-teoria');
+    if (ej.apoyo_html) {
+      /* el ejercicio trae su propia explicación; la teoría del carril queda debajo, plegada */
+      frag.appendChild(el('div', 'v-bloque', ej.apoyo_html));
+      var det0 = el('details', 'v-todo');
+      det0.appendChild(el('summary', null, 'Toda la teoría de este carril'));
+      det0.appendChild(el('div', 'v-bloque', c.teoria));
+      frag.appendChild(det0);
+      return envuelveTablas(frag);
+    }
+    var bs = bloquesTeoria(c.teoria), ap = ej.apoyo;
+    var parcial = ap && ap !== 'todo' && bs.length > 1;
+    if (parcial) {
+      var elegidos = bs.filter(function (b) {
+        return (b.titulo === '' && ap.indexOf('intro') >= 0) || (b.titulo && ap.indexOf(b.titulo) >= 0);
+      }).filter(function (b) {
+        /* un subapartado cuyo apartado también se enseña ya va dentro de él */
+        return !(b.padre && ap.indexOf(b.padre) >= 0);
+      });
+      if (!elegidos.length) parcial = false;
+      else {
+        elegidos.forEach(function (b) { frag.appendChild(el('div', 'v-bloque', b.html)); });
+        var det = el('details', 'v-todo');
+        det.appendChild(el('summary', null, 'Toda la teoría de este carril'));
+        det.appendChild(el('div', 'v-bloque', c.teoria));
+        frag.appendChild(det);
+      }
+    }
+    if (!parcial) frag.appendChild(el('div', 'v-bloque', c.teoria));
+    return envuelveTablas(frag);
+  }
+  function botonIcono(clase, icono, etiqueta, titulo) {
+    var b = el('button', 'ej-ico ' + clase, icono + '<span>' + etiqueta + '</span>');
+    b.type = 'button';
+    b.title = titulo;
+    b.setAttribute('aria-label', titulo);
+    return b;
+  }
+  /* ¿el ejercicio pregunta por el texto del día? Se miran el título, la ayuda y
+     los enunciados: la línea, el párrafo, el autor, «el texto». Los martes de
+     PAU el texto va en su propio carril y las preguntas sobre él, en otros; sin
+     esto, esas preguntas no llevaban el icono. "usa_texto" en el JSON manda. */
+  var RE_TEXTO = /(qu[ée] l[íi]nea|la l[íi]nea \d|las l[íi]neas \d|l[íi]neas? \d+|p[áa]rrafo|el texto|del texto|en el texto|fragmento|seg[úu]n (el|la) autor|la autora|el autor|el narrador|la columna)/i;
+  function hablaDelTexto(ej) {
+    if (ej.usa_texto === true || ej.usa_texto === false) return ej.usa_texto;
+    if (ej.tipo === 'cazar') return false;   /* lleva su propio texto */
+    var todo = [ej.titulo || '', ej.ayuda || ''];
+    (ej.items || []).forEach(function (it) { todo.push(it.enun || ''); });
+    return RE_TEXTO.test(todo.join(' ').replace(/<[^>]+>/g, ' '));
+  }
+
+  /* ---------- persistencia ---------- */
+  function carga() {
+    try {
+      var x = localStorage.getItem(LLAVE);
+      estado = x ? JSON.parse(x) : {};
+    } catch (e) { estado = {}; }
+    estado = compatible(estado);
+  }
+  /* Si la página ha cambiado de versión (DIA.revision), los ejercicios ya no
+     están en el mismo orden y el progreso guardado apuntaría a otro sitio:
+     se descarta. Sin revisión declarada, se acepta todo, como antes. */
+  function compatible(e) {
+    if (!e || typeof e !== 'object') return {};
+    if (DIA.revision && e._rev !== DIA.revision) return {};
+    return e;
+  }
+  function guarda() {
+    try {
+      if (DIA.revision) estado._rev = DIA.revision;
+      localStorage.setItem(LLAVE, JSON.stringify(estado));
+    } catch (e) { }
+  }
+  function est(n) {
+    if (!estado[n]) estado[n] = { v: {}, r: {}, hecho: false };
+    return estado[n];
+  }
+
+  /* ---------- render de un ejercicio ---------- */
+  function pinta(ej, idx) {
+    var n = idx + 1;
+    var box = el('div', 'ej');
+    box.id = 'ej' + n;
+
+    var h = el('div', 'ej-h');
+    h.appendChild(el('div', 'num', String(n)));
+    h.appendChild(el('div', 'ej-t', ej.titulo));
+    box.appendChild(h);
+    /* de qué ejercicio del dossier sale: el mismo que el alumno tiene en papel */
+    if (ej.dossier_txt) box.appendChild(el('p', 'ej-dossier', ej.dossier_txt));
+    if (ej.ayuda) box.appendChild(el('p', 'ej-ayuda', ej.ayuda));
+
+    var cont = el('div', 'items');
+    box.appendChild(cont);
+    var e = est(n);
+    if (ej.tipo === 'cazar' && e.versionCaza !== 2) {
+      delete e.mejor;
+      e.versionCaza = 2;
+    }
+
+    function cambio() {
+      e.hecho = false;
+      e.r = {};
+      cont.querySelectorAll('.item').forEach(function (f) {
+        f.classList.remove('ok', 'ko', 'medio');
+        var d = f.querySelector('.dice'); if (d) d.remove();
+      });
+      guarda(); marcaTxt(); progreso();
+    }
+
+    (ej.items || []).forEach(function (it, i) {
+      var k = String(i + 1);
+      var fila = el('div', 'item');
+      fila.dataset.k = k;
+      var lin = el('div', 'item-l');
+      if (it.num || (ej.items || []).length > 1) lin.appendChild(el('span', 'letra', rotulo(it, i)));
+      var enun = el('div', 'enun');
+      enun.innerHTML = it.enun || it.palabra || '';
+      enun.id = 'enun-' + n + '-' + k;
+      lin.appendChild(enun);
+      if (it.conv) lin.appendChild(el('span', 'conv', it.conv));
+      fila.appendChild(lin);
+
+      var campo;
+      if (ej.tipo === 'opcion') {
+        campo = el('div', 'ops');
+        (it.ops || ej.ops || []).forEach(function (o) {
+          var b = el('button', 'op', o);
+          b.type = 'button';
+          b.setAttribute('aria-pressed', e.v[k] === o ? 'true' : 'false');
+          b.onclick = function () {
+            campo.querySelectorAll('.op').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+            b.setAttribute('aria-pressed', 'true');
+            e.v[k] = o; cambio();
+          };
+          campo.appendChild(b);
+        });
+        lin.appendChild(campo);
+
+      } else if (ej.tipo === 'clasificar' || ej.tipo === 'emparejar') {
+        campo = el('select');
+        campo.appendChild(new Option('—', ''));
+        (ej.ops || []).forEach(function (o) { campo.appendChild(new Option(o, o)); });
+        campo.value = e.v[k] || '';
+        campo.onchange = function () { e.v[k] = campo.value; cambio(); };
+        lin.appendChild(campo);
+
+      } else if (ej.tipo === 'justificar' || ej.tipo === 'abierta' || ej.tipo === 'orden') {
+        campo = el('textarea');
+        campo.value = e.v[k] || '';
+        campo.placeholder = ej.pide || (ej.tipo === 'justificar' ? 'Explica por qué…' : 'Escribe aquí tu respuesta…');
+        var cuenta = null;
+        /* la consigna de extensión puede ir en el ítem: el mismo plan, en 50-80 y en 150-200 */
+        var P0 = it.palabras || ej.palabras;
+        if (ej.tipo === 'abierta' && P0) {
+          /* consigna de extensión: {min, max} o {objetivo}. Se cuenta lo escrito,
+             que es lo que el alumno tiene que hacer en el examen antes de entregar */
+          campo.classList.add('larga');
+          cuenta = el('div', 'cuenta', '');
+          var pintaCuenta = function () {
+            var n = (campo.value.match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu) || []).length;
+            var P = P0, t = n + (n === 1 ? ' palabra' : ' palabras'), fuera = false;
+            if (P.min != null && P.max != null) {
+              t += ' · consigna: entre ' + P.min + ' y ' + P.max;
+              fuera = n > 0 && (n < P.min || n > P.max);
+            } else if (P.objetivo != null) {
+              t += ' · consigna: unas ' + P.objetivo;
+              fuera = n > 0 && n < 50;   /* por debajo de cincuenta, la redacción es cero */
+            }
+            cuenta.textContent = t;
+            cuenta.classList.toggle('fuera', fuera);
+          };
+          pintaCuenta();
+          campo._cuenta = pintaCuenta;
+        }
+        campo.oninput = function () { e.v[k] = campo.value; if (cuenta) pintaCuenta(); cambio(); };
+        fila.appendChild(campo);
+        if (cuenta) fila.appendChild(cuenta);
+
+      } else if (ej.tipo === 'cazar') {
+        /* cada palabra se identifica por su POSICIÓN, no por cómo se escribe:
+           si «había» sale dos veces, son dos dianas distintas */
+        campo = el('div', 'caza');
+        var trozos = (it.texto || '').split(/(\s+)/);
+        var limpios = [];
+        trozos.forEach(function (tk) {
+          if (tk.trim()) limpios.push(tk.replace(/^[¿¡(«"']+|[.,;:!?)»"']+$/g, ''));
+        });
+        /* progreso antiguo: guardaba palabras. Se traduce a posiciones */
+        var marcadas0 = String(e.v[k] || '').split('|').filter(Boolean);
+        if (marcadas0.some(function (x) { return !/^\d+$/.test(x); })) {
+          var conv = [];
+          marcadas0.forEach(function (pal0) {
+            limpios.forEach(function (l, n) { if (l === pal0) conv.push(String(n)); });
+          });
+          marcadas0 = conv; e.v[k] = conv.join('|'); guarda();
+        }
+        var j = 0;
+        trozos.forEach(function (tk) {
+          if (!tk.trim()) { campo.appendChild(document.createTextNode(tk)); return; }
+          var limpio = tk.replace(/^[¿¡(«"']+|[.,;:!?)»"']+$/g, '');
+          var ix = String(j++);
+          var w = el('span', 'tk');
+          w.textContent = tk;
+          w.dataset.p = limpio;
+          w.dataset.i = ix;
+          w.setAttribute('role', 'button');
+          w.tabIndex = 0;
+          w.setAttribute('aria-pressed', marcadas0.indexOf(ix) !== -1 ? 'true' : 'false');
+          if (marcadas0.indexOf(ix) !== -1) w.classList.add('sel');
+          w.onclick = function () {
+            if (/(^| )(ok|ko|medio)( |$)/.test(fila.className)) return;
+            var lista = String(e.v[k] || '').split('|').filter(Boolean);
+            var i2 = lista.indexOf(ix);
+            if (i2 === -1) { lista.push(ix); w.classList.add('sel'); }
+            else { lista.splice(i2, 1); w.classList.remove('sel'); }
+            w.setAttribute('aria-pressed', lista.indexOf(ix) !== -1 ? 'true' : 'false');
+            e.v[k] = lista.join('|'); guarda();
+          };
+          w.onkeydown = function (event) {
+            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); w.click(); }
+          };
+          campo.appendChild(w);
+        });
+        fila.appendChild(campo);
+
+      } else { /* hueco */
+        campo = el('input');
+        campo.type = 'text';
+        /* una frase entera no cabe en 190 px: el campo va debajo, a todo el ancho */
+        if (it.ancho) campo.className = 'ancho';
+        else if (it.corto !== false) campo.className = 'corto';
+        campo.value = e.v[k] || '';
+        campo.oninput = function () { e.v[k] = campo.value; cambio(); };
+        lin.appendChild(campo);
+      }
+      if (campo && /^(INPUT|TEXTAREA|SELECT)$/.test(campo.tagName)) campo.setAttribute('aria-labelledby', enun.id);
+      cont.appendChild(fila);
+    });
+
+    /* botonera */
+    var bar = el('div', 'bar');
+    var bC = el('button', 'acc', ej.tipo === 'abierta' || ej.tipo === 'orden' ? 'Ver la clave' : 'Corregir');
+    bC.type = 'button';
+    var bR = el('button', 'acc gh', 'Borrar');
+    bR.type = 'button';
+    var marca = el('span', 'marca', '');
+    marca.setAttribute('aria-live', 'polite');
+    bar.appendChild(bC); bar.appendChild(bR); bar.appendChild(marca);
+    box.appendChild(bar);
+    if (ej.tipo === 'cazar') box.insertBefore(el('p', 'ej-ayuda', 'Puntuación de práctica: cada palabra que debías marcar suma 1; cada selección de más resta 1. El mínimo es 0.'), cont);
+    if (ej.tipo === 'justificar') box.insertBefore(el('p', 'ej-ayuda', 'Comprobación orientativa: el programa busca en tu frase los conceptos de la clave y descuenta los que niegas; no entiende la frase entera. Compara siempre con el modelo.'), cont);
+
+    /* solución */
+    var sol = el('details', 'sol');
+    sol.appendChild(el('summary', null, 'La clave' + (ej.criterio ? ' y el criterio' : '')));
+    var sc = el('div', 'sol-c');
+    (ej.items || []).forEach(function (it, i) {
+      /* una clave con varias respuestas válidas las separa con «|» en el JSON;
+         en pantalla van con « / », que se lee y deja cada palabra entera */
+      /* "razones": la clave lleva detrás de cada respuesta su explicación, y no
+         solo al fallarla (el segundo dossier, 31-12-2026) */
+      if (it.sol) sc.appendChild(el('p', null, '<b>' + rotulo(it, i) + '</b> ' +
+        String(it.sol).split('|').join(' / ') +
+        (ej.razones && it.porque && !(i && ej.items[i - 1].porque === it.porque) ? ' <span class="razon">' + it.porque + '</span>' : '')));
+      else if (it.modelo) sc.appendChild(el('p', null, '<b>' + rotulo(it, i) + '</b> ' + it.modelo));
+    });
+    (ej.modelos || []).forEach(function (m) { sc.appendChild(el('div', 'modelo', m)); });
+    if (ej.criterio) sc.appendChild(el('div', 'crit', '<b>Criterio:</b> ' + ej.criterio));
+    if (ej.remate) sc.appendChild(el('p', null, ej.remate));
+    sol.appendChild(sc);
+    box.appendChild(sol);
+
+    function marcaTxt() {
+      if (ej.tipo === 'abierta' || ej.tipo === 'orden') { marca.textContent = e.hecho ? 'Revisión manual: compara con la clave' : ''; return; }
+      if (!e.hecho) { marca.innerHTML = e.mejor != null ? 'mejor: <span class="mejor">' + e.mejor + '/' + e.total + '</span>' : ''; return; }
+      var t = e.aciertos + '/' + e.total;
+      if (e.mejor != null && e.mejor > e.aciertos) t += ' · mejor: <span class="mejor">' + e.mejor + '/' + e.total + '</span>';
+      marca.innerHTML = t;
+    }
+
+    function corrige() {
+      var ok = 0, tot = 0;
+      cont.querySelectorAll('.item').forEach(function (fila, i) {
+        var k = fila.dataset.k, it = ej.items[i];
+        fila.classList.remove('ok', 'ko', 'medio');
+        var vieja = fila.querySelector('.dice'); if (vieja) vieja.remove();
+        var dado = e.v[k] || '';
+
+        if (ej.tipo === 'abierta' || ej.tipo === 'orden') {
+          if (it.modelo) {
+            var d0 = el('div', 'dice h', '<b>Modelo:</b> ' + it.modelo);
+            fila.appendChild(d0);
+          }
+          return;
+        }
+        if (ej.tipo !== 'cazar') tot++;   /* en «cazar» cada falta cuenta como un punto */
+
+        if (ej.tipo === 'cazar') {
+          var faltas2 = it.faltas || {};
+          /* una clave «palabra» marca todas sus apariciones; «palabra#2», solo
+             la segunda: en un texto que se puntúa o se subraya, la misma
+             palabra puede ser diana en un sitio y no en otro (30-11-2026) */
+          var pal = {}, dianas = [], llave = {}, vez = {};
+          var tiene2 = function (x) { return Object.prototype.hasOwnProperty.call(faltas2, x); };
+          fila.querySelectorAll('.tk').forEach(function (w) {
+            var p = w.dataset.p;
+            pal[w.dataset.i] = p;
+            vez[p] = (vez[p] || 0) + 1;
+            var kk = tiene2(p + '#' + vez[p]) ? p + '#' + vez[p] : (tiene2(p) ? p : null);
+            if (kk) { dianas.push(w.dataset.i); llave[w.dataset.i] = kk; }
+          });
+          var marcadas = String(dado || '').split('|').filter(Boolean);
+          var aciertan = marcadas.filter(function (x) { return dianas.indexOf(x) !== -1; });
+          var sobran = marcadas.filter(function (x) { return dianas.indexOf(x) === -1; });
+          var faltan = dianas.filter(function (x) { return marcadas.indexOf(x) === -1; });
+          fila.querySelectorAll('.tk').forEach(function (w) {
+            var esFalta = dianas.indexOf(w.dataset.i) !== -1,
+                marcada = marcadas.indexOf(w.dataset.i) !== -1;
+            w.classList.remove('sel');
+            if (esFalta && marcada) w.classList.add('bien');
+            else if (esFalta) w.classList.add('perdida');
+            else if (marcada) w.classList.add('sobra');
+          });
+          var voces = function (lista) {
+            var vistas = [];
+            lista.forEach(function (x) { if (vistas.indexOf(pal[x]) === -1) vistas.push(pal[x]); });
+            return vistas;
+          };
+          var puntos = Math.max(0, aciertan.length - sobran.length);
+          tot += dianas.length; ok += puntos;
+          var msg = '<b>' + puntos + ' de ' + dianas.length + '.</b> Aciertos: ' + aciertan.length + '. Selecciones de más: ' + sobran.length + '. ';
+          if (faltan.length) {
+            var vistas2 = [];
+            faltan.forEach(function (x) { if (vistas2.indexOf(llave[x]) === -1) vistas2.push(llave[x]); });
+            msg += 'Se te han escapado: ' + vistas2.map(function (kk) {
+              return '<b>' + kk.split('#')[0] + '</b> → ' + faltas2[kk]; }).join(' · ') + '. ';
+          }
+          if (sobran.length) msg += 'No correspondía marcar: ' + voces(sobran).join(', ') + '.';
+          if (!faltan.length && !sobran.length) msg = '<b>Las ' + dianas.length + '.</b> Ni una de más.';
+          fila.appendChild(el('div', 'dice ' + (faltan.length || sobran.length ? 'h' : 'b'), msg));
+          fila.classList.add(faltan.length || sobran.length ? 'medio' : 'ok');
+          e.r[k] = puntos;
+          return;
+        }
+
+        if (ej.tipo === 'justificar') {
+          var partes = (it.requiere || []).length;
+          var faltan = (it.requiere || []).filter(function (grupo) {
+            return !grupo.some(function (v) { return tiene(dado, v); });
+          });
+          if (!dado.trim()) {
+            fila.classList.add('ko');
+            fila.appendChild(el('div', 'dice m', 'Sin contestar.'));
+          } else if (copiado(dado, it.enun, ej.ayuda)) {
+            fila.classList.add('medio');
+            fila.appendChild(el('div', 'dice h', 'Has copiado el enunciado. Falta tu explicación.'));
+            e.r[k] = 0;
+            return;
+          } else if (faltan.length === 0) {
+            ok++; fila.classList.add('ok');
+            fila.appendChild(el('div', 'dice b', '<b>Bien.</b> ' +
+              (partes === 1 ? 'Has nombrado lo principal.' : 'Has nombrado las ' + (partes === 2 ? 'dos' : partes === 3 ? 'tres' : partes) + ' ideas de la clave.') +
+              ' Lee el modelo y comprueba que tu frase dice lo mismo.'));
+          } else {
+            fila.classList.add('medio');
+            var pistas = faltan.map(function (g) { return '<b>' + g[0].replace(/^=/, '') + '</b>'; }).join(' · ');
+            fila.appendChild(el('div', 'dice h',
+              partes === 1 ? 'Falta lo principal: ' + pistas + '. Compara con el modelo.'
+                : 'Falta una parte: ' + pistas + '. Compara con el modelo: la respuesta completa lleva las ' +
+                  (partes === 2 ? 'dos' : partes === 3 ? 'tres' : partes) + '.'));
+          }
+          e.r[k] = faltan.length === 0 ? 1 : 0;
+          return;
+        }
+
+        var espera = it.sol_c != null ? it.sol_c : it.sol;
+        var estricto = !!(ej.estricto || it.estricto);
+        var bien = coincide(dado, espera, estricto, !!(ej.signos || it.signos)) ||
+          !!(it.trozos && dado.trim() && encaja(dado, it.trozos, estricto));
+        e.r[k] = bien ? 1 : 0;
+        if (bien) { ok++; fila.classList.add('ok'); }
+        else {
+          fila.classList.add('ko');
+          var t = dado.trim() ? '<b>No.</b> ' : 'Sin contestar. ';
+          /* la palabra es la buena y solo falla el signo: eso se dice aparte */
+          if (dado.trim() && estricto && coincide(dado, espera, false))
+            t = '<b>Casi.</b> La palabra es esa; lo que está mal puesto es el signo. Va así: ';
+          t += String(espera).split('|')[0];
+          if (it.porque) t += ' — ' + it.porque;
+          fila.appendChild(el('div', 'dice m', t));
+        }
+      });
+
+      e.hecho = true; e.aciertos = ok; e.total = tot;
+      e.mejor = (e.mejor == null) ? ok : Math.max(e.mejor, ok);
+      guarda(); marcaTxt(); sol.open = true; progreso();
+      if (tot) aviso(ok + ' de ' + tot);
+    }
+
+    bC.onclick = corrige;
+    bR.onclick = function () {
+      e.v = {}; e.r = {}; e.hecho = false; e.aciertos = 0;
+      guarda();
+      cont.querySelectorAll('.item').forEach(function (f) {
+        f.classList.remove('ok', 'ko', 'medio');
+        var d = f.querySelector('.dice'); if (d) d.remove();
+        f.querySelectorAll('input,textarea').forEach(function (x) { x.value = ''; if (x._cuenta) x._cuenta(); });
+        f.querySelectorAll('select').forEach(function (x) { x.value = ''; });
+        f.querySelectorAll('.op').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        f.querySelectorAll('.tk').forEach(function (x) { x.classList.remove('sel', 'bien', 'perdida', 'sobra'); x.setAttribute('aria-pressed', 'false'); });
+      });
+      sol.open = false; marcaTxt(); progreso();
+    };
+
+    marcaTxt();
+    if (e.hecho) corrige();
+    ejercicios.push({ n: n, ej: ej });
+    return box;
+  }
+
+  /* ---------- progreso ---------- */
+  function progreso() {
+    var hechos = 0, tot = 0, ac = 0, punt = 0;
+    ejercicios.forEach(function (x) {
+      var e = estado[x.n];
+      if (x.ej.tipo === 'abierta' || x.ej.tipo === 'orden') return;
+      tot++;
+      if (e && e.hecho) { hechos++; ac += e.aciertos; punt += e.total; }
+    });
+    var pc = tot ? Math.round(hechos / tot * 100) : 0;
+    document.querySelector('.barra>i').style.width = pc + '%';
+    document.getElementById('progtxt').innerHTML =
+      hechos + ' de ' + tot + ' corregidos' + (punt ? ' · <b>' + ac + '/' + punt + '</b>' : '');
+  }
+
+  /* ---------- exportar / importar ---------- */
+  function exporta() {
+    var datos = { unidad: DIA.dia, fecha: DIA.fecha, curso: 'PAU +25 Castellà 26-27', estado: estado };
+    var b = new Blob([JSON.stringify(datos, null, 1)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = 'pau-dia-' + String(DIA.dia).padStart(2, '0') + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    aviso('Progreso descargado');
+  }
+  function importa() {
+    var i = document.createElement('input');
+    i.type = 'file'; i.accept = '.json,application/json';
+    i.onchange = function () {
+      var f = i.files[0]; if (!f) return;
+      var fr = new FileReader();
+      fr.onload = function () {
+        try {
+          var d = JSON.parse(fr.result);
+          var e2 = d.estado || d;
+          if (d.curso && d.curso.indexOf('PAU') < 0) {
+            aviso('Ese archivo es de otra materia, no de PAU +25'); return;
+          }
+          if (d.unidad != null && String(d.unidad) !== String(DIA.dia)) {
+            aviso('Ese archivo es del día ' + d.unidad + ', no de este'); return;
+          }
+          if (DIA.revision && e2._rev && e2._rev !== DIA.revision) {
+            aviso('Ese progreso es de otra versión de esta página y no se puede cargar'); return;
+          }
+          /* un progreso es {número: {v, r, hecho}}: cualquier otra cosa borraría el que hay */
+          if (typeof e2 !== 'object' || e2 === null || Array.isArray(e2) || !Object.keys(e2).every(function (q) {
+            return q === '_rev' || (/^\d/.test(q) && e2[q] && typeof e2[q] === 'object' && 'v' in e2[q]);
+          }) || (!d.estado && !Object.keys(e2).length)) { aviso('Ese archivo no es un progreso de estas páginas'); return; }
+          estado = e2;
+          guarda(); location.reload();
+        } catch (e) { aviso('Ese archivo no se puede leer'); }
+      };
+      fr.readAsText(f);
+    };
+    i.click();
+  }
+
+  /* ---------- arranque ---------- */
+  function arranca() {
+    carga();
+    var env = document.querySelector('.env');
+    /* accesos a los carriles, fijos arriba: la página es larga y en móvil más */
+    if (DIA.carriles.length > 1) {
+      var nav = el('nav', 'carriles');
+      DIA.carriles.forEach(function (c, i) {
+        var a = el('a', null, c.chapa.replace('Carril ', '') + ' · ' + c.titulo);
+        a.href = '#carril-' + (i + 1);
+        nav.appendChild(a);
+      });
+      env.appendChild(nav);
+    }
+    /* el primer carril del día que lleva texto, para los ejercicios de otros
+       carriles que preguntan por él */
+    var lecturaDelDia = -1;
+    DIA.carriles.forEach(function (x, i) { if (lecturaDelDia < 0 && x.lectura) lecturaDelDia = i; });
+    DIA.carriles.forEach(function (c, ci) {
+      var sec = el('section', 'carril');
+      sec.id = 'carril-' + (ci + 1);
+      var h2 = el('h2', null, '');
+      h2.appendChild(el('span', 'chapa', c.chapa));
+      h2.appendChild(el('span', null, c.titulo));
+      sec.appendChild(h2);
+      if (c.meta) sec.appendChild(el('p', 'meta', c.meta));
+      /* de donde sale esto en el dossier de papel, con su pagina: es lo que
+         contesta «abran el cuaderno, pero por donde» cuando alguien llega a
+         clase con el dossier impreso y no con la pagina */
+      if (c.cuaderno_txt) {
+        sec.appendChild(el('p', 'cuaderno',
+          '<b>En el dossier:</b> ' + c.cuaderno_txt));
+      }
+      /* el texto de partida, con las líneas numeradas como en el examen */
+      if (c.lectura) {
+        var L = c.lectura;
+        var caja = el('div', 'lectura');
+        caja.id = 'lectura-' + (ci + 1);
+        if (L.titulo) caja.appendChild(el('div', 'lec-t', L.titulo));
+        if (L.entrada) caja.appendChild(el('div', 'lec-f', L.entrada));
+        var cuerpo = el('div', 'lec-c'), nlin = 0;
+        (L.lineas || []).forEach(function (t) {
+          if (!t) { cuerpo.appendChild(el('div', 'lec-l blanco')); return; }  /* el hueco entre
+                                                       párrafos no gasta número, como en la prueba */
+          nlin++;
+          var fila = el('div', 'lec-l');
+          fila.appendChild(el('span', 'lec-n', String(nlin)));   /* todas numeradas */
+          fila.appendChild(el('span', 'lec-x', t));
+          cuerpo.appendChild(fila);
+        });
+        caja.appendChild(cuerpo);
+        /* el pie de los textos de examen acaba con el nombre del cuadernillo
+           —Exámenes/2019_general_llengua_castellana_titular.pdf—: un <wbr> detrás
+           de cada barra y de cada guion bajo deja partir el renglón por ahí, y no
+           por dentro de una palabra. Las etiquetas no se tocan. */
+        if (L.pie) caja.appendChild(el('div', 'lec-p', L.pie.split(/(<[^>]+>)/).map(function (s, i) {
+          return i % 2 ? s : s.replace(/([\/_])/g, '$1<wbr>');
+        }).join('')));
+        sec.appendChild(caja);
+      }
+      if (c.teoria) {
+        var t = el('div', c.teoria_dossier ? 'teoria dossier' : 'teoria', c.teoria);
+        if (c.teoria_dossier) pliegaApartados(t);
+        envuelveTablas(t);
+        sec.appendChild(t);
+      }
+      var yaWeb = false;
+      (c.ejercicios || []).forEach(function (ej) {
+        /* los ejercicios del dossier van primero; los que no están en papel,
+           detrás de un rótulo que lo dice */
+        if (ej.solo_web && !yaWeb) {
+          sec.appendChild(el('p', 'solo-web', 'Práctica que solo está en la web'));
+          yaWeb = true;
+        }
+        var box = pinta(ej, ejercicios.length);
+        var cab = box.querySelector('.ej-h');
+        var iconos = el('div', 'ej-icos');
+        /* las preguntas van sobre el texto: se abre encima, sin perder el sitio.
+           Si el carril no tiene texto pero el día sí, en otro carril, y el
+           ejercicio pregunta por él, el icono abre ese */
+        /* "usa_texto": false quita el icono también en el carril del texto: lo
+           llevan las preguntas que van sobre otro texto, el que trae la teoría */
+        var li = ej.usa_texto === false || ej.texto_html ? -1 :
+          (c.lectura ? ci : (hablaDelTexto(ej) ? lecturaDelDia : -1));
+        /* el ejercicio que pregunta por un texto del dossier que hoy no está en
+           la página trae el suyo */
+        if (ej.texto_html) {
+          var btx = botonIcono('ico-texto', ICONO.texto, 'texto', 'Ver el texto');
+          btx.onclick = function () {
+            var caja = envuelveTablas(el('div', 'teoria dossier', ej.texto_html));
+            abreVentana(c.chapa + ' · el texto', ej.texto_titulo || 'El texto', caja, btx);
+          };
+          iconos.appendChild(btx);
+        }
+        if (li >= 0) {
+          var bt = botonIcono('ico-texto', ICONO.texto, 'texto', 'Ver el texto');
+          bt.onclick = function () {
+            var copia = document.getElementById('lectura-' + (li + 1)).cloneNode(true);
+            copia.removeAttribute('id');
+            var t0 = copia.querySelector('.lec-t');   /* el título ya va en la cabecera de la ventana */
+            if (t0) t0.remove();
+            abreVentana(c.chapa + ' · el texto', DIA.carriles[li].lectura.titulo || 'El texto', copia, bt);
+          };
+          iconos.appendChild(bt);
+        }
+        if (c.teoria) {
+          var bq = botonIcono('ico-teoria', ICONO.teoria, 'teoría', 'Ver la teoría que ayuda con este ejercicio');
+          bq.onclick = function () {
+            abreVentana(c.chapa + ' · teoría para este ejercicio', ej.titulo, teoriaDe(c, ej), bq);
+          };
+          iconos.appendChild(bq);
+        }
+        if (iconos.children.length) cab.appendChild(iconos);
+        sec.appendChild(box);
+      });
+      env.appendChild(sec);
+    });
+    if (DIA.pie) {
+      var f = el('footer', 'fin', DIA.pie);
+      env.appendChild(f);
+    }
+    document.getElementById('bexp').onclick = exporta;
+    document.getElementById('bimp').onclick = importa;
+    document.getElementById('bres').onclick = function () {
+      if (!confirm('¿Borrar todo el progreso de este día?')) return;
+      localStorage.removeItem(LLAVE); location.reload();
+    };
+    progreso();
+    vigilaCortes();
+  }
+
+  /* Ninguna palabra se parte de un renglón a otro (lo pidió Osky el
+     24-09-2026). El navegador admite un corte detrás de un guion, de una
+     barra o de unos puntos suspensivos, y a los dos lados de una raya: «-aba»
+     podía quedar con el guion al final de una línea y «aba» al principio de
+     la siguiente, y una raya de cierre podía abrir renglón. Cada palabra que
+     lleva uno de esos signos va
+     en un <span class="nb">, que no se parte. Las de más de treinta
+     caracteres, como un nombre de archivo o un enlace, se dejan partir,
+     porque en un móvil no caben en un renglón. Los textos de «cazar» no se
+     tocan: cada palabra ya es su propio <span class="tk">. */
+  var PARTIBLE = /[-\u2010\u2011\u2013\u2014\u2026\/]/;
+  function partible(t) { return t.length > 1 && t.length <= 30 && PARTIBLE.test(t); }
+  function sinPartir(raiz) {
+    var w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentElement;
+        if (!p || !PARTIBLE.test(n.data)) return NodeFilter.FILTER_REJECT;
+        if (p.closest('script,style,textarea,.caza,.nb')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodos = [];
+    while (w.nextNode()) nodos.push(w.currentNode);
+    nodos.forEach(function (n) {
+      var trozos = n.data.split(/(\s+)/);
+      if (!trozos.some(partible)) return;
+      var frag = document.createDocumentFragment();
+      trozos.forEach(function (t) {
+        if (partible(t)) {
+          var s = document.createElement('span');
+          s.className = 'nb';
+          s.textContent = t;
+          frag.appendChild(s);
+        } else if (t) frag.appendChild(document.createTextNode(t));
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
+  /* la página se pinta entera al arrancar, pero la ventana de teoría, las
+     soluciones y los veredictos se escriben después: se vigila el cuerpo */
+  function vigilaCortes() {
+    sinPartir(document.body);
+    new MutationObserver(function (cambios) {
+      cambios.forEach(function (c) {
+        c.addedNodes.forEach(function (n) {
+          if (n.nodeType === 1) sinPartir(n);
+          else if (n.nodeType === 3 && n.parentElement) sinPartir(n.parentElement);
+        });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arranca);
+  else arranca();
+})();
+
+</script>
+</body>
+</html>

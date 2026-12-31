@@ -1,0 +1,1328 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Día 40 · 9 mar · PAU +25</title>
+<style>
+:root{
+  --tinta:#1b1a17; --tinta2:#44403a; --tinta3:#6b655c;
+  --fondo:#faf8f4; --papel:#fff; --linea:#e3ded4;
+  --acento:#8a3324; --acento2:#f4ece4; --sobre:#fff;
+  --bien:#2f6b45; --bienf:#e8f3ec;
+  --mal:#a33b2a; --malf:#fbecea;
+  --medio:#946200; --mediof:#fdf3e0;
+  --r:10px; --sombra:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --tinta:#efeae2; --tinta2:#c6bfb4; --tinta3:#9c9489;
+    --fondo:#16150f; --papel:#1f1e18; --linea:#33312a;
+    --acento:#e0866f; --acento2:#2a231f; --sobre:#1b1a17;
+    --bien:#7fc79b; --bienf:#1c2a22;
+    --mal:#e29184; --malf:#2c1e1b;
+    --medio:#d9ac5a; --mediof:#2a2317;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);
+  font:16px/1.65 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;
+  font-variant-numeric:lining-nums;
+  -webkit-text-size-adjust:100%}
+/* El texto corrido va justificado y sin partir palabras (lo pidió Osky el
+   24-09-2026): sin partición, el renglón se iguala abriendo el espacio entre
+   palabras. A la izquierda se quedan los títulos, las tablas, los botones,
+   los campos que se rellenan y los textos de examen con las líneas
+   numeradas, porque cada fila copia un renglón del cuadernillo. */
+body{text-align:justify;hyphens:none;-webkit-hyphens:none}
+h1,h2,h3,h4,h5,h6,.kicker,.sub,.meta,.ej-t,.lec-t,.lec-f,.textoexamen,nav,summary,
+button,input,textarea,select,.ops,.chapa,.conv,.pie{text-align:left}
+.env{max-width:860px;margin:0 auto;padding:0 18px 90px}
+
+/* cabecera */
+/* vuelta al indice del sitio: sin esto las paginas de dia quedan sueltas */
+.volver{margin:0 0 14px;font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+.volver a{display:inline-block;color:var(--tinta3);text-decoration:none;
+  border:1px solid var(--linea);border-radius:100px;padding:7px 13px 7px 10px;
+  background:var(--papel);transition:border-color .13s,color .13s}
+.volver a::before{content:"← "}
+.volver a:hover,.volver a:focus-visible{color:var(--acento);border-color:var(--acento);outline:0}
+@media print{.volver{display:none}}
+header.top{padding:26px 0 20px;border-bottom:2px solid var(--tinta);margin-bottom:26px}
+.kicker{font:700 11px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--acento);margin-bottom:10px}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--tinta2);margin:0;font-size:14px}
+
+/* carriles */
+.carril{background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);
+  padding:22px 22px 8px;margin:0 0 24px;box-shadow:var(--sombra)}
+.carril>h2{margin:0 0 4px;font-size:19px;font-weight:600;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.chapa{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--acento);color:var(--sobre);padding:5px 9px;border-radius:100px;white-space:nowrap}
+.carril>.meta{color:var(--tinta3);font-size:13px;margin:0 0 18px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+/* de donde sale el carril en el dossier de papel, con su pagina */
+.carril>.cuaderno{font-size:13px;color:var(--tinta2);background:var(--acento2);
+  border-left:3px solid var(--acento);border-radius:0 6px 6px 0;
+  padding:9px 13px;margin:-8px 0 18px;line-height:1.5}
+.carril>h2+.cuaderno{margin-top:12px}
+.carril>.cuaderno b{color:var(--acento)}
+@media print{.carril>.cuaderno{background:transparent;border-left-color:var(--linea)}}
+
+/* teoría */
+.nota{background:var(--acento2);border-left:3px solid var(--acento);
+  padding:13px 16px;border-radius:0 8px 8px 0;margin:16px 0;font-size:14px}
+.nota p:first-child{margin-top:0}.nota p:last-child{margin-bottom:0}
+.nota b,.nota strong{color:var(--acento)}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+th,td{border:1px solid var(--linea);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--acento2);font-weight:600;font-size:13px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.02em}
+.tabla-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* ejercicio: cada uno arranca con una regla que se ve, del color del acento al del papel */
+.ej{position:relative;margin-top:30px;padding:26px 0 6px}
+.ej::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--acento) 0,var(--acento) 34px,color-mix(in srgb,var(--acento) 45%,var(--linea)) 160px,var(--linea) 100%)}
+.ej-h{display:flex;gap:11px;align-items:flex-start;margin-bottom:6px}
+.num{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--acento);color:var(--sobre);
+  display:grid;place-items:center;font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;margin-top:0}
+.ej-t{flex:1;font-weight:700;font-size:16px;padding-top:3px}
+/* los iconos de cada ejercicio: texto y teoría, en una pseudoventana */
+.ej-icos{flex:0 0 auto;display:flex;gap:6px;align-self:flex-start}
+.ej-ico{display:inline-flex;align-items:center;gap:6px;font:700 11px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;
+  color:var(--tinta2);background:var(--fondo);border:1px solid var(--linea);border-radius:100px;
+  padding:6px 10px 6px 8px;cursor:pointer;transition:border-color .13s,color .13s,background .13s}
+.ej-ico svg{flex:0 0 auto}
+.ej-ico:hover,.ej-ico:focus-visible{border-color:var(--acento);color:var(--acento);outline:0}
+@media(max-width:560px){.ej-ico span{display:none}.ej-ico{padding:7px}}
+/* la pseudoventana */
+.velo{position:fixed;inset:0;z-index:40;background:rgba(20,18,12,.46);backdrop-filter:blur(3px);
+  display:flex;align-items:center;justify-content:center;padding:22px;opacity:0;transition:opacity .18s}
+.velo.on{opacity:1}
+.velo[hidden]{display:none}   /* el atributo hidden pierde contra display:flex si no se dice aquí */
+.ventana{background:var(--papel);color:var(--tinta);width:min(780px,100%);max-height:min(86vh,900px);
+  border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden;
+  transform:translateY(8px) scale(.985);transition:transform .18s}
+.velo.on .ventana{transform:none}
+.v-cab{display:flex;align-items:flex-start;gap:14px;padding:18px 20px 14px 24px;border-bottom:1px solid var(--linea);
+  background:var(--papel)}
+.v-txt{flex:1;min-width:0}
+.v-k{font:700 11px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--acento);margin-bottom:7px}
+.v-cab h2{margin:0;font-size:19px;font-weight:600;line-height:1.25}
+.v-x{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--linea);background:var(--fondo);
+  color:var(--tinta2);display:grid;place-items:center;cursor:pointer;margin:-4px -4px 0 0}
+.v-x:hover,.v-x:focus-visible{border-color:var(--acento);color:var(--acento);outline:0}
+.v-cuerpo{overflow:auto;padding:6px 24px 24px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.ventana::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;pointer-events:none;opacity:0;
+  background:linear-gradient(to bottom,transparent,var(--papel));transition:opacity .2s}
+.ventana{position:relative}
+.ventana.sigue::after{opacity:1}
+.v-cuerpo .lectura{margin:14px 0 0;border:0;padding:0;background:transparent}
+.v-bloque>h3:first-child{margin-top:18px}
+.v-bloque>p:first-child{margin-top:16px}
+details.v-todo{margin-top:22px;border-top:1px solid var(--linea);padding-top:8px}
+details.v-todo>summary{cursor:pointer;font:700 12px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);
+  padding:8px 0;list-style:none;user-select:none}
+details.v-todo>summary::-webkit-details-marker{display:none}
+details.v-todo>summary::before{content:"▸ ";color:var(--acento)}
+details.v-todo[open]>summary::before{content:"▾ "}
+details.v-todo>summary:hover{color:var(--tinta)}
+body.con-ventana{overflow:hidden}
+@media(max-width:560px){
+  .velo{padding:0;align-items:stretch}
+  .ventana{width:100%;max-height:none;height:100%;border-radius:0}
+  .v-cab{padding:14px 14px 12px 18px}
+  .v-cuerpo{padding:4px 18px 28px}
+}
+@media(prefers-reduced-motion:reduce){.velo,.ventana{transition:none}}
+nav.carriles{position:sticky;top:0;z-index:20;display:flex;gap:6px;flex-wrap:wrap;padding:8px 0;margin:0 0 6px;background:var(--fondo);border-bottom:1px solid var(--linea)}
+@media(max-width:560px){nav.carriles{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px 6px;padding:8px 18px}
+  nav.carriles::-webkit-scrollbar{display:none} nav.carriles a{white-space:nowrap;flex:0 0 auto}}
+nav.carriles a{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);text-decoration:none;border:1px solid var(--linea);border-radius:100px;padding:7px 11px;background:var(--fondo)}
+nav.carriles a:hover{border-color:var(--acento);color:var(--acento)}
+.carril{scroll-margin-top:52px}.lectura{scroll-margin-top:52px}
+.ej-ayuda{color:var(--tinta2);font-size:14px;margin:2px 0 12px 37px}
+.items{margin-left:37px}
+@media(max-width:560px){.ej-ayuda,.items{margin-left:0}}
+
+.item{padding:9px 0;border-bottom:1px dotted var(--linea)}
+.item:last-child{border-bottom:0}
+.item-l{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+.letra{color:var(--tinta2);font-weight:700;min-width:22px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;font-size:13px}
+.enun{flex:1;min-width:180px}
+.conv{font:700 11px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.06em;
+  color:var(--acento);background:var(--acento2);padding:3px 7px;border-radius:100px;white-space:nowrap}
+
+input[type=text],textarea,select{font:inherit;font-size:14px;color:var(--tinta);
+  background:var(--fondo);border:1px solid var(--linea);border-radius:7px;padding:7px 10px;
+  transition:border-color .15s,box-shadow .15s;max-width:100%}
+input[type=text]{width:190px}
+input[type=text].corto{width:120px}
+input[type=text].ancho{flex:1 1 100%;width:100%;margin-top:3px}
+textarea{width:100%;min-height:74px;resize:vertical;line-height:1.55;margin-top:7px}
+textarea.larga{min-height:150px}
+.cuenta{font:700 12px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);margin:4px 0 2px;text-align:right}
+.cuenta.fuera{color:var(--mal)}
+select{width:auto;min-width:150px;cursor:pointer}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--acento);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--acento) 16%,transparent)}
+.ok input,.ok textarea,.ok select{border-color:var(--bien);background:var(--bienf)}
+.ko input,.ko textarea,.ko select{border-color:var(--mal);background:var(--malf)}
+.medio input,.medio textarea{border-color:var(--medio);background:var(--mediof)}
+
+/* opciones */
+.ops{display:flex;gap:7px;flex-wrap:wrap;margin-top:5px}
+.op{font:inherit;font-size:14px;padding:6px 13px;border:1px solid var(--linea);
+  background:var(--fondo);color:var(--tinta);border-radius:100px;cursor:pointer;
+  transition:all .13s}
+.op:hover{border-color:var(--acento)}
+.op[aria-pressed=true]{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+.ok .op[aria-pressed=true]{background:var(--bien);border-color:var(--bien);color:var(--sobre)}
+.ko .op[aria-pressed=true]{background:var(--mal);border-color:var(--mal);color:var(--sobre)}
+
+/* veredicto por ítem */
+.dice{font-size:13px;margin:7px 0 0;padding:7px 11px;border-radius:7px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;line-height:1.5}
+.dice.b{background:var(--bienf);color:var(--bien)}
+.dice.m{background:var(--malf);color:var(--mal)}
+.dice.h{background:var(--mediof);color:var(--medio)}
+.dice b{font-weight:700}
+
+/* botonera */
+.bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:16px 0 6px 37px}
+@media(max-width:560px){.bar{margin-left:0}}
+button.acc{font:700 13px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;padding:9px 17px;border-radius:100px;
+  border:1px solid var(--tinta);background:var(--tinta);color:var(--fondo);cursor:pointer;transition:opacity .13s}
+button.acc:hover{opacity:.84}
+button.gh{background:transparent;color:var(--tinta2);border-color:var(--linea)}
+button.gh:hover{color:var(--tinta);border-color:var(--tinta2)}
+.marca{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);margin-left:auto}
+.marca .mejor{color:var(--acento)}
+
+/* solución desplegable */
+details.sol{margin:12px 0 0 37px;border:1px solid var(--linea);border-radius:8px;
+  background:var(--fondo);overflow:hidden}
+@media(max-width:560px){details.sol{margin-left:0}}
+details.sol>summary{cursor:pointer;padding:9px 14px;font:700 12px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;
+  color:var(--tinta2);list-style:none;user-select:none}
+details.sol>summary::-webkit-details-marker{display:none}
+details.sol>summary::before{content:"▸ ";color:var(--acento)}
+details.sol[open]>summary::before{content:"▾ "}
+details.sol>summary:hover{color:var(--tinta)}
+.sol-c{padding:2px 14px 14px;font-size:14px;border-top:1px solid var(--linea)}
+.sol-c p:first-child{margin-top:11px}
+/* la explicación que sigue a cada respuesta de la clave (segundo dossier) */
+.sol-c .razon{color:var(--tinta2)}
+.sol-c .razon::before{content:"· "}
+.crit{background:var(--acento2);border-left:3px solid var(--acento);padding:10px 13px;
+  border-radius:0 7px 7px 0;margin:11px 0;font-size:14px}
+.crit b:first-child{color:var(--acento)}
+.modelo{border-left:2px solid var(--linea);padding:2px 0 2px 13px;margin:9px 0;color:var(--tinta2);font-style:italic}
+
+/* pie / progreso */
+.pie{position:sticky;bottom:0;background:color-mix(in srgb,var(--fondo) 94%,transparent);
+  backdrop-filter:blur(8px);border-top:1px solid var(--linea);padding:11px 18px;
+  display:flex;gap:11px;align-items:center;flex-wrap:wrap;z-index:9;margin-top:26px}
+.pie .env2{max-width:860px;margin:0 auto;width:100%;display:flex;gap:11px;align-items:center;flex-wrap:wrap}
+.barra{flex:1;min-width:110px;height:7px;background:var(--linea);border-radius:100px;overflow:hidden}
+.barra>i{display:block;height:100%;background:var(--acento);width:0;transition:width .35s}
+.pie .txt{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);white-space:nowrap}
+.pie button{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;padding:7px 12px;border-radius:100px;
+  border:1px solid var(--linea);background:transparent;color:var(--tinta2);cursor:pointer}
+.pie button:hover{color:var(--tinta);border-color:var(--tinta2)}
+
+footer.fin{margin-top:30px;padding-top:18px;border-top:1px solid var(--linea);
+  color:var(--tinta3);font-size:13px;font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;line-height:1.6}
+
+.aviso{position:fixed;left:50%;bottom:74px;transform:translateX(-50%) translateY(14px);
+  background:var(--tinta);color:var(--fondo);padding:11px 19px;border-radius:100px;
+  font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;opacity:0;pointer-events:none;
+  transition:opacity .22s,transform .22s;z-index:30;box-shadow:0 6px 22px rgba(0,0,0,.19)}
+.aviso.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media print{
+  .pie,.bar,.aviso,nav.carriles,.ej-icos,.velo,.cuenta{display:none!important}
+  .ej::before{background:#999}
+  textarea{min-height:120px;border:1px solid #bbb}
+  .ej,.lectura{break-inside:avoid}
+  body{background:#fff}
+  .carril{break-inside:avoid;box-shadow:none;border-color:#ccc}
+  details.sol{display:none}
+}
+
+/* cazar faltas */
+.caza{margin-top:9px;line-height:1.95;font-size:15px}
+.tk{cursor:pointer;padding:2px 3px;border-radius:5px;border-bottom:2px solid transparent;white-space:nowrap;
+  transition:background .12s,border-color .12s}
+.tk:hover{background:var(--acento2)}
+.tk.sel{background:var(--acento2);border-bottom-color:var(--acento);font-weight:600}
+.tk.bien{background:var(--bienf);border-bottom-color:var(--bien);color:var(--bien);font-weight:600}
+.tk.perdida{background:var(--malf);border-bottom-color:var(--mal);color:var(--mal);font-weight:600}
+.tk.sobra{background:var(--mediof);border-bottom-color:var(--medio);color:var(--medio)}
+.ok .caza .tk,.ko .caza .tk,.medio .caza .tk{cursor:default}
+
+/* el texto de partida del carril B, en el formato de la prueba */
+.lectura{border:1px solid var(--linea);border-radius:8px;padding:17px 19px;
+  margin:18px 0 22px;background:var(--fondo)}
+.lec-t{font-weight:700;font-size:16px;margin-bottom:3px}
+.lec-f{color:var(--tinta3);font-size:13px;margin-bottom:13px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+.lec-c{font-size:15px;line-height:1.75}
+.lec-l{display:flex;gap:11px;align-items:baseline}
+.lec-n{flex:0 0 22px;text-align:right;color:var(--tinta3);user-select:none;
+  border-right:1px solid var(--linea);padding-right:9px;
+  font:400 11px/1.75 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+.lec-x{flex:1;text-align:left;hyphens:none}
+.lec-l.blanco{height:9px}
+/* el pie de la lectura termina con el nombre del cuadernillo oficial
+   —Exámenes/2016_general_llengua_castellana_titular.pdf—, que mide 425 px y
+   en un móvil de 390 desplazaba de lado la página entera. Hasta el 24-09-2026
+   lo partía overflow-wrap:anywhere, por cualquier letra; ahora motor.js pone
+   un <wbr> detrás de cada barra y cada guion bajo, y se parte por ahí */
+.lec-p{color:var(--tinta3);font-size:13px;margin-top:14px;text-align:right;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+@media(max-width:560px){.lec-c{font-size:14px}.lec-n{flex-basis:17px}}
+
+/* la teoría que sale del dossier (_teoria_web.py): los mismos elementos que el
+   PDF —apartados, subapartados, recuadros, la línea «En el examen», versalitas
+   y los textos de examen con las líneas numeradas— con los colores de la web.
+   Los recuadros van también en la ventana de teoría de cada ejercicio. */
+:root{--verde:#3d7400;--verdef:#eef4e4}
+@media (prefers-color-scheme:dark){:root{--verde:#a4d17a;--verdef:#1e2717}}
+.teoria.dossier>h3,.teoria.dossier>details.ap-dossier:first-of-type{margin-top:26px}
+.teoria.dossier>h3{padding-top:16px;border-top:1px solid var(--linea)}
+.teoria h3,.v-bloque h3{font-size:17px;line-height:1.3;margin:24px 0 8px}
+.teoria h4,.v-bloque h4{font-size:15px;line-height:1.35;margin:20px 0 6px;color:var(--tinta2)}
+.teoria h5,.v-bloque h5{font-size:15px;margin:16px 0 4px}
+.teoria h6,.v-bloque h6{font-size:14px;margin:14px 0 4px;color:var(--tinta2)}
+.teoria ul,.teoria ol,.v-bloque ul,.v-bloque ol{padding-left:22px}
+.teoria li,.v-bloque li{margin-bottom:5px}
+.teoria hr,.v-bloque hr{border:0;border-top:1px solid var(--linea);margin:22px 18%}
+.teoria blockquote,.v-bloque blockquote{margin:14px 0;padding:11px 15px;background:var(--verdef);
+  border-left:3px solid var(--verde);border-radius:0 8px 8px 0;font-size:15px}
+.teoria blockquote p,.v-bloque blockquote p{margin:0 0 7px}
+.teoria blockquote p:last-child,.v-bloque blockquote p:last-child{margin-bottom:0}
+.teoria blockquote strong:first-child,.v-bloque blockquote strong:first-child{color:var(--verde)}
+.teoria blockquote.criterio,.v-bloque blockquote.criterio{background:var(--acento2);border-left-color:var(--acento)}
+.teoria blockquote.criterio strong:first-child,.v-bloque blockquote.criterio strong:first-child{color:var(--acento)}
+.teoria blockquote.juego,.v-bloque blockquote.juego{background:var(--fondo);border-left-color:var(--tinta3);font-size:14px}
+.teoria blockquote.juego strong:first-child,.v-bloque blockquote.juego strong:first-child{color:var(--tinta2)}
+.enelexamen{font-size:14px;line-height:1.55;background:var(--acento2);border-left:3px solid var(--acento);
+  padding:10px 14px;border-radius:0 8px 8px 0;margin:6px 0 18px}
+.enelexamen strong{color:var(--acento)}
+.vs{font-variant:small-caps;letter-spacing:.03em;font-weight:600}
+.teoria .hueco,.v-bloque .hueco{display:inline-block;border-bottom:1px solid var(--tinta3);height:.9em;
+  margin:0 .12em -.1em;vertical-align:baseline;max-width:40%}
+th.vacia,td.vacia{border:0;background:transparent;width:14px;padding:0}
+/* un texto de examen dentro de la teoría: una fila por línea, como la lectura */
+.textoexamen{border:1px solid var(--linea);border-radius:8px;padding:14px 17px;margin:14px 0 18px;
+  background:var(--fondo);font-size:14px;line-height:1.75}
+.textoexamen .ln{display:flex;gap:11px;align-items:baseline}
+.textoexamen .ln.blanca{height:9px}
+.textoexamen .n{flex:0 0 22px;text-align:right;color:var(--tinta3);user-select:none;
+  border-right:1px solid var(--linea);padding-right:9px;
+  font:400 11px/1.75 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+/* una línea del examen que no cabe sigue debajo con sangría: sin ella, el trozo
+   partido parece otra línea y la numeración de cinco en cinco se descoloca */
+.textoexamen .t{flex:1;white-space:pre-wrap;hyphens:none;min-width:0;padding-left:1.6em;text-indent:-1.6em}
+@media(max-width:560px){.textoexamen{padding:12px 12px;font-size:13px}.textoexamen .n{flex-basis:17px}}
+/* por encima de mil doscientas palabras, cada apartado se pliega bajo su título */
+details.ap-dossier{border-top:1px solid var(--linea)}
+details.ap-dossier+details.ap-dossier{margin-top:0}
+details.ap-dossier:last-of-type{border-bottom:1px solid var(--linea);margin-bottom:10px}
+details.ap-dossier>summary{cursor:pointer;list-style:none;display:flex;gap:9px;align-items:baseline;padding:13px 0;user-select:none}
+details.ap-dossier>summary::-webkit-details-marker{display:none}
+details.ap-dossier>summary::before{content:"▸";color:var(--acento);font-size:14px;flex:0 0 auto}
+details.ap-dossier[open]>summary::before{content:"▾"}
+details.ap-dossier>summary>h3{margin:0;padding:0;border:0;font-size:16px}
+details.ap-dossier>summary:hover>h3{color:var(--acento)}
+details.ap-dossier[open]{padding-bottom:12px}
+@media print{details.ap-dossier>summary::before{display:none}}
+/* de qué ejercicio del dossier sale el de la web */
+.ej-dossier{margin:-2px 0 8px 37px;font:700 11px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--tinta3)}
+@media(max-width:560px){.ej-dossier{margin-left:0}}
+/* el rótulo que separa los ejercicios del dossier de la práctica que solo está en la web */
+.solo-web{margin:38px 0 0;padding-top:14px;border-top:2px dashed var(--linea);
+  font:700 11px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--tinta3)}
+/* la terna de un ejercicio de huecos: las tres formas entre paréntesis */
+.terna{color:var(--tinta2);white-space:nowrap}
+/* una palabra con guion, barra o raya no se parte de un renglón a otro:
+   motor.js la mete en un <span class="nb"> (sinPartir) */
+.nb{white-space:nowrap}
+/* tres marcas del dossier de invierno (29-11-2026), con los colores de la web:
+   la notación de corchetes, que no se parte; el subrayado sencillo y el doble
+   de la tabla de la pasiva, y el esquema de la pasiva de la parte 3, un SVG
+   que en un móvil se desplaza dentro de su recuadro en lugar de encogerse */
+.corchetes{white-space:nowrap}
+.seg-suj{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.seg-cd{text-decoration:underline double;text-decoration-thickness:1px;text-underline-offset:3px}
+.esquema{margin:14px 0 18px;overflow-x:auto}
+.esquema svg{display:block;width:100%;max-width:640px;min-width:520px;height:auto}
+.esquema text{font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;font-size:15px;fill:var(--tinta)}
+.esquema .esq-rot{font-size:12px;fill:var(--tinta2)}
+.esquema .esq-fila{font-size:11px;font-weight:700;letter-spacing:.12em;fill:var(--tinta3)}
+.esquema .esq-caja{stroke-width:1.2}
+.esquema .esq-suj{fill:var(--verdef);stroke:var(--verde)}
+.esquema .esq-cd{fill:var(--acento2);stroke:var(--acento);stroke-dasharray:5 3}
+.esquema .esq-ver{fill:var(--fondo);stroke:var(--tinta3)}
+.esquema .flecha{stroke-width:1.6;fill:none}
+.esquema .flecha-suj{stroke:var(--verde)}
+.esquema .flecha-cd{stroke:var(--acento);stroke-dasharray:6 4}
+.esquema .punta-suj{fill:var(--verde)}
+.esquema .punta-cd{fill:var(--acento)}
+
+</style>
+</head>
+<body>
+<div class="env">
+  <header class="top">
+    <p class="volver"><a href="../pau-trimestres.html#sesion/2027-03-09">Volver a la sesión</a></p>
+    <div class="kicker">PAU +25 · segundo trimestre · día 40</div>
+    <h1>Martes 9 de marzo</h1>
+    <p class="sub">Las transformaciones de tiempo y persona, con textos de examen, y las últimas ampliaciones.</p>
+  </header>
+</div>
+<div class="pie">
+  <div class="env2">
+    <span class="txt" id="progtxt">—</span>
+    <span class="barra"><i></i></span>
+    <button type="button" id="bexp">Guardar progreso</button>
+    <button type="button" id="bimp">Cargar</button>
+    <button type="button" id="bres">Borrar</button>
+  </div>
+</div>
+<div class="aviso" id="aviso"></div>
+<script>window.DIA = {"dia": 40, "fecha": "2027-03-09", "tab": "Día 40 · 9 mar · PAU +25", "kicker": "PAU +25 · segundo trimestre · día 40", "h1": "Martes 9 de marzo", "sub": "Las transformaciones de tiempo y persona, con textos de examen, y las últimas ampliaciones.", "carriles": [{"chapa": "Pieza 16", "titulo": "Tiempo y persona", "meta": "", "cuaderno": {"pieza": "16", "apartados": [1, 2, 3], "ejercicios": [4, 5, 6, 7, 8, 9, 10, 11, 12]}, "ejercicios": [{"tipo": "hueco", "titulo": "La nota de Florence", "dossier": {"cuaderno": "16", "ejercicio": 4, "parte": "forma a forma"}, "ayuda": "<b>En clase.<\/b> 2017, tribunal ordinario, 3.6. Narra en pasado sin cambiar la persona. Escribe la forma que ocupa el lugar de la que va entre paréntesis.", "items": [{"enun": "Enfadada, ______ (coge) la nota", "sol": "cogió"}, {"enun": "y sin leerla se la ______ (guarda) en un bolsillo.", "sol": "guardó"}, {"enun": "Florence se ______ (da) media vuelta", "sol": "dio"}, {"enun": "y ______ (vuelve) a su asiento.", "sol": "volvió"}, {"enun": "Cuando se ______ (sienta),", "sol": "sentó|hubo sentado"}, {"enun": "el hombre le ______ (dice)", "sol": "dijo"}, {"enun": "que no le ______ (mire) desafiante.", "sol": "mirara|mirase"}, {"enun": "La chica no ______ (sabe)", "sol": "sabía|supo"}, {"enun": "qué ______ (debe) hacer", "sol": "debía"}, {"enun": "y ______ (evita) mirarle.", "sol": "evitó|evitaba"}], "estricto": true, "razones": false, "modelos": ["«Enfadada, cogió la nota y sin leerla se la guardó en un bolsillo. Florence se dio media vuelta y volvió a su asiento. Cuando se sentó, el hombre le dijo que no le mirara desafiante. La chica no sabía qué debía hacer y evitó mirarle».<br><br><i>Cogió, guardó, dio, volvió, sentó<\/i> y <i>dijo<\/i> hacen avanzar el relato. <i>Mirara<\/i> depende del verbo de habla. <i>Sabía, debía<\/i> y <i>evitó<\/i> completan los diez cambios. La pauta también admite <i>se hubo sentado<\/i>, <i>mirase<\/i>, <i>supo<\/i> y <i>evitaba<\/i>. En <i>se hubo sentado<\/i>, el pretérito anterior indica que acababa de sentarse cuando el hombre habló."], "apoyo": ["1 · El tiempo y el orden de los hechos"], "dossier_txt": "Del segundo dossier: pieza 16, ejercicio 4 · forma a forma"}, {"tipo": "abierta", "titulo": "La nota de Florence, completa", "dossier": {"cuaderno": "16", "ejercicio": 4, "parte": "el fragmento entero"}, "ayuda": "Copia el fragmento con todos los cambios. Después compáralo con la clave, forma a forma.", "items": [{"enun": "Escribe el fragmento entero, como en el examen:", "modelo": "«Enfadada, cogió la nota y sin leerla se la guardó en un bolsillo. Florence se dio media vuelta y volvió a su asiento. Cuando se sentó, el hombre le dijo que no le mirara desafiante. La chica no sabía qué debía hacer y evitó mirarle».<br><br><i>Cogió, guardó, dio, volvió, sentó<\/i> y <i>dijo<\/i> hacen avanzar el relato. <i>Mirara<\/i> depende del verbo de habla. <i>Sabía, debía<\/i> y <i>evitó<\/i> completan los diez cambios. La pauta también admite <i>se hubo sentado<\/i>, <i>mirase<\/i>, <i>supo<\/i> y <i>evitaba<\/i>. En <i>se hubo sentado<\/i>, el pretérito anterior indica que acababa de sentarse cuando el hombre habló."}], "razones": false, "apoyo": ["3 · Cómo contar los cambios"], "dossier_txt": "Del segundo dossier: pieza 16, ejercicio 4 · el fragmento entero"}, {"tipo": "hueco", "titulo": "En el aeropuerto", "dossier": {"cuaderno": "16", "ejercicio": 5}, "ayuda": "2016, tribunal especial, 3.6. Pasa el relato al pasado. Mantén la persona y el número de cada verbo.", "items": [{"enun": "______ (estamos) en el aeropuerto esperando subir a nuestro avión.", "sol": "estábamos"}, {"enun": "______ (hay) muchas personas en la sala de espera,", "sol": "había"}, {"enun": "entre ellas una madre con tres niños que ______ (corretean) por la sala.", "sol": "correteaban"}, {"enun": "De pronto, me ______ (llama) la atención", "sol": "llamó"}, {"enun": "que los pasajeros se ______ (sitúen) ordenadamente", "sol": "situaran|situasen"}, {"enun": "y ______ (formen) una cola.", "sol": "formaran|formasen"}, {"enun": "No lo ______ (he oído),", "sol": "había oído"}, {"enun": "pero ______ (imagino)", "sol": "imaginé|imaginaba"}, {"enun": "que la azafata ______ (ha anunciado)", "sol": "había anunciado", "corto": false}, {"enun": "que nuestro avión ______ (va) a salir.", "sol": "iba"}], "estricto": true, "razones": false, "modelos": ["«Estábamos en el aeropuerto esperando subir a nuestro avión. Había muchas personas en la sala de espera, entre ellas una madre con tres niños que correteaban por la sala. De pronto, me llamó la atención que los pasajeros se situaran ordenadamente y formaran una cola. No lo había oído, pero imaginé que la azafata había anunciado que nuestro avión iba a salir».<br><br>Se conserva el plural de <i>estamos<\/i> y <i>nuestro<\/i> y el singular de <i>me<\/i> e <i>imagino<\/i>. La pauta añade <i>de espera<\/i> a <i>por la sala<\/i>. Aquí conservamos el original y puntuamos antes de <i>pero<\/i>. <i>Estábamos, había<\/i> y <i>correteaban<\/i> describen el escenario. <i>Se situaran<\/i> y <i>formaran<\/i> dependen de <i>me llamó la atención<\/i>. La anterioridad requiere <i>había oído<\/i> y <i>había anunciado<\/i>. La previsión del despegue pasa a <i>iba a salir<\/i>."], "apoyo": ["Cuatro decisiones en el mismo relato", "Dos pronombres iguales pueden referirse a personas distintas"], "dossier_txt": "Del segundo dossier: pieza 16, ejercicio 5"}, {"tipo": "hueco", "titulo": "La casa de los soportales", "dossier": {"cuaderno": "16", "ejercicio": 6}, "ayuda": "2018, tribunal ordinario, 3.6. Reescribe en presente y mantén la persona.", "items": [{"enun": "Los ______ (conduje) a través de una calle ancha,", "sol": "conduzco"}, {"enun": "flanqueada por casas que ______ (ofrecían) una cobertura de toldos.", "sol": "ofrecen"}, {"enun": "Luego ______ (doblé) a la derecha,", "sol": "doblo"}, {"enun": "______ (crucé) una plaza", "sol": "cruzo"}, {"enun": "y ______ (alcancé) los soportales,", "sol": "alcanzo"}, {"enun": "que ______ (quedaban) resguardados de los rayos solares.", "sol": "quedan"}, {"enun": "Me ______ (introduje) en la casa", "sol": "introduzco"}, {"enun": "y, una vez dentro, ______ (advertí)", "sol": "advierto"}, {"enun": "que sobre la mesa ______ (había) dispuesta una cesta con alimentos", "sol": "hay"}, {"enun": "que ninguno de los cuatro viajeros ______ (había visto) antes.", "sol": "ha visto"}], "estricto": true, "razones": false, "modelos": ["«Los conduzco a través de una calle ancha, flanqueada por casas que ofrecen una cobertura de toldos. Luego doblo a la derecha, cruzo una plaza y alcanzo los soportales, que quedan resguardados de los rayos solares. Me introduzco en la casa y, una vez dentro, advierto que sobre la mesa hay dispuesta una cesta con alimentos que ninguno de los cuatro viajeros ha visto antes».<br><br>El narrador sigue siendo quien conduce. <i>Ofrecen<\/i> concuerda con <i>casas<\/i> y <i>quedan<\/i> con <i>soportales<\/i>. El cambio de <i>había visto<\/i> a <i>ha visto<\/i> conserva la anterioridad. El sujeto de ese último verbo es <i>ninguno de los cuatro viajeros<\/i>."], "apoyo": ["Cuatro decisiones en el mismo relato"], "dossier_txt": "Del segundo dossier: pieza 16, ejercicio 6"}, {"tipo": "hueco", "titulo": "El niño de la plaza", "dossier": {"cuaderno": "16", "ejercicio": 7}, "ayuda": "2021, tribunal especial, 3.6. Traslada el relato al pasado sin cambiar el punto de vista.", "items": [{"enun": "El niño se ______ (siente) incómodo.", "sol": "sentía|sintió"}, {"enun": "Tal vez ______ (sienta) miedo", "sol": "sintiera|sintiese|sentía|sintió"}, {"enun": "de la persona que ______ (acaba) de entrar o sonrojo por estar solo…", "sol": "acababa"}, {"enun": "Apresuradamente ______ (regresa) a la plaza.", "sol": "regresó"}, {"enun": "______ (ha pasado) poco rato;", "sol": "había pasado", "corto": false}, {"enun": "______ (es) pronto para volver junto a sus padres,", "sol": "era"}, {"enun": "que ______ (están) con unos amigos, en un café del paseo.", "sol": "estaban"}, {"enun": "Se ______ (aburre);", "sol": "aburría"}, {"enun": "no le ______ (gusta) ir con sus padres los domingos,", "sol": "gustaba"}, {"enun": "siempre ______ (ha preferido) hacerlo con sus amigos.", "sol": "había preferido", "corto": false}], "estricto": true, "razones": false, "modelos": ["«El niño se sentía incómodo. Tal vez sintiera miedo de la persona que acababa de entrar o sonrojo por estar solo… Apresuradamente regresó a la plaza. Había pasado poco rato; era pronto para volver junto a sus padres, que estaban con unos amigos, en un café del paseo. Se aburría; no le gustaba ir con sus padres los domingos, siempre había preferido hacerlo con sus amigos».<br><br>La pauta admite <i>se sintió<\/i> y, tras <i>tal vez<\/i>, también <i>sentía<\/i> o <i>sintió<\/i>. En subjuntivo, <i>sintiese<\/i> equivale a <i>sintiera<\/i>. Se distingue el regreso puntual, <i>regresó<\/i>, de los estados o hábitos de fondo, <i>estaban, se aburría, gustaba<\/i>."], "apoyo": ["Cuatro decisiones en el mismo relato"], "dossier_txt": "Del segundo dossier: pieza 16, ejercicio 7"}, {"tipo": "hueco", "titulo": "El Lexus en la calle vacía", "dossier": {"cuaderno": "16", "ejercicio": 8}, "ayuda": "2021, tribunal ordinario, 3.6. Sitúa el fragmento en el pasado.", "items": [{"enun": "Pero ______ (está) segura", "sol": "estaba"}, {"enun": "de que si ______ (deja) el Lexus híbrido LC cupé de color guinda en ese sitio lumpen,", "sol": "dejaba", "sol_c": "dejaba|dejara|dejase"}, {"enun": "cuando ______ (vuelva)", "sol": "volviera|volviese"}, {"enun": "se lo ______ (habrán) desguazado.", "sol": "habrían"}, {"enun": "Ni un huesecillo metalizado ______ (quedará) del cadáver.", "sol": "quedaría"}, {"enun": "Claro que también la ______ (pueden) asaltar", "sol": "podían"}, {"enun": "aunque ella se ______ (encuentre) dentro.", "sol": "encontrara|encontrase"}, {"enun": "La calle ______ (está) vacía,", "sol": "estaba"}, {"enun": "lo cual no ______ (es) de extrañar", "sol": "era"}, {"enun": "con ______ (este) sol de plomo.", "sol": "aquel|ese"}], "estricto": true, "razones": false, "modelos": ["«Pero estaba segura de que si dejaba el Lexus híbrido LC cupé de color guinda en ese sitio lumpen, cuando volviera se lo habrían desguazado. Ni un huesecillo metalizado quedaría del cadáver. Claro que también la podían asaltar aunque ella se encontrara dentro. La calle estaba vacía, lo cual no era de extrañar con aquel sol de plomo».<br><br>La referencia futura respecto a un momento pasado exige <i>quedaría<\/i> y <i>habrían desguazado<\/i>. El cambio de <i>este<\/i> a <i>ese<\/i> o <i>aquel<\/i> también cuenta. <i>Cuando volviera<\/i> conserva el subjuntivo."], "apoyo": ["1 · El tiempo y el orden de los hechos", "Cuatro decisiones en el mismo relato"], "dossier_txt": "Del segundo dossier: pieza 16, ejercicio 8"}, {"tipo": "hueco", "titulo": "De yo a tú", "dossier": {"cuaderno": "16", "ejercicio": 9, "parte": "forma a forma"}, "ayuda": "<b>En clase.<\/b> 2026, tribunal ordinario, 3.6. Sustituye la primera persona del singular por la segunda del singular. Conserva el tiempo.", "items": [{"enun": "Ayer ______ (me)", "sol": "te"}, {"enun": "______ (levanté) temprano,", "sol": "levantaste"}, {"enun": "______ (fui) a ver a María", "sol": "fuiste"}, {"enun": "y le ______ (reproduje) las palabras", "sol": "reprodujiste", "corto": false}, {"enun": "con que Alberto ______ (me) había amenazado.", "sol": "te"}], "estricto": true, "razones": false, "modelos": ["«Ayer te levantaste temprano, fuiste a ver a María y le reprodujiste las palabras con que Alberto te había amenazado».<br><br>Cambian <i>me, levanté, fui, reproduje<\/i> y el segundo <i>me<\/i>. <i>Le<\/i> se refiere a María y el sujeto de <i>había amenazado<\/i> sigue siendo Alberto."], "apoyo": ["1 · El tiempo y el orden de los hechos"], "dossier_txt": "Del segundo dossier: pieza 16, ejercicio 9 · forma a forma"}, {"tipo": "abierta", "titulo": "De yo a tú, completo", "dossier": {"cuaderno": "16", "ejercicio": 9, "parte": "el fragmento entero"}, "ayuda": "Copia el fragmento con todos los cambios. Después compáralo con la clave, forma a forma.", "items": [{"enun": "Escribe el fragmento entero, como en el examen:", "modelo": "«Ayer te levantaste temprano, fuiste a ver a María y le reprodujiste las palabras con que Alberto te había amenazado».<br><br>Cambian <i>me, levanté, fui, reproduje<\/i> y el segundo <i>me<\/i>. <i>Le<\/i> se refiere a María y el sujeto de <i>había amenazado<\/i> sigue siendo Alberto."}], "razones": false, "apoyo": ["3 · Cómo contar los cambios"], "dossier_txt": "Del segundo dossier: pieza 16, ejercicio 9 · el fragmento entero"}, {"tipo": "hueco", "titulo": "El sillón de terciopelo verde", "dossier": {"cuaderno": "16", "ejercicio": 10}, "ayuda": "2015, tribunal especial, 3.6. Pasa el fragmento a primera persona del singular.", "items": [{"enun": "Arrellanado en ______ (su) sillón favorito", "sol": "mi"}, {"enun": "de espaldas a la puerta que ______ (lo) hubiera molestado como una irritante posibilidad de intrusiones,", "sol": "me"}, {"enun": "______ (dejó)", "sol": "dejé"}, {"enun": "que ______ (su) mano izquierda acariciara una y otra vez el terciopelo verde", "sol": "mi"}, {"enun": "y ______ (se)", "sol": "me"}, {"enun": "______ (puso) a leer los últimos capítulos.", "sol": "puse"}, {"enun": "______ (su) memoria retenía sin esfuerzo los nombres y las imágenes de los protagonistas;", "sol": "mi"}, {"enun": "la ilusión novelesca ______ (lo) ganó casi en seguida.", "sol": "me"}], "estricto": true, "razones": false, "modelos": ["«Arrellanado en mi sillón favorito de espaldas a la puerta que me hubiera molestado como una irritante posibilidad de intrusiones, dejé que mi mano izquierda acariciara una y otra vez el terciopelo verde y me puse a leer los últimos capítulos. Mi memoria retenía sin esfuerzo los nombres y las imágenes de los protagonistas; la ilusión novelesca me ganó casi en seguida».<br><br>Cambian los tres posesivos, los dos pronombres <i>lo<\/i>, la forma <i>dejó<\/i> y los dos elementos de <i>se puso<\/i>. Se conservan <i>acariciara<\/i>, cuyo sujeto es la mano, y <i>retenía<\/i>, cuyo sujeto es la memoria."], "apoyo": ["2 · Quién habla y a quién se refiere"], "dossier_txt": "Del segundo dossier: pieza 16, ejercicio 10"}, {"tipo": "hueco", "titulo": "De ella a vosotras", "dossier": {"cuaderno": "16", "ejercicio": 11}, "ayuda": "2025, tribunal especial, 3.6. Cambia las referencias de <i>ella<\/i> a <i>vosotras<\/i> sin modificar el tiempo.", "items": [{"enun": "A pesar del estado de confusión en que ______ (ella)", "sol": "vosotras"}, {"enun": "______ (se)", "sol": "os"}, {"enun": "______ (encontraba),", "sol": "encontrabais", "corto": false}, {"enun": "no ______ (pudo) dejar de observar", "sol": "pudisteis"}, {"enun": "la reacción de ______ (sus) compañeros de mesa,", "sol": "vuestros"}, {"enun": "que ______ (la) miraban sorprendidos.", "sol": "os"}, {"enun": "Sin que se lo esperaran, les ______ (dio) las gracias,", "sol": "disteis"}, {"enun": "______ (recogió) el abrigo", "sol": "recogisteis"}, {"enun": "y ______ (se)", "sol": "os"}, {"enun": "______ (encerró) en la habitación.", "sol": "encerrasteis", "corto": false}], "estricto": true, "razones": false, "modelos": ["«A pesar del estado de confusión en que vosotras os encontrabais, no pudisteis dejar de observar la reacción de vuestros compañeros de mesa, que os miraban sorprendidos. Sin que se lo esperaran, les disteis las gracias, recogisteis el abrigo y os encerrasteis en la habitación».<br><br>Cambian <i>ella, se, encontraba, pudo, sus, la, dio, recogió, se<\/i> y <i>encerró<\/i>. En <i>sin que se lo esperaran<\/i>, el sujeto tácito sigue siendo los compañeros. <i>Vuestros<\/i> concuerda con <i>compañeros<\/i>."], "apoyo": ["1 · El tiempo y el orden de los hechos"], "dossier_txt": "Del segundo dossier: pieza 16, ejercicio 11"}, {"tipo": "hueco", "titulo": "Las hermanas corredoras", "dossier": {"cuaderno": "16", "ejercicio": 12}, "ayuda": "<b>Práctica propia.<\/b> Pasa de primera a tercera persona. Habla Ana y el plural incluye solo a Ana y a su hermana, que son corredoras del mismo equipo. Mantén el tiempo y no añadas nombres.", "items": [{"enun": "______ (anoto)", "sol": "anota"}, {"enun": "______ (mi) turno.", "sol": "su"}, {"enun": "______ (mi) hermana", "sol": "su"}, {"enun": "______ (me) saluda", "sol": "la"}, {"enun": "y ______ (me) recuerda", "sol": "le"}, {"enun": "que ______ (nuestro) equipo", "sol": "su"}, {"enun": "ya ______ (nos) espera.", "sol": "las"}, {"enun": "______ (corremos) hasta la pista", "sol": "corren"}, {"enun": "y ______ (ocupamos)", "sol": "ocupan"}, {"enun": "______ (nuestras) calles.", "sol": "sus"}], "estricto": true, "razones": false, "modelos": ["«Anota su turno. Su hermana la saluda y le recuerda que su equipo ya las espera. Corren hasta la pista y ocupan sus calles».<br><br>Los diez cambios, por orden, son <i>anota, su, su, la, le, su, las, corren, ocupan<\/i> y <i>sus<\/i>. Ana es CD de <i>saluda<\/i> y CI de <i>recuerda<\/i>. <i>Las<\/i> representa a las dos corredoras. <i>Espera<\/i> mantiene el singular porque su sujeto es <i>su equipo<\/i>."], "apoyo": ["1 · El tiempo y el orden de los hechos", "2 · Quién habla y a quién se refiere"], "dossier_txt": "Del segundo dossier: pieza 16, ejercicio 12"}], "cuaderno_txt": "Pieza 16 · Transformar un texto — apartados 1, 2 y 3: El tiempo y el orden de los hechos; Quién habla y a quién se refiere; Cómo contar los cambios (p. 122, 124 y 125) · ejercicios 4, 5, 6, 7, 8, 9, 10, 11 y 12", "teoria": "<div class=\"enelexamen\"><strong>En el examen.<\/strong> De las preguntas 3.6 planteadas entre 2015 y 2026, trece pedían reescribir un fragmento. En cinco había que cambiar el tiempo, en cuatro la persona y en otras cuatro pasar un diálogo a estilo indirecto. En todos los casos importa conservar la historia. «Dijo que volvería» y «Volvió» son frases correctas, pero solo la segunda asegura que la persona regresó.<\/div>\n<h3>1 · El tiempo y el orden de los hechos<\/h3>\n<p>«Abro el local. Las luces están encendidas. Alguien ha entrado antes y volverá a las diez». Si unas horas después digo «Abrí el local. Las luces estaban encendidas. Alguien había entrado antes y volvería a las diez», ¿por qué <em>abro<\/em> pasa a indefinido y <em>están<\/em> a imperfecto, si ambos son presentes?<\/p>\n<table>\n<thead>\n<tr>\n<th>Qué sitúa el narrador<\/th>\n<th>En presente<\/th>\n<th>En pasado<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>El hecho que hace avanzar el relato<\/td>\n<td><em>Abro el local.<\/em><\/td>\n<td><em>Abrí el local.<\/em><\/td>\n<\/tr>\n<tr>\n<td>El estado que se observa al entrar<\/td>\n<td><em>Las luces están encendidas.<\/em><\/td>\n<td><em>Las luces estaban encendidas.<\/em><\/td>\n<\/tr>\n<tr>\n<td>Un hecho anterior a esa entrada<\/td>\n<td><em>Alguien ha entrado.<\/em><\/td>\n<td><em>Alguien había entrado.<\/em><\/td>\n<\/tr>\n<tr>\n<td>Un hecho posterior a esa entrada<\/td>\n<td><em>Volverá a las diez.<\/em><\/td>\n<td><em>Volvería a las diez.<\/em><\/td>\n<\/tr>\n<tr>\n<td>Algo que estará hecho antes de que yo vuelva<\/td>\n<td><em>Cuando vuelva, habrán terminado.<\/em><\/td>\n<td><em>Cuando volviera, habrían terminado.<\/em><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>Indefinido e imperfecto.<\/strong> <em>Abrí<\/em> cuenta qué hice y <em>estaban<\/em> describe lo que encontré al entrar. También diría «Cada tarde abría el local a las seis» si quisiera describir una costumbre. El presente <em>abro<\/em> admite las dos versiones. Depende de si cuento lo que hice un día o lo que hacía habitualmente.<\/p>\n<p>En «Espero que vuelvas», el subjuntivo depende de <em>espero<\/em>. Al cambiar el punto de referencia a ayer, escribe «Esperaba que volvieras» o «Esperaba que volvieses». En «Me alegra que hayas vuelto», el regreso ya se ha producido. «Me alegró que hubieras vuelto» conserva esa anterioridad.<\/p>\n<p><strong>Las formas no personales.<\/strong> En «Sale corriendo para coger el autobús», <em>sale<\/em> fija el tiempo. Al pasar a «Salió corriendo para coger el autobús» se mantienen el gerundio y el infinitivo. Una forma compuesta como <em>había salido<\/em> puede convertirse en <em>ha salido<\/em> sin modificar el participio.<\/p>\n<h4>Cuatro decisiones en el mismo relato<\/h4>\n<blockquote>\n<p>Llego a la estación y miro el panel. El vestíbulo está casi vacío. El último tren ya ha salido. Tendré que volver en autobús.<\/p>\n<\/blockquote>\n<p>Para contarlo en pasado, toma la llegada a la estación como referencia.<\/p>\n<ul>\n<li><strong>Acción.<\/strong> «Llegué a la estación y miré el panel». Se narra una sola llegada. <em>Cada viernes llegaba<\/em> introduciría una costumbre.<\/li>\n<li><strong>Fondo.<\/strong> «El vestíbulo estaba casi vacío». El imperfecto describe lo que vi al entrar.<\/li>\n<li><strong>Anterioridad.<\/strong> «El último tren ya había salido». Cuando miré el panel, el tren ya no estaba en la estación. «Miré el panel y el tren salió» invertiría el orden de los hechos.<\/li>\n<li><strong>Posterioridad.<\/strong> «Tendría que volver en autobús». <em>Tendría<\/em> es el condicional simple de <em>tener<\/em>. Sitúa el viaje en el futuro visto desde un momento pasado. La perífrasis <em>tener que volver<\/em> expresa obligación.<\/li>\n<\/ul>\n<p><strong>Dos desenlaces.<\/strong> «Pensé que tendría que volver en autobús, pero al final me recogió mi hermana». El plan cambió. En cambio, «Volví en autobús» da por hecho el viaje. Si añado «Mi hermana me recogió», conviene aclarar dónde, por ejemplo, en la parada de llegada.<\/p>\n<table>\n<thead>\n<tr>\n<th>Otra escena<\/th>\n<th>Relato en pasado<\/th>\n<th>Decisión<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Cada domingo llevo pan a mi abuela.<\/td>\n<td>Cada domingo llevaba pan a mi abuela.<\/td>\n<td>Hábito.<\/td>\n<\/tr>\n<tr>\n<td>De pronto se apaga la pantalla.<\/td>\n<td>De pronto se apagó la pantalla.<\/td>\n<td>Suceso puntual en este relato.<\/td>\n<\/tr>\n<tr>\n<td>Abro el sobre y descubro que han cambiado la fecha.<\/td>\n<td>Abrí el sobre y descubrí que habían cambiado la fecha.<\/td>\n<td>El cambio fue anterior al descubrimiento.<\/td>\n<\/tr>\n<tr>\n<td>Me dicen que mañana habrá huelga.<\/td>\n<td>Me dijeron que al día siguiente habría huelga.<\/td>\n<td>Se sigue hablando de una previsión.<\/td>\n<\/tr>\n<tr>\n<td>Deseo que no se hayan ido.<\/td>\n<td>Deseaba que no se hubieran ido.<\/td>\n<td>El deseo se refiere a algo anterior.<\/td>\n<\/tr>\n<tr>\n<td>Cuando llegue, ya habrán cerrado.<\/td>\n<td>Pensé que, cuando llegara, ya habrían cerrado.<\/td>\n<td>En aquel momento aún no había llegado. Pensaba que cerrarían antes de mi llegada.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>¿Me dijeron o me habían dicho?<\/strong> «El lunes me dijeron que al día siguiente habría huelga». El aviso pone en marcha el relato. «Cuando llegué el martes, ya me habían dicho que ese día habría huelga». Aquí miro hacia atrás desde otro momento del pasado, mi llegada.<\/p>\n<p><strong>En sentido inverso.<\/strong> «Sonó el teléfono. Laura dormía. Ya había cenado» se puede narrar en presente como «Suena el teléfono. Laura duerme. Ya ha cenado». En «Miré el mapa y seguí caminando» → «Miro el mapa y sigo caminando» se mantiene el gerundio.<\/p>\n<h3>2 · Quién habla y a quién se refiere<\/h3>\n<table>\n<thead>\n<tr>\n<th>Sujeto<\/th>\n<th>Formas átonas<\/th>\n<th>Posesivos delante del nombre<\/th>\n<th>Posesivos detrás del nombre<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>yo<\/td>\n<td>me<\/td>\n<td>mi, mis<\/td>\n<td>mío, mía, míos, mías<\/td>\n<\/tr>\n<tr>\n<td>tú<\/td>\n<td>te<\/td>\n<td>tu, tus<\/td>\n<td>tuyo, tuya, tuyos, tuyas<\/td>\n<\/tr>\n<tr>\n<td>él, ella, usted<\/td>\n<td>lo, la, le, se<\/td>\n<td>su, sus<\/td>\n<td>suyo, suya, suyos, suyas<\/td>\n<\/tr>\n<tr>\n<td>nosotros, nosotras<\/td>\n<td>nos<\/td>\n<td>nuestro, nuestra, nuestros, nuestras<\/td>\n<td>nuestro, nuestra, nuestros, nuestras<\/td>\n<\/tr>\n<tr>\n<td>vosotros, vosotras<\/td>\n<td>os<\/td>\n<td>vuestro, vuestra, vuestros, vuestras<\/td>\n<td>vuestro, vuestra, vuestros, vuestras<\/td>\n<\/tr>\n<tr>\n<td>ellos, ellas, ustedes<\/td>\n<td>los, las, les, se<\/td>\n<td>su, sus<\/td>\n<td>suyo, suya, suyos, suyas<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>«Yo enseñé mi contrato a Julia y ella me enseñó el suyo». Si ahora me dirijo a dos mujeres que firmaron juntas un contrato, diré «Vosotras enseñasteis vuestro contrato a Julia y ella os enseñó el suyo». ¿Por qué <em>vuestro<\/em> está en singular? Son dos las firmantes, pero comparten un solo contrato. <em>El suyo<\/em> sigue siendo el contrato de Julia.<\/p>\n<p><strong>Las formas con preposición<\/strong> también cambian. <em>Para mí<\/em> pasa a <em>para ti<\/em> o <em>para vosotras<\/em>. <em>Conmigo<\/em> pasa a <em>contigo<\/em> o <em>con vosotras<\/em>. En plural, revisa los adjetivos que se predican del sujeto, como en «Estaba cansada» y «Estabais cansadas». <em>Usted<\/em> y <em>ustedes<\/em> designan al interlocutor y llevan el verbo en tercera persona.<\/p>\n<table>\n<thead>\n<tr>\n<th>Cambio de narrador o destinatario<\/th>\n<th>Resultado<\/th>\n<th>Qué permanece<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>De <em>yo<\/em> a <em>tú<\/em>. «Me enviaron mis gafas».<\/td>\n<td>Te enviaron tus gafas.<\/td>\n<td>El verbo sigue refiriéndose a quienes las enviaron.<\/td>\n<\/tr>\n<tr>\n<td>De <em>él<\/em> a <em>nosotros<\/em>. «Él volvió satisfecho».<\/td>\n<td>Nosotros volvimos satisfechos.<\/td>\n<td>Se conserva el pretérito. El adjetivo pasa al plural.<\/td>\n<\/tr>\n<tr>\n<td>De <em>ellas<\/em> a <em>vosotras<\/em>. «Ellas se quedaron con su mapa».<\/td>\n<td>Vosotras os quedasteis con vuestro mapa.<\/td>\n<td>El mapa sigue siendo uno.<\/td>\n<\/tr>\n<tr>\n<td>De <em>tú<\/em> a <em>usted<\/em>. «Trae tus notas contigo».<\/td>\n<td>Traiga sus notas consigo.<\/td>\n<td>Se conserva la orden y cambia el tratamiento.<\/td>\n<\/tr>\n<tr>\n<td>De <em>yo<\/em> a <em>ella<\/em>. «Mi hermano vino a buscarme».<\/td>\n<td>Su hermano vino a buscarla.<\/td>\n<td>El hermano sigue siendo quien vino.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h3>3 · Cómo contar los cambios<\/h3>\n<blockquote>\n<p>«Me levanté, recogí mi abrigo y llamé a Pilar. Ella ya me había escrito».<\/p>\n<p>«Te levantaste, recogiste tu abrigo y llamaste a Pilar. Ella ya te había escrito».<\/p>\n<\/blockquote>\n<p>Hay seis cambios. Los dos <em>me<\/em> pasan a <em>te<\/em>. También cambian <em>levanté<\/em>, <em>recogí<\/em>, <em>llamé<\/em> y el posesivo <em>mi<\/em>. ¿Por qué se mantiene <em>había escrito<\/em> si a su lado acaba de cambiar un pronombre? Porque Pilar sigue siendo quien escribió. Ha cambiado la persona a la que se dirigía.<\/p>\n<p>Hay cambios que pasan inadvertidos porque apenas alteran la longitud del texto. Entre <em>verme<\/em> y <em>verte<\/em> solo cambia una letra, pero basta para que el pronombre designe a otra persona.<\/p>\n<p><strong>Cómo leer la tabla.<\/strong> Contamos cada forma modificada, incluido el pronombre unido al verbo. El número de cambios puntuables y el valor de cada uno dependen de la pauta de cada convocatoria.<\/p>\n<table>\n<thead>\n<tr>\n<th>Texto inicial<\/th>\n<th>Resultado<\/th>\n<th>Recuento de formas modificadas<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Guardo mi pase.<\/td>\n<td><strong>Guardas tu<\/strong> pase.<\/td>\n<td>Dos. Verbo y posesivo.<\/td>\n<\/tr>\n<tr>\n<td>Me miras y sonríes.<\/td>\n<td><strong>La<\/strong> miras y sonríes.<\/td>\n<td>Una. Cambia la persona a la que miras. El sujeto sigue siendo <em>tú<\/em>.<\/td>\n<\/tr>\n<tr>\n<td>Llegué sola con mis hijas.<\/td>\n<td><strong>Llegamos solas<\/strong> con <strong>nuestras<\/strong> hijas.<\/td>\n<td>Tres. Verbo, adjetivo y posesivo.<\/td>\n<\/tr>\n<tr>\n<td>Ana me llamó para avisarme.<\/td>\n<td>Ana <strong>te<\/strong> llamó para <strong>avisarte<\/strong>.<\/td>\n<td>Dos. Cambian dos pronombres, uno de ellos unido al infinitivo.<\/td>\n<\/tr>\n<tr>\n<td>Ella se llevó su libreta.<\/td>\n<td><strong>Vosotros os llevasteis vuestra<\/strong> libreta.<\/td>\n<td>Cuatro. El nombre <em>libreta<\/em> conserva el singular.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h4>Dos pronombres iguales pueden referirse a personas distintas<\/h4>\n<blockquote>\n<p>Ella se acercó a los músicos. Ellos se apartaron para dejarla pasar. Su hermano le había guardado sitio.<\/p>\n<\/blockquote>\n<p>Cambiemos el punto de vista. En lugar de hablar de una mujer, nos dirigimos a dos hermanas que han ido juntas al concierto. La consigna pide sustituir <em>ella<\/em> por <em>vosotras<\/em>. ¿Habrá que cambiar los dos <em>se<\/em>? Al acercarse, las hermanas son quienes se mueven. Al apartarse, son los músicos.<\/p>\n<table>\n<thead>\n<tr>\n<th>A qué se refiere el original<\/th>\n<th>Qué escribirías<\/th>\n<th>Por qué<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Ella se acercó<\/td>\n<td>Vosotras os acercasteis<\/td>\n<td>Las destinatarias realizan la acción. Cambian sujeto, pronombre y verbo.<\/td>\n<\/tr>\n<tr>\n<td>Ellos se apartaron<\/td>\n<td>Ellos se apartaron<\/td>\n<td>Siguen siendo los músicos. Su acción no cambia.<\/td>\n<\/tr>\n<tr>\n<td>para dejarla pasar<\/td>\n<td>para dejaros pasar<\/td>\n<td>Quienes pasan son las destinatarias. El pronombre va unido al infinitivo.<\/td>\n<\/tr>\n<tr>\n<td>Su hermano le había guardado sitio<\/td>\n<td>Vuestro hermano os había guardado sitio<\/td>\n<td>Cambian el posesivo y el CI. El hermano sigue siendo el sujeto.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>En <em>vuestro hermano<\/em>, el posesivo indica que me dirijo a varias personas y concuerda en masculino singular con <em>hermano<\/em>. Con una hermana diría <em>vuestra hermana<\/em>. Si fueran dos hermanos, cambiaría también el verbo. «Vuestros hermanos os habían guardado sitio».<\/p>\n<p><strong>El relato completo.<\/strong> «Vosotras os acercasteis a los músicos. Ellos se apartaron para dejaros pasar. Vuestro hermano os había guardado sitio». En <em>dejaros<\/em> el pronombre indica a quiénes dejaron pasar los músicos. En <em>os había guardado<\/em> indica para quiénes guardó sitio el hermano.<\/p>", "teoria_dossier": true}, {"chapa": "Pieza 16", "titulo": "Repaso verbal", "meta": "Repaso breve · letra a", "cuaderno": {"pieza": "16", "apartados": ["Repaso general de tiempos y modos"], "ejercicios": [3], "paginas": [117, 121]}, "ejercicios": [{"tipo": "hueco", "titulo": "Del presente al pasado", "dossier": {"cuaderno": "16", "ejercicio": 3, "parte": "letra a"}, "ayuda": "«Entro en la cocina. Huele a pan. Mi hermano ya ha preparado el desayuno. Tendré que darle las gracias». Empieza por «Entré» y conserva el orden de los hechos.", "items": [{"num": "a)", "enun": "Entré en la cocina. ______ (huele) a pan.", "sol": "olía", "porque": "Describe el ambiente."}, {"num": "a)", "enun": "Mi hermano ya ______ (ha preparado) el desayuno.", "sol": "había preparado", "porque": "Es anterior a la entrada.", "corto": false}, {"num": "a)", "enun": "______ (tendré) que darle las gracias.", "sol": "tendría", "porque": "Es una obligación posterior, vista desde aquel momento."}], "estricto": true, "razones": true, "apoyo": ["Repaso general de tiempos y modos", "El indicativo y las formas simples"], "dossier_txt": "Del segundo dossier: pieza 16, ejercicio 3 · letra a"}], "cuaderno_txt": "Pieza 16 · Transformar un texto — el cuaderno: Repaso general de tiempos y modos (p. 117 y 121) · ejercicio 3", "teoria": "<h3>Repaso general de tiempos y modos<\/h3>\n<h4>El indicativo y las formas simples<\/h4>\n<p>«Llamó», «llamaba» y «había llamado» sitúan algo en el pasado. Para elegir una forma hay que saber qué lugar ocupa la llamada en el relato.<\/p>\n<p>«Cuando llegué, Julia <strong>llamaba<\/strong> a su hermana». La encontré tratando de comunicarse con ella. «Cuando llegué, Julia <strong>llamó<\/strong> a su hermana». Presento la llamada como el siguiente suceso. «Cuando llegué, Julia ya <strong>había llamado<\/strong> a su hermana». La llamada se produjo antes de mi llegada.<\/p>\n<p><strong>Cinco tiempos simples del indicativo<\/strong><\/p>\n<table>\n<thead>\n<tr>\n<th>Tiempo<\/th>\n<th>Ejemplo<\/th>\n<th>Qué aporta aquí<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Presente<\/td>\n<td>Marta <strong>revisa<\/strong> las cuentas los viernes.<\/td>\n<td>Presenta un hábito que sigue vigente.<\/td>\n<\/tr>\n<tr>\n<td>Pretérito imperfecto<\/td>\n<td>A las ocho, Marta <strong>revisaba<\/strong> las cuentas.<\/td>\n<td>Muestra la acción en curso. Queda abierto cuándo terminó.<\/td>\n<\/tr>\n<tr>\n<td>Pretérito perfecto simple o indefinido<\/td>\n<td>Marta <strong>revisó<\/strong> las cuentas y cerró la oficina.<\/td>\n<td>Presenta la revisión como un hecho completo. El relato avanza.<\/td>\n<\/tr>\n<tr>\n<td>Futuro simple<\/td>\n<td>Marta <strong>revisará<\/strong> las cuentas mañana.<\/td>\n<td>Sitúa la revisión después del momento en que hablamos.<\/td>\n<\/tr>\n<tr>\n<td>Condicional simple<\/td>\n<td>Ayer dijo que las <strong>revisaría<\/strong> hoy.<\/td>\n<td>La revisión es posterior a lo que dijo ayer. Aún ignoramos si la hizo.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h4>Los cinco tiempos compuestos del indicativo<\/h4>\n<table>\n<thead>\n<tr>\n<th>Tiempo<\/th>\n<th>Ejemplo<\/th>\n<th>Qué aporta aquí<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Pretérito perfecto compuesto<\/td>\n<td>Esta semana Marta <strong>ha revisado<\/strong> dos cuentas.<\/td>\n<td>Relaciona la revisión con un periodo que llega hasta ahora.<\/td>\n<\/tr>\n<tr>\n<td>Pretérito pluscuamperfecto<\/td>\n<td>Cuando la llamé, ya las <strong>había revisado<\/strong>.<\/td>\n<td>La revisión precede a la llamada, también pasada.<\/td>\n<\/tr>\n<tr>\n<td>Pretérito anterior<\/td>\n<td>En cuanto <strong>hubo revisado<\/strong> las cuentas, salió.<\/td>\n<td>La revisión terminó justo antes de salir. Es una forma hoy poco habitual.<\/td>\n<\/tr>\n<tr>\n<td>Futuro compuesto o perfecto<\/td>\n<td>Para el viernes ya las <strong>habrá revisado<\/strong>.<\/td>\n<td>Se prevé que el trabajo estará terminado para ese momento futuro.<\/td>\n<\/tr>\n<tr>\n<td>Condicional compuesto o perfecto<\/td>\n<td>Dijo que para el viernes ya las <strong>habría revisado<\/strong>.<\/td>\n<td>Desde un momento pasado anticipa que algo estará hecho para una fecha posterior.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>Qué conviene reconocer primero.<\/strong> En <em>había revisado<\/em>, <em>habrá revisado<\/em> y <em>habría revisado<\/em> se mantiene el participio. Cambia el auxiliar <em>haber<\/em>. En una transformación, lee ambos elementos como una forma verbal compuesta. En el uso del perfecto simple y del compuesto hay diferencias geográficas.<\/p>\n<h4>¿Qué ha terminado y para cuándo?<\/h4>\n<p>Si en una conversación solo oyes «ya ha salido», te falta saber desde qué momento se mira esa salida. Compara los avisos de una empresa de transporte. La furgoneta sale una sola vez. Quien da el aviso cambia de perspectiva.<\/p>\n<table>\n<thead>\n<tr>\n<th>Aviso<\/th>\n<th>Desde dónde se mira la acción<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>A las nueve me dijeron que el pedido ya <strong>había salido<\/strong>.<\/td>\n<td>Miro hacia atrás desde el aviso de las nueve. La salida fue anterior.<\/td>\n<\/tr>\n<tr>\n<td>Acaban de avisarme de que el pedido ya <strong>ha salido<\/strong>.<\/td>\n<td>El aviso me llega ahora. A partir de este momento espero la entrega.<\/td>\n<\/tr>\n<tr>\n<td>Cuando llegues al almacén, el pedido ya <strong>habrá salido<\/strong>.<\/td>\n<td>Me sitúo en el momento futuro de tu llegada. Para entonces se prevé que el pedido esté en camino.<\/td>\n<\/tr>\n<tr>\n<td>El encargado calculó que a mediodía el pedido ya <strong>habría salido<\/strong>.<\/td>\n<td>Recupero una previsión pasada. El encargado situó el final de la acción antes del mediodía. Falta saber si acertó.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>La concordancia ofrece otra pista.<\/strong> «Las cajas <strong>han llegado<\/strong>». El auxiliar concuerda con <em>las cajas<\/em> y el participio se mantiene en masculino singular. Compáralo con «Las cajas <strong>están abiertas<\/strong>», donde <em>abiertas<\/em> concuerda con el sujeto. Con un CD se ve lo mismo. «He abierto las cajas» y «Las he abierto».<\/p>\n<h4>Lo que sé, lo que deseo y lo que pido<\/h4>\n<p>«Sé que has venido». «Me alegra que hayas venido». En las dos frases doy por hecha la visita. Lo que cambia es cómo la presento.<\/p>\n<p>El <strong>indicativo<\/strong> permite afirmar un hecho o presentar una previsión. El <strong>subjuntivo<\/strong> aparece, entre otros contextos, al expresar deseos, dudas, valoraciones o peticiones. El <strong>imperativo<\/strong> permite dirigirse a otra persona para pedirle algo, darle una instrucción o aconsejarla.<\/p>\n<p><strong>El subjuntivo y su punto de referencia<\/strong><\/p>\n<table>\n<thead>\n<tr>\n<th>Tiempo<\/th>\n<th>Ejemplo<\/th>\n<th>Relación entre los hechos<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Presente<\/td>\n<td>Espero que <strong>resuelvas<\/strong> el problema mañana.<\/td>\n<td>La expectativa es actual. La solución está pendiente.<\/td>\n<\/tr>\n<tr>\n<td>Pretérito perfecto compuesto<\/td>\n<td>Me alegra que lo <strong>hayas resuelto<\/strong>.<\/td>\n<td>La solución es anterior a la alegría actual.<\/td>\n<\/tr>\n<tr>\n<td>Pretérito imperfecto<\/td>\n<td>Esperaba que lo <strong>resolvieras<\/strong> o <strong>resolvieses<\/strong> al día siguiente.<\/td>\n<td>La expectativa estaba en el pasado. La solución se esperaba para después.<\/td>\n<\/tr>\n<tr>\n<td>Pretérito pluscuamperfecto<\/td>\n<td>Me sorprendió que ya lo <strong>hubieras<\/strong> o <strong>hubieses resuelto<\/strong>.<\/td>\n<td>La solución fue anterior a la sorpresa.<\/td>\n<\/tr>\n<tr>\n<td>Futuro simple<\/td>\n<td>Quien <strong>incumpliere<\/strong> la norma…<\/td>\n<td>Forma poco usada hoy. En lengua corriente, <em>quien incumpla<\/em>.<\/td>\n<\/tr>\n<tr>\n<td>Futuro compuesto<\/td>\n<td>Quien <strong>hubiere incumplido<\/strong> la norma…<\/td>\n<td>En lengua corriente, <em>quien haya incumplido<\/em>.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>Los dos futuros de subjuntivo se conservan sobre todo en fórmulas y textos jurídicos. Basta reconocerlos. Para hablar de un hecho futuro pendiente decimos «Cuando <strong>vengas<\/strong>, te lo enseñaré».<\/p>\n<p><strong>Dar una instrucción y contarla después<\/strong><\/p>\n<table>\n<thead>\n<tr>\n<th>Destinatario<\/th>\n<th>Petición afirmativa<\/th>\n<th>Petición negativa<\/th>\n<th>Un rato después<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Tú<\/td>\n<td><strong>Envíame<\/strong> el plano.<\/td>\n<td><strong>No me envíes<\/strong> el plano.<\/td>\n<td>Le pedí que me lo enviara.<\/td>\n<\/tr>\n<tr>\n<td>Vosotros<\/td>\n<td><strong>Enviadme<\/strong> el plano.<\/td>\n<td><strong>No me enviéis<\/strong> el plano.<\/td>\n<td>Les pedí que me lo enviaran.<\/td>\n<\/tr>\n<tr>\n<td>Usted<\/td>\n<td><strong>Envíeme<\/strong> el plano.<\/td>\n<td><strong>No me envíe<\/strong> el plano.<\/td>\n<td>Le pedí que me lo enviara.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>La negación también cambia la posición del pronombre.<\/strong> Compara <em>envíamelo<\/em> con <em>no me lo envíes<\/em>. La orden negativa se construye con presente de subjuntivo. En la última columna se transmite la petición afirmativa. Para referir la prohibición diríamos «Le pedí que no me lo enviara».<\/p>\n<h4>El sujeto puede contener un verbo<\/h4>\n<p>Compara estas dos formas de contar el mismo viaje. En ambas, lo que desesperaba a los viajeros era la lentitud del tren.<\/p>\n<p><strong>¿Qué desesperaba a los viajeros?<\/strong> <strong>El lento avanzar del tren<\/strong> desesperaba a los viajeros.<br />\n<strong>Avanzar tan despacio<\/strong> desesperaba a los viajeros.<\/p>\n<p>En las dos oraciones podemos decir «<strong>Eso<\/strong> desesperaba a los viajeros». Para comprobar la concordancia, prueba con un grupo plural. «<strong>Esas demoras desesperaban<\/strong> a los viajeros». Ya sabemos qué función tiene el conjunto. Ahora miremos qué hay dentro.<\/p>\n<table>\n<thead>\n<tr>\n<th>Qué se analiza<\/th>\n<th>Cómo se construye<\/th>\n<th>Qué es el conjunto<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>El lento avanzar del tren<\/td>\n<td>El adjetivo <em>lento<\/em> modifica a <em>avanzar<\/em>. El complemento <em>del tren<\/em> indica quién avanza.<\/td>\n<td>Grupo nominal. El infinitivo tiene uso nominal. Todo el grupo es sujeto.<\/td>\n<\/tr>\n<tr>\n<td>Avanzar tan despacio<\/td>\n<td>El grupo adverbial <em>tan despacio<\/em> modifica a <em>avanzar<\/em>, que conserva su valor verbal.<\/td>\n<td>Subordinada sustantiva de infinitivo. Toda la oración es sujeto.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>Cuatro casos para distinguir función y categoría<\/strong><\/p>\n<table>\n<thead>\n<tr>\n<th>Oración<\/th>\n<th>La prueba que decide<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>Revisar las cuentas<\/strong> lleva tiempo.<\/td>\n<td>¿Qué revisamos? <em>Las cuentas<\/em>. Podemos decir <em>revisarlas<\/em>. El verbo tiene CD. La subordinada completa es sujeto de <em>lleva<\/em>.<\/td>\n<\/tr>\n<tr>\n<td>La tesorera prometió <strong>revisar las cuentas<\/strong>.<\/td>\n<td><em>La tesorera lo prometió<\/em>. La misma subordinada es ahora CD de <em>prometió<\/em>. Dentro de ella, <em>las cuentas<\/em> sigue siendo CD de <em>revisar<\/em>.<\/td>\n<\/tr>\n<tr>\n<td><strong>El haber perdido las llaves<\/strong> nos retrasó.<\/td>\n<td>El artículo puede preceder a una construcción verbal. <em>Haber perdido<\/em> es un infinitivo compuesto y lleva CD, <em>las llaves<\/em>. Compáralo con <em>haberlas perdido<\/em>.<\/td>\n<\/tr>\n<tr>\n<td>La tesorera <strong>tiene que revisar<\/strong> las cuentas.<\/td>\n<td><em>Tener que<\/em> expresa obligación. La perífrasis forma un solo núcleo verbal. Desaparece la obligación si decimos <em>La tesorera lo tiene<\/em>.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>Un sustantivo que ya figura en el diccionario.<\/strong> En «Los <strong>deberes<\/strong> del cargo están bien definidos», <em>deberes<\/em> significa ‘obligaciones’. Admite plural. En «<strong>Deber<\/strong> dos mensualidades le quitaba el sueño», <em>deber<\/em> es un verbo y <em>dos mensualidades<\/em> es su complemento directo.<\/p>\n<p>Para explicar una respuesta, nombra el verbo del que depende cada función. Así puedes señalar un CD dentro de una oración que hace de sujeto.<\/p>", "teoria_dossier": true}, {"chapa": "Anexo A5", "titulo": "Práctica de verbos y ortografía", "meta": "", "cuaderno": {"pieza": "A5", "apartados": [9], "ejercicios": [9]}, "ejercicios": [{"tipo": "hueco", "titulo": "Más presentes de subjuntivo", "dossier": {"cuaderno": "A5", "ejercicio": 9, "parte": "los verbos"}, "ayuda": "Escribe la primera persona del singular del presente de subjuntivo. En el dossier eliges dos; aquí tienes los cinco. Cuenta la tilde.", "items": [{"enun": "<b>convenir<\/b> → ______", "sol": "convenga", "corto": true, "porque": "Aparece la base de <i>venga<\/i>."}, {"enun": "<b>saber<\/b> → ______", "sol": "sepa", "corto": true}, {"enun": "<b>satisfacer<\/b> → ______", "sol": "satisfaga", "corto": true, "porque": "Presenta la misma irregularidad que <i>hacer<\/i>."}, {"enun": "<b>nacer<\/b> → ______", "sol": "nazca", "corto": true}, {"enun": "<b>hacer<\/b> → ______", "sol": "haga", "corto": true}], "estricto": true, "razones": true, "apoyo": "todo", "dossier_txt": "Del segundo dossier: anexo A5, ejercicio 9 · los verbos"}, {"tipo": "hueco", "titulo": "Palabras con vocales en contacto · serie 13", "dossier": {"cuaderno": "A5", "ejercicio": 9, "parte": "las tildes"}, "ayuda": "Escribe la palabra con tilde si la lleva o tal como está si no la lleva. En el dossier eliges dos; aquí tienes las ocho.", "items": [{"enun": "<b>puntapie<\/b>", "sol": "puntapié", "porque": "Aguda acabada en vocal. El compuesto se acentúa como una sola palabra.", "corto": true}, {"enun": "<b>damelo<\/b>", "sol": "dámelo", "porque": "Verbo con dos pronombres.", "corto": true}, {"enun": "<b>concluir<\/b>", "sol": "concluir", "porque": "Aguda acabada en <i>-r<\/i>. <i>Ui<\/i> es diptongo.", "corto": true}, {"enun": "<b>dictamen<\/b>", "sol": "dictamen", "porque": "Llana acabada en <i>-n<\/i>. El plural <i>dictámenes<\/i> sí lleva.", "corto": true}, {"enun": "<b>fluir<\/b>", "sol": "fluir", "porque": "Monosílabo a efectos ortográficos. <i>Ui<\/i> cuenta como diptongo.", "corto": true}, {"enun": "<b>sonreirse<\/b>", "sol": "sonreírse", "porque": "El pronombre no cambia la tilde del infinitivo.", "corto": true}, {"enun": "<b>prohibe<\/b>", "sol": "prohíbe", "porque": "La <i>h<\/i> intercalada no impide el hiato.", "corto": true}, {"enun": "<b>freir<\/b>", "sol": "freír", "porque": "<i>Í<\/i> tónica junto a <i>e<\/i>: fre-ír.", "corto": true}], "estricto": true, "razones": true, "apoyo": "todo", "dossier_txt": "Del segundo dossier: anexo A5, ejercicio 9 · las tildes"}, {"tipo": "clasificar", "titulo": "La regla de cada palabra · serie 13", "dossier": {"cuaderno": "A5", "ejercicio": 9, "parte": "la regla"}, "ayuda": "Las palabras van sin tilde a propósito. Di qué clase de palabra es cada una. Los hiatos de vocal cerrada tónica, como <i>ganzúa<\/i>, van en su propio grupo.", "items": [{"enun": "<b>puntapie<\/b>", "sol": "aguda", "porque": "Aguda acabada en vocal. El compuesto se acentúa como una sola palabra."}, {"enun": "<b>damelo<\/b>", "sol": "esdrújula", "porque": "Verbo con dos pronombres."}, {"enun": "<b>concluir<\/b>", "sol": "aguda", "porque": "Aguda acabada en <i>-r<\/i>. <i>Ui<\/i> es diptongo."}, {"enun": "<b>dictamen<\/b>", "sol": "llana", "porque": "Llana acabada en <i>-n<\/i>. El plural <i>dictámenes<\/i> sí lleva."}, {"enun": "<b>fluir<\/b>", "sol": "monosílabo", "porque": "Monosílabo a efectos ortográficos. <i>Ui<\/i> cuenta como diptongo."}, {"enun": "<b>sonreirse<\/b>", "sol": "hiato de vocal abierta y cerrada tónica", "porque": "Son-re-ír-se. El pronombre no cambia la tilde del infinitivo."}, {"enun": "<b>prohibe<\/b>", "sol": "hiato de vocal abierta y cerrada tónica", "porque": "Pro-hí-be. La <i>h<\/i> intercalada no impide el hiato."}, {"enun": "<b>freir<\/b>", "sol": "hiato de vocal abierta y cerrada tónica", "porque": "<i>Í<\/i> tónica junto a <i>e<\/i>: fre-ír."}], "ops": ["aguda", "llana", "esdrújula", "hiato de vocal abierta y cerrada tónica", "monosílabo"], "razones": false, "apoyo": "todo", "dossier_txt": "Del segundo dossier: anexo A5, ejercicio 9 · la regla"}, {"tipo": "hueco", "titulo": "Al añadir o al unir", "dossier": {"cuaderno": "A5", "ejercicio": 9, "parte": "la ampliación"}, "ayuda": "Ampliación. Escribe la palabra que resulta, con tilde si la lleva.", "items": [{"enun": "Adverbio en <i>-mente<\/i> de <b>cortés<\/b> → ______", "sol": "cortésmente", "porque": "Conserva la tilde de <i>cortés<\/i>.", "corto": true}, {"enun": "Adverbio en <i>-mente<\/i> de <b>feliz<\/b> → ______", "sol": "felizmente", "porque": "<i>Feliz<\/i> no lleva tilde y el adverbio tampoco.", "corto": true}, {"enun": "<b>balón<\/b> + <b>mano<\/b> → ______", "sol": "balonmano", "porque": "El compuesto es llana terminada en vocal.", "corto": true}, {"enun": "<b>entrega<\/b> + <b>me<\/b> + <b>lo<\/b> → ______", "sol": "entrégamelo", "porque": "Es sobresdrújula.", "corto": true}], "estricto": true, "razones": true, "apoyo": "todo", "dossier_txt": "Del segundo dossier: anexo A5, ejercicio 9 · la ampliación"}], "cuaderno_txt": "Acentuación y formas verbales — apartado 9: Subjuntivo y serie 13 (p. 141) · ejercicio 9", "teoria": "<h3>9 · Subjuntivo y serie 13<\/h3>\n<p><strong>Presente de subjuntivo.<\/strong> Tengo, <em>tenga<\/em> · Vengo, <em>venga<\/em> · Pongo, <em>ponga<\/em>. La <em>g<\/em> de «Vengo» reaparece en «Quiere que venga». Prueba a añadir un prefijo.<\/p>\n<p><strong>¿Qué cambia al alargar la palabra?<\/strong> <em>Ágilmente<\/em> conserva la tilde de <em>ágil<\/em>. <em>Decimoséptimo<\/em> es una sola palabra esdrújula. En <em>cuéntamelo<\/em> contamos también los dos pronombres. <em>Cuén-ta-me-lo<\/em> es sobresdrújula.<\/p>", "teoria_dossier": true}, {"chapa": "Anexo A6", "titulo": "Tanda de reflexión lingüística", "meta": "", "cuaderno": {"pieza": "A6", "apartados": [8], "ejercicios": [10]}, "ejercicios": [{"tipo": "clasificar", "titulo": "La relación que expresa", "dossier": {"cuaderno": "A6", "ejercicio": 10, "parte": "la relación"}, "ayuda": "Di qué relación expresa el segmento en negrita.<br><b>En casa:<\/b> a y d. El resto es voluntario.", "items": [{"num": "a)", "enun": "«<b>Aunque dice que es mi amigo<\/b>, actúa como si no lo fuera»", "sol": "concesiva", "porque": "La conducta choca con la amistad declarada. La conjunción situada tras <i>dice<\/i> es completiva.", "conv": "2025t"}, {"num": "b)", "enun": "<b>Por más que adelantamos la salida<\/b>, nos sorprendió la tormenta", "sol": "concesiva", "porque": "«Adelantamos la salida y, aun así, nos sorprendió la tormenta»."}, {"num": "c)", "enun": "La excluyeron <b>por presentar dos solicitudes<\/b>", "sol": "causal", "porque": "Causal según la terminología de la prueba. El grupo con <i>por<\/i> expresa el motivo de la exclusión. El infinitivo con sus complementos es término de la preposición."}], "ops": ["causal", "concesiva", "condicional", "final"], "razones": true, "apoyo": "todo", "dossier_txt": "Del segundo dossier: anexo A6, ejercicio 10 · la relación"}, {"tipo": "opcion", "titulo": "Elegir el enlace", "dossier": {"cuaderno": "A6", "ejercicio": 10, "parte": "los enlaces"}, "ayuda": "Elige el enlace que encaja en cada hueco. El caso e) procede de 2015 y el f), de 2022.", "items": [{"num": "d)", "enun": "La empresa había prometido un horario flexible, ______ seguía exigiendo llegar a las ocho. ______, el personal aceptó el acuerdo ______ incluía dos tardes libres. <b>Hueco 1:<\/b>", "ops": ["aunque", "sino que"], "sol": "aunque", "porque": "Presenta el límite de la promesa. <i>Sino que<\/i> exigiría una negación previa."}, {"num": "d)", "enun": "La empresa había prometido un horario flexible, ______ seguía exigiendo llegar a las ocho. ______, el personal aceptó el acuerdo ______ incluía dos tardes libres. <b>Hueco 2:<\/b>", "ops": ["Sin embargo", "Por consiguiente"], "sol": "Sin embargo", "porque": "Introduce la aceptación pese a ese límite."}, {"num": "d)", "enun": "La empresa había prometido un horario flexible, ______ seguía exigiendo llegar a las ocho. ______, el personal aceptó el acuerdo ______ incluía dos tardes libres. <b>Hueco 3:<\/b>", "ops": ["para que", "porque"], "sol": "porque", "porque": "Expresa la causa."}, {"num": "e)", "enun": "«______ su dilatado historial, el magistrado fue relevado del cargo ______ incluso inhabilitado del mismo por incumplir órdenes judiciales». <b>Hueco 1:<\/b>", "ops": ["No obstante", "Aunque"], "sol": "No obstante", "porque": "Se construye aquí con un grupo nominal."}, {"num": "e)", "enun": "«______ su dilatado historial, el magistrado fue relevado del cargo ______ incluso inhabilitado del mismo por incumplir órdenes judiciales». <b>Hueco 2:<\/b>", "ops": ["y", "e"], "sol": "e", "porque": "Sustituye a <i>y<\/i> ante el sonido inicial de <i>incluso<\/i>."}, {"num": "f)", "enun": "«El libro es, sin duda, muy interesante, ______ breve. ______, el autor del primer capítulo realiza un amplio recorrido histórico pese a que omite algunos episodios importantes». <b>Hueco 1:<\/b>", "ops": ["porque", "aunque"], "sol": "aunque", "porque": "Introduce una reserva sobre la brevedad."}, {"num": "f)", "enun": "«El libro es, sin duda, muy interesante, ______ breve. ______, el autor del primer capítulo realiza un amplio recorrido histórico pese a que omite algunos episodios importantes». <b>Hueco 2:<\/b>", "ops": ["Por consiguiente", "No obstante"], "sol": "No obstante", "porque": "Presenta el alcance del recorrido como algo destacable pese a la brevedad."}], "razones": true, "apoyo": "todo", "dossier_txt": "Del segundo dossier: anexo A6, ejercicio 10 · los enlaces"}, {"tipo": "justificar", "titulo": "La relación, justificada", "dossier": {"cuaderno": "A6", "ejercicio": 10, "parte": "la justificación"}, "ayuda": "Nombra la relación y explica entre qué dos hechos se establece.", "items": [{"num": "a)", "enun": "«<b>Aunque dice que es mi amigo<\/b>, actúa como si no lo fuera»", "requiere": [["concesiva", "concesivo", "concesión", "a pesar de", "pese a"], ["amigo", "amistad", "actúa", "choca", "contraste", "contradice"]], "modelo": "Concesiva. La conducta choca con la amistad declarada. La conjunción situada tras <i>dice<\/i> es completiva."}], "apoyo": "todo", "dossier_txt": "Del segundo dossier: anexo A6, ejercicio 10 · la justificación"}], "cuaderno_txt": "Ocho tandas de reflexión lingüística — apartado 8: Subordinadas y conectores (p. 149) · ejercicio 10", "teoria": "<h3>8 · Subordinadas y conectores<\/h3>\n<p><strong>Si el fragmento ya está escrito<\/strong>, fíjate en el conjunto destacado. En «Aplazamos el concierto <strong>porque llovía<\/strong>», la subordinada da la causa. En «<strong>Aunque llovía<\/strong>, salimos a tocar», la lluvia era un obstáculo que se superó. En «<strong>Si llueve<\/strong>, tocaremos bajo techo», se establece una condición.<\/p>\n<p><strong>Si hay un hueco<\/strong>, lee también lo que viene después. Se puede escribir «Pese a la lluvia» o «Aunque llovía». Ambas expresiones indican una dificultad. La primera admite aquí un grupo nominal y la segunda introduce una oración con verbo en forma personal.<\/p>", "teoria_dossier": true}, {"chapa": "Anexo A7", "titulo": "Escribir para Lengua Castellana", "meta": "", "cuaderno": {"pieza": "A7", "apartados": [8], "ejercicios": [10]}, "ejercicios": [{"tipo": "abierta", "titulo": "La ropa y el dinero", "dossier": {"cuaderno": "A7", "ejercicio": 10}, "ayuda": "¿Sigue revelando la forma de vestir las diferencias económicas entre las personas? Escribe entre 50 y 80 palabras. Tema adaptado del tribunal ordinario de 2025.", "items": [{"enun": "Tu respuesta:", "modelo": "<b>Primer modelo · 55 palabras<\/b><br><br>Dos personas pueden vestir pantalones vaqueros y una camiseta sin que se aprecie la diferencia entre sus ingresos. A veces la desigualdad se nota al cambiar de estación. Quien puede permitírselo sustituye enseguida un abrigo deteriorado, mientras que otra persona tiene que seguir utilizándolo hasta que encuentre una oferta que se ajuste a su presupuesto.<br><br><b>Otro enfoque · 52 palabras<\/b><br><br>La ropa todavía puede ofrecer alguna pista sobre los recursos de una persona, especialmente en ciertos trabajos. Si una empleada tiene que llevar traje todos los días, disponer de varios le permite alternarlos mientras limpia los demás. Aun así, sería aventurado calcular su sueldo por el traje que lleva una mañana cualquiera.", "palabras": {"min": 50, "max": 80}}], "criterio": "Comprueba que se entiende tu opinión en una sola lectura, que cada razón lleva un ejemplo o una consecuencia y que la extensión está entre 50 y 80 palabras.", "apoyo": ["Tres maneras de situar la tesis"], "dossier_txt": "Del segundo dossier: anexo A7, ejercicio 10"}], "cuaderno_txt": "Escribir para un lector — apartado 8: Qué hace el texto y dónde está la tesis (p. 166) · ejercicio 10", "teoria": "<h3>8 · Qué hace el texto y dónde está la tesis<\/h3>\n<p>Imagina que lees «El último autobús sale a las diez». Podría ser el comienzo de un relato, una explicación del horario o un argumento para pedir otro servicio. La continuación permite decidir para qué se ha mencionado la hora.<\/p>\n<table>\n<thead>\n<tr>\n<th>Secuencia<\/th>\n<th>Rasgos que ayudan a reconocerla<\/th>\n<th>El mismo asunto, cinco propósitos<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Narración<\/td>\n<td>Acciones, cambios y referencias temporales que permiten reconstruir un orden.<\/td>\n<td>Ayer salí a las diez, corrí hasta la parada y vi alejarse el autobús.<\/td>\n<\/tr>\n<tr>\n<td>Descripción<\/td>\n<td>Adjetivos calificativos, verbos de estado y expresiones de lugar que permiten imaginar una escena.<\/td>\n<td>La parada es estrecha. Junto al banco hay una marquesina azul.<\/td>\n<\/tr>\n<tr>\n<td>Exposición<\/td>\n<td>Definiciones y ejemplos. El presente y la tercera persona ayudan a presentar los datos con objetividad.<\/td>\n<td>La frecuencia es el número de autobuses que pasan en un intervalo de tiempo.<\/td>\n<\/tr>\n<tr>\n<td>Argumentación<\/td>\n<td>Una tesis, razones que la sostienen y, a veces, objeciones.<\/td>\n<td>El turno acaba a las diez y el autobús sale a esa misma hora. Conviene retrasar la salida.<\/td>\n<\/tr>\n<tr>\n<td>Instrucción<\/td>\n<td>Pasos ordenados, imperativos u otras formas de indicar qué se debe hacer.<\/td>\n<td>Acérquese al lector, coloque la tarjeta sobre la pantalla y espere la señal.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>Un adjetivo puede aparecer en un relato y un argumento puede incluir una anécdota. Para decidir qué predomina, pregúntate qué perdería el texto si se suprimiera ese pasaje.<\/p>\n<h4>Tres maneras de situar la tesis<\/h4>\n<p>El <strong>tema<\/strong> es el horario del último autobús. La <strong>tesis<\/strong> es la afirmación que el autor quiere que aceptemos. En este caso propone retrasar la salida. Los mismos datos permiten organizar el razonamiento de tres maneras.<\/p>\n<table>\n<thead>\n<tr>\n<th>Estructura<\/th>\n<th>Cómo se lee el argumento<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Deductiva<\/td>\n<td><strong>Conviene retrasar la última salida diez minutos.<\/strong> El turno termina a las diez y llegar a la parada cuesta ocho minutos a pie.<\/td>\n<\/tr>\n<tr>\n<td>Inductiva<\/td>\n<td>El turno termina a las diez. El último autobús sale a esa hora y se tarda ocho minutos en llegar a la parada. <strong>Conviene retrasar la salida diez minutos.<\/strong><\/td>\n<\/tr>\n<tr>\n<td>Encuadrada<\/td>\n<td><strong>El último autobús debería salir más tarde.<\/strong> Cuando termina el turno, el autobús ya se pone en marcha y aún quedan ocho minutos a pie. <strong>Bastaría con retrasarlo diez minutos.<\/strong><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>En la tercera versión el cierre retoma y precisa la tesis inicial. Algunos manuales llaman <em>circular<\/em> a esta disposición. El razonamiento circular es otra cosa. «Hay que retrasar el autobús porque debería salir más tarde» repite la propuesta sin dar una razón. En el ejercicio 10, localiza la frase que resume tu postura y comprueba qué razones aportan las demás.<\/p>\n<h4>Tres maneras de describir a la misma persona<\/h4>\n<p>«Bruno era alto y llevaba una barba canosa. Antes de cerrar el taller, ordenaba las herramientas por tamaño. Si alguien llegaba tarde, se quedaba a ayudarlo aunque perdiera el tren».<\/p>\n<table>\n<thead>\n<tr>\n<th>Qué se pide<\/th>\n<th>Qué seleccionas<\/th>\n<th>Cómo podría quedar<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Prosopografía<\/td>\n<td>Rasgos físicos o de apariencia.<\/td>\n<td>Bruno era alto y tenía la barba canosa.<\/td>\n<\/tr>\n<tr>\n<td>Etopeya<\/td>\n<td>Carácter, costumbres y manera de actuar.<\/td>\n<td>Era ordenado y generoso con su tiempo. Dejaba cada herramienta en su sitio y se quedaba a ayudar a los demás.<\/td>\n<\/tr>\n<tr>\n<td>Retrato<\/td>\n<td>Rasgos externos y de carácter.<\/td>\n<td>Aquel hombre alto, de barba canosa, era tan servicial que a veces perdía el tren por echar una mano.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>«Bruno era solitario» necesitaría otro indicio. Ni la barba ni el horario de cierre permiten deducirlo. Fíjate en qué detalles permiten defender las siguientes interpretaciones.<\/p>\n<table>\n<thead>\n<tr>\n<th>Qué dice el fragmento<\/th>\n<th>Rasgo que se puede defender<\/th>\n<th>Qué quedaría sin demostrar<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Llevaba gafas redondas. Guardó una copia de cada recibo.<\/td>\n<td>Es previsora. Conserva justificantes por si los necesita.<\/td>\n<td>Que desconfíe de su familia.<\/td>\n<\/tr>\n<tr>\n<td>Vestía de negro. Esperó a que la última compañera terminara de hablar antes de intervenir.<\/td>\n<td>Se muestra respetuosa con el turno ajeno.<\/td>\n<td>Que sea tímida o esté triste.<\/td>\n<\/tr>\n<tr>\n<td>Con una gorra roja y las mangas subidas, ofreció ayuda a cada recién llegado.<\/td>\n<td>Se muestra atento con quienes llegan.<\/td>\n<td>Que trabaje allí o sea el encargado.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>", "teoria_dossier": true}, {"chapa": "Anexo A8", "titulo": "La revisión", "meta": "Voluntario", "cuaderno": {"pieza": "A8", "apartados": [3], "ejercicios": [3]}, "ejercicios": [{"tipo": "clasificar", "titulo": "Qué hace cada expresión", "dossier": {"cuaderno": "A8", "ejercicio": 3, "parte": "la función"}, "ayuda": "<b>Voluntario.<\/b> Di qué hace la expresión en negrita en ese enunciado.", "items": [{"num": "d)", "enun": "El museo ofrece visitas en varias lenguas. <b>Por ejemplo<\/b>, los viernes hay una en árabe.", "sol": "pone un ejemplo", "porque": "Un caso concreto. «En concreto, los viernes hay una en árabe»."}, {"num": "g)", "enun": "El local tiene luz natural. <b>Además<\/b>, está bien ventilado.", "sol": "añade otra ventaja", "porque": "Otra ventaja. «Asimismo, está bien ventilado»."}, {"num": "b)", "enun": "Es una actividad bimestral, <b>es decir<\/b>, se organiza cada dos meses.", "sol": "aclara un término", "porque": "Aclaración. «Es una actividad bimestral, esto es, se organiza cada dos meses»."}, {"num": "h)", "enun": "Se ha roto la única impresora. <b>Por tanto<\/b>, tendremos que imprimir fuera.", "sol": "presenta una consecuencia", "porque": "Consecuencia. «En consecuencia, tendremos que imprimir fuera»."}, {"num": "a)", "enun": "Entrené toda la semana. <b>Sin embargo<\/b>, no terminé la carrera.", "sol": "contrasta dos hechos", "porque": "Contraste entre el entrenamiento y el resultado. «Aun así, no terminé la carrera»."}, {"num": "e)", "enun": "Es posible que llueva. <b>De todos modos<\/b>, haremos la excursión.", "sol": "mantiene la decisión en todos los casos", "porque": "La posible lluvia no cambia la decisión. «En cualquier caso, haremos la excursión»."}, {"num": "c)", "enun": "El pedido llegó el martes, <b>mejor dicho<\/b>, el miércoles de madrugada.", "sol": "rectifica un dato", "porque": "Rectificación. «El pedido llegó el martes o, más bien, el miércoles de madrugada»."}, {"num": "f)", "enun": "Quería llamar a cuatro personas. <b>En primer lugar<\/b>, telefoneé a mi hermana.", "sol": "abre una serie", "porque": "Apertura. «Para empezar, telefoneé a mi hermana»."}], "ops": ["contrasta dos hechos", "aclara un término", "rectifica un dato", "pone un ejemplo", "mantiene la decisión en todos los casos", "abre una serie", "añade otra ventaja", "presenta una consecuencia"], "razones": true, "apoyo": ["3 · Cómo cerrar un argumento"], "dossier_txt": "Del segundo dossier: anexo A8, ejercicio 3 · la función"}, {"tipo": "hueco", "titulo": "Otra manera de decirlo", "dossier": {"cuaderno": "A8", "ejercicio": 3, "parte": "la alternativa"}, "ayuda": "Escribe otra expresión que pueda ocupar el lugar de la que va en negrita sin cambiar el sentido.", "items": [{"num": "a)", "enun": "Entrené toda la semana. <b>Sin embargo<\/b>, no terminé la carrera.", "sol": "aun así", "sol_c": "aun así|no obstante|con todo|pese a ello|a pesar de ello|a pesar de eso|pese a todo|a pesar de todo|ahora bien", "corto": false, "porque": "Contraste entre el entrenamiento y el resultado. «Aun así, no terminé la carrera»."}, {"num": "b)", "enun": "Es una actividad bimestral, <b>es decir<\/b>, se organiza cada dos meses.", "sol": "esto es", "sol_c": "esto es|o sea|en otras palabras|dicho de otro modo|a saber", "corto": false, "porque": "Aclaración. «Es una actividad bimestral, esto es, se organiza cada dos meses»."}, {"num": "c)", "enun": "El pedido llegó el martes, <b>mejor dicho<\/b>, el miércoles de madrugada.", "sol": "más bien", "sol_c": "más bien|o más bien|o mejor dicho|digo|perdón", "corto": false, "porque": "Rectificación. «El pedido llegó el martes o, más bien, el miércoles de madrugada»."}, {"num": "d)", "enun": "El museo ofrece visitas en varias lenguas. <b>Por ejemplo<\/b>, los viernes hay una en árabe.", "sol": "en concreto", "sol_c": "en concreto|así|por poner un ejemplo|pongamos por caso|en particular", "corto": false, "porque": "Un caso concreto. «En concreto, los viernes hay una en árabe»."}, {"num": "e)", "enun": "Es posible que llueva. <b>De todos modos<\/b>, haremos la excursión.", "sol": "en cualquier caso", "sol_c": "en cualquier caso|en todo caso|de todas maneras|de todas formas|de cualquier modo|de cualquier manera|de cualquier forma|con todo|aun así|igualmente", "corto": false, "porque": "La posible lluvia no cambia la decisión. «En cualquier caso, haremos la excursión»."}, {"num": "f)", "enun": "Quería llamar a cuatro personas. <b>En primer lugar<\/b>, telefoneé a mi hermana.", "sol": "para empezar", "sol_c": "para empezar|para comenzar|primero|ante todo|primeramente|antes de nada|antes que nada", "corto": false, "porque": "Apertura. «Para empezar, telefoneé a mi hermana»."}, {"num": "g)", "enun": "El local tiene luz natural. <b>Además<\/b>, está bien ventilado.", "sol": "asimismo", "sol_c": "asimismo|también|igualmente|por otra parte|por otro lado|incluso|encima|aparte de eso", "corto": false, "porque": "Otra ventaja. «Asimismo, está bien ventilado»."}, {"num": "h)", "enun": "Se ha roto la única impresora. <b>Por tanto<\/b>, tendremos que imprimir fuera.", "sol": "en consecuencia", "sol_c": "en consecuencia|por esa razón|por ese motivo|por esta razón|por este motivo|por ello|por consiguiente|por eso|por lo tanto|así pues|por ello|de modo que|así que", "corto": false, "porque": "Consecuencia. «En consecuencia, tendremos que imprimir fuera»."}], "razones": true, "apoyo": ["3 · Cómo cerrar un argumento", "Una revisión en el propio escrito"], "dossier_txt": "Del segundo dossier: anexo A8, ejercicio 3 · la alternativa"}], "cuaderno_txt": "Marcadores del discurso en contexto — apartado 3: Cómo cerrar un argumento (p. 182) · ejercicio 3", "teoria": "<h3>3 · Cómo cerrar un argumento<\/h3>\n<p>«La nueva sala está junto a la estación y abre los domingos». Imagina que ya has dado esas dos razones a favor. La frase siguiente depende de lo que aún tengas que decir.<\/p>\n<table>\n<thead>\n<tr>\n<th>Continuación<\/th>\n<th>Qué hace esa última frase<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>Por último<\/strong>, dispone de taquillas gratuitas.<\/td>\n<td>Incorpora otra ventaja. El lector conoce ahora un dato nuevo.<\/td>\n<\/tr>\n<tr>\n<td><strong>En suma<\/strong>, es fácil llegar y el horario permite ir en fin de semana.<\/td>\n<td>Reúne en pocas palabras los dos motivos anteriores.<\/td>\n<\/tr>\n<tr>\n<td><strong>Por tanto<\/strong>, propongo celebrar allí las sesiones del domingo.<\/td>\n<td>Extrae de esos motivos una propuesta concreta.<\/td>\n<\/tr>\n<tr>\n<td><em>Con todo<\/em>, para un grupo de cuarenta personas sigue siendo pequeña.<\/td>\n<td>Admite las dos ventajas y les opone una dificultad que puede pesar más.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h4>Qué conserva <em>con todo<\/em><\/h4>\n<p>«El alquiler ha bajado y los gastos están incluidos. <strong>Con todo<\/strong>, supera mi presupuesto». El precio ha bajado de verdad. El segundo enunciado frena una conclusión que parecía razonable, que ya puedo permitirme el piso.<\/p>\n<p>«La novela pierde ritmo en el centro y repite algunas escenas. <strong>Con todo<\/strong>, merece la pena leerla». Esta vez la última valoración es favorable. <em>Con todo<\/em> sirve en los dos sentidos. Pregúntate qué esperaba el lector justo antes de llegar al enlace.<\/p>\n<h4>Una revisión en el propio escrito<\/h4>\n<p>«La tienda está cerca. Además, se llega en cinco minutos. Por último, conviene comprar allí». Lee cada oración por separado. La segunda precisa la distancia que da la primera. La tercera recomienda una conducta. Podríamos escribir «La tienda está cerca. De hecho, se llega en cinco minutos a pie. Por eso, si tenemos prisa, conviene comprar allí».<\/p>\n<p><strong>En clase, el 9 de marzo.<\/strong> Al terminar la redacción sobre la ropa, elige un enlace de tu texto. Tápalo, lee lo que queda a ambos lados y prueba otra expresión. Si aparece una consecuencia que tus razones aún no justifican, revisa el argumento antes de cambiar el enlace.<\/p>", "teoria_dossier": true}, {"chapa": "Anexo A6", "titulo": "Ampliación voluntaria · análisis", "meta": "Voluntario", "cuaderno": {"pieza": "A6", "apartados": [], "ejercicios": [11, 12, 13, 14], "paginas": [150, 151, 152]}, "ejercicios": [{"tipo": "clasificar", "titulo": "Sujeto y complementos", "dossier": {"cuaderno": "A6", "ejercicio": 11, "parte": "la función"}, "ayuda": "Indica la función del segmento en negrita.", "items": [{"num": "a)", "enun": "La comisión decidió <b>aplazar la votación<\/b>.", "sol": "CD", "porque": "«La comisión lo decidió»."}, {"num": "h)", "enun": "Me resulta difícil <b>entender las instrucciones<\/b>.", "sol": "sujeto", "porque": "«Me resultan difíciles esas tareas». <i>Las instrucciones<\/i> es CD de <i>entender<\/i>."}, {"num": "c)", "enun": "En el piso de arriba sonó <b>el timbre<\/b>.", "sol": "sujeto", "porque": "Sujeto pospuesto. «Sonaron los timbres»."}, {"num": "d)", "enun": "El comité concedió <b>la beca<\/b> a dos alumnas.", "sol": "CD", "porque": "«La concedió»."}, {"num": "f)", "enun": "A los usuarios les falta <b>una contraseña<\/b>.", "sol": "sujeto", "porque": "«Les faltan dos contraseñas»."}, {"num": "g)", "enun": "La jefa felicitó <b>a la nueva directora<\/b>.", "sol": "CD", "porque": "«La felicitó»."}, {"num": "b)", "enun": "<b>A la nueva directora<\/b> le entregaron las copias.", "sol": "CI", "porque": "CI duplicado por <i>le<\/i>. «Le entregaron las copias»."}], "ops": ["sujeto", "CD", "CI", "régimen"], "razones": true, "apoyo": "todo", "dossier_txt": "Del segundo dossier: anexo A6, ejercicio 11 · la función"}, {"tipo": "hueco", "titulo": "La prueba", "dossier": {"cuaderno": "A6", "ejercicio": 11, "parte": "la prueba"}, "ayuda": "Haz el cambio que se pide y escribe la oración. En e), identifica el sujeto.", "items": [{"num": "a)", "enun": "La comisión decidió <b>aplazar la votación<\/b>. (Sustituye por <i>lo<\/i>.)", "sol": "la comisión lo decidió", "trozos": ["la comisión|", "lo decidió"], "ancho": true}, {"num": "c)", "enun": "En el piso de arriba sonó <b>el timbre<\/b>. (Pasa el grupo a plural.)", "sol": "en el piso de arriba sonaron los timbres", "trozos": ["sonaron", "los timbres", "en el piso de arriba|"], "ancho": true}, {"num": "d)", "enun": "El comité concedió <b>la beca<\/b> a dos alumnas. (Sustituye por un pronombre.)", "sol": "el comité la concedió a dos alumnas", "trozos": ["el comité|", "la concedió|se la concedió", "a dos alumnas|"], "ancho": true}, {"num": "e)", "enun": "Cambiamos de compañía la semana pasada. (Escribe el sujeto.)", "sol": "tácito, nosotros", "sol_c": "tácito, nosotros|nosotros|sujeto nosotros|el sujeto es nosotros|tácito nosotros|sujeto tácito nosotros|nosotros tácito|es tácito nosotros|elíptico nosotros|sujeto elíptico nosotros|nosotros elíptico|es elíptico nosotros|omitido nosotros|sujeto omitido nosotros|nosotros omitido|es omitido nosotros|implícito nosotros|sujeto implícito nosotros|nosotros implícito|es implícito nosotros|sobreentendido nosotros|sujeto sobreentendido nosotros|nosotros sobreentendido|es sobreentendido nosotros|nosotras|sujeto nosotras|el sujeto es nosotras|tácito nosotras|sujeto tácito nosotras|nosotras tácito|es tácito nosotras|elíptico nosotras|sujeto elíptico nosotras|nosotras elíptico|es elíptico nosotras|omitido nosotras|sujeto omitido nosotras|nosotras omitido|es omitido nosotras|implícito nosotras|sujeto implícito nosotras|nosotras implícito|es implícito nosotras|sobreentendido nosotras|sujeto sobreentendido nosotras|nosotras sobreentendido|es sobreentendido nosotras|nosotros o nosotras|sujeto nosotros o nosotras|el sujeto es nosotros o nosotras|tácito nosotros o nosotras|sujeto tácito nosotros o nosotras|nosotros o nosotras tácito|es tácito nosotros o nosotras|elíptico nosotros o nosotras|sujeto elíptico nosotros o nosotras|nosotros o nosotras elíptico|es elíptico nosotros o nosotras|omitido nosotros o nosotras|sujeto omitido nosotros o nosotras|nosotros o nosotras omitido|es omitido nosotros o nosotras|implícito nosotros o nosotras|sujeto implícito nosotros o nosotras|nosotros o nosotras implícito|es implícito nosotros o nosotras|sobreentendido nosotros o nosotras|sujeto sobreentendido nosotros o nosotras|nosotros o nosotras sobreentendido|es sobreentendido nosotros o nosotras|primera persona del plural|tácito de primera persona del plural|tácito primera persona del plural|sujeto tácito de primera persona del plural|sujeto tácito primera persona del plural|tácito nosotros primera persona del plural|tácito nosotras primera persona del plural|tácito nosotros o nosotras primera persona del plural|tácito primera persona del plural nosotros|tácito primera persona del plural nosotras|tácito primera persona del plural nosotros o nosotras|elíptico de primera persona del plural|elíptico primera persona del plural|sujeto elíptico de primera persona del plural|sujeto elíptico primera persona del plural|elíptico nosotros primera persona del plural|elíptico nosotras primera persona del plural|elíptico nosotros o nosotras primera persona del plural|elíptico primera persona del plural nosotros|elíptico primera persona del plural nosotras|elíptico primera persona del plural nosotros o nosotras|omitido de primera persona del plural|omitido primera persona del plural|sujeto omitido de primera persona del plural|sujeto omitido primera persona del plural|omitido nosotros primera persona del plural|omitido nosotras primera persona del plural|omitido nosotros o nosotras primera persona del plural|omitido primera persona del plural nosotros|omitido primera persona del plural nosotras|omitido primera persona del plural nosotros o nosotras|implícito de primera persona del plural|implícito primera persona del plural|sujeto implícito de primera persona del plural|sujeto implícito primera persona del plural|implícito nosotros primera persona del plural|implícito nosotras primera persona del plural|implícito nosotros o nosotras primera persona del plural|implícito primera persona del plural nosotros|implícito primera persona del plural nosotras|implícito primera persona del plural nosotros o nosotras|sobreentendido de primera persona del plural|sobreentendido primera persona del plural|sujeto sobreentendido de primera persona del plural|sujeto sobreentendido primera persona del plural|sobreentendido nosotros primera persona del plural|sobreentendido nosotras primera persona del plural|sobreentendido nosotros o nosotras primera persona del plural|sobreentendido primera persona del plural nosotros|sobreentendido primera persona del plural nosotras|sobreentendido primera persona del plural nosotros o nosotras|primera persona plural|tácito de primera persona plural|tácito primera persona plural|sujeto tácito de primera persona plural|sujeto tácito primera persona plural|tácito nosotros primera persona plural|tácito nosotras primera persona plural|tácito nosotros o nosotras primera persona plural|tácito primera persona plural nosotros|tácito primera persona plural nosotras|tácito primera persona plural nosotros o nosotras|elíptico de primera persona plural|elíptico primera persona plural|sujeto elíptico de primera persona plural|sujeto elíptico primera persona plural|elíptico nosotros primera persona plural|elíptico nosotras primera persona plural|elíptico nosotros o nosotras primera persona plural|elíptico primera persona plural nosotros|elíptico primera persona plural nosotras|elíptico primera persona plural nosotros o nosotras|omitido de primera persona plural|omitido primera persona plural|sujeto omitido de primera persona plural|sujeto omitido primera persona plural|omitido nosotros primera persona plural|omitido nosotras primera persona plural|omitido nosotros o nosotras primera persona plural|omitido primera persona plural nosotros|omitido primera persona plural nosotras|omitido primera persona plural nosotros o nosotras|implícito de primera persona plural|implícito primera persona plural|sujeto implícito de primera persona plural|sujeto implícito primera persona plural|implícito nosotros primera persona plural|implícito nosotras primera persona plural|implícito nosotros o nosotras primera persona plural|implícito primera persona plural nosotros|implícito primera persona plural nosotras|implícito primera persona plural nosotros o nosotras|sobreentendido de primera persona plural|sobreentendido primera persona plural|sujeto sobreentendido de primera persona plural|sujeto sobreentendido primera persona plural|sobreentendido nosotros primera persona plural|sobreentendido nosotras primera persona plural|sobreentendido nosotros o nosotras primera persona plural|sobreentendido primera persona plural nosotros|sobreentendido primera persona plural nosotras|sobreentendido primera persona plural nosotros o nosotras|1 persona del plural|tácito de 1 persona del plural|tácito 1 persona del plural|sujeto tácito de 1 persona del plural|sujeto tácito 1 persona del plural|tácito nosotros 1 persona del plural|tácito nosotras 1 persona del plural|tácito nosotros o nosotras 1 persona del plural|tácito 1 persona del plural nosotros|tácito 1 persona del plural nosotras|tácito 1 persona del plural nosotros o nosotras|elíptico de 1 persona del plural|elíptico 1 persona del plural|sujeto elíptico de 1 persona del plural|sujeto elíptico 1 persona del plural|elíptico nosotros 1 persona del plural|elíptico nosotras 1 persona del plural|elíptico nosotros o nosotras 1 persona del plural|elíptico 1 persona del plural nosotros|elíptico 1 persona del plural nosotras|elíptico 1 persona del plural nosotros o nosotras|omitido de 1 persona del plural|omitido 1 persona del plural|sujeto omitido de 1 persona del plural|sujeto omitido 1 persona del plural|omitido nosotros 1 persona del plural|omitido nosotras 1 persona del plural|omitido nosotros o nosotras 1 persona del plural|omitido 1 persona del plural nosotros|omitido 1 persona del plural nosotras|omitido 1 persona del plural nosotros o nosotras|implícito de 1 persona del plural|implícito 1 persona del plural|sujeto implícito de 1 persona del plural|sujeto implícito 1 persona del plural|implícito nosotros 1 persona del plural|implícito nosotras 1 persona del plural|implícito nosotros o nosotras 1 persona del plural|implícito 1 persona del plural nosotros|implícito 1 persona del plural nosotras|implícito 1 persona del plural nosotros o nosotras|sobreentendido de 1 persona del plural|sobreentendido 1 persona del plural|sujeto sobreentendido de 1 persona del plural|sujeto sobreentendido 1 persona del plural|sobreentendido nosotros 1 persona del plural|sobreentendido nosotras 1 persona del plural|sobreentendido nosotros o nosotras 1 persona del plural|sobreentendido 1 persona del plural nosotros|sobreentendido 1 persona del plural nosotras|sobreentendido 1 persona del plural nosotros o nosotras|primera del plural|tácito de primera del plural|tácito primera del plural|sujeto tácito de primera del plural|sujeto tácito primera del plural|tácito nosotros primera del plural|tácito nosotras primera del plural|tácito nosotros o nosotras primera del plural|tácito primera del plural nosotros|tácito primera del plural nosotras|tácito primera del plural nosotros o nosotras|elíptico de primera del plural|elíptico primera del plural|sujeto elíptico de primera del plural|sujeto elíptico primera del plural|elíptico nosotros primera del plural|elíptico nosotras primera del plural|elíptico nosotros o nosotras primera del plural|elíptico primera del plural nosotros|elíptico primera del plural nosotras|elíptico primera del plural nosotros o nosotras|omitido de primera del plural|omitido primera del plural|sujeto omitido de primera del plural|sujeto omitido primera del plural|omitido nosotros primera del plural|omitido nosotras primera del plural|omitido nosotros o nosotras primera del plural|omitido primera del plural nosotros|omitido primera del plural nosotras|omitido primera del plural nosotros o nosotras|implícito de primera del plural|implícito primera del plural|sujeto implícito de primera del plural|sujeto implícito primera del plural|implícito nosotros primera del plural|implícito nosotras primera del plural|implícito nosotros o nosotras primera del plural|implícito primera del plural nosotros|implícito primera del plural nosotras|implícito primera del plural nosotros o nosotras|sobreentendido de primera del plural|sobreentendido primera del plural|sujeto sobreentendido de primera del plural|sujeto sobreentendido primera del plural|sobreentendido nosotros primera del plural|sobreentendido nosotras primera del plural|sobreentendido nosotros o nosotras primera del plural|sobreentendido primera del plural nosotros|sobreentendido primera del plural nosotras|sobreentendido primera del plural nosotros o nosotras|tácito", "corto": false}, {"num": "f)", "enun": "A los usuarios les falta <b>una contraseña<\/b>. (Pasa el grupo a plural, con <i>dos<\/i>.)", "sol": "a los usuarios les faltan dos contraseñas", "trozos": ["a los usuarios|", "les faltan", "dos contraseñas|unas contraseñas|contraseñas|las contraseñas|varias contraseñas"], "ancho": true}, {"num": "g)", "enun": "La jefa felicitó <b>a la nueva directora<\/b>. (Sustituye por un pronombre.)", "sol": "la jefa la felicitó", "trozos": ["la jefa|", "la felicitó"], "corto": false}], "razones": false, "apoyo": "todo", "dossier_txt": "Del segundo dossier: anexo A6, ejercicio 11 · la prueba"}, {"tipo": "clasificar", "titulo": "Cuatro grupos y dos usos de subir", "dossier": {"cuaderno": "A6", "ejercicio": 12, "parte": "la función"}, "ayuda": "Clasifica el segmento en negrita.", "items": [{"num": "a)", "enun": "La sala estaba <b>muy llena de gente<\/b>.", "sol": "atributo", "porque": "Atributo completo. «La sala lo estaba»."}, {"num": "b)", "enun": "La repartidora devolvió <b>intactos<\/b> los documentos.", "sol": "predicativo del CD", "porque": "«La repartidora los devolvió intactos»."}, {"num": "c)", "enun": "El escaparate seguía <b>vacío<\/b>.", "sol": "atributo", "porque": "Atributo del semicopulativo <i>seguir<\/i>."}, {"num": "d)", "enun": "Había <b>dos turnos libres<\/b>.", "sol": "CD", "porque": "CD de <i>haber<\/i> impersonal. «Los había»."}, {"num": "e)", "enun": "María subió <b>la maleta<\/b> a la terraza.", "sol": "CD", "porque": "<i>María<\/i> es sujeto y <i>la maleta<\/i> es CD. «María la subió»."}, {"num": "f)", "enun": "Subieron <b>las temperaturas<\/b> en toda la comarca.", "sol": "sujeto", "porque": "Sujeto pospuesto, <i>las temperaturas<\/i>. «Subió la temperatura». El uso es intransitivo."}], "ops": ["CD", "sujeto", "atributo", "predicativo del CD", "predicativo del sujeto"], "razones": true, "apoyo": "todo", "dossier_txt": "Del segundo dossier: anexo A6, ejercicio 12 · la función"}, {"tipo": "hueco", "titulo": "Los dos usos de subir", "dossier": {"cuaderno": "A6", "ejercicio": 12, "parte": "el sujeto"}, "ayuda": "Escribe el sujeto de cada oración.", "items": [{"num": "e)", "enun": "María subió la maleta a la terraza.", "sol": "María", "corto": false}, {"num": "f)", "enun": "Subieron las temperaturas en toda la comarca.", "sol": "las temperaturas", "corto": false}], "razones": false, "apoyo": "todo", "dossier_txt": "Del segundo dossier: anexo A6, ejercicio 12 · el sujeto"}, {"tipo": "justificar", "titulo": "Transitivo o intransitivo", "dossier": {"cuaderno": "A6", "ejercicio": 12, "parte": "la justificación"}, "ayuda": "Compara los dos usos del verbo.", "items": [{"num": "e) y f)", "enun": "¿En cuál de las dos es transitivo <i>subir<\/i>? Explica por qué.", "requiere": [["María", "la maleta", "maleta"], ["CD", "complemento directo", "la subió", "directo"]], "modelo": "En «María subió la maleta», porque <i>la maleta<\/i> es CD: «María la subió». En «Subieron las temperaturas» el uso es intransitivo y <i>las temperaturas<\/i> es el sujeto: «Subió la temperatura»."}], "razones": false, "apoyo": "todo", "dossier_txt": "Del segundo dossier: anexo A6, ejercicio 12 · la justificación"}, {"tipo": "clasificar", "titulo": "Ocho usos de se", "dossier": {"cuaderno": "A6", "ejercicio": 13, "parte": "el valor"}, "ayuda": "Clasifica cada <i>se<\/i>. En a) y e) se pregunta por el que acompaña a <i>peinó<\/i> y a <i>sirvió<\/i>.", "items": [{"num": "a)", "enun": "Antes de la foto, Eva sacó un peine del bolso y se peinó frente al espejo.", "sol": "reflexivo · CD", "porque": "Reflexivo, CD. Se peinó a sí misma. Con otra persona como destinataria de la acción diríamos «Eva la peinó»."}, {"num": "b)", "enun": "Al finalizar, se aplaudió a los intérpretes.", "sol": "impersonal con se", "porque": "Impersonal. <i>A los intérpretes<\/i> es CD."}, {"num": "c)", "enun": "Con la helada se congeló el agua del estanque.", "sol": "voz media", "porque": "Uso medio. El agua experimenta un cambio de estado."}, {"num": "d)", "enun": "Elena se quejó de la falta de luz.", "sol": "pronominal inherente", "porque": "Marca del verbo pronominal inherente <i>quejarse<\/i>. En b), c) y d), <i>se<\/i> no representa a una persona."}, {"num": "e)", "enun": "El encargado preparó el café para Clara y se lo sirvió.", "sol": "CI, variante de le", "porque": "CI, variante de <i>le<\/i>, que representa a Clara."}, {"num": "f)", "enun": "Se exigirá el resguardo original.", "sol": "pasiva refleja", "porque": "<i>Se<\/i> no tiene referente. «Se exigirán los resguardos»."}, {"num": "g)", "enun": "La fotógrafa se lavó las manos antes de revelar los negativos.", "sol": "reflexivo · CI", "porque": "Reflexivo, CI. Las manos son de la fotógrafa. El CD es <i>las manos<\/i>."}, {"num": "h)", "enun": "Las delegadas se escriben correos. En el buzón de Eva quedan los mensajes de Sol y en el de Sol, los de Eva.", "sol": "recíproco · CI", "porque": "Recíproco, CI. Cada delegada es destinataria de los mensajes de su compañera. El CD es <i>correos<\/i>."}], "ops": ["CI, variante de le", "reflexivo · CD", "reflexivo · CI", "recíproco · CI", "pronominal inherente", "voz media", "pasiva refleja", "impersonal con se"], "razones": true, "apoyo": "todo", "dossier_txt": "Del segundo dossier: anexo A6, ejercicio 13 · el valor"}, {"tipo": "hueco", "titulo": "¿A quién representa?", "dossier": {"cuaderno": "A6", "ejercicio": 13, "parte": "el referente"}, "ayuda": "Escribe a quién representa <i>se<\/i>. Si no representa a nadie, escribe <i>a nadie<\/i>.", "items": [{"num": "a)", "enun": "Antes de la foto, Eva sacó un peine del bolso y se peinó frente al espejo.", "sol": "Eva", "sol_c": "Eva|a Eva", "corto": false}, {"num": "b)", "enun": "Al finalizar, se aplaudió a los intérpretes.", "sol": "a nadie", "sol_c": "a nadie|nadie|no representa a nadie|ninguno", "corto": false}, {"num": "c)", "enun": "Con la helada se congeló el agua del estanque.", "sol": "a nadie", "sol_c": "a nadie|nadie|no representa a nadie|ninguno", "corto": false}, {"num": "e)", "enun": "El encargado preparó el café para Clara y se lo sirvió.", "sol": "Clara", "sol_c": "Clara|a Clara", "corto": false}, {"num": "f)", "enun": "Se exigirá el resguardo original.", "sol": "a nadie", "sol_c": "a nadie|nadie|no representa a nadie|ninguno", "corto": false}, {"num": "g)", "enun": "La fotógrafa se lavó las manos antes de revelar los negativos.", "sol": "la fotógrafa", "sol_c": "la fotógrafa|a la fotógrafa|fotógrafa|a fotógrafa", "corto": false}, {"num": "h)", "enun": "Las delegadas se escriben correos. En el buzón de Eva quedan los mensajes de Sol y en el de Sol, los de Eva.", "sol": "las delegadas", "sol_c": "las delegadas|Eva y Sol|a las delegadas|delegadas|a delegadas|a Eva y Sol|a Eva y a Sol|Eva e Sol|a Eva e Sol|a Eva e a Sol|Eva o Sol|a Eva o Sol|a Eva o a Sol|Eva, Sol|a Eva, Sol|a Eva, a Sol|Sol y Eva|a Sol y Eva|a Sol y a Eva|Sol e Eva|a Sol e Eva|a Sol e a Eva|Sol o Eva|a Sol o Eva|a Sol o a Eva|Sol, Eva|a Sol, Eva|a Sol, a Eva", "corto": false}], "razones": false, "apoyo": "todo", "dossier_txt": "Del segundo dossier: anexo A6, ejercicio 13 · el referente"}, {"tipo": "clasificar", "titulo": "Qué, que y enlaces", "dossier": {"cuaderno": "A6", "ejercicio": 14, "parte": "el valor"}, "ayuda": "Clasifica la palabra o el segmento en negrita.", "items": [{"num": "a)", "enun": "El aviso <b>que<\/b> llegó ayer es urgente.", "sol": "relativo", "porque": "Relativo, sujeto de <i>llegó<\/i>. «El aviso llegó»."}, {"num": "c)", "enun": "Llovió tanto <b>que se inundó el patio<\/b>.", "sol": "subordinada consecutiva", "porque": "Consecutiva. El resultado depende de la intensidad de la lluvia."}, {"num": "d)", "enun": "Ignoro <b>qué<\/b> quieren.", "sol": "interrogativo", "porque": "Interrogativo, CD de <i>quieren<\/i>. La interrogativa indirecta completa es CD de <i>ignoro<\/i>."}, {"num": "e)", "enun": "Esperamos <b>que<\/b> llegue el permiso.", "sol": "conjunción completiva", "porque": "Sustantiva de CD. «Lo esperamos». La introduce la conjunción <i>que<\/i>."}, {"num": "f)", "enun": "No se abrirá la sala <b>si no llega el permiso<\/b>.", "sol": "subordinada condicional", "porque": "Condicional. El permiso condiciona la apertura."}, {"num": "h)", "enun": "La oficina <b>que<\/b> buscas ha cerrado.", "sol": "relativo", "porque": "Pronombre relativo, CD de <i>buscas<\/i>. «Buscas la oficina»."}], "ops": ["relativo", "interrogativo", "conjunción completiva", "subordinada consecutiva", "subordinada condicional"], "razones": true, "apoyo": "todo", "dossier_txt": "Del segundo dossier: anexo A6, ejercicio 14 · el valor"}, {"tipo": "hueco", "titulo": "Completar y puntuar", "dossier": {"cuaderno": "A6", "ejercicio": 14, "parte": "el enlace"}, "ayuda": "Escribe el enunciado completo con <i>sin embargo<\/i> o <i>por eso<\/i>. Cuentan los signos y las mayúsculas.", "items": [{"num": "b)", "enun": "Llegamos después del cierre. ___ no pudimos entrar.", "sol": "Llegamos después del cierre. Por eso no pudimos entrar.", "sol_c": "Llegamos después del cierre. Por eso no pudimos entrar.|Llegamos después del cierre. Por eso no pudimos entrar|Llegamos después del cierre. Por eso, no pudimos entrar.|Llegamos después del cierre. Por eso, no pudimos entrar|Llegamos después del cierre; por eso no pudimos entrar.|Llegamos después del cierre; por eso no pudimos entrar|Llegamos después del cierre; por eso, no pudimos entrar.|Llegamos después del cierre; por eso, no pudimos entrar|Por eso no pudimos entrar.|Por eso no pudimos entrar|Por eso, no pudimos entrar.|Por eso, no pudimos entrar", "porque": "«Por eso no pudimos entrar». También se admite «Por eso, no pudimos entrar». La llegada tardía explica por qué fue imposible entrar.", "ancho": true}, {"num": "g)", "enun": "Tenía cita. ___ tuvo que esperar dos horas.", "sol": "Tenía cita. Sin embargo, tuvo que esperar dos horas.", "sol_c": "Tenía cita. Sin embargo, tuvo que esperar dos horas.|Tenía cita. Sin embargo, tuvo que esperar dos horas|Tenía cita; sin embargo, tuvo que esperar dos horas.|Tenía cita; sin embargo, tuvo que esperar dos horas|Sin embargo, tuvo que esperar dos horas.|Sin embargo, tuvo que esperar dos horas", "porque": "«Sin embargo, tuvo que esperar dos horas». La demora contrasta con la expectativa creada por la cita.", "ancho": true}], "signos": true, "razones": true, "apoyo": "todo", "dossier_txt": "Del segundo dossier: anexo A6, ejercicio 14 · el enlace"}], "cuaderno_txt": "Ocho tandas de reflexión lingüística (p. 150, 151 y 152) — ejercicios 11, 12, 13 y 14"}, {"chapa": "Anexo A7", "titulo": "Ampliación voluntaria · géneros breves", "meta": "Voluntario", "cuaderno": {"pieza": "A7", "apartados": [9], "ejercicios": [11, 12, 13, 14, 15, 16, 17, 18]}, "ejercicios": [{"tipo": "hueco", "titulo": "El nombre de cada descripción", "dossier": {"cuaderno": "A7", "ejercicio": 11, "parte": "los nombres"}, "ayuda": "«Rosa llegó con una chaqueta amarilla demasiado grande y el pelo blanco recogido en una trenza. Contó las sillas dos veces, comprobó la lista de invitados y, al descubrir que faltaba un asiento, cedió el suyo a una mujer que acababa de llegar».", "items": [{"enun": "Descripción del aspecto externo de una persona:", "sol": "prosopografía", "porque": "La chaqueta amarilla y la trenza de pelo blanco.", "sol_c": "prosopografía|la prosopografía", "corto": false}, {"enun": "Descripción de su carácter:", "sol": "etopeya", "porque": "Rosa es cuidadosa y considerada, según lo que hace.", "sol_c": "etopeya|la etopeya"}, {"enun": "Descripción que reúne las dos:", "sol": "retrato", "porque": "Une el aspecto externo y el carácter.", "sol_c": "retrato|el retrato"}], "razones": true, "apoyo": ["Una secuencia dentro de otra"], "dossier_txt": "Del segundo dossier: anexo A7, ejercicio 11 · los nombres"}, {"tipo": "clasificar", "titulo": "Aspecto o carácter", "dossier": {"cuaderno": "A7", "ejercicio": 11, "parte": "los rasgos"}, "ayuda": "¿Qué describe cada dato del fragmento?", "items": [{"enun": "Lleva una chaqueta amarilla demasiado grande.", "sol": "aspecto externo", "porque": "Se ve."}, {"enun": "Cuenta las sillas dos veces.", "sol": "carácter", "porque": "Muestra que es cuidadosa."}, {"enun": "Tiene el pelo blanco recogido en una trenza.", "sol": "aspecto externo", "porque": "Se ve."}, {"enun": "Cede su asiento a una mujer que acaba de llegar.", "sol": "carácter", "porque": "Muestra que es considerada."}], "ops": ["aspecto externo", "carácter"], "razones": true, "apoyo": ["9 · Géneros breves y lectura", "Noticia, oferta y anuncio"], "dossier_txt": "Del segundo dossier: anexo A7, ejercicio 11 · los rasgos"}, {"tipo": "abierta", "titulo": "El retrato de Rosa", "dossier": {"cuaderno": "A7", "ejercicio": 11, "parte": "el texto"}, "ayuda": "«Rosa llegó con una chaqueta amarilla demasiado grande y el pelo blanco recogido en una trenza. Contó las sillas dos veces, comprobó la lista de invitados y, al descubrir que faltaba un asiento, cedió el suyo a una mujer que acababa de llegar».<br>Escribe dos líneas sobre el aspecto externo de Rosa y otras dos sobre su carácter. Apoya cada rasgo de carácter en una acción. Después reúne ambas en una frase.", "items": [{"enun": "Tu respuesta:", "modelo": "<b>Prosopografía.<\/b> Rosa lleva una chaqueta amarilla que le queda grande y una trenza de pelo blanco. <b>Etopeya.<\/b> Es cuidadosa, pues revisa dos veces el número de sillas y comprueba la lista. También se muestra considerada al ceder su asiento a una invitada. <b>Retrato.<\/b> Rosa, la mujer de la trenza blanca y la chaqueta amarilla, es tan atenta que cede su propia silla cuando falta un asiento."}], "apoyo": "todo", "dossier_txt": "Del segundo dossier: anexo A7, ejercicio 11 · el texto"}, {"tipo": "hueco", "titulo": "Los datos de la noticia", "dossier": {"cuaderno": "A7", "ejercicio": 12, "parte": "los datos"}, "ayuda": "El 7 de febrero, la portavoz del ayuntamiento anunció: «Abriremos el 15 de febrero una sala de estudio gratuita con cuarenta plazas en el centro cívico del barrio Norte». Escribes para el semanario del día 8.", "items": [{"enun": "¿Quién hace el anuncio?", "sol": "la portavoz", "porque": "Habla en nombre del ayuntamiento.", "sol_c": "la portavoz|la portavoz del ayuntamiento|portavoz"}, {"enun": "¿Quién abre la sala?", "sol": "el ayuntamiento", "porque": "Es el <i>nosotros<\/i> de <i>abriremos<\/i>.", "sol_c": "el ayuntamiento|ayuntamiento|el consistorio", "corto": false}, {"enun": "¿Qué día se hizo el anuncio?", "sol": "el 7 de febrero", "porque": "La noticia sale el día 8.", "sol_c": "el 7 de febrero|7 de febrero|el 7|el día 7|7|el día 7 de febrero|día 7", "corto": false}, {"enun": "¿Qué día se abre la sala?", "sol": "el 15 de febrero", "porque": "El día 8 la apertura sigue siendo futura.", "sol_c": "el 15 de febrero|15 de febrero|el 15|el día 15|15|el día 15 de febrero|día 15", "corto": false}], "razones": true, "apoyo": ["Noticia, oferta y anuncio"], "dossier_txt": "Del segundo dossier: anexo A7, ejercicio 12 · los datos"}, {"tipo": "abierta", "titulo": "La noticia", "dossier": {"cuaderno": "A7", "ejercicio": 12, "parte": "el texto"}, "ayuda": "El 7 de febrero, la portavoz del ayuntamiento anunció: «Abriremos el 15 de febrero una sala de estudio gratuita con cuarenta plazas en el centro cívico del barrio Norte». Redacta la noticia en tercera persona para el semanario local del día 8. Distingue la fecha del anuncio y la de la apertura.", "items": [{"enun": "Tu respuesta:", "modelo": "«La portavoz del ayuntamiento anunció el 7 de febrero que el consistorio abrirá el día 15 una sala de estudio gratuita con cuarenta plazas en el centro cívico del barrio Norte». La portavoz hace el anuncio y el ayuntamiento abre la sala. El 8 de febrero la apertura sigue siendo futura. También cabe <i>abriría<\/i> si se presenta desde el día del anuncio."}], "apoyo": ["Noticia, oferta y anuncio"], "dossier_txt": "Del segundo dossier: anexo A7, ejercicio 12 · el texto"}, {"tipo": "hueco", "titulo": "Las tres acciones, con se", "dossier": {"cuaderno": "A7", "ejercicio": 13, "parte": "la transformación"}, "ayuda": "Escribe el verbo con <i>se<\/i>. Conserva el tiempo.", "items": [{"enun": "En el centro cívico ______ (atendemos) a los visitantes los sábados por la tarde.", "sol": "se atiende", "porque": "Impersonal. <i>A los visitantes<\/i> es CD."}, {"enun": "______ (trabajamos) por turnos", "sol": "se trabaja", "porque": "Impersonal. <i>Por turnos<\/i> indica cómo se trabaja."}, {"enun": "y ______ (reservamos) dos mesas para consultas.", "sol": "se reservan", "porque": "Pasiva refleja. <i>Dos mesas<\/i> es sujeto."}, {"enun": "Si solo hay una: ______ (reservamos) una mesa para consultas.", "sol": "se reserva", "porque": "El sujeto es ahora <i>una mesa<\/i>."}], "razones": true, "apoyo": ["9 · Géneros breves y lectura", "Noticia, oferta y anuncio"], "dossier_txt": "Del segundo dossier: anexo A7, ejercicio 13 · la transformación"}, {"tipo": "justificar", "titulo": "El número del verbo", "dossier": {"cuaderno": "A7", "ejercicio": 13, "parte": "la justificación"}, "ayuda": "Explica la diferencia.", "items": [{"enun": "¿Por qué <i>se atiende<\/i> queda en singular y <i>se reservan<\/i> cambia con el número de mesas?", "requiere": [["impersonal", "no tiene sujeto", "sin sujeto", "no hay sujeto", "CD"], ["mesas", "mesa", "sujeto", "pasiva refleja"]], "modelo": "<i>Se atiende a los visitantes<\/i> es impersonal y <i>a los visitantes<\/i> es CD. En <i>se reservan dos mesas<\/i> hay pasiva refleja y <i>dos mesas<\/i> es el sujeto, que concuerda con el verbo."}], "razones": false, "apoyo": ["Noticia, oferta y anuncio", "Una secuencia dentro de otra"], "dossier_txt": "Del segundo dossier: anexo A7, ejercicio 13 · la justificación"}, {"tipo": "abierta", "titulo": "Un pie de imagen y un anuncio", "dossier": {"cuaderno": "A7", "ejercicio": 14}, "ayuda": "Un cartel sobre la puerta de la sala de estudio muestra una mesa con una lámpara encendida y un reloj que marca las ocho de la tarde. El pie informa de que se puede estudiar hasta las diez, gratis y con reserva en recepción. Escribe un pie descriptivo para la imagen y después un anuncio breve que invite a usar la sala. Conserva los datos.", "items": [{"enun": "Tu respuesta:", "modelo": "Pie descriptivo. «Una lámpara ilumina una mesa de estudio. El reloj marca las ocho de la tarde». Anuncio. «¿Necesitas un lugar para estudiar después del trabajo? Reserva tu mesa en recepción y estudia gratis hasta las diez de la noche». Las ocho corresponden a la imagen y las diez, al límite del horario de estudio."}], "criterio": "El pie describe lo que se ve, sin invitar a nada. El anuncio se dirige a quien lee e incluye el horario, el precio y la reserva.", "apoyo": ["9 · Géneros breves y lectura", "Noticia, oferta y anuncio"], "dossier_txt": "Del segundo dossier: anexo A7, ejercicio 14"}, {"tipo": "hueco", "titulo": "La recomendación de la directora", "dossier": {"cuaderno": "A7", "ejercicio": 15, "parte": "la transformación"}, "ayuda": "La directora del museo escribe: «Recomiendo llegar con antelación. En recepción comprobamos las entradas y acompañamos a los grupos hasta la sala». Atribuye la recomendación a la directora en tercera persona y cuenta qué ocurre en recepción sin nombrar al personal, con <i>se<\/i>.", "items": [{"enun": "La directora del museo ______ llegar con antelación.", "sol": "recomienda", "porque": "La recomendación sigue siendo suya."}, {"enun": "En recepción ______ (comprobamos) las entradas", "sol": "se comprueban", "porque": "<i>Las entradas<\/i> es sujeto paciente y exige plural.", "corto": false}, {"enun": "y ______ (acompañamos) a los grupos hasta la sala.", "sol": "se acompaña", "porque": "<i>A los grupos<\/i> es CD de la impersonal, con verbo en singular."}], "razones": true, "apoyo": ["9 · Géneros breves y lectura", "Cómo preparar un título, un resumen y una explicación"], "dossier_txt": "Del segundo dossier: anexo A7, ejercicio 15 · la transformación"}, {"tipo": "justificar", "titulo": "Por qué uno va en plural", "dossier": {"cuaderno": "A7", "ejercicio": 15, "parte": "la justificación"}, "ayuda": "Nombra la función de <i>las entradas<\/i> y la de <i>a los grupos<\/i>.", "items": [{"enun": "Justifica el número de los dos verbos con <i>se<\/i>.", "requiere": [["entradas"], ["grupos"], ["impersonal", "CD", "sujeto", "pasiva"]], "modelo": "«La directora del museo recomienda llegar con antelación. En recepción se comprueban las entradas y se acompaña a los grupos hasta la sala». <i>Las entradas<\/i> es sujeto paciente y exige plural. <i>A los grupos<\/i> es CD de la impersonal, con verbo en singular. Si se escribe «Hay que llegar con antelación», se pierde la atribución de la recomendación."}], "razones": false, "apoyo": ["Cómo preparar un título, un resumen y una explicación"], "dossier_txt": "Del segundo dossier: anexo A7, ejercicio 15 · la justificación"}, {"tipo": "hueco", "titulo": "Secuencia e intención", "dossier": {"cuaderno": "A7", "ejercicio": 16, "parte": "las secuencias"}, "ayuda": "«Ayer llegué a la biblioteca a las ocho y tuve que esperar fuera hasta que quedó una silla libre. El lunes anterior le ocurrió lo mismo a mi hermano. La biblioteca debería abrir otra sala todas las noches del año».", "items": [{"enun": "¿De qué tipo es la secuencia inicial?", "sol": "narrativa", "porque": "Relata dos esperas.", "sol_c": "narrativa|narración|una narración|secuencia narrativa|narrativo|es narrativa|es una narración|es narrativo|de tipo narrativo|una secuencia narrativa|es una secuencia narrativa|un relato|relato|texto narrativo|un texto narrativo|narrar"}, {"enun": "¿De qué tipo es el texto en su conjunto?", "sol": "argumentativo", "porque": "Usa esas experiencias para defender la apertura de otra sala.", "sol_c": "argumentativo|argumentación|argumentativa|texto argumentativo|es argumentativo|un texto argumentativo|es un texto argumentativo|una argumentación|es una argumentación|de tipo argumentativo|de opinión|es argumentativa", "corto": false}], "razones": true, "apoyo": ["Una secuencia dentro de otra"], "dossier_txt": "Del segundo dossier: anexo A7, ejercicio 16 · las secuencias"}, {"tipo": "justificar", "titulo": "La premisa que falta", "dossier": {"cuaderno": "A7", "ejercicio": 16, "parte": "la premisa"}, "ayuda": "Dos esperas llevan a pedir una sala para todo el año. Di qué dato falta.", "items": [{"enun": "¿Qué premisa necesitarías comprobar antes de aceptar la conclusión?", "requiere": [["falta de plazas", "faltan plazas", "falta de sitio", "ocupación", "llena", "plazas", "sillas", "no hay sitio", "esperas", "esperar"], ["todo el año", "a lo largo del año", "todas las noches", "otras noches", "varias noches", "cada noche", "se repite", "siempre", "exámenes", "habitual", "otros días"]], "modelo": "Habría que comprobar si la falta de plazas se repite a lo largo del año. Se podría comparar la ocupación de varias noches, dentro y fuera de los periodos de exámenes."}], "razones": false, "apoyo": ["9 · Géneros breves y lectura"], "dossier_txt": "Del segundo dossier: anexo A7, ejercicio 16 · la premisa"}, {"tipo": "abierta", "titulo": "Comparar dos conceptos", "dossier": {"cuaderno": "A7", "ejercicio": 17}, "ayuda": "Explica en dos o tres líneas por pareja una semejanza y una diferencia. Usa como base la función, la forma o el uso.", "items": [{"num": "a)", "enun": "Un patio interior y una terraza en la azotea.", "modelo": "Ambos permiten estar al aire libre. Un patio interior suele estar rodeado por las paredes del edificio. Una terraza en la azotea ocupa la parte superior."}, {"num": "b)", "enun": "Un diccionario y una enciclopedia.", "modelo": "Los dos son obras de consulta. Un diccionario explica palabras y sus usos. Una enciclopedia desarrolla información sobre un tema, un lugar o una persona."}, {"num": "c)", "enun": "Un préstamo domiciliario y una consulta en sala.", "modelo": "Ambos servicios dan acceso a los libros. El préstamo domiciliario permite llevarse el ejemplar durante un plazo y la consulta en sala exige utilizarlo en la biblioteca."}], "criterio": "Cada respuesta tiene una semejanza y una diferencia, y las dos hablan del mismo aspecto: la función, la forma o el uso.", "apoyo": ["9 · Géneros breves y lectura", "Noticia, oferta y anuncio"], "dossier_txt": "Del segundo dossier: anexo A7, ejercicio 17"}, {"tipo": "abierta", "titulo": "Tres respuestas a una lectura", "dossier": {"cuaderno": "A7", "ejercicio": 18}, "ayuda": "«El barrio estrenó una pista de baloncesto. Durante semanas la ocuparon siempre los mismos equipos. Cuando se reservaron dos tardes para aprender a jugar, aparecieron vecinos que antes solo miraban. La pista era pública desde el primer día, pero tardó un mes en ser de todos».", "items": [{"enun": "Dos títulos posibles:", "modelo": "«Una pista para quienes empiezan» o «Del acceso libre a la participación»."}, {"enun": "El resumen, en dos líneas:", "modelo": "La reserva de dos tardes de iniciación permitió que usaran la nueva instalación vecinos que hasta entonces se habían quedado fuera del juego."}, {"enun": "Explica con otras palabras «tardó un mes en ser de todos»:", "modelo": "Aunque cualquiera podía entrar desde el principio, los equipos habituales ocupaban la pista. Las dos tardes de iniciación dieron también a los principiantes la oportunidad de jugar."}], "razones": false, "apoyo": ["9 · Géneros breves y lectura", "Cómo preparar un título, un resumen y una explicación"], "dossier_txt": "Del segundo dossier: anexo A7, ejercicio 18"}], "paginas": null, "cuaderno_txt": "Escribir para un lector — apartado 9: Géneros breves y lectura (p. 168) · ejercicios 11, 12, 13, 14, 15, 16, 17 y 18", "teoria": "<h3>9 · Géneros breves y lectura<\/h3>\n<h4>Noticia, oferta y anuncio<\/h4>\n<p>El mismo hecho puede dar lugar a varios textos. Si el mercado va a reabrir, la noticia dirá cuándo y dónde. Si busca personal, la oferta distinguirá los requisitos de los méritos. Si quiere atraer clientes, el anuncio dará alguna razón para ir. Los datos pueden coincidir. Lo que cambia es para qué necesita leerlos el destinatario.<\/p>\n<table>\n<thead>\n<tr>\n<th>Propósito<\/th>\n<th>Un modelo<\/th>\n<th>Otro modelo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Noticia<\/td>\n<td>El lunes el ayuntamiento anunció que el mercado reabrirá el viernes en su sede habitual.<\/td>\n<td>El 4 de mayo, la asociación de vecinos abrió una ludoteca junto a la escuela del barrio.<\/td>\n<\/tr>\n<tr>\n<td>Oferta<\/td>\n<td>Se busca auxiliar de biblioteca para las tardes. Se requiere catalán escrito y se valorará la experiencia en préstamo.<\/td>\n<td>Se necesita recepcionista de fin de semana con inglés oral. Se valorará el conocimiento de otros idiomas.<\/td>\n<\/tr>\n<tr>\n<td>Anuncio<\/td>\n<td>¿Se te ha roto la bici? Ven al taller gratuito del sábado. Reserva plaza en el mostrador.<\/td>\n<td>Prueba el nuevo circuito a pie. Recoge tu plano en la entrada del parque.<\/td>\n<\/tr>\n<tr>\n<td>Solicitud<\/td>\n<td>¿Sería posible enviarme una copia del recibo? Muchas gracias.<\/td>\n<td>Les agradecería que me confirmaran si quedan plazas para el grupo de tarde.<\/td>\n<\/tr>\n<tr>\n<td>Asunto de correo<\/td>\n<td>Solicitud de duplicado del recibo de abril<\/td>\n<td>Consulta de plazas para el turno de tarde<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h4>Una secuencia dentro de otra<\/h4>\n<p>¿Qué clase de texto es «Ayer perdí media hora en la cola. Deberíamos abrir otra ventanilla»? La primera frase narra una experiencia. Al leer la segunda entendemos para qué nos la han contado. La espera sirve de argumento para pedir un cambio. En el examen pueden preguntarte por esa primera secuencia o por la intención del texto completo.<\/p>\n<table>\n<thead>\n<tr>\n<th>Texto breve<\/th>\n<th>Secuencia inicial<\/th>\n<th>Intención global y prueba<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Ayer perdí media hora en la cola. Deberíamos abrir otra ventanilla.<\/td>\n<td>Narración.<\/td>\n<td>Argumentar. La espera se presenta como razón para cambiar la atención.<\/td>\n<\/tr>\n<tr>\n<td>El interruptor rojo está a la derecha. Púlselo y espere la señal.<\/td>\n<td>Descripción.<\/td>\n<td>Instruir. Se localiza el mando para que el lector pueda utilizarlo.<\/td>\n<\/tr>\n<tr>\n<td>El año pasado el río se desbordó. Un río se desborda cuando el caudal supera la capacidad del cauce.<\/td>\n<td>Narración.<\/td>\n<td>Exponer. El recuerdo sirve para explicar un proceso.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h4>Cómo preparar un título, un resumen y una explicación<\/h4>\n<p><strong>Texto breve.<\/strong> «El museo regaló entradas a los vecinos. Casi nadie acudió. Cuando repitió la invitación un sábado, la sala se llenó. El precio era solo una de las puertas de entrada».<\/p>\n<p><strong>El título.<\/strong> «La hora también cuenta» y «Qué impide visitar un museo» apuntan al problema que plantea la anécdota. «El sábado» podría encabezar otros cien textos que nada tienen que ver con este.<\/p>\n<p><strong>El resumen.<\/strong> «La invitación gratuita atrajo a los vecinos cuando coincidió con un día más accesible». También podríamos escribir «La asistencia aumentó al cambiar la fecha de una visita que ya era gratuita». La segunda versión es más prudente. Sabemos cuándo se llenó la sala, pero nadie ha preguntado a los vecinos por sus horarios.<\/p>\n<p><strong>La explicación.<\/strong> ¿A qué <em>puertas<\/em> se refiere el texto? «Además del precio, el horario puede abrir o cerrar el acceso al museo». También se puede prescindir de la imagen. «Para poder visitar el museo hay que disponer de tiempo, incluso si la entrada es gratuita». En las dos versiones se aclara qué significa la frase final en esta historia.<\/p>", "teoria_dossier": true}], "pie": "Ejercicios del curso de PAU +25 del CFA L'Alzina de Cerdanyola, 2026-27, sobre el segundo dossier de lengua castellana y comentario de texto. Las preguntas marcadas con un año están tomadas de las <i>Proves d'accés a la universitat per a més grans de 25 anys<\/i> de la Generalitat de Catalunya, documentos públicos. Las demás son de aula.", "revision": "2026-12-31"};</script>
+<script>
+/* Motor de ejercicios · PAU +25 Castellà 26-27
+   Formato de estado compatible con castellano 2:
+   {unidad, fecha, estado:{ "n": {v:{}, r:{}, hecho, aciertos, total, mejor} }} */
+(function () {
+  'use strict';
+
+  var DIA = window.DIA;
+  /* La llave lleva la materia delante. Las páginas de CAS y las de PAU +25 se
+     sirven desde el mismo sitio —cfalalzinaoab.github.io/2026/—, así que
+     comparten localStorage: con una llave común, el día 3 de CAS y el día 3 de
+     PAU se pisarían el progreso el uno al otro. */
+  var LLAVE = 'pau2627-dia-' + String(DIA.dia).padStart(2, '0');
+  var estado = {};
+  var ejercicios = [];
+
+  /* ---------- utilidades ---------- */
+  function norm(s) {
+    return (s || '').toString().toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^\wñ\s\/-]/g, ' ')
+      .replace(/-/g, '')          /* el guion de «vocal más -n» no debe decidir nada */
+      .replace(/\s+/g, ' ').trim();
+  }
+  /* la letra del ítem. Antes era una tabla de doce y el ítem 13 salía «undefined» */
+  var AB = 'abcdefghijklmnopqrstuvwxyz';
+  function letra(i) { return i < AB.length ? AB[i] : String(i + 1); }
+  /* el ítem que trae su número del cuadernillo («1.3», en `num`) lo lleva en
+     lugar de la letra, y así las opciones conservan las suyas, a) b) c) d), que
+     son las que citan las notas de corrección (parte 4 del dossier de invierno) */
+  function rotulo(it, i) { return it.num ? String(it.num) : letra(i) + ')'; }
+  function el(t, cls, txt) {
+    var n = document.createElement(t);
+    if (cls) n.className = cls;
+    if (txt != null) n.innerHTML = txt;
+    return n;
+  }
+  function aviso(txt) {
+    var a = document.getElementById('aviso');
+    a.textContent = txt; a.classList.add('on');
+    clearTimeout(aviso._t);
+    aviso._t = setTimeout(function () { a.classList.remove('on'); }, 2100);
+  }
+  /* ¿aparece el concepto «v» en el texto? Por palabra entera, no por subcadena:
+     «en -l» no puede darse por bueno dentro de «en la penúltima sílaba».
+     Cola flexible si la última palabra es larga: «hiato» acepta «hiatos». */
+  function tiene(texto, v) {
+    /* «=él»: la tilde es la respuesta, y «el» a secas no vale (31-12-2026) */
+    if (String(v).charAt(0) === '=')
+      return (' ' + normT(texto).replace(/,/g, ' ').replace(/\s+/g, ' ') + ' ').indexOf(' ' + normT(v.slice(1)) + ' ') !== -1;
+    return busca(norm(texto), norm(v)) || busca(siglas(norm(texto)), siglas(norm(v)));
+  }
+  /* «complemento directo», «objeto directo» y «CD» son lo mismo (31-12-2026) */
+  function siglas(s) {
+    return s.replace(/\b(complementos?|objetos?) directos?\b/g, 'cd')
+      .replace(/\b(complementos?|objetos?) indirectos?\b/g, 'ci')
+      .replace(/\bcomplementos? circunstanciales\b|\bcomplemento circunstancial\b/g, 'cc');
+  }
+  function busca(t, q) {
+    if (!q || !t) return false;
+    var cola = q.split(' ').pop().length >= 5 ? '[a-zñ]{0,3}' : '';
+    /* norm() ya ha dejado solo letras, cifras, espacios y barras: nada que escapar */
+    var re = new RegExp('(^| )' + q + cola + '( |$)', 'g'), m;
+    while ((m = re.exec(t)) !== null) {
+      if (!negado(t.slice(0, m.index))) return true;
+      re.lastIndex = m.index + 1;
+    }
+    return false;
+  }
+  /* «no es aguda, es llana» no puede dar por dicho «aguda»: si en las tres
+     palabras anteriores hay una negación, esa aparición no cuenta. La
+     comprobación sigue siendo orientativa —busca conceptos, no entiende la
+     frase—, y la página lo dice junto al ejercicio. */
+  function negado(antes) {
+    var w = antes.trim().split(' ').slice(-3);
+    return w.some(function (x) { return x === 'no' || x === 'ni' || x === 'nunca' || x === 'tampoco'; });
+  }
+  /* como norm(), pero SIN quitar tildes ni diéresis. Para los ejercicios en que
+     el signo es la respuesta: si ahí se normaliza, «hacia» y «hacía» valen lo
+     mismo y el ejercicio no se puede fallar. Se activa con "estricto": true. */
+  function normT(s) {
+    return (s || '').toString().normalize('NFC').toLowerCase()
+      .replace(/[^0-9a-zñáéíóúü\s,\/-]/g, ' ')  /* fuera comillas y punto final */
+      .replace(/\s*,\s*/g, ', ')                 /* el espacio junto a la coma da igual */
+      .replace(/\s+/g, ' ').trim();             /* el guion y la coma SÍ deciden */
+  }
+  /* copiar la pregunta no es contestarla: la respuesta que, quitados el
+     enunciado y la consigna, no añade nada, no se da por completa (31-12-2026) */
+  function copiado(dado, enun, ayuda) {
+    var llano = function (h) { return norm(String(h || '').replace(/<[^>]+>/g, ' ')); };
+    var d = norm(dado), e = llano(enun), a = llano(ayuda);
+    if (d.split(' ').length < 4) return false;
+    var r = d.split(e).join(' ').split(a).join(' ').trim();
+    if (!r) return true;
+    return (' ' + e + ' ').indexOf(' ' + r + ' ') !== -1 || (' ' + a + ' ').indexOf(' ' + r + ' ') !== -1;
+  }
+  /* acepta variantes separadas por | y compara normalizado */
+  /* "signos": true compara con todos los signos y con las mayusculas: para
+     los ejercicios de puntuar, donde el punto y coma y los dos puntos son la
+     respuesta y normT los quitaria (30-11-2026). Solo se igualan los espacios
+     junto a los signos y las comillas rectas y curvas. */
+  function normS(s) {
+    return (s || '').toString().normalize('NFC')
+      .replace(/[“”]/g, '"').replace(/[‘’]/g, "'")
+      .replace(/\s+/g, ' ')
+      .replace(/\s+([,.;:?!»)…])/g, '$1')
+      .replace(/([¿¡«(])\s+/g, '$1')
+      .trim();
+  }
+  function coincide(dado, esperado, estricto, signos) {
+    var f = signos ? normS : estricto ? normT : norm;
+    var d = f(dado);
+    if (!d) return false;
+    return String(esperado).split('|').some(function (v) { return f(v) === d; });
+  }
+
+  /* "trozos": los complementos van en cualquier orden, y se acepta la oración
+     que sale de juntarlos todos, una vez cada uno. Cada trozo trae sus variantes
+     separadas por «|»; una variante vacía lo hace opcional; el que empieza por
+     «^» va delante (31-12-2026) */
+  function encaja(dado, trozos, estricto) {
+    var f = function (s) { return (estricto ? normT(s).replace(/,/g, ' ') : norm(s)).replace(/\s+/g, ' ').trim(); };
+    var ts = trozos.map(function (t) {
+      return { fijo: t.charAt(0) === '^', v: t.replace(/^\^/, '').split('|').map(f) };
+    });
+    return (function prueba(d, quedan) {
+      if (!quedan.length) return d === '';
+      var fijos = quedan.filter(function (t) { return t.fijo; });
+      return (fijos.length ? [fijos[0]] : quedan).some(function (t) {
+        var resto = quedan.filter(function (x) { return x !== t; });
+        return t.v.some(function (v) {
+          if (v === '') return prueba(d, resto);
+          return (d + ' ').indexOf(v + ' ') === 0 && prueba(d.slice(v.length).trim(), resto);
+        });
+      });
+    })(f(dado), ts);
+  }
+
+  /* ---------- la pseudoventana: el texto o la teoría, sin perder el sitio ----------
+     Una sola, reutilizada. Se cierra con la cruz, con Escape o pinchando fuera.
+     Mientras está abierta, la página de detrás no se desplaza. */
+  var ventana = null, disparador = null;
+  function creaVentana() {
+    var velo = el('div', 'velo');
+    velo.hidden = true;
+    var caja = el('div', 'ventana');
+    caja.setAttribute('role', 'dialog');
+    caja.setAttribute('aria-modal', 'true');
+    caja.setAttribute('aria-labelledby', 'v-titulo');
+    var cab = el('header', 'v-cab');
+    var txt = el('div', 'v-txt');
+    txt.appendChild(el('div', 'v-k', ''));
+    var h = el('h2', null, ''); h.id = 'v-titulo';
+    txt.appendChild(h);
+    cab.appendChild(txt);
+    var x = el('button', 'v-x', ICONO.cruz);
+    x.type = 'button';
+    x.setAttribute('aria-label', 'Cerrar');
+    x.onclick = cierraVentana;
+    cab.appendChild(x);
+    caja.appendChild(cab);
+    caja.appendChild(el('div', 'v-cuerpo'));
+    velo.appendChild(caja);
+    velo.addEventListener('click', function (ev) { if (ev.target === velo) cierraVentana(); });
+    document.addEventListener('keydown', function (ev) {
+      if (velo.hidden) return;
+      if (ev.key === 'Escape') { cierraVentana(); return; }
+      if (ev.key === 'Tab') {
+        /* el tabulador no sale de la ventana mientras está abierta */
+        var f = caja.querySelectorAll('button, [href], input, textarea, select, summary, [tabindex]:not([tabindex="-1"])');
+        if (!f.length) return;
+        var primero = f[0], ultimo = f[f.length - 1];
+        if (ev.shiftKey && document.activeElement === primero) { ultimo.focus(); ev.preventDefault(); }
+        else if (!ev.shiftKey && document.activeElement === ultimo) { primero.focus(); ev.preventDefault(); }
+      }
+    });
+    var cuerpo0 = caja.querySelector('.v-cuerpo');
+    function sigue() { caja.classList.toggle('sigue', cuerpo0.scrollTop + cuerpo0.clientHeight < cuerpo0.scrollHeight - 6); }
+    cuerpo0.addEventListener('scroll', sigue);
+    velo._sigue = sigue;
+    document.body.appendChild(velo);
+    ventana = velo;
+  }
+  function abreVentana(kicker, titulo, contenido, desde) {
+    if (!ventana) creaVentana();
+    disparador = desde || document.activeElement;
+    ventana.querySelector('.v-k').textContent = kicker;
+    ventana.querySelector('#v-titulo').innerHTML = titulo;
+    var cuerpo = ventana.querySelector('.v-cuerpo');
+    cuerpo.innerHTML = '';
+    cuerpo.appendChild(contenido);
+    cuerpo.scrollTop = 0;
+    ventana.hidden = false;
+    document.body.classList.add('con-ventana');
+    requestAnimationFrame(function () { ventana.classList.add('on'); ventana._sigue(); });
+    ventana.querySelector('.v-x').focus();
+  }
+  function cierraVentana() {
+    if (!ventana || ventana.hidden) return;
+    ventana.classList.remove('on');
+    ventana.hidden = true;
+    document.body.classList.remove('con-ventana');
+    if (disparador && disparador.focus) disparador.focus();
+  }
+  /* iconos en línea: se ven igual en cualquier pantalla y no dependen de ninguna fuente */
+  var ICONO = {
+    cruz: '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    texto: '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 2.5h7l3.5 3.5V17.5H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 9h5M7.5 12h5M7.5 15h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    teoria: '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2.5 4.5c2.5-1 5-1 7.5.5 2.5-1.5 5-1.5 7.5-.5v11c-2.5-1-5-1-7.5.5-2.5-1.5-5-1.5-7.5-.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 5v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+  };
+  function envuelveTablas(nodo) {
+    nodo.querySelectorAll('table').forEach(function (tb) {
+      if (tb.parentNode.classList && tb.parentNode.classList.contains('tabla-scroll')) return;
+      var w = el('div', 'tabla-scroll');
+      tb.parentNode.insertBefore(w, tb); w.appendChild(tb);
+    });
+    return nodo;
+  }
+  /* La teoría que sale del dossier trae un h3 por apartado, y una sesión puede
+     traer más de mil palabras: los ejercicios quedaban a varias pantallas del
+     título del carril. Por encima de PLIEGUE palabras, cada apartado se pliega
+     bajo su título; por debajo, la teoría se lee seguida, como en el papel. */
+  var PLIEGUE = 1200;
+  function pliegaApartados(nodo) {
+    var h3s = Array.prototype.slice.call(nodo.children).filter(function (x) { return x.tagName === 'H3'; });
+    if (!h3s.length) return nodo;
+    if ((nodo.textContent.match(/\S+/g) || []).length <= PLIEGUE) return nodo;
+    h3s.forEach(function (h) {
+      var det = el('details', 'ap-dossier');
+      var sum = el('summary');
+      nodo.insertBefore(det, h);
+      sum.appendChild(h);
+      det.appendChild(sum);
+      while (det.nextSibling && det.nextSibling.tagName !== 'H3') det.appendChild(det.nextSibling);
+    });
+    return nodo;
+  }
+  /* la teoría del carril partida en bloques: lo anterior al primer encabezado y
+     un bloque por cada <h3> o <h4>. La teoría que sale del dossier trae un h3 por
+     apartado y un h4 por subapartado; el bloque de un h3 lleva dentro sus h4, y
+     el de un h4 sabe de qué h3 es. "apoyo" del ejercicio dice cuáles enseñar.
+     _teoria_web.py hace el mismo corte en Python. */
+  function bloquesTeoria(html) {
+    var partes = (html || '').split(/(<h[34][^>]*>[\s\S]*?<\/h[34]>)/);
+    var out = [{ titulo: '', html: partes[0], padre: null }], h3 = null;
+    for (var i = 1; i < partes.length; i += 2) {
+      var tit = partes[i].replace(/<[^>]+>/g, '').trim();
+      var cuerpo = partes[i] + (partes[i + 1] || '');
+      var es3 = /^<h3/i.test(partes[i]);
+      if (es3) {
+        for (var j = i + 2; j < partes.length && !/^<h3/i.test(partes[j]); j += 2)
+          cuerpo += partes[j] + (partes[j + 1] || '');
+        h3 = tit;
+      }
+      out.push({ titulo: tit, html: cuerpo, padre: es3 ? null : h3 });
+    }
+    return out;
+  }
+  function teoriaDe(c, ej) {
+    var frag = el('div', 'v-teoria');
+    if (ej.apoyo_html) {
+      /* el ejercicio trae su propia explicación; la teoría del carril queda debajo, plegada */
+      frag.appendChild(el('div', 'v-bloque', ej.apoyo_html));
+      var det0 = el('details', 'v-todo');
+      det0.appendChild(el('summary', null, 'Toda la teoría de este carril'));
+      det0.appendChild(el('div', 'v-bloque', c.teoria));
+      frag.appendChild(det0);
+      return envuelveTablas(frag);
+    }
+    var bs = bloquesTeoria(c.teoria), ap = ej.apoyo;
+    var parcial = ap && ap !== 'todo' && bs.length > 1;
+    if (parcial) {
+      var elegidos = bs.filter(function (b) {
+        return (b.titulo === '' && ap.indexOf('intro') >= 0) || (b.titulo && ap.indexOf(b.titulo) >= 0);
+      }).filter(function (b) {
+        /* un subapartado cuyo apartado también se enseña ya va dentro de él */
+        return !(b.padre && ap.indexOf(b.padre) >= 0);
+      });
+      if (!elegidos.length) parcial = false;
+      else {
+        elegidos.forEach(function (b) { frag.appendChild(el('div', 'v-bloque', b.html)); });
+        var det = el('details', 'v-todo');
+        det.appendChild(el('summary', null, 'Toda la teoría de este carril'));
+        det.appendChild(el('div', 'v-bloque', c.teoria));
+        frag.appendChild(det);
+      }
+    }
+    if (!parcial) frag.appendChild(el('div', 'v-bloque', c.teoria));
+    return envuelveTablas(frag);
+  }
+  function botonIcono(clase, icono, etiqueta, titulo) {
+    var b = el('button', 'ej-ico ' + clase, icono + '<span>' + etiqueta + '</span>');
+    b.type = 'button';
+    b.title = titulo;
+    b.setAttribute('aria-label', titulo);
+    return b;
+  }
+  /* ¿el ejercicio pregunta por el texto del día? Se miran el título, la ayuda y
+     los enunciados: la línea, el párrafo, el autor, «el texto». Los martes de
+     PAU el texto va en su propio carril y las preguntas sobre él, en otros; sin
+     esto, esas preguntas no llevaban el icono. "usa_texto" en el JSON manda. */
+  var RE_TEXTO = /(qu[ée] l[íi]nea|la l[íi]nea \d|las l[íi]neas \d|l[íi]neas? \d+|p[áa]rrafo|el texto|del texto|en el texto|fragmento|seg[úu]n (el|la) autor|la autora|el autor|el narrador|la columna)/i;
+  function hablaDelTexto(ej) {
+    if (ej.usa_texto === true || ej.usa_texto === false) return ej.usa_texto;
+    if (ej.tipo === 'cazar') return false;   /* lleva su propio texto */
+    var todo = [ej.titulo || '', ej.ayuda || ''];
+    (ej.items || []).forEach(function (it) { todo.push(it.enun || ''); });
+    return RE_TEXTO.test(todo.join(' ').replace(/<[^>]+>/g, ' '));
+  }
+
+  /* ---------- persistencia ---------- */
+  function carga() {
+    try {
+      var x = localStorage.getItem(LLAVE);
+      estado = x ? JSON.parse(x) : {};
+    } catch (e) { estado = {}; }
+    estado = compatible(estado);
+  }
+  /* Si la página ha cambiado de versión (DIA.revision), los ejercicios ya no
+     están en el mismo orden y el progreso guardado apuntaría a otro sitio:
+     se descarta. Sin revisión declarada, se acepta todo, como antes. */
+  function compatible(e) {
+    if (!e || typeof e !== 'object') return {};
+    if (DIA.revision && e._rev !== DIA.revision) return {};
+    return e;
+  }
+  function guarda() {
+    try {
+      if (DIA.revision) estado._rev = DIA.revision;
+      localStorage.setItem(LLAVE, JSON.stringify(estado));
+    } catch (e) { }
+  }
+  function est(n) {
+    if (!estado[n]) estado[n] = { v: {}, r: {}, hecho: false };
+    return estado[n];
+  }
+
+  /* ---------- render de un ejercicio ---------- */
+  function pinta(ej, idx) {
+    var n = idx + 1;
+    var box = el('div', 'ej');
+    box.id = 'ej' + n;
+
+    var h = el('div', 'ej-h');
+    h.appendChild(el('div', 'num', String(n)));
+    h.appendChild(el('div', 'ej-t', ej.titulo));
+    box.appendChild(h);
+    /* de qué ejercicio del dossier sale: el mismo que el alumno tiene en papel */
+    if (ej.dossier_txt) box.appendChild(el('p', 'ej-dossier', ej.dossier_txt));
+    if (ej.ayuda) box.appendChild(el('p', 'ej-ayuda', ej.ayuda));
+
+    var cont = el('div', 'items');
+    box.appendChild(cont);
+    var e = est(n);
+    if (ej.tipo === 'cazar' && e.versionCaza !== 2) {
+      delete e.mejor;
+      e.versionCaza = 2;
+    }
+
+    function cambio() {
+      e.hecho = false;
+      e.r = {};
+      cont.querySelectorAll('.item').forEach(function (f) {
+        f.classList.remove('ok', 'ko', 'medio');
+        var d = f.querySelector('.dice'); if (d) d.remove();
+      });
+      guarda(); marcaTxt(); progreso();
+    }
+
+    (ej.items || []).forEach(function (it, i) {
+      var k = String(i + 1);
+      var fila = el('div', 'item');
+      fila.dataset.k = k;
+      var lin = el('div', 'item-l');
+      if (it.num || (ej.items || []).length > 1) lin.appendChild(el('span', 'letra', rotulo(it, i)));
+      var enun = el('div', 'enun');
+      enun.innerHTML = it.enun || it.palabra || '';
+      enun.id = 'enun-' + n + '-' + k;
+      lin.appendChild(enun);
+      if (it.conv) lin.appendChild(el('span', 'conv', it.conv));
+      fila.appendChild(lin);
+
+      var campo;
+      if (ej.tipo === 'opcion') {
+        campo = el('div', 'ops');
+        (it.ops || ej.ops || []).forEach(function (o) {
+          var b = el('button', 'op', o);
+          b.type = 'button';
+          b.setAttribute('aria-pressed', e.v[k] === o ? 'true' : 'false');
+          b.onclick = function () {
+            campo.querySelectorAll('.op').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+            b.setAttribute('aria-pressed', 'true');
+            e.v[k] = o; cambio();
+          };
+          campo.appendChild(b);
+        });
+        lin.appendChild(campo);
+
+      } else if (ej.tipo === 'clasificar' || ej.tipo === 'emparejar') {
+        campo = el('select');
+        campo.appendChild(new Option('—', ''));
+        (ej.ops || []).forEach(function (o) { campo.appendChild(new Option(o, o)); });
+        campo.value = e.v[k] || '';
+        campo.onchange = function () { e.v[k] = campo.value; cambio(); };
+        lin.appendChild(campo);
+
+      } else if (ej.tipo === 'justificar' || ej.tipo === 'abierta' || ej.tipo === 'orden') {
+        campo = el('textarea');
+        campo.value = e.v[k] || '';
+        campo.placeholder = ej.pide || (ej.tipo === 'justificar' ? 'Explica por qué…' : 'Escribe aquí tu respuesta…');
+        var cuenta = null;
+        /* la consigna de extensión puede ir en el ítem: el mismo plan, en 50-80 y en 150-200 */
+        var P0 = it.palabras || ej.palabras;
+        if (ej.tipo === 'abierta' && P0) {
+          /* consigna de extensión: {min, max} o {objetivo}. Se cuenta lo escrito,
+             que es lo que el alumno tiene que hacer en el examen antes de entregar */
+          campo.classList.add('larga');
+          cuenta = el('div', 'cuenta', '');
+          var pintaCuenta = function () {
+            var n = (campo.value.match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu) || []).length;
+            var P = P0, t = n + (n === 1 ? ' palabra' : ' palabras'), fuera = false;
+            if (P.min != null && P.max != null) {
+              t += ' · consigna: entre ' + P.min + ' y ' + P.max;
+              fuera = n > 0 && (n < P.min || n > P.max);
+            } else if (P.objetivo != null) {
+              t += ' · consigna: unas ' + P.objetivo;
+              fuera = n > 0 && n < 50;   /* por debajo de cincuenta, la redacción es cero */
+            }
+            cuenta.textContent = t;
+            cuenta.classList.toggle('fuera', fuera);
+          };
+          pintaCuenta();
+          campo._cuenta = pintaCuenta;
+        }
+        campo.oninput = function () { e.v[k] = campo.value; if (cuenta) pintaCuenta(); cambio(); };
+        fila.appendChild(campo);
+        if (cuenta) fila.appendChild(cuenta);
+
+      } else if (ej.tipo === 'cazar') {
+        /* cada palabra se identifica por su POSICIÓN, no por cómo se escribe:
+           si «había» sale dos veces, son dos dianas distintas */
+        campo = el('div', 'caza');
+        var trozos = (it.texto || '').split(/(\s+)/);
+        var limpios = [];
+        trozos.forEach(function (tk) {
+          if (tk.trim()) limpios.push(tk.replace(/^[¿¡(«"']+|[.,;:!?)»"']+$/g, ''));
+        });
+        /* progreso antiguo: guardaba palabras. Se traduce a posiciones */
+        var marcadas0 = String(e.v[k] || '').split('|').filter(Boolean);
+        if (marcadas0.some(function (x) { return !/^\d+$/.test(x); })) {
+          var conv = [];
+          marcadas0.forEach(function (pal0) {
+            limpios.forEach(function (l, n) { if (l === pal0) conv.push(String(n)); });
+          });
+          marcadas0 = conv; e.v[k] = conv.join('|'); guarda();
+        }
+        var j = 0;
+        trozos.forEach(function (tk) {
+          if (!tk.trim()) { campo.appendChild(document.createTextNode(tk)); return; }
+          var limpio = tk.replace(/^[¿¡(«"']+|[.,;:!?)»"']+$/g, '');
+          var ix = String(j++);
+          var w = el('span', 'tk');
+          w.textContent = tk;
+          w.dataset.p = limpio;
+          w.dataset.i = ix;
+          w.setAttribute('role', 'button');
+          w.tabIndex = 0;
+          w.setAttribute('aria-pressed', marcadas0.indexOf(ix) !== -1 ? 'true' : 'false');
+          if (marcadas0.indexOf(ix) !== -1) w.classList.add('sel');
+          w.onclick = function () {
+            if (/(^| )(ok|ko|medio)( |$)/.test(fila.className)) return;
+            var lista = String(e.v[k] || '').split('|').filter(Boolean);
+            var i2 = lista.indexOf(ix);
+            if (i2 === -1) { lista.push(ix); w.classList.add('sel'); }
+            else { lista.splice(i2, 1); w.classList.remove('sel'); }
+            w.setAttribute('aria-pressed', lista.indexOf(ix) !== -1 ? 'true' : 'false');
+            e.v[k] = lista.join('|'); guarda();
+          };
+          w.onkeydown = function (event) {
+            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); w.click(); }
+          };
+          campo.appendChild(w);
+        });
+        fila.appendChild(campo);
+
+      } else { /* hueco */
+        campo = el('input');
+        campo.type = 'text';
+        /* una frase entera no cabe en 190 px: el campo va debajo, a todo el ancho */
+        if (it.ancho) campo.className = 'ancho';
+        else if (it.corto !== false) campo.className = 'corto';
+        campo.value = e.v[k] || '';
+        campo.oninput = function () { e.v[k] = campo.value; cambio(); };
+        lin.appendChild(campo);
+      }
+      if (campo && /^(INPUT|TEXTAREA|SELECT)$/.test(campo.tagName)) campo.setAttribute('aria-labelledby', enun.id);
+      cont.appendChild(fila);
+    });
+
+    /* botonera */
+    var bar = el('div', 'bar');
+    var bC = el('button', 'acc', ej.tipo === 'abierta' || ej.tipo === 'orden' ? 'Ver la clave' : 'Corregir');
+    bC.type = 'button';
+    var bR = el('button', 'acc gh', 'Borrar');
+    bR.type = 'button';
+    var marca = el('span', 'marca', '');
+    marca.setAttribute('aria-live', 'polite');
+    bar.appendChild(bC); bar.appendChild(bR); bar.appendChild(marca);
+    box.appendChild(bar);
+    if (ej.tipo === 'cazar') box.insertBefore(el('p', 'ej-ayuda', 'Puntuación de práctica: cada palabra que debías marcar suma 1; cada selección de más resta 1. El mínimo es 0.'), cont);
+    if (ej.tipo === 'justificar') box.insertBefore(el('p', 'ej-ayuda', 'Comprobación orientativa: el programa busca en tu frase los conceptos de la clave y descuenta los que niegas; no entiende la frase entera. Compara siempre con el modelo.'), cont);
+
+    /* solución */
+    var sol = el('details', 'sol');
+    sol.appendChild(el('summary', null, 'La clave' + (ej.criterio ? ' y el criterio' : '')));
+    var sc = el('div', 'sol-c');
+    (ej.items || []).forEach(function (it, i) {
+      /* una clave con varias respuestas válidas las separa con «|» en el JSON;
+         en pantalla van con « / », que se lee y deja cada palabra entera */
+      /* "razones": la clave lleva detrás de cada respuesta su explicación, y no
+         solo al fallarla (el segundo dossier, 31-12-2026) */
+      if (it.sol) sc.appendChild(el('p', null, '<b>' + rotulo(it, i) + '</b> ' +
+        String(it.sol).split('|').join(' / ') +
+        (ej.razones && it.porque && !(i && ej.items[i - 1].porque === it.porque) ? ' <span class="razon">' + it.porque + '</span>' : '')));
+      else if (it.modelo) sc.appendChild(el('p', null, '<b>' + rotulo(it, i) + '</b> ' + it.modelo));
+    });
+    (ej.modelos || []).forEach(function (m) { sc.appendChild(el('div', 'modelo', m)); });
+    if (ej.criterio) sc.appendChild(el('div', 'crit', '<b>Criterio:</b> ' + ej.criterio));
+    if (ej.remate) sc.appendChild(el('p', null, ej.remate));
+    sol.appendChild(sc);
+    box.appendChild(sol);
+
+    function marcaTxt() {
+      if (ej.tipo === 'abierta' || ej.tipo === 'orden') { marca.textContent = e.hecho ? 'Revisión manual: compara con la clave' : ''; return; }
+      if (!e.hecho) { marca.innerHTML = e.mejor != null ? 'mejor: <span class="mejor">' + e.mejor + '/' + e.total + '</span>' : ''; return; }
+      var t = e.aciertos + '/' + e.total;
+      if (e.mejor != null && e.mejor > e.aciertos) t += ' · mejor: <span class="mejor">' + e.mejor + '/' + e.total + '</span>';
+      marca.innerHTML = t;
+    }
+
+    function corrige() {
+      var ok = 0, tot = 0;
+      cont.querySelectorAll('.item').forEach(function (fila, i) {
+        var k = fila.dataset.k, it = ej.items[i];
+        fila.classList.remove('ok', 'ko', 'medio');
+        var vieja = fila.querySelector('.dice'); if (vieja) vieja.remove();
+        var dado = e.v[k] || '';
+
+        if (ej.tipo === 'abierta' || ej.tipo === 'orden') {
+          if (it.modelo) {
+            var d0 = el('div', 'dice h', '<b>Modelo:</b> ' + it.modelo);
+            fila.appendChild(d0);
+          }
+          return;
+        }
+        if (ej.tipo !== 'cazar') tot++;   /* en «cazar» cada falta cuenta como un punto */
+
+        if (ej.tipo === 'cazar') {
+          var faltas2 = it.faltas || {};
+          /* una clave «palabra» marca todas sus apariciones; «palabra#2», solo
+             la segunda: en un texto que se puntúa o se subraya, la misma
+             palabra puede ser diana en un sitio y no en otro (30-11-2026) */
+          var pal = {}, dianas = [], llave = {}, vez = {};
+          var tiene2 = function (x) { return Object.prototype.hasOwnProperty.call(faltas2, x); };
+          fila.querySelectorAll('.tk').forEach(function (w) {
+            var p = w.dataset.p;
+            pal[w.dataset.i] = p;
+            vez[p] = (vez[p] || 0) + 1;
+            var kk = tiene2(p + '#' + vez[p]) ? p + '#' + vez[p] : (tiene2(p) ? p : null);
+            if (kk) { dianas.push(w.dataset.i); llave[w.dataset.i] = kk; }
+          });
+          var marcadas = String(dado || '').split('|').filter(Boolean);
+          var aciertan = marcadas.filter(function (x) { return dianas.indexOf(x) !== -1; });
+          var sobran = marcadas.filter(function (x) { return dianas.indexOf(x) === -1; });
+          var faltan = dianas.filter(function (x) { return marcadas.indexOf(x) === -1; });
+          fila.querySelectorAll('.tk').forEach(function (w) {
+            var esFalta = dianas.indexOf(w.dataset.i) !== -1,
+                marcada = marcadas.indexOf(w.dataset.i) !== -1;
+            w.classList.remove('sel');
+            if (esFalta && marcada) w.classList.add('bien');
+            else if (esFalta) w.classList.add('perdida');
+            else if (marcada) w.classList.add('sobra');
+          });
+          var voces = function (lista) {
+            var vistas = [];
+            lista.forEach(function (x) { if (vistas.indexOf(pal[x]) === -1) vistas.push(pal[x]); });
+            return vistas;
+          };
+          var puntos = Math.max(0, aciertan.length - sobran.length);
+          tot += dianas.length; ok += puntos;
+          var msg = '<b>' + puntos + ' de ' + dianas.length + '.</b> Aciertos: ' + aciertan.length + '. Selecciones de más: ' + sobran.length + '. ';
+          if (faltan.length) {
+            var vistas2 = [];
+            faltan.forEach(function (x) { if (vistas2.indexOf(llave[x]) === -1) vistas2.push(llave[x]); });
+            msg += 'Se te han escapado: ' + vistas2.map(function (kk) {
+              return '<b>' + kk.split('#')[0] + '</b> → ' + faltas2[kk]; }).join(' · ') + '. ';
+          }
+          if (sobran.length) msg += 'No correspondía marcar: ' + voces(sobran).join(', ') + '.';
+          if (!faltan.length && !sobran.length) msg = '<b>Las ' + dianas.length + '.</b> Ni una de más.';
+          fila.appendChild(el('div', 'dice ' + (faltan.length || sobran.length ? 'h' : 'b'), msg));
+          fila.classList.add(faltan.length || sobran.length ? 'medio' : 'ok');
+          e.r[k] = puntos;
+          return;
+        }
+
+        if (ej.tipo === 'justificar') {
+          var partes = (it.requiere || []).length;
+          var faltan = (it.requiere || []).filter(function (grupo) {
+            return !grupo.some(function (v) { return tiene(dado, v); });
+          });
+          if (!dado.trim()) {
+            fila.classList.add('ko');
+            fila.appendChild(el('div', 'dice m', 'Sin contestar.'));
+          } else if (copiado(dado, it.enun, ej.ayuda)) {
+            fila.classList.add('medio');
+            fila.appendChild(el('div', 'dice h', 'Has copiado el enunciado. Falta tu explicación.'));
+            e.r[k] = 0;
+            return;
+          } else if (faltan.length === 0) {
+            ok++; fila.classList.add('ok');
+            fila.appendChild(el('div', 'dice b', '<b>Bien.</b> ' +
+              (partes === 1 ? 'Has nombrado lo principal.' : 'Has nombrado las ' + (partes === 2 ? 'dos' : partes === 3 ? 'tres' : partes) + ' ideas de la clave.') +
+              ' Lee el modelo y comprueba que tu frase dice lo mismo.'));
+          } else {
+            fila.classList.add('medio');
+            var pistas = faltan.map(function (g) { return '<b>' + g[0].replace(/^=/, '') + '</b>'; }).join(' · ');
+            fila.appendChild(el('div', 'dice h',
+              partes === 1 ? 'Falta lo principal: ' + pistas + '. Compara con el modelo.'
+                : 'Falta una parte: ' + pistas + '. Compara con el modelo: la respuesta completa lleva las ' +
+                  (partes === 2 ? 'dos' : partes === 3 ? 'tres' : partes) + '.'));
+          }
+          e.r[k] = faltan.length === 0 ? 1 : 0;
+          return;
+        }
+
+        var espera = it.sol_c != null ? it.sol_c : it.sol;
+        var estricto = !!(ej.estricto || it.estricto);
+        var bien = coincide(dado, espera, estricto, !!(ej.signos || it.signos)) ||
+          !!(it.trozos && dado.trim() && encaja(dado, it.trozos, estricto));
+        e.r[k] = bien ? 1 : 0;
+        if (bien) { ok++; fila.classList.add('ok'); }
+        else {
+          fila.classList.add('ko');
+          var t = dado.trim() ? '<b>No.</b> ' : 'Sin contestar. ';
+          /* la palabra es la buena y solo falla el signo: eso se dice aparte */
+          if (dado.trim() && estricto && coincide(dado, espera, false))
+            t = '<b>Casi.</b> La palabra es esa; lo que está mal puesto es el signo. Va así: ';
+          t += String(espera).split('|')[0];
+          if (it.porque) t += ' — ' + it.porque;
+          fila.appendChild(el('div', 'dice m', t));
+        }
+      });
+
+      e.hecho = true; e.aciertos = ok; e.total = tot;
+      e.mejor = (e.mejor == null) ? ok : Math.max(e.mejor, ok);
+      guarda(); marcaTxt(); sol.open = true; progreso();
+      if (tot) aviso(ok + ' de ' + tot);
+    }
+
+    bC.onclick = corrige;
+    bR.onclick = function () {
+      e.v = {}; e.r = {}; e.hecho = false; e.aciertos = 0;
+      guarda();
+      cont.querySelectorAll('.item').forEach(function (f) {
+        f.classList.remove('ok', 'ko', 'medio');
+        var d = f.querySelector('.dice'); if (d) d.remove();
+        f.querySelectorAll('input,textarea').forEach(function (x) { x.value = ''; if (x._cuenta) x._cuenta(); });
+        f.querySelectorAll('select').forEach(function (x) { x.value = ''; });
+        f.querySelectorAll('.op').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        f.querySelectorAll('.tk').forEach(function (x) { x.classList.remove('sel', 'bien', 'perdida', 'sobra'); x.setAttribute('aria-pressed', 'false'); });
+      });
+      sol.open = false; marcaTxt(); progreso();
+    };
+
+    marcaTxt();
+    if (e.hecho) corrige();
+    ejercicios.push({ n: n, ej: ej });
+    return box;
+  }
+
+  /* ---------- progreso ---------- */
+  function progreso() {
+    var hechos = 0, tot = 0, ac = 0, punt = 0;
+    ejercicios.forEach(function (x) {
+      var e = estado[x.n];
+      if (x.ej.tipo === 'abierta' || x.ej.tipo === 'orden') return;
+      tot++;
+      if (e && e.hecho) { hechos++; ac += e.aciertos; punt += e.total; }
+    });
+    var pc = tot ? Math.round(hechos / tot * 100) : 0;
+    document.querySelector('.barra>i').style.width = pc + '%';
+    document.getElementById('progtxt').innerHTML =
+      hechos + ' de ' + tot + ' corregidos' + (punt ? ' · <b>' + ac + '/' + punt + '</b>' : '');
+  }
+
+  /* ---------- exportar / importar ---------- */
+  function exporta() {
+    var datos = { unidad: DIA.dia, fecha: DIA.fecha, curso: 'PAU +25 Castellà 26-27', estado: estado };
+    var b = new Blob([JSON.stringify(datos, null, 1)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = 'pau-dia-' + String(DIA.dia).padStart(2, '0') + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    aviso('Progreso descargado');
+  }
+  function importa() {
+    var i = document.createElement('input');
+    i.type = 'file'; i.accept = '.json,application/json';
+    i.onchange = function () {
+      var f = i.files[0]; if (!f) return;
+      var fr = new FileReader();
+      fr.onload = function () {
+        try {
+          var d = JSON.parse(fr.result);
+          var e2 = d.estado || d;
+          if (d.curso && d.curso.indexOf('PAU') < 0) {
+            aviso('Ese archivo es de otra materia, no de PAU +25'); return;
+          }
+          if (d.unidad != null && String(d.unidad) !== String(DIA.dia)) {
+            aviso('Ese archivo es del día ' + d.unidad + ', no de este'); return;
+          }
+          if (DIA.revision && e2._rev && e2._rev !== DIA.revision) {
+            aviso('Ese progreso es de otra versión de esta página y no se puede cargar'); return;
+          }
+          /* un progreso es {número: {v, r, hecho}}: cualquier otra cosa borraría el que hay */
+          if (typeof e2 !== 'object' || e2 === null || Array.isArray(e2) || !Object.keys(e2).every(function (q) {
+            return q === '_rev' || (/^\d/.test(q) && e2[q] && typeof e2[q] === 'object' && 'v' in e2[q]);
+          }) || (!d.estado && !Object.keys(e2).length)) { aviso('Ese archivo no es un progreso de estas páginas'); return; }
+          estado = e2;
+          guarda(); location.reload();
+        } catch (e) { aviso('Ese archivo no se puede leer'); }
+      };
+      fr.readAsText(f);
+    };
+    i.click();
+  }
+
+  /* ---------- arranque ---------- */
+  function arranca() {
+    carga();
+    var env = document.querySelector('.env');
+    /* accesos a los carriles, fijos arriba: la página es larga y en móvil más */
+    if (DIA.carriles.length > 1) {
+      var nav = el('nav', 'carriles');
+      DIA.carriles.forEach(function (c, i) {
+        var a = el('a', null, c.chapa.replace('Carril ', '') + ' · ' + c.titulo);
+        a.href = '#carril-' + (i + 1);
+        nav.appendChild(a);
+      });
+      env.appendChild(nav);
+    }
+    /* el primer carril del día que lleva texto, para los ejercicios de otros
+       carriles que preguntan por él */
+    var lecturaDelDia = -1;
+    DIA.carriles.forEach(function (x, i) { if (lecturaDelDia < 0 && x.lectura) lecturaDelDia = i; });
+    DIA.carriles.forEach(function (c, ci) {
+      var sec = el('section', 'carril');
+      sec.id = 'carril-' + (ci + 1);
+      var h2 = el('h2', null, '');
+      h2.appendChild(el('span', 'chapa', c.chapa));
+      h2.appendChild(el('span', null, c.titulo));
+      sec.appendChild(h2);
+      if (c.meta) sec.appendChild(el('p', 'meta', c.meta));
+      /* de donde sale esto en el dossier de papel, con su pagina: es lo que
+         contesta «abran el cuaderno, pero por donde» cuando alguien llega a
+         clase con el dossier impreso y no con la pagina */
+      if (c.cuaderno_txt) {
+        sec.appendChild(el('p', 'cuaderno',
+          '<b>En el dossier:</b> ' + c.cuaderno_txt));
+      }
+      /* el texto de partida, con las líneas numeradas como en el examen */
+      if (c.lectura) {
+        var L = c.lectura;
+        var caja = el('div', 'lectura');
+        caja.id = 'lectura-' + (ci + 1);
+        if (L.titulo) caja.appendChild(el('div', 'lec-t', L.titulo));
+        if (L.entrada) caja.appendChild(el('div', 'lec-f', L.entrada));
+        var cuerpo = el('div', 'lec-c'), nlin = 0;
+        (L.lineas || []).forEach(function (t) {
+          if (!t) { cuerpo.appendChild(el('div', 'lec-l blanco')); return; }  /* el hueco entre
+                                                       párrafos no gasta número, como en la prueba */
+          nlin++;
+          var fila = el('div', 'lec-l');
+          fila.appendChild(el('span', 'lec-n', String(nlin)));   /* todas numeradas */
+          fila.appendChild(el('span', 'lec-x', t));
+          cuerpo.appendChild(fila);
+        });
+        caja.appendChild(cuerpo);
+        /* el pie de los textos de examen acaba con el nombre del cuadernillo
+           —Exámenes/2019_general_llengua_castellana_titular.pdf—: un <wbr> detrás
+           de cada barra y de cada guion bajo deja partir el renglón por ahí, y no
+           por dentro de una palabra. Las etiquetas no se tocan. */
+        if (L.pie) caja.appendChild(el('div', 'lec-p', L.pie.split(/(<[^>]+>)/).map(function (s, i) {
+          return i % 2 ? s : s.replace(/([\/_])/g, '$1<wbr>');
+        }).join('')));
+        sec.appendChild(caja);
+      }
+      if (c.teoria) {
+        var t = el('div', c.teoria_dossier ? 'teoria dossier' : 'teoria', c.teoria);
+        if (c.teoria_dossier) pliegaApartados(t);
+        envuelveTablas(t);
+        sec.appendChild(t);
+      }
+      var yaWeb = false;
+      (c.ejercicios || []).forEach(function (ej) {
+        /* los ejercicios del dossier van primero; los que no están en papel,
+           detrás de un rótulo que lo dice */
+        if (ej.solo_web && !yaWeb) {
+          sec.appendChild(el('p', 'solo-web', 'Práctica que solo está en la web'));
+          yaWeb = true;
+        }
+        var box = pinta(ej, ejercicios.length);
+        var cab = box.querySelector('.ej-h');
+        var iconos = el('div', 'ej-icos');
+        /* las preguntas van sobre el texto: se abre encima, sin perder el sitio.
+           Si el carril no tiene texto pero el día sí, en otro carril, y el
+           ejercicio pregunta por él, el icono abre ese */
+        /* "usa_texto": false quita el icono también en el carril del texto: lo
+           llevan las preguntas que van sobre otro texto, el que trae la teoría */
+        var li = ej.usa_texto === false || ej.texto_html ? -1 :
+          (c.lectura ? ci : (hablaDelTexto(ej) ? lecturaDelDia : -1));
+        /* el ejercicio que pregunta por un texto del dossier que hoy no está en
+           la página trae el suyo */
+        if (ej.texto_html) {
+          var btx = botonIcono('ico-texto', ICONO.texto, 'texto', 'Ver el texto');
+          btx.onclick = function () {
+            var caja = envuelveTablas(el('div', 'teoria dossier', ej.texto_html));
+            abreVentana(c.chapa + ' · el texto', ej.texto_titulo || 'El texto', caja, btx);
+          };
+          iconos.appendChild(btx);
+        }
+        if (li >= 0) {
+          var bt = botonIcono('ico-texto', ICONO.texto, 'texto', 'Ver el texto');
+          bt.onclick = function () {
+            var copia = document.getElementById('lectura-' + (li + 1)).cloneNode(true);
+            copia.removeAttribute('id');
+            var t0 = copia.querySelector('.lec-t');   /* el título ya va en la cabecera de la ventana */
+            if (t0) t0.remove();
+            abreVentana(c.chapa + ' · el texto', DIA.carriles[li].lectura.titulo || 'El texto', copia, bt);
+          };
+          iconos.appendChild(bt);
+        }
+        if (c.teoria) {
+          var bq = botonIcono('ico-teoria', ICONO.teoria, 'teoría', 'Ver la teoría que ayuda con este ejercicio');
+          bq.onclick = function () {
+            abreVentana(c.chapa + ' · teoría para este ejercicio', ej.titulo, teoriaDe(c, ej), bq);
+          };
+          iconos.appendChild(bq);
+        }
+        if (iconos.children.length) cab.appendChild(iconos);
+        sec.appendChild(box);
+      });
+      env.appendChild(sec);
+    });
+    if (DIA.pie) {
+      var f = el('footer', 'fin', DIA.pie);
+      env.appendChild(f);
+    }
+    document.getElementById('bexp').onclick = exporta;
+    document.getElementById('bimp').onclick = importa;
+    document.getElementById('bres').onclick = function () {
+      if (!confirm('¿Borrar todo el progreso de este día?')) return;
+      localStorage.removeItem(LLAVE); location.reload();
+    };
+    progreso();
+    vigilaCortes();
+  }
+
+  /* Ninguna palabra se parte de un renglón a otro (lo pidió Osky el
+     24-09-2026). El navegador admite un corte detrás de un guion, de una
+     barra o de unos puntos suspensivos, y a los dos lados de una raya: «-aba»
+     podía quedar con el guion al final de una línea y «aba» al principio de
+     la siguiente, y una raya de cierre podía abrir renglón. Cada palabra que
+     lleva uno de esos signos va
+     en un <span class="nb">, que no se parte. Las de más de treinta
+     caracteres, como un nombre de archivo o un enlace, se dejan partir,
+     porque en un móvil no caben en un renglón. Los textos de «cazar» no se
+     tocan: cada palabra ya es su propio <span class="tk">. */
+  var PARTIBLE = /[-\u2010\u2011\u2013\u2014\u2026\/]/;
+  function partible(t) { return t.length > 1 && t.length <= 30 && PARTIBLE.test(t); }
+  function sinPartir(raiz) {
+    var w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentElement;
+        if (!p || !PARTIBLE.test(n.data)) return NodeFilter.FILTER_REJECT;
+        if (p.closest('script,style,textarea,.caza,.nb')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodos = [];
+    while (w.nextNode()) nodos.push(w.currentNode);
+    nodos.forEach(function (n) {
+      var trozos = n.data.split(/(\s+)/);
+      if (!trozos.some(partible)) return;
+      var frag = document.createDocumentFragment();
+      trozos.forEach(function (t) {
+        if (partible(t)) {
+          var s = document.createElement('span');
+          s.className = 'nb';
+          s.textContent = t;
+          frag.appendChild(s);
+        } else if (t) frag.appendChild(document.createTextNode(t));
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
+  /* la página se pinta entera al arrancar, pero la ventana de teoría, las
+     soluciones y los veredictos se escriben después: se vigila el cuerpo */
+  function vigilaCortes() {
+    sinPartir(document.body);
+    new MutationObserver(function (cambios) {
+      cambios.forEach(function (c) {
+        c.addedNodes.forEach(function (n) {
+          if (n.nodeType === 1) sinPartir(n);
+          else if (n.nodeType === 3 && n.parentElement) sinPartir(n.parentElement);
+        });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arranca);
+  else arranca();
+})();
+
+</script>
+</body>
+</html>

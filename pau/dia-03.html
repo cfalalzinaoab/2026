@@ -8,7 +8,7 @@
 :root{
   --tinta:#1b1a17; --tinta2:#44403a; --tinta3:#6b655c;
   --fondo:#faf8f4; --papel:#fff; --linea:#e3ded4;
-  --acento:#8a3324; --acento2:#f4ece4;
+  --acento:#8a3324; --acento2:#f4ece4; --sobre:#fff;
   --bien:#2f6b45; --bienf:#e8f3ec;
   --mal:#a33b2a; --malf:#fbecea;
   --medio:#946200; --mediof:#fdf3e0;
@@ -18,7 +18,7 @@
   :root{
     --tinta:#efeae2; --tinta2:#c6bfb4; --tinta3:#9c9489;
     --fondo:#16150f; --papel:#1f1e18; --linea:#33312a;
-    --acento:#e0866f; --acento2:#2a231f;
+    --acento:#e0866f; --acento2:#2a231f; --sobre:#1b1a17;
     --bien:#7fc79b; --bienf:#1c2a22;
     --mal:#e29184; --malf:#2c1e1b;
     --medio:#d9ac5a; --mediof:#2a2317;
@@ -59,13 +59,14 @@ h1{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:0 0 8px;font-weight:700
   padding:22px 22px 8px;margin:0 0 24px;box-shadow:var(--sombra)}
 .carril>h2{margin:0 0 4px;font-size:19px;font-weight:600;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .chapa{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.1em;text-transform:uppercase;
-  background:var(--acento);color:#fff;padding:5px 9px;border-radius:100px;white-space:nowrap}
+  background:var(--acento);color:var(--sobre);padding:5px 9px;border-radius:100px;white-space:nowrap}
 .carril>.meta{color:var(--tinta3);font-size:13px;margin:0 0 18px;
   font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
 /* de donde sale el carril en el dossier de papel, con su pagina */
 .carril>.cuaderno{font-size:13px;color:var(--tinta2);background:var(--acento2);
   border-left:3px solid var(--acento);border-radius:0 6px 6px 0;
   padding:9px 13px;margin:-8px 0 18px;line-height:1.5}
+.carril>h2+.cuaderno{margin-top:12px}
 .carril>.cuaderno b{color:var(--acento)}
 @media print{.carril>.cuaderno{background:transparent;border-left-color:var(--linea)}}
 
@@ -85,7 +86,7 @@ th{background:var(--acento2);font-weight:600;font-size:13px;
 .ej::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:3px;
   background:linear-gradient(90deg,var(--acento) 0,var(--acento) 34px,color-mix(in srgb,var(--acento) 45%,var(--linea)) 160px,var(--linea) 100%)}
 .ej-h{display:flex;gap:11px;align-items:flex-start;margin-bottom:6px}
-.num{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--acento);color:#fff;
+.num{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--acento);color:var(--sobre);
   display:grid;place-items:center;font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;margin-top:0}
 .ej-t{flex:1;font-weight:700;font-size:16px;padding-top:3px}
 /* los iconos de cada ejercicio: texto y teoría, en una pseudoventana */
@@ -161,6 +162,7 @@ input[type=text],textarea,select{font:inherit;font-size:14px;color:var(--tinta);
   transition:border-color .15s,box-shadow .15s;max-width:100%}
 input[type=text]{width:190px}
 input[type=text].corto{width:120px}
+input[type=text].ancho{flex:1 1 100%;width:100%;margin-top:3px}
 textarea{width:100%;min-height:74px;resize:vertical;line-height:1.55;margin-top:7px}
 textarea.larga{min-height:150px}
 .cuenta{font:700 12px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);margin:4px 0 2px;text-align:right}
@@ -179,8 +181,8 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:var(--acento);
   transition:all .13s}
 .op:hover{border-color:var(--acento)}
 .op[aria-pressed=true]{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
-.ok .op[aria-pressed=true]{background:var(--bien);border-color:var(--bien);color:#fff}
-.ko .op[aria-pressed=true]{background:var(--mal);border-color:var(--mal);color:#fff}
+.ok .op[aria-pressed=true]{background:var(--bien);border-color:var(--bien);color:var(--sobre)}
+.ko .op[aria-pressed=true]{background:var(--mal);border-color:var(--mal);color:var(--sobre)}
 
 /* veredicto por ítem */
 .dice{font-size:13px;margin:7px 0 0;padding:7px 11px;border-radius:7px;
@@ -213,6 +215,9 @@ details.sol[open]>summary::before{content:"▾ "}
 details.sol>summary:hover{color:var(--tinta)}
 .sol-c{padding:2px 14px 14px;font-size:14px;border-top:1px solid var(--linea)}
 .sol-c p:first-child{margin-top:11px}
+/* la explicación que sigue a cada respuesta de la clave (segundo dossier) */
+.sol-c .razon{color:var(--tinta2)}
+.sol-c .razon::before{content:"· "}
 .crit{background:var(--acento2);border-left:3px solid var(--acento);padding:10px 13px;
   border-radius:0 7px 7px 0;margin:11px 0;font-size:14px}
 .crit b:first-child{color:var(--acento)}
@@ -441,7 +446,18 @@ details.ap-dossier[open]{padding-bottom:12px}
      «en -l» no puede darse por bueno dentro de «en la penúltima sílaba».
      Cola flexible si la última palabra es larga: «hiato» acepta «hiatos». */
   function tiene(texto, v) {
-    var t = norm(texto), q = norm(v);
+    /* «=él»: la tilde es la respuesta, y «el» a secas no vale (31-12-2026) */
+    if (String(v).charAt(0) === '=')
+      return (' ' + normT(texto).replace(/,/g, ' ').replace(/\s+/g, ' ') + ' ').indexOf(' ' + normT(v.slice(1)) + ' ') !== -1;
+    return busca(norm(texto), norm(v)) || busca(siglas(norm(texto)), siglas(norm(v)));
+  }
+  /* «complemento directo», «objeto directo» y «CD» son lo mismo (31-12-2026) */
+  function siglas(s) {
+    return s.replace(/\b(complementos?|objetos?) directos?\b/g, 'cd')
+      .replace(/\b(complementos?|objetos?) indirectos?\b/g, 'ci')
+      .replace(/\bcomplementos? circunstanciales\b|\bcomplemento circunstancial\b/g, 'cc');
+  }
+  function busca(t, q) {
     if (!q || !t) return false;
     var cola = q.split(' ').pop().length >= 5 ? '[a-zñ]{0,3}' : '';
     /* norm() ya ha dejado solo letras, cifras, espacios y barras: nada que escapar */
@@ -469,12 +485,56 @@ details.ap-dossier[open]{padding-bottom:12px}
       .replace(/\s*,\s*/g, ', ')                 /* el espacio junto a la coma da igual */
       .replace(/\s+/g, ' ').trim();             /* el guion y la coma SÍ deciden */
   }
+  /* copiar la pregunta no es contestarla: la respuesta que, quitados el
+     enunciado y la consigna, no añade nada, no se da por completa (31-12-2026) */
+  function copiado(dado, enun, ayuda) {
+    var llano = function (h) { return norm(String(h || '').replace(/<[^>]+>/g, ' ')); };
+    var d = norm(dado), e = llano(enun), a = llano(ayuda);
+    if (d.split(' ').length < 4) return false;
+    var r = d.split(e).join(' ').split(a).join(' ').trim();
+    if (!r) return true;
+    return (' ' + e + ' ').indexOf(' ' + r + ' ') !== -1 || (' ' + a + ' ').indexOf(' ' + r + ' ') !== -1;
+  }
   /* acepta variantes separadas por | y compara normalizado */
-  function coincide(dado, esperado, estricto) {
-    var f = estricto ? normT : norm;
+  /* "signos": true compara con todos los signos y con las mayusculas: para
+     los ejercicios de puntuar, donde el punto y coma y los dos puntos son la
+     respuesta y normT los quitaria (30-11-2026). Solo se igualan los espacios
+     junto a los signos y las comillas rectas y curvas. */
+  function normS(s) {
+    return (s || '').toString().normalize('NFC')
+      .replace(/[“”]/g, '"').replace(/[‘’]/g, "'")
+      .replace(/\s+/g, ' ')
+      .replace(/\s+([,.;:?!»)…])/g, '$1')
+      .replace(/([¿¡«(])\s+/g, '$1')
+      .trim();
+  }
+  function coincide(dado, esperado, estricto, signos) {
+    var f = signos ? normS : estricto ? normT : norm;
     var d = f(dado);
     if (!d) return false;
     return String(esperado).split('|').some(function (v) { return f(v) === d; });
+  }
+
+  /* "trozos": los complementos van en cualquier orden, y se acepta la oración
+     que sale de juntarlos todos, una vez cada uno. Cada trozo trae sus variantes
+     separadas por «|»; una variante vacía lo hace opcional; el que empieza por
+     «^» va delante (31-12-2026) */
+  function encaja(dado, trozos, estricto) {
+    var f = function (s) { return (estricto ? normT(s).replace(/,/g, ' ') : norm(s)).replace(/\s+/g, ' ').trim(); };
+    var ts = trozos.map(function (t) {
+      return { fijo: t.charAt(0) === '^', v: t.replace(/^\^/, '').split('|').map(f) };
+    });
+    return (function prueba(d, quedan) {
+      if (!quedan.length) return d === '';
+      var fijos = quedan.filter(function (t) { return t.fijo; });
+      return (fijos.length ? [fijos[0]] : quedan).some(function (t) {
+        var resto = quedan.filter(function (x) { return x !== t; });
+        return t.v.some(function (v) {
+          if (v === '') return prueba(d, resto);
+          return (d + ' ').indexOf(v + ' ') === 0 && prueba(d.slice(v.length).trim(), resto);
+        });
+      });
+    })(f(dado), ts);
   }
 
   /* ---------- la pseudoventana: el texto o la teoría, sin perder el sitio ----------
@@ -771,6 +831,7 @@ details.ap-dossier[open]{padding-bottom:12px}
             cuenta.classList.toggle('fuera', fuera);
           };
           pintaCuenta();
+          campo._cuenta = pintaCuenta;
         }
         campo.oninput = function () { e.v[k] = campo.value; if (cuenta) pintaCuenta(); cambio(); };
         fila.appendChild(campo);
@@ -826,7 +887,9 @@ details.ap-dossier[open]{padding-bottom:12px}
       } else { /* hueco */
         campo = el('input');
         campo.type = 'text';
-        if (it.corto !== false) campo.className = 'corto';
+        /* una frase entera no cabe en 190 px: el campo va debajo, a todo el ancho */
+        if (it.ancho) campo.className = 'ancho';
+        else if (it.corto !== false) campo.className = 'corto';
         campo.value = e.v[k] || '';
         campo.oninput = function () { e.v[k] = campo.value; cambio(); };
         lin.appendChild(campo);
@@ -855,8 +918,11 @@ details.ap-dossier[open]{padding-bottom:12px}
     (ej.items || []).forEach(function (it, i) {
       /* una clave con varias respuestas válidas las separa con «|» en el JSON;
          en pantalla van con « / », que se lee y deja cada palabra entera */
+      /* "razones": la clave lleva detrás de cada respuesta su explicación, y no
+         solo al fallarla (el segundo dossier, 31-12-2026) */
       if (it.sol) sc.appendChild(el('p', null, '<b>' + rotulo(it, i) + '</b> ' +
-        String(it.sol).split('|').join(' / ')));
+        String(it.sol).split('|').join(' / ') +
+        (ej.razones && it.porque && !(i && ej.items[i - 1].porque === it.porque) ? ' <span class="razon">' + it.porque + '</span>' : '')));
       else if (it.modelo) sc.appendChild(el('p', null, '<b>' + rotulo(it, i) + '</b> ' + it.modelo));
     });
     (ej.modelos || []).forEach(function (m) { sc.appendChild(el('div', 'modelo', m)); });
@@ -892,10 +958,17 @@ details.ap-dossier[open]{padding-bottom:12px}
 
         if (ej.tipo === 'cazar') {
           var faltas2 = it.faltas || {};
-          var pal = {}, dianas = [];
+          /* una clave «palabra» marca todas sus apariciones; «palabra#2», solo
+             la segunda: en un texto que se puntúa o se subraya, la misma
+             palabra puede ser diana en un sitio y no en otro (30-11-2026) */
+          var pal = {}, dianas = [], llave = {}, vez = {};
+          var tiene2 = function (x) { return Object.prototype.hasOwnProperty.call(faltas2, x); };
           fila.querySelectorAll('.tk').forEach(function (w) {
-            pal[w.dataset.i] = w.dataset.p;
-            if (Object.prototype.hasOwnProperty.call(faltas2, w.dataset.p)) dianas.push(w.dataset.i);
+            var p = w.dataset.p;
+            pal[w.dataset.i] = p;
+            vez[p] = (vez[p] || 0) + 1;
+            var kk = tiene2(p + '#' + vez[p]) ? p + '#' + vez[p] : (tiene2(p) ? p : null);
+            if (kk) { dianas.push(w.dataset.i); llave[w.dataset.i] = kk; }
           });
           var marcadas = String(dado || '').split('|').filter(Boolean);
           var aciertan = marcadas.filter(function (x) { return dianas.indexOf(x) !== -1; });
@@ -917,8 +990,12 @@ details.ap-dossier[open]{padding-bottom:12px}
           var puntos = Math.max(0, aciertan.length - sobran.length);
           tot += dianas.length; ok += puntos;
           var msg = '<b>' + puntos + ' de ' + dianas.length + '.</b> Aciertos: ' + aciertan.length + '. Selecciones de más: ' + sobran.length + '. ';
-          if (faltan.length) msg += 'Se te han escapado: ' + voces(faltan).map(function (x) {
-            return '<b>' + x + '</b> → ' + faltas2[x]; }).join(' · ') + '. ';
+          if (faltan.length) {
+            var vistas2 = [];
+            faltan.forEach(function (x) { if (vistas2.indexOf(llave[x]) === -1) vistas2.push(llave[x]); });
+            msg += 'Se te han escapado: ' + vistas2.map(function (kk) {
+              return '<b>' + kk.split('#')[0] + '</b> → ' + faltas2[kk]; }).join(' · ') + '. ';
+          }
           if (sobran.length) msg += 'No correspondía marcar: ' + voces(sobran).join(', ') + '.';
           if (!faltan.length && !sobran.length) msg = '<b>Las ' + dianas.length + '.</b> Ni una de más.';
           fila.appendChild(el('div', 'dice ' + (faltan.length || sobran.length ? 'h' : 'b'), msg));
@@ -928,21 +1005,30 @@ details.ap-dossier[open]{padding-bottom:12px}
         }
 
         if (ej.tipo === 'justificar') {
+          var partes = (it.requiere || []).length;
           var faltan = (it.requiere || []).filter(function (grupo) {
             return !grupo.some(function (v) { return tiene(dado, v); });
           });
           if (!dado.trim()) {
             fila.classList.add('ko');
             fila.appendChild(el('div', 'dice m', 'Sin contestar.'));
+          } else if (copiado(dado, it.enun, ej.ayuda)) {
+            fila.classList.add('medio');
+            fila.appendChild(el('div', 'dice h', 'Has copiado el enunciado. Falta tu explicación.'));
+            e.r[k] = 0;
+            return;
           } else if (faltan.length === 0) {
             ok++; fila.classList.add('ok');
-            fila.appendChild(el('div', 'dice b', '<b>Completa.</b> Están las dos mitades.'));
+            fila.appendChild(el('div', 'dice b', '<b>Bien.</b> ' +
+              (partes === 1 ? 'Has nombrado lo principal.' : 'Has nombrado las ' + (partes === 2 ? 'dos' : partes === 3 ? 'tres' : partes) + ' ideas de la clave.') +
+              ' Lee el modelo y comprueba que tu frase dice lo mismo.'));
           } else {
             fila.classList.add('medio');
-            var pistas = faltan.map(function (g) { return '<b>' + g[0] + '</b>'; }).join(' · ');
+            var pistas = faltan.map(function (g) { return '<b>' + g[0].replace(/^=/, '') + '</b>'; }).join(' · ');
             fila.appendChild(el('div', 'dice h',
-              'Falta una parte: ' + pistas +
-              '. Compara con el modelo: la respuesta completa lleva las dos.'));
+              partes === 1 ? 'Falta lo principal: ' + pistas + '. Compara con el modelo.'
+                : 'Falta una parte: ' + pistas + '. Compara con el modelo: la respuesta completa lleva las ' +
+                  (partes === 2 ? 'dos' : partes === 3 ? 'tres' : partes) + '.'));
           }
           e.r[k] = faltan.length === 0 ? 1 : 0;
           return;
@@ -950,7 +1036,8 @@ details.ap-dossier[open]{padding-bottom:12px}
 
         var espera = it.sol_c != null ? it.sol_c : it.sol;
         var estricto = !!(ej.estricto || it.estricto);
-        var bien = coincide(dado, espera, estricto);
+        var bien = coincide(dado, espera, estricto, !!(ej.signos || it.signos)) ||
+          !!(it.trozos && dado.trim() && encaja(dado, it.trozos, estricto));
         e.r[k] = bien ? 1 : 0;
         if (bien) { ok++; fila.classList.add('ok'); }
         else {
@@ -978,7 +1065,7 @@ details.ap-dossier[open]{padding-bottom:12px}
       cont.querySelectorAll('.item').forEach(function (f) {
         f.classList.remove('ok', 'ko', 'medio');
         var d = f.querySelector('.dice'); if (d) d.remove();
-        f.querySelectorAll('input,textarea').forEach(function (x) { x.value = ''; });
+        f.querySelectorAll('input,textarea').forEach(function (x) { x.value = ''; if (x._cuenta) x._cuenta(); });
         f.querySelectorAll('select').forEach(function (x) { x.value = ''; });
         f.querySelectorAll('.op').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
         f.querySelectorAll('.tk').forEach(function (x) { x.classList.remove('sel', 'bien', 'perdida', 'sobra'); x.setAttribute('aria-pressed', 'false'); });
@@ -1036,7 +1123,10 @@ details.ap-dossier[open]{padding-bottom:12px}
           if (DIA.revision && e2._rev && e2._rev !== DIA.revision) {
             aviso('Ese progreso es de otra versión de esta página y no se puede cargar'); return;
           }
-          if (typeof e2 !== 'object' || e2 === null) { aviso('Ese archivo no se puede leer'); return; }
+          /* un progreso es {número: {v, r, hecho}}: cualquier otra cosa borraría el que hay */
+          if (typeof e2 !== 'object' || e2 === null || Array.isArray(e2) || !Object.keys(e2).every(function (q) {
+            return q === '_rev' || (/^\d/.test(q) && e2[q] && typeof e2[q] === 'object' && 'v' in e2[q]);
+          }) || (!d.estado && !Object.keys(e2).length)) { aviso('Ese archivo no es un progreso de estas páginas'); return; }
           estado = e2;
           guarda(); location.reload();
         } catch (e) { aviso('Ese archivo no se puede leer'); }

@@ -1,0 +1,1328 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Día 39 · 4 mar · PAU +25</title>
+<style>
+:root{
+  --tinta:#1b1a17; --tinta2:#44403a; --tinta3:#6b655c;
+  --fondo:#faf8f4; --papel:#fff; --linea:#e3ded4;
+  --acento:#8a3324; --acento2:#f4ece4; --sobre:#fff;
+  --bien:#2f6b45; --bienf:#e8f3ec;
+  --mal:#a33b2a; --malf:#fbecea;
+  --medio:#946200; --mediof:#fdf3e0;
+  --r:10px; --sombra:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --tinta:#efeae2; --tinta2:#c6bfb4; --tinta3:#9c9489;
+    --fondo:#16150f; --papel:#1f1e18; --linea:#33312a;
+    --acento:#e0866f; --acento2:#2a231f; --sobre:#1b1a17;
+    --bien:#7fc79b; --bienf:#1c2a22;
+    --mal:#e29184; --malf:#2c1e1b;
+    --medio:#d9ac5a; --mediof:#2a2317;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);
+  font:16px/1.65 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;
+  font-variant-numeric:lining-nums;
+  -webkit-text-size-adjust:100%}
+/* El texto corrido va justificado y sin partir palabras (lo pidió Osky el
+   24-09-2026): sin partición, el renglón se iguala abriendo el espacio entre
+   palabras. A la izquierda se quedan los títulos, las tablas, los botones,
+   los campos que se rellenan y los textos de examen con las líneas
+   numeradas, porque cada fila copia un renglón del cuadernillo. */
+body{text-align:justify;hyphens:none;-webkit-hyphens:none}
+h1,h2,h3,h4,h5,h6,.kicker,.sub,.meta,.ej-t,.lec-t,.lec-f,.textoexamen,nav,summary,
+button,input,textarea,select,.ops,.chapa,.conv,.pie{text-align:left}
+.env{max-width:860px;margin:0 auto;padding:0 18px 90px}
+
+/* cabecera */
+/* vuelta al indice del sitio: sin esto las paginas de dia quedan sueltas */
+.volver{margin:0 0 14px;font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+.volver a{display:inline-block;color:var(--tinta3);text-decoration:none;
+  border:1px solid var(--linea);border-radius:100px;padding:7px 13px 7px 10px;
+  background:var(--papel);transition:border-color .13s,color .13s}
+.volver a::before{content:"← "}
+.volver a:hover,.volver a:focus-visible{color:var(--acento);border-color:var(--acento);outline:0}
+@media print{.volver{display:none}}
+header.top{padding:26px 0 20px;border-bottom:2px solid var(--tinta);margin-bottom:26px}
+.kicker{font:700 11px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--acento);margin-bottom:10px}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--tinta2);margin:0;font-size:14px}
+
+/* carriles */
+.carril{background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);
+  padding:22px 22px 8px;margin:0 0 24px;box-shadow:var(--sombra)}
+.carril>h2{margin:0 0 4px;font-size:19px;font-weight:600;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.chapa{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--acento);color:var(--sobre);padding:5px 9px;border-radius:100px;white-space:nowrap}
+.carril>.meta{color:var(--tinta3);font-size:13px;margin:0 0 18px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+/* de donde sale el carril en el dossier de papel, con su pagina */
+.carril>.cuaderno{font-size:13px;color:var(--tinta2);background:var(--acento2);
+  border-left:3px solid var(--acento);border-radius:0 6px 6px 0;
+  padding:9px 13px;margin:-8px 0 18px;line-height:1.5}
+.carril>h2+.cuaderno{margin-top:12px}
+.carril>.cuaderno b{color:var(--acento)}
+@media print{.carril>.cuaderno{background:transparent;border-left-color:var(--linea)}}
+
+/* teoría */
+.nota{background:var(--acento2);border-left:3px solid var(--acento);
+  padding:13px 16px;border-radius:0 8px 8px 0;margin:16px 0;font-size:14px}
+.nota p:first-child{margin-top:0}.nota p:last-child{margin-bottom:0}
+.nota b,.nota strong{color:var(--acento)}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+th,td{border:1px solid var(--linea);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--acento2);font-weight:600;font-size:13px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.02em}
+.tabla-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* ejercicio: cada uno arranca con una regla que se ve, del color del acento al del papel */
+.ej{position:relative;margin-top:30px;padding:26px 0 6px}
+.ej::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--acento) 0,var(--acento) 34px,color-mix(in srgb,var(--acento) 45%,var(--linea)) 160px,var(--linea) 100%)}
+.ej-h{display:flex;gap:11px;align-items:flex-start;margin-bottom:6px}
+.num{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--acento);color:var(--sobre);
+  display:grid;place-items:center;font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;margin-top:0}
+.ej-t{flex:1;font-weight:700;font-size:16px;padding-top:3px}
+/* los iconos de cada ejercicio: texto y teoría, en una pseudoventana */
+.ej-icos{flex:0 0 auto;display:flex;gap:6px;align-self:flex-start}
+.ej-ico{display:inline-flex;align-items:center;gap:6px;font:700 11px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;
+  color:var(--tinta2);background:var(--fondo);border:1px solid var(--linea);border-radius:100px;
+  padding:6px 10px 6px 8px;cursor:pointer;transition:border-color .13s,color .13s,background .13s}
+.ej-ico svg{flex:0 0 auto}
+.ej-ico:hover,.ej-ico:focus-visible{border-color:var(--acento);color:var(--acento);outline:0}
+@media(max-width:560px){.ej-ico span{display:none}.ej-ico{padding:7px}}
+/* la pseudoventana */
+.velo{position:fixed;inset:0;z-index:40;background:rgba(20,18,12,.46);backdrop-filter:blur(3px);
+  display:flex;align-items:center;justify-content:center;padding:22px;opacity:0;transition:opacity .18s}
+.velo.on{opacity:1}
+.velo[hidden]{display:none}   /* el atributo hidden pierde contra display:flex si no se dice aquí */
+.ventana{background:var(--papel);color:var(--tinta);width:min(780px,100%);max-height:min(86vh,900px);
+  border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden;
+  transform:translateY(8px) scale(.985);transition:transform .18s}
+.velo.on .ventana{transform:none}
+.v-cab{display:flex;align-items:flex-start;gap:14px;padding:18px 20px 14px 24px;border-bottom:1px solid var(--linea);
+  background:var(--papel)}
+.v-txt{flex:1;min-width:0}
+.v-k{font:700 11px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--acento);margin-bottom:7px}
+.v-cab h2{margin:0;font-size:19px;font-weight:600;line-height:1.25}
+.v-x{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--linea);background:var(--fondo);
+  color:var(--tinta2);display:grid;place-items:center;cursor:pointer;margin:-4px -4px 0 0}
+.v-x:hover,.v-x:focus-visible{border-color:var(--acento);color:var(--acento);outline:0}
+.v-cuerpo{overflow:auto;padding:6px 24px 24px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.ventana::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;pointer-events:none;opacity:0;
+  background:linear-gradient(to bottom,transparent,var(--papel));transition:opacity .2s}
+.ventana{position:relative}
+.ventana.sigue::after{opacity:1}
+.v-cuerpo .lectura{margin:14px 0 0;border:0;padding:0;background:transparent}
+.v-bloque>h3:first-child{margin-top:18px}
+.v-bloque>p:first-child{margin-top:16px}
+details.v-todo{margin-top:22px;border-top:1px solid var(--linea);padding-top:8px}
+details.v-todo>summary{cursor:pointer;font:700 12px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);
+  padding:8px 0;list-style:none;user-select:none}
+details.v-todo>summary::-webkit-details-marker{display:none}
+details.v-todo>summary::before{content:"▸ ";color:var(--acento)}
+details.v-todo[open]>summary::before{content:"▾ "}
+details.v-todo>summary:hover{color:var(--tinta)}
+body.con-ventana{overflow:hidden}
+@media(max-width:560px){
+  .velo{padding:0;align-items:stretch}
+  .ventana{width:100%;max-height:none;height:100%;border-radius:0}
+  .v-cab{padding:14px 14px 12px 18px}
+  .v-cuerpo{padding:4px 18px 28px}
+}
+@media(prefers-reduced-motion:reduce){.velo,.ventana{transition:none}}
+nav.carriles{position:sticky;top:0;z-index:20;display:flex;gap:6px;flex-wrap:wrap;padding:8px 0;margin:0 0 6px;background:var(--fondo);border-bottom:1px solid var(--linea)}
+@media(max-width:560px){nav.carriles{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px 6px;padding:8px 18px}
+  nav.carriles::-webkit-scrollbar{display:none} nav.carriles a{white-space:nowrap;flex:0 0 auto}}
+nav.carriles a{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);text-decoration:none;border:1px solid var(--linea);border-radius:100px;padding:7px 11px;background:var(--fondo)}
+nav.carriles a:hover{border-color:var(--acento);color:var(--acento)}
+.carril{scroll-margin-top:52px}.lectura{scroll-margin-top:52px}
+.ej-ayuda{color:var(--tinta2);font-size:14px;margin:2px 0 12px 37px}
+.items{margin-left:37px}
+@media(max-width:560px){.ej-ayuda,.items{margin-left:0}}
+
+.item{padding:9px 0;border-bottom:1px dotted var(--linea)}
+.item:last-child{border-bottom:0}
+.item-l{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+.letra{color:var(--tinta2);font-weight:700;min-width:22px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;font-size:13px}
+.enun{flex:1;min-width:180px}
+.conv{font:700 11px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.06em;
+  color:var(--acento);background:var(--acento2);padding:3px 7px;border-radius:100px;white-space:nowrap}
+
+input[type=text],textarea,select{font:inherit;font-size:14px;color:var(--tinta);
+  background:var(--fondo);border:1px solid var(--linea);border-radius:7px;padding:7px 10px;
+  transition:border-color .15s,box-shadow .15s;max-width:100%}
+input[type=text]{width:190px}
+input[type=text].corto{width:120px}
+input[type=text].ancho{flex:1 1 100%;width:100%;margin-top:3px}
+textarea{width:100%;min-height:74px;resize:vertical;line-height:1.55;margin-top:7px}
+textarea.larga{min-height:150px}
+.cuenta{font:700 12px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);margin:4px 0 2px;text-align:right}
+.cuenta.fuera{color:var(--mal)}
+select{width:auto;min-width:150px;cursor:pointer}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--acento);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--acento) 16%,transparent)}
+.ok input,.ok textarea,.ok select{border-color:var(--bien);background:var(--bienf)}
+.ko input,.ko textarea,.ko select{border-color:var(--mal);background:var(--malf)}
+.medio input,.medio textarea{border-color:var(--medio);background:var(--mediof)}
+
+/* opciones */
+.ops{display:flex;gap:7px;flex-wrap:wrap;margin-top:5px}
+.op{font:inherit;font-size:14px;padding:6px 13px;border:1px solid var(--linea);
+  background:var(--fondo);color:var(--tinta);border-radius:100px;cursor:pointer;
+  transition:all .13s}
+.op:hover{border-color:var(--acento)}
+.op[aria-pressed=true]{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+.ok .op[aria-pressed=true]{background:var(--bien);border-color:var(--bien);color:var(--sobre)}
+.ko .op[aria-pressed=true]{background:var(--mal);border-color:var(--mal);color:var(--sobre)}
+
+/* veredicto por ítem */
+.dice{font-size:13px;margin:7px 0 0;padding:7px 11px;border-radius:7px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;line-height:1.5}
+.dice.b{background:var(--bienf);color:var(--bien)}
+.dice.m{background:var(--malf);color:var(--mal)}
+.dice.h{background:var(--mediof);color:var(--medio)}
+.dice b{font-weight:700}
+
+/* botonera */
+.bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:16px 0 6px 37px}
+@media(max-width:560px){.bar{margin-left:0}}
+button.acc{font:700 13px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;padding:9px 17px;border-radius:100px;
+  border:1px solid var(--tinta);background:var(--tinta);color:var(--fondo);cursor:pointer;transition:opacity .13s}
+button.acc:hover{opacity:.84}
+button.gh{background:transparent;color:var(--tinta2);border-color:var(--linea)}
+button.gh:hover{color:var(--tinta);border-color:var(--tinta2)}
+.marca{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);margin-left:auto}
+.marca .mejor{color:var(--acento)}
+
+/* solución desplegable */
+details.sol{margin:12px 0 0 37px;border:1px solid var(--linea);border-radius:8px;
+  background:var(--fondo);overflow:hidden}
+@media(max-width:560px){details.sol{margin-left:0}}
+details.sol>summary{cursor:pointer;padding:9px 14px;font:700 12px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;
+  color:var(--tinta2);list-style:none;user-select:none}
+details.sol>summary::-webkit-details-marker{display:none}
+details.sol>summary::before{content:"▸ ";color:var(--acento)}
+details.sol[open]>summary::before{content:"▾ "}
+details.sol>summary:hover{color:var(--tinta)}
+.sol-c{padding:2px 14px 14px;font-size:14px;border-top:1px solid var(--linea)}
+.sol-c p:first-child{margin-top:11px}
+/* la explicación que sigue a cada respuesta de la clave (segundo dossier) */
+.sol-c .razon{color:var(--tinta2)}
+.sol-c .razon::before{content:"· "}
+.crit{background:var(--acento2);border-left:3px solid var(--acento);padding:10px 13px;
+  border-radius:0 7px 7px 0;margin:11px 0;font-size:14px}
+.crit b:first-child{color:var(--acento)}
+.modelo{border-left:2px solid var(--linea);padding:2px 0 2px 13px;margin:9px 0;color:var(--tinta2);font-style:italic}
+
+/* pie / progreso */
+.pie{position:sticky;bottom:0;background:color-mix(in srgb,var(--fondo) 94%,transparent);
+  backdrop-filter:blur(8px);border-top:1px solid var(--linea);padding:11px 18px;
+  display:flex;gap:11px;align-items:center;flex-wrap:wrap;z-index:9;margin-top:26px}
+.pie .env2{max-width:860px;margin:0 auto;width:100%;display:flex;gap:11px;align-items:center;flex-wrap:wrap}
+.barra{flex:1;min-width:110px;height:7px;background:var(--linea);border-radius:100px;overflow:hidden}
+.barra>i{display:block;height:100%;background:var(--acento);width:0;transition:width .35s}
+.pie .txt{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;color:var(--tinta2);white-space:nowrap}
+.pie button{font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;padding:7px 12px;border-radius:100px;
+  border:1px solid var(--linea);background:transparent;color:var(--tinta2);cursor:pointer}
+.pie button:hover{color:var(--tinta);border-color:var(--tinta2)}
+
+footer.fin{margin-top:30px;padding-top:18px;border-top:1px solid var(--linea);
+  color:var(--tinta3);font-size:13px;font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;line-height:1.6}
+
+.aviso{position:fixed;left:50%;bottom:74px;transform:translateX(-50%) translateY(14px);
+  background:var(--tinta);color:var(--fondo);padding:11px 19px;border-radius:100px;
+  font:700 12px/1 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;opacity:0;pointer-events:none;
+  transition:opacity .22s,transform .22s;z-index:30;box-shadow:0 6px 22px rgba(0,0,0,.19)}
+.aviso.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media print{
+  .pie,.bar,.aviso,nav.carriles,.ej-icos,.velo,.cuenta{display:none!important}
+  .ej::before{background:#999}
+  textarea{min-height:120px;border:1px solid #bbb}
+  .ej,.lectura{break-inside:avoid}
+  body{background:#fff}
+  .carril{break-inside:avoid;box-shadow:none;border-color:#ccc}
+  details.sol{display:none}
+}
+
+/* cazar faltas */
+.caza{margin-top:9px;line-height:1.95;font-size:15px}
+.tk{cursor:pointer;padding:2px 3px;border-radius:5px;border-bottom:2px solid transparent;white-space:nowrap;
+  transition:background .12s,border-color .12s}
+.tk:hover{background:var(--acento2)}
+.tk.sel{background:var(--acento2);border-bottom-color:var(--acento);font-weight:600}
+.tk.bien{background:var(--bienf);border-bottom-color:var(--bien);color:var(--bien);font-weight:600}
+.tk.perdida{background:var(--malf);border-bottom-color:var(--mal);color:var(--mal);font-weight:600}
+.tk.sobra{background:var(--mediof);border-bottom-color:var(--medio);color:var(--medio)}
+.ok .caza .tk,.ko .caza .tk,.medio .caza .tk{cursor:default}
+
+/* el texto de partida del carril B, en el formato de la prueba */
+.lectura{border:1px solid var(--linea);border-radius:8px;padding:17px 19px;
+  margin:18px 0 22px;background:var(--fondo)}
+.lec-t{font-weight:700;font-size:16px;margin-bottom:3px}
+.lec-f{color:var(--tinta3);font-size:13px;margin-bottom:13px;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+.lec-c{font-size:15px;line-height:1.75}
+.lec-l{display:flex;gap:11px;align-items:baseline}
+.lec-n{flex:0 0 22px;text-align:right;color:var(--tinta3);user-select:none;
+  border-right:1px solid var(--linea);padding-right:9px;
+  font:400 11px/1.75 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+.lec-x{flex:1;text-align:left;hyphens:none}
+.lec-l.blanco{height:9px}
+/* el pie de la lectura termina con el nombre del cuadernillo oficial
+   —Exámenes/2016_general_llengua_castellana_titular.pdf—, que mide 425 px y
+   en un móvil de 390 desplazaba de lado la página entera. Hasta el 24-09-2026
+   lo partía overflow-wrap:anywhere, por cualquier letra; ahora motor.js pone
+   un <wbr> detrás de cada barra y cada guion bajo, y se parte por ahí */
+.lec-p{color:var(--tinta3);font-size:13px;margin-top:14px;text-align:right;
+  font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+@media(max-width:560px){.lec-c{font-size:14px}.lec-n{flex-basis:17px}}
+
+/* la teoría que sale del dossier (_teoria_web.py): los mismos elementos que el
+   PDF —apartados, subapartados, recuadros, la línea «En el examen», versalitas
+   y los textos de examen con las líneas numeradas— con los colores de la web.
+   Los recuadros van también en la ventana de teoría de cada ejercicio. */
+:root{--verde:#3d7400;--verdef:#eef4e4}
+@media (prefers-color-scheme:dark){:root{--verde:#a4d17a;--verdef:#1e2717}}
+.teoria.dossier>h3,.teoria.dossier>details.ap-dossier:first-of-type{margin-top:26px}
+.teoria.dossier>h3{padding-top:16px;border-top:1px solid var(--linea)}
+.teoria h3,.v-bloque h3{font-size:17px;line-height:1.3;margin:24px 0 8px}
+.teoria h4,.v-bloque h4{font-size:15px;line-height:1.35;margin:20px 0 6px;color:var(--tinta2)}
+.teoria h5,.v-bloque h5{font-size:15px;margin:16px 0 4px}
+.teoria h6,.v-bloque h6{font-size:14px;margin:14px 0 4px;color:var(--tinta2)}
+.teoria ul,.teoria ol,.v-bloque ul,.v-bloque ol{padding-left:22px}
+.teoria li,.v-bloque li{margin-bottom:5px}
+.teoria hr,.v-bloque hr{border:0;border-top:1px solid var(--linea);margin:22px 18%}
+.teoria blockquote,.v-bloque blockquote{margin:14px 0;padding:11px 15px;background:var(--verdef);
+  border-left:3px solid var(--verde);border-radius:0 8px 8px 0;font-size:15px}
+.teoria blockquote p,.v-bloque blockquote p{margin:0 0 7px}
+.teoria blockquote p:last-child,.v-bloque blockquote p:last-child{margin-bottom:0}
+.teoria blockquote strong:first-child,.v-bloque blockquote strong:first-child{color:var(--verde)}
+.teoria blockquote.criterio,.v-bloque blockquote.criterio{background:var(--acento2);border-left-color:var(--acento)}
+.teoria blockquote.criterio strong:first-child,.v-bloque blockquote.criterio strong:first-child{color:var(--acento)}
+.teoria blockquote.juego,.v-bloque blockquote.juego{background:var(--fondo);border-left-color:var(--tinta3);font-size:14px}
+.teoria blockquote.juego strong:first-child,.v-bloque blockquote.juego strong:first-child{color:var(--tinta2)}
+.enelexamen{font-size:14px;line-height:1.55;background:var(--acento2);border-left:3px solid var(--acento);
+  padding:10px 14px;border-radius:0 8px 8px 0;margin:6px 0 18px}
+.enelexamen strong{color:var(--acento)}
+.vs{font-variant:small-caps;letter-spacing:.03em;font-weight:600}
+.teoria .hueco,.v-bloque .hueco{display:inline-block;border-bottom:1px solid var(--tinta3);height:.9em;
+  margin:0 .12em -.1em;vertical-align:baseline;max-width:40%}
+th.vacia,td.vacia{border:0;background:transparent;width:14px;padding:0}
+/* un texto de examen dentro de la teoría: una fila por línea, como la lectura */
+.textoexamen{border:1px solid var(--linea);border-radius:8px;padding:14px 17px;margin:14px 0 18px;
+  background:var(--fondo);font-size:14px;line-height:1.75}
+.textoexamen .ln{display:flex;gap:11px;align-items:baseline}
+.textoexamen .ln.blanca{height:9px}
+.textoexamen .n{flex:0 0 22px;text-align:right;color:var(--tinta3);user-select:none;
+  border-right:1px solid var(--linea);padding-right:9px;
+  font:400 11px/1.75 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif}
+/* una línea del examen que no cabe sigue debajo con sangría: sin ella, el trozo
+   partido parece otra línea y la numeración de cinco en cinco se descoloca */
+.textoexamen .t{flex:1;white-space:pre-wrap;hyphens:none;min-width:0;padding-left:1.6em;text-indent:-1.6em}
+@media(max-width:560px){.textoexamen{padding:12px 12px;font-size:13px}.textoexamen .n{flex-basis:17px}}
+/* por encima de mil doscientas palabras, cada apartado se pliega bajo su título */
+details.ap-dossier{border-top:1px solid var(--linea)}
+details.ap-dossier+details.ap-dossier{margin-top:0}
+details.ap-dossier:last-of-type{border-bottom:1px solid var(--linea);margin-bottom:10px}
+details.ap-dossier>summary{cursor:pointer;list-style:none;display:flex;gap:9px;align-items:baseline;padding:13px 0;user-select:none}
+details.ap-dossier>summary::-webkit-details-marker{display:none}
+details.ap-dossier>summary::before{content:"▸";color:var(--acento);font-size:14px;flex:0 0 auto}
+details.ap-dossier[open]>summary::before{content:"▾"}
+details.ap-dossier>summary>h3{margin:0;padding:0;border:0;font-size:16px}
+details.ap-dossier>summary:hover>h3{color:var(--acento)}
+details.ap-dossier[open]{padding-bottom:12px}
+@media print{details.ap-dossier>summary::before{display:none}}
+/* de qué ejercicio del dossier sale el de la web */
+.ej-dossier{margin:-2px 0 8px 37px;font:700 11px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--tinta3)}
+@media(max-width:560px){.ej-dossier{margin-left:0}}
+/* el rótulo que separa los ejercicios del dossier de la práctica que solo está en la web */
+.solo-web{margin:38px 0 0;padding-top:14px;border-top:2px dashed var(--linea);
+  font:700 11px/1.4 Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--tinta3)}
+/* la terna de un ejercicio de huecos: las tres formas entre paréntesis */
+.terna{color:var(--tinta2);white-space:nowrap}
+/* una palabra con guion, barra o raya no se parte de un renglón a otro:
+   motor.js la mete en un <span class="nb"> (sinPartir) */
+.nb{white-space:nowrap}
+/* tres marcas del dossier de invierno (29-11-2026), con los colores de la web:
+   la notación de corchetes, que no se parte; el subrayado sencillo y el doble
+   de la tabla de la pasiva, y el esquema de la pasiva de la parte 3, un SVG
+   que en un móvil se desplaza dentro de su recuadro en lugar de encogerse */
+.corchetes{white-space:nowrap}
+.seg-suj{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.seg-cd{text-decoration:underline double;text-decoration-thickness:1px;text-underline-offset:3px}
+.esquema{margin:14px 0 18px;overflow-x:auto}
+.esquema svg{display:block;width:100%;max-width:640px;min-width:520px;height:auto}
+.esquema text{font-family:Verdana,"DejaVu Sans",Geneva,Tahoma,sans-serif;font-size:15px;fill:var(--tinta)}
+.esquema .esq-rot{font-size:12px;fill:var(--tinta2)}
+.esquema .esq-fila{font-size:11px;font-weight:700;letter-spacing:.12em;fill:var(--tinta3)}
+.esquema .esq-caja{stroke-width:1.2}
+.esquema .esq-suj{fill:var(--verdef);stroke:var(--verde)}
+.esquema .esq-cd{fill:var(--acento2);stroke:var(--acento);stroke-dasharray:5 3}
+.esquema .esq-ver{fill:var(--fondo);stroke:var(--tinta3)}
+.esquema .flecha{stroke-width:1.6;fill:none}
+.esquema .flecha-suj{stroke:var(--verde)}
+.esquema .flecha-cd{stroke:var(--acento);stroke-dasharray:6 4}
+.esquema .punta-suj{fill:var(--verde)}
+.esquema .punta-cd{fill:var(--acento)}
+
+</style>
+</head>
+<body>
+<div class="env">
+  <header class="top">
+    <p class="volver"><a href="../pau-trimestres.html#sesion/2027-03-04">Volver a la sesión</a></p>
+    <div class="kicker">PAU +25 · segundo trimestre · día 39</div>
+    <h1>Jueves 4 de marzo</h1>
+    <p class="sub">Las relaciones de sentido entre oraciones, las condicionales y las subordinadas encajadas.</p>
+  </header>
+</div>
+<div class="pie">
+  <div class="env2">
+    <span class="txt" id="progtxt">—</span>
+    <span class="barra"><i></i></span>
+    <button type="button" id="bexp">Guardar progreso</button>
+    <button type="button" id="bimp">Cargar</button>
+    <button type="button" id="bres">Borrar</button>
+  </div>
+</div>
+<div class="aviso" id="aviso"></div>
+<script>window.DIA = {"dia": 39, "fecha": "2027-03-04", "tab": "Día 39 · 4 mar · PAU +25", "kicker": "PAU +25 · segundo trimestre · día 39", "h1": "Jueves 4 de marzo", "sub": "Las relaciones de sentido entre oraciones, las condicionales y las subordinadas encajadas.", "carriles": [{"chapa": "Pieza 15", "titulo": "Adverbiales", "meta": "", "cuaderno": {"pieza": "15", "apartados": [7, 8, 9], "ejercicios": [10, 11, 12]}, "ejercicios": [{"tipo": "clasificar", "titulo": "Qué relación expresa · primera serie", "dossier": {"cuaderno": "15", "ejercicio": 10, "parte": "primera serie"}, "ayuda": "Di qué relación expresa la parte en negrita.<br><b>En clase:<\/b> a, e, f, g y k. Los demás apartados son voluntarios.", "items": [{"num": "a)", "enun": "<b>Como faltaban varios intérpretes<\/b>, se aplazó la vista.", "sol": "causa", "porque": "<i>Porque faltaban intérpretes<\/i>. El indicativo presenta un hecho."}, {"num": "b)", "enun": "Ordena los recibos <b>según te explicó Inés<\/b>.", "sol": "modo", "porque": "<i>Siguiendo las instrucciones de Inés<\/i>. <i>Según<\/i> es conjunción modal."}, {"num": "c)", "enun": "La segunda tanda duró menos <b>que la primera<\/b>.", "sol": "comparación", "porque": "Comparación de inferioridad, con <i>menos<\/i>. Se compara la duración de dos tandas."}, {"num": "d)", "enun": "<b>Siempre que voy al mercado<\/b>, desayuno en el mismo bar.", "sol": "tiempo", "porque": "Tiempo, repetición. <i>Cada vez que voy<\/i>."}, {"num": "e)", "enun": "Aceptaré el encargo <b>siempre que me den un mes de plazo<\/b>.", "sol": "condición", "porque": "<i>Con tal de que me den un mes<\/i>."}, {"num": "f)", "enun": "<b>Por más que repasamos las cuentas<\/b>, el saldo no cuadraba.", "sol": "concesión", "porque": "Pese a los repasos, el problema seguía ahí."}, {"num": "g)", "enun": "Habilitaron dos salas <b>con objeto de que los testigos no coincidieran<\/b>.", "sol": "finalidad", "porque": "<i>Para que no coincidieran<\/i>. Querían evitar el encuentro."}, {"num": "h)", "enun": "La música sonaba tan fuerte <b>que vibraban los cristales<\/b>.", "sol": "consecuencia intensiva", "porque": "Consecutiva intensiva. <i>Tan fuerte<\/i> explica el resultado."}, {"num": "i)", "enun": "<b>Como divulgues el informe<\/b>, te pedirán explicaciones.", "sol": "condición", "porque": "<i>Si lo divulgas<\/i>. El subjuntivo acompaña a la advertencia."}, {"num": "j)", "enun": "<b>Al terminar el concierto<\/b>, la pianista saludó al público.", "sol": "tiempo", "porque": "<i>Una vez terminado el concierto<\/i>."}, {"num": "k)", "enun": "Ya no quedan plazas, <b>así que hemos abierto una lista de espera<\/b>.", "sol": "ilación", "porque": "La falta de plazas lleva a abrir la lista."}, {"num": "l)", "enun": "Pasamos <b>por donde nos indicaron los bomberos<\/b>.", "sol": "lugar", "porque": "Lugar de paso. <i>Por allí<\/i>. <i>Donde<\/i> es adverbio relativo en una relativa libre."}], "ops": ["causa", "finalidad", "condición", "concesión", "comparación", "consecuencia intensiva", "ilación", "modo", "tiempo", "lugar"], "razones": true, "apoyo": ["7 · Qué relación expresa una adverbial", "Condición y concesión"], "dossier_txt": "Del segundo dossier: pieza 15, ejercicio 10 · primera serie"}, {"tipo": "clasificar", "titulo": "Qué relación expresa · segunda serie", "dossier": {"cuaderno": "15", "ejercicio": 10, "parte": "segunda serie"}, "ayuda": "Di qué relación expresa la parte en negrita.<br><b>En clase:<\/b> n. Los demás apartados son voluntarios.", "items": [{"num": "m)", "enun": "Lo descalificaron <b>por entregar el trabajo fuera de plazo<\/b>.", "sol": "causa", "porque": "La entrega tardía explica la descalificación."}, {"num": "n)", "enun": "Había tanta gente <b>que cerraron el acceso al andén<\/b>.", "sol": "consecuencia intensiva", "porque": "Consecutiva intensiva. El cierre se debe a la cantidad expresada por <i>tanta<\/i>."}, {"num": "o)", "enun": "<b>A menos que suba el río<\/b>, los vecinos podrán volver mañana.", "sol": "condición", "porque": "Condición negativa. <i>Si no sube el río<\/i>."}, {"num": "p)", "enun": "La miró <b>como si acabara de conocerla<\/b>.", "sol": "modo", "porque": "Modo por comparación hipotética. Se compara la mirada con la de un primer encuentro imaginario."}, {"num": "q)", "enun": "<b>A fin de que todos pudieran opinar<\/b>, se abrió un turno de palabra.", "sol": "finalidad", "porque": "<i>Para que todos pudieran opinar<\/i>."}, {"num": "r)", "enun": "<b>Para no perder el hilo<\/b>, apuntaba cada nombre en el margen.", "sol": "finalidad", "porque": "Finalidad con infinitivo. Apuntaba los nombres con ese propósito."}, {"num": "s)", "enun": "Espera un minuto, <b>que todavía no ha llegado el médico<\/b>.", "sol": "causa", "porque": "Causa que justifica la petición. <i>Porque todavía no ha llegado<\/i>."}, {"num": "t)", "enun": "<b>Si bien el alquiler era barato<\/b>, el piso necesitaba muchas reformas.", "sol": "concesión", "porque": "<i>Aunque el alquiler era barato<\/i>. La ventaja resulta insuficiente."}, {"num": "u)", "enun": "Abrió el sobre <b>como le había enseñado su abuela<\/b>.", "sol": "modo", "porque": "<i>Así<\/i>. <i>Como<\/i> es adverbio relativo en una relativa libre."}, {"num": "v)", "enun": "Se hizo tal silencio <b>que oímos el reloj del pasillo<\/b>.", "sol": "consecuencia intensiva", "porque": "Consecutiva intensiva. El resultado depende del grado señalado por <i>tal<\/i>."}, {"num": "w)", "enun": "Habla más bajo, <b>que no se despierte el niño<\/b>.", "sol": "finalidad", "porque": "<i>Para que no se despierte<\/i>."}, {"num": "x)", "enun": "Inés atendió tantas consultas <b>como su compañera<\/b>.", "sol": "comparación", "porque": "Comparación de igualdad. Se iguala la cantidad de consultas."}], "ops": ["causa", "finalidad", "condición", "concesión", "comparación", "consecuencia intensiva", "ilación", "modo", "tiempo", "lugar"], "razones": true, "apoyo": ["7 · Qué relación expresa una adverbial", "Tiempo, lugar y modo"], "dossier_txt": "Del segundo dossier: pieza 15, ejercicio 10 · segunda serie"}, {"tipo": "hueco", "titulo": "La paráfrasis", "dossier": {"cuaderno": "15", "ejercicio": 10, "parte": "la paráfrasis"}, "ayuda": "Escribe un nexo más frecuente que exprese la misma relación y que encaje en el hueco.", "items": [{"num": "e)", "enun": "Aceptaré el encargo ______ me dan un mes de plazo.", "sol": "si"}, {"num": "f)", "enun": "______ repasamos las cuentas, el saldo no cuadraba.", "sol": "aunque", "sol_c": "aunque|a pesar de que|pese a que|si bien|aun cuando"}, {"num": "g)", "enun": "Habilitaron dos salas ______ los testigos no coincidieran.", "sol": "para que", "sol_c": "para que|a fin de que|con el fin de que|con la finalidad de que"}, {"num": "i)", "enun": "______ divulgas el informe, te pedirán explicaciones.", "sol": "si"}, {"num": "q)", "enun": "______ todos pudieran opinar, se abrió un turno de palabra.", "sol": "para que", "sol_c": "para que|con objeto de que|con el objeto de que|con el fin de que|con la finalidad de que"}, {"num": "t)", "enun": "______ el alquiler era barato, el piso necesitaba muchas reformas.", "sol": "aunque", "sol_c": "aunque|a pesar de que|pese a que|aun cuando"}, {"num": "s)", "enun": "Espera un minuto, ______ todavía no ha llegado el médico.", "sol": "porque", "sol_c": "porque|ya que|pues|puesto que|dado que"}, {"num": "d)", "enun": "______ voy al mercado, desayuno en el mismo bar.", "sol": "cada vez que", "sol_c": "cada vez que|cuando", "corto": false}], "razones": false, "apoyo": ["7 · Qué relación expresa una adverbial", "Tabla de consulta · Nexos por relación de sentido"], "dossier_txt": "Del segundo dossier: pieza 15, ejercicio 10 · la paráfrasis"}, {"tipo": "justificar", "titulo": "Tres casos de clase, por escrito", "dossier": {"cuaderno": "15", "ejercicio": 10, "parte": "la justificación"}, "ayuda": "Nombra la relación y justifícala con una paráfrasis o con una palabra de la oración.", "items": [{"num": "a)", "enun": "<b>Como faltaban varios intérpretes<\/b>, se aplazó la vista.", "requiere": [["causa", "causal", "motivo", "razón"], ["faltaban", "faltar", "falta de", "por qué", "intérpretes", "indicativo", "hecho", "porque"]], "modelo": "Causa. «Porque faltaban intérpretes». El indicativo presenta un hecho."}, {"num": "n)", "enun": "Había tanta gente <b>que cerraron el acceso al andén<\/b>.", "requiere": [["consecuencia", "consecutiva"], ["tanta", "cantidad", "intensidad", "intensiva", "grado"]], "modelo": "Consecutiva intensiva. El cierre del acceso es el resultado de la cantidad que expresa <i>tanta<\/i>."}, {"num": "k)", "enun": "Ya no quedan plazas, <b>así que hemos abierto una lista de espera<\/b>.", "requiere": [["ilación", "ilativa", "consecuencia", "consecutiva"], ["por eso", "así que", "plazas", "lista", "lista de espera"]], "modelo": "Ilación. La falta de plazas tiene como consecuencia abrir la lista de espera: «por eso hemos abierto una lista»."}], "apoyo": ["7 · Qué relación expresa una adverbial", "Tabla de consulta · Nexos por relación de sentido"], "dossier_txt": "Del segundo dossier: pieza 15, ejercicio 10 · la justificación"}, {"tipo": "hueco", "titulo": "Dos hipótesis", "dossier": {"cuaderno": "15", "ejercicio": 11, "parte": "la transformación"}, "ayuda": "Transforma «Si ahorro suficiente dinero, haré el viaje». Expresa primero una hipótesis poco probable y después otra incumplida el año pasado.<br><b>Ampliación voluntaria.<\/b>", "items": [{"num": "1.", "enun": "Poco probable:", "sol": "si ahorrara suficiente dinero, haría el viaje", "porque": "Imperfecto de subjuntivo en la condición y condicional simple en el resultado.", "trozos": ["si ahorrara suficiente dinero|si ahorrara dinero suficiente|si ahorrase suficiente dinero|si ahorrase dinero suficiente|si yo ahorrara suficiente dinero|si yo ahorrara dinero suficiente|si yo ahorrase suficiente dinero|si yo ahorrase dinero suficiente", "haría el viaje"], "ancho": true}, {"num": "2.", "enun": "Incumplida el año pasado:", "sol": "si el año pasado hubiera ahorrado suficiente dinero, habría hecho el viaje", "porque": "Pluscuamperfecto de subjuntivo en la condición y condicional compuesto en el resultado.", "trozos": ["si hubiera ahorrado suficiente dinero|si el año pasado hubiera ahorrado suficiente dinero|si hubiera ahorrado el año pasado suficiente dinero|si hubiera ahorrado suficiente dinero el año pasado|si hubiera ahorrado dinero suficiente|si el año pasado hubiera ahorrado dinero suficiente|si hubiera ahorrado el año pasado dinero suficiente|si hubiera ahorrado dinero suficiente el año pasado|si hubiese ahorrado suficiente dinero|si el año pasado hubiese ahorrado suficiente dinero|si hubiese ahorrado el año pasado suficiente dinero|si hubiese ahorrado suficiente dinero el año pasado|si hubiese ahorrado dinero suficiente|si el año pasado hubiese ahorrado dinero suficiente|si hubiese ahorrado el año pasado dinero suficiente|si hubiese ahorrado dinero suficiente el año pasado", "habría hecho el viaje|hubiera hecho el viaje|hubiese hecho el viaje", "el año pasado|"], "ancho": true}], "razones": true, "apoyo": ["7 · Qué relación expresa una adverbial", "Condición y concesión"], "dossier_txt": "Del segundo dossier: pieza 15, ejercicio 11 · la transformación"}, {"tipo": "justificar", "titulo": "Los tiempos", "dossier": {"cuaderno": "15", "ejercicio": 11, "parte": "los tiempos"}, "ayuda": "Nombra los dos tiempos verbales.", "items": [{"num": "3.", "enun": "Explica qué tiempos has usado en la hipótesis incumplida.", "requiere": [["pluscuamperfecto"], ["condicional compuesto", "condicional perfecto", "condicional", "habría hecho"]], "modelo": "La condición irreal del pasado lleva pluscuamperfecto de subjuntivo, <i>hubiera ahorrado<\/i>, y el resultado, condicional compuesto, <i>habría hecho<\/i>. En el resultado también cabe <i>hubiera hecho<\/i>."}], "razones": false, "apoyo": ["7 · Qué relación expresa una adverbial", "Qué palabras buscar en un ejercicio de conectores"], "dossier_txt": "Del segundo dossier: pieza 15, ejercicio 11 · los tiempos"}, {"tipo": "clasificar", "titulo": "Las subordinadas encajadas", "dossier": {"cuaderno": "15", "ejercicio": 12, "parte": "la clase de subordinada"}, "ayuda": "Cada oración tiene varias subordinadas, y una puede estar dentro de otra. Clasifica la que va en negrita.<br><b>Ampliación voluntaria.<\/b>", "items": [{"num": "a)", "enun": "El técnico explicó <b>que el programa que compramos dejaría de funcionar si no lo actualizábamos<\/b>.", "sol": "sustantiva con que"}, {"num": "a)", "enun": "El técnico explicó que el programa <b>que compramos<\/b> dejaría de funcionar si no lo actualizábamos.", "sol": "relativa con antecedente nominal"}, {"num": "a)", "enun": "El técnico explicó que el programa que compramos dejaría de funcionar <b>si no lo actualizábamos<\/b>.", "sol": "condicional"}, {"num": "b)", "enun": "<b>Si regresa el mensajero<\/b>, pregúntale si ha entregado el paquete que faltaba.", "sol": "condicional"}, {"num": "b)", "enun": "Si regresa el mensajero, pregúntale <b>si ha entregado el paquete que faltaba<\/b>.", "sol": "interrogativa indirecta"}, {"num": "b)", "enun": "Si regresa el mensajero, pregúntale si ha entregado el paquete <b>que faltaba<\/b>.", "sol": "relativa con antecedente nominal"}, {"num": "c)", "enun": "Había llovido tanto <b>que el sendero que llevaba al refugio había desaparecido<\/b>.", "sol": "consecutiva intensiva"}, {"num": "c)", "enun": "Había llovido tanto que el sendero <b>que llevaba al refugio<\/b> había desaparecido.", "sol": "relativa con antecedente nominal"}, {"num": "d)", "enun": "El jurado anunció <b>que el premio quedaba desierto<\/b>, lo cual sorprendió a los finalistas.", "sol": "sustantiva con que"}, {"num": "d)", "enun": "El jurado anunció que el premio quedaba desierto, <b>lo cual sorprendió a los finalistas<\/b>.", "sol": "relativa de antecedente oracional"}, {"num": "e)", "enun": "<b>Quien encuentre la llave que perdí ayer<\/b> podrá entrar cuando llegue el conserje.", "sol": "relativa libre"}, {"num": "e)", "enun": "Quien encuentre la llave <b>que perdí ayer<\/b> podrá entrar cuando llegue el conserje.", "sol": "relativa con antecedente nominal"}, {"num": "e)", "enun": "Quien encuentre la llave que perdí ayer podrá entrar <b>cuando llegue el conserje<\/b>.", "sol": "relativa libre"}, {"num": "f)", "enun": "Dejé una nota para <b>que la persona que viniera después supiera dónde guardábamos las copias<\/b>.", "sol": "sustantiva con que"}, {"num": "f)", "enun": "Dejé una nota para que la persona <b>que viniera después<\/b> supiera dónde guardábamos las copias.", "sol": "relativa con antecedente nominal"}, {"num": "f)", "enun": "Dejé una nota para que la persona que viniera después supiera <b>dónde guardábamos las copias<\/b>.", "sol": "interrogativa indirecta"}], "ops": ["sustantiva con que", "interrogativa indirecta", "relativa con antecedente nominal", "relativa libre", "relativa de antecedente oracional", "condicional", "consecutiva intensiva"], "razones": false, "apoyo": ["Una oración dentro de otra, paso a paso"], "dossier_txt": "Del segundo dossier: pieza 15, ejercicio 12 · la clase de subordinada"}, {"tipo": "clasificar", "titulo": "La función del relativo encajado", "dossier": {"cuaderno": "15", "ejercicio": 12, "parte": "el relativo"}, "ayuda": "Di qué función tiene el relativo en negrita dentro de su oración.", "items": [{"num": "a)", "enun": "el programa <b>que<\/b> compramos", "sol": "CD"}, {"num": "b)", "enun": "el paquete <b>que<\/b> faltaba", "sol": "sujeto"}, {"num": "d)", "enun": "<b>lo cual<\/b> sorprendió a los finalistas", "sol": "sujeto"}, {"num": "e)", "enun": "<b>quien<\/b> encuentre la llave", "sol": "sujeto"}, {"num": "e)", "enun": "la llave <b>que<\/b> perdí ayer", "sol": "CD"}, {"num": "e)", "enun": "<b>cuando<\/b> llegue el conserje", "sol": "CC de tiempo"}], "ops": ["sujeto", "CD", "CC de tiempo"], "razones": false, "apoyo": ["Una oración dentro de otra, paso a paso"], "dossier_txt": "Del segundo dossier: pieza 15, ejercicio 12 · el relativo"}, {"tipo": "abierta", "titulo": "Los corchetes", "dossier": {"cuaderno": "15", "ejercicio": 12, "parte": "los corchetes"}, "ayuda": "Copia la oración con corchetes alrededor de cada subordinada y di de qué depende cada una.", "items": [{"num": "a)", "enun": "El técnico explicó que el programa que compramos dejaría de funcionar si no lo actualizábamos.", "modelo": "El técnico explicó [que el programa [que compramos] dejaría de funcionar [si no lo actualizábamos]]. El primer <i>que<\/i> es conjunción. La sustantiva es CD de <i>explicó<\/i>. En el CN de <i>programa<\/i>, el relativo <i>que<\/i> es CD de <i>compramos<\/i>. La condición afecta al funcionamiento, no a la explicación."}, {"num": "b)", "enun": "Si regresa el mensajero, pregúntale si ha entregado el paquete que faltaba.", "modelo": "[Si regresa el mensajero], pregúntale [si ha entregado el paquete [que faltaba]]. La primera es condicional. La segunda es interrogativa indirecta total, CD de <i>pregunta<\/i>. Dentro de ella, <i>que faltaba<\/i> es CN de <i>paquete<\/i>. <i>Que<\/i> es sujeto de <i>faltaba<\/i>."}, {"num": "c)", "enun": "Había llovido tanto que el sendero que llevaba al refugio había desaparecido.", "modelo": "Había llovido tanto [que el sendero [que llevaba al refugio] había desaparecido]. El primer <i>que<\/i> es conjunción de una consecutiva intensiva vinculada a <i>tanto<\/i>. En el CN de <i>sendero<\/i>, <i>que<\/i> es sujeto de <i>llevaba<\/i>."}, {"num": "d)", "enun": "El jurado anunció que el premio quedaba desierto, lo cual sorprendió a los finalistas.", "modelo": "El jurado anunció [que el premio quedaba desierto], [lo cual sorprendió a los finalistas]. El primer <i>que<\/i> introduce una sustantiva de CD. El relativo <i>lo cual<\/i>, sujeto de <i>sorprendió<\/i>, recupera el hecho anterior. Puede entenderse como el anuncio o como su contenido."}, {"num": "e)", "enun": "Quien encuentre la llave que perdí ayer podrá entrar cuando llegue el conserje.", "modelo": "[Quien encuentre la llave [que perdí ayer]] podrá entrar [cuando llegue el conserje]. La relativa libre de <i>quien<\/i> es sujeto de <i>podrá entrar<\/i>. <i>Quien<\/i> es sujeto de <i>encuentre<\/i>. En el CN de <i>llave<\/i>, <i>que<\/i> es CD de <i>perdí<\/i>. La última relativa libre sitúa la entrada en el tiempo. Dentro de ella, <i>cuando<\/i> es adverbio relativo y CC de tiempo de <i>llegue<\/i>."}, {"num": "f)", "enun": "Dejé una nota para que la persona que viniera después supiera dónde guardábamos las copias.", "modelo": "Dejé una nota para [que la persona [que viniera después] supiera [dónde guardábamos las copias]]. La primera sustantiva es término de <i>para<\/i>. El grupo expresa finalidad. En el CN de <i>persona<\/i>, <i>que<\/i> es sujeto de <i>viniera<\/i>. La interrogativa indirecta es CD de <i>supiera<\/i>. <i>Dónde<\/i> es un adverbio interrogativo de lugar. «¿Dónde guardábamos las copias?»."}], "apoyo": ["Una oración dentro de otra, paso a paso"], "dossier_txt": "Del segundo dossier: pieza 15, ejercicio 12 · los corchetes"}], "cuaderno_txt": "Pieza 15 · Que y las oraciones subordinadas — apartados 7, 8 y 9: Qué relación expresa una adverbial; Condición, concesión y consecuencia; El alcance del subrayado (p. 102, 108 y 111) · ejercicios 10, 11 y 12", "teoria": "<h3>7 · Qué relación expresa una adverbial<\/h3>\n<p>«Como no llamó, me fui». «Como no llame pronto, me iré». En la primera frase, quien habla ya se ha marchado y explica por qué. En la segunda, anuncia qué hará si nadie llama. La palabra inicial es la misma. Para interpretar el enlace hay que leer los dos miembros.<\/p>\n<h4>Qué palabras buscar en un ejercicio de conectores<\/h4>\n<p>En una prueba puede llamarse <em>conectores<\/em> a todas las expresiones que permiten enlazar las partes de un texto. Para resolver un hueco interesa distinguir qué construcción admite cada una. Compara estas maneras de expresar una dificultad.<\/p>\n<table>\n<thead>\n<tr>\n<th>Construcción<\/th>\n<th>Qué viene a continuación<\/th>\n<th>Ejemplo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><em>a pesar de, pese a<\/em><\/td>\n<td>Un nombre, pronombre o infinitivo.<\/td>\n<td><strong>Pese a<\/strong> la niebla, aterrizamos. <strong>A pesar de<\/strong> salir tarde, llegamos.<\/td>\n<\/tr>\n<tr>\n<td><em>aunque, si bien<\/em><\/td>\n<td>Una oración con verbo en forma personal.<\/td>\n<td><strong>Aunque<\/strong> había niebla, aterrizamos.<\/td>\n<\/tr>\n<tr>\n<td><em>pero, mas<\/em><\/td>\n<td>Otro miembro coordinado. <em>Mas<\/em>, sin tilde, es de uso formal.<\/td>\n<td>Había niebla, <strong>pero<\/strong> aterrizamos.<\/td>\n<\/tr>\n<tr>\n<td><em>sin embargo, aun así<\/em><\/td>\n<td>Un comentario que contrasta con lo anterior. El marcador puede desplazarse.<\/td>\n<td>Había niebla. <strong>Aun así<\/strong>, aterrizamos. Aterrizamos, <strong>sin embargo<\/strong>, a la hora prevista.<\/td>\n<\/tr>\n<tr>\n<td><em>no obstante<\/em><\/td>\n<td>Puede introducir un grupo o funcionar como marcador.<\/td>\n<td><strong>No obstante<\/strong> la niebla, aterrizamos. Había niebla. <strong>No obstante<\/strong>, aterrizamos.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>Tribunal especial de 2018 · 3.4.<\/strong> ¿Cuál de estas secuencias de conectores encaja mejor en el siguiente enunciado?<\/p>\n<blockquote>\n<p><span class=\"hueco\" style=\"width:12.0em\"><\/span> no ser esposos, tratan de ser aceptados por la sociedad <span class=\"hueco\" style=\"width:12.0em\"><\/span> no lo consiguen.<\/p>\n<\/blockquote>\n<table>\n<thead>\n<tr>\n<th>Opciones a y b<\/th>\n<th>Opciones c y d<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>a) A pesar de / aún<\/td>\n<td>c) Sin embargo / y<\/td>\n<\/tr>\n<tr>\n<td>b) Pero / aunque<\/td>\n<td>d) Pese a / pero<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>El primer hueco admite <em>a pesar de<\/em> y <em>pese a<\/em> ante infinitivo. En el segundo, <em>pero<\/em> contrapone el intento de ser aceptados y el hecho de no lograrlo. <em>Aún<\/em> no enlaza esas dos oraciones. La opción correcta es la <strong>d)<\/strong>.<\/p>\n<p>Para elegir un enlace, comprueba el sentido y la construcción.<\/p>\n<h4>Tabla de consulta · Nexos por relación de sentido<\/h4>\n<p>Empieza por las seis formas en negrita. Cuando encuentres otro nexo, comprueba si puedes sustituirlo por una de ellas sin cambiar el sentido. El resto de la tabla es de consulta.<\/p>\n<table>\n<thead>\n<tr>\n<th>Relación<\/th>\n<th>Formas de uso frecuente<\/th>\n<th>Ejemplo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Causal<\/td>\n<td><strong class=\"uso122\">porque<\/strong>, pues, como, ya que, dado que, puesto que, en vista de que<\/td>\n<td>Puesto que nadie se opone, votemos.<\/td>\n<\/tr>\n<tr>\n<td>Final<\/td>\n<td>para, <strong class=\"uso122\">para que<\/strong>, a fin de que, con objeto de que, con el fin de que<\/td>\n<td>Bajó el toldo para que no entrara el sol.<\/td>\n<\/tr>\n<tr>\n<td>Condicional<\/td>\n<td><strong class=\"uso122\">si<\/strong>, como, siempre que, con tal de que, salvo que, a menos que<\/td>\n<td>Salvo que llueva, cenaremos fuera.<\/td>\n<\/tr>\n<tr>\n<td>Concesiva<\/td>\n<td><strong class=\"uso122\">aunque<\/strong>, si bien, pese a que, aun cuando, por mucho que, por más que<\/td>\n<td>Lo reconocí pese a que iba disfrazado.<\/td>\n<\/tr>\n<tr>\n<td>Temporal<\/td>\n<td>cuando, mientras, en cuanto, antes de que, una vez que, hasta que<\/td>\n<td>Una vez que cobró, saldó la deuda.<\/td>\n<\/tr>\n<tr>\n<td>De lugar<\/td>\n<td>donde, adonde, a donde, por donde, desde donde, hasta donde<\/td>\n<td>Ve adonde te manden.<\/td>\n<\/tr>\n<tr>\n<td>Modal<\/td>\n<td>según, conforme, como, tal como<\/td>\n<td>El árbitro actuó conforme exige el reglamento.<\/td>\n<\/tr>\n<tr>\n<td>Comparativa<\/td>\n<td>más… que, menos… que, tan… como, tanto… como, igual de… que<\/td>\n<td>El flete costó más que la mercancía.<\/td>\n<\/tr>\n<tr>\n<td>Consecutiva intensiva<\/td>\n<td>tan… que, tanto… que, tal… que, de tal manera… que<\/td>\n<td>Habló tan bajo que apenas lo oímos.<\/td>\n<\/tr>\n<tr>\n<td>Ilativa<\/td>\n<td><strong class=\"uso122\">así que<\/strong>, conque, luego, de modo que, de manera que, de forma que<\/td>\n<td>Han cortado la calle, de modo que iremos a pie.<\/td>\n<\/tr>\n<tr>\n<td>Adversativa<\/td>\n<td><strong class=\"uso122\">pero<\/strong>, mas, sino, sino que<\/td>\n<td>No protestó, sino que pidió una explicación.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>Relación y categoría.<\/strong> En «Ve adonde te manden» se indica un destino. <em>Adonde<\/em> es un adverbio relativo y la subordinada es una relativa libre. La tabla reúne relativos, preposiciones, conjunciones y locuciones.<\/p>\n<h4>Para consultar · Tres enlaces menos transparentes<\/h4>\n<table>\n<thead>\n<tr>\n<th>Ejemplo<\/th>\n<th>Se entiende mejor con…<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><em>Comoquiera que<\/em> vencía el plazo, envié el borrador.<\/td>\n<td><em>Puesto que<\/em>. Da la causa. Es de uso formal.<\/td>\n<\/tr>\n<tr>\n<td><em>Con miras a que<\/em> la colección pudiera viajar, se diseñaron cajas especiales.<\/td>\n<td><em>Para que<\/em>. Indica el propósito.<\/td>\n<\/tr>\n<tr>\n<td><em>Por muy bien que<\/em> conozcas la zona, lleva un mapa.<\/td>\n<td><em>Aunque la conozcas muy bien<\/em>. Expresa concesión.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h4>Causa y finalidad<\/h4>\n<p>«Lo multaron por no respetar una señal de tráfico» es el caso de la prueba ordinaria de 2018, 3.3. La respuesta es la a), causal. «Entró para pedir ayuda» identifica lo que quería conseguir. Una buena prueba consiste en imaginar que el propósito no se cumple. «Entró para pedir ayuda, pero se encontró la oficina vacía» sigue teniendo sentido.<\/p>\n<table>\n<thead>\n<tr>\n<th>Relación y forma<\/th>\n<th>Enlaces frecuentes<\/th>\n<th>En contexto<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Motivo de la acción<\/td>\n<td><strong class=\"uso122\">porque<\/strong>, a causa de, debido a. También <em>por<\/em> + infinitivo<\/td>\n<td>Canceló el viaje porque enfermó. Lo sancionaron por circular sin luces.<\/td>\n<\/tr>\n<tr>\n<td>Causa presentada al inicio<\/td>\n<td>como, dado que, puesto que, ya que, en vista de que<\/td>\n<td>En vista de que había huelga, fuimos a pie.<\/td>\n<\/tr>\n<tr>\n<td>Justificación de lo que se dice o pide<\/td>\n<td><strong class=\"uso122\">porque<\/strong>, pues, que, ya que<\/td>\n<td>Deben de estar en casa, porque se oye la radio. Pasa, que hace frío.<\/td>\n<\/tr>\n<tr>\n<td>Propósito con infinitivo<\/td>\n<td><em>para, a fin de, con el fin de, con objeto de, con vistas a<\/em><\/td>\n<td>Para evitar las colas, compré las entradas por internet.<\/td>\n<\/tr>\n<tr>\n<td>Propósito con verbo en forma personal<\/td>\n<td><strong class=\"uso122\">para que<\/strong>, a fin de que, con el fin de que, con objeto de que, con vistas a que<\/td>\n<td>Le guardé una silla para que pudiera sentarse. A fin de que nadie se perdiera, envié un plano.<\/td>\n<\/tr>\n<tr>\n<td>Propósito tras una orden<\/td>\n<td><em>que<\/em> + subjuntivo<\/td>\n<td>Abre la ventana, que entre el aire.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>¿Existe la subordinada final?<\/strong> Sí. Es una denominación tradicional para las construcciones de finalidad. Conviene precisar qué se analiza en «Guardé una silla para que pudieras sentarte».<\/p>\n<table>\n<thead>\n<tr>\n<th>Segmento<\/th>\n<th>Análisis<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><em>para que pudieras sentarte<\/em><\/td>\n<td>Expresa la finalidad. En el análisis actual es un grupo preposicional con función de complemento circunstancial de finalidad.<\/td>\n<\/tr>\n<tr>\n<td><em>que pudieras sentarte<\/em><\/td>\n<td>Es una subordinada sustantiva, término de la preposición <em>para<\/em>. Compáralo con <em>para eso<\/em>.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>Una misma orden con dos intenciones.<\/strong> «Abre la ventana, que hace calor». El calor es la razón para abrirla. «Abre la ventana, que entre el aire». La entrada de aire es lo que se quiere conseguir. Prueba <em>porque hace calor<\/em> y <em>para que entre el aire<\/em>. En 2026, tribunal especial, 3.2, la c) era «Vístete rápido, que llegaremos tarde». El retraso previsto justifica la orden.<\/p>\n<p><strong>La posición puede cambiar.<\/strong> «Entregué dos copias para que las firmaras». «Para que las firmaras, entregué dos copias». En ambos casos se expresa el objetivo de la entrega. Con <em>para que<\/em>, el verbo que expresa la finalidad va en subjuntivo.<\/p>\n<h4>Condición y concesión<\/h4>\n<p>Una condición establece en qué circunstancias se cumple lo anunciado. Una concesión presenta una circunstancia que podría impedirlo. «Si se corta la carretera, suspenderemos el viaje». «Aunque se corte la carretera, haremos el viaje». En la segunda, los viajeros mantienen su decisión.<\/p>\n<table>\n<thead>\n<tr>\n<th>Relación<\/th>\n<th>Enlaces frecuentes<\/th>\n<th>Ejemplo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Condición abierta<\/td>\n<td><strong class=\"uso122\">si<\/strong>, como<\/td>\n<td>Si vienen, avísame. Como llegues tarde, perderás el tren.<\/td>\n<\/tr>\n<tr>\n<td>Requisito<\/td>\n<td>siempre que, siempre y cuando, con tal de que, a condición de que, en caso de que<\/td>\n<td>Puedes renovar el préstamo siempre que no haya reservas.<\/td>\n<\/tr>\n<tr>\n<td>Excepción o condición negativa<\/td>\n<td>a menos que, a no ser que, salvo que, excepto que<\/td>\n<td>Empezaremos a las seis a menos que falte el ponente.<\/td>\n<\/tr>\n<tr>\n<td>Condición con infinitivo<\/td>\n<td><em>de, con, en caso de<\/em><\/td>\n<td>De haberlo sabido, habría ido antes. Con pulsar una tecla, se abre la puerta.<\/td>\n<\/tr>\n<tr>\n<td>Dificultad que no impide un hecho<\/td>\n<td><strong class=\"uso122\">aunque<\/strong>, si bien, aun cuando, a pesar de que, pese a que<\/td>\n<td>Si bien faltaban datos, el informe se publicó.<\/td>\n<\/tr>\n<tr>\n<td>Insistencia o grado<\/td>\n<td>por más que, por mucho que, por poco que, por muy… que<\/td>\n<td>Por muy lejos que vivas, iré a verte.<\/td>\n<\/tr>\n<tr>\n<td>Concesión sin verbo personal<\/td>\n<td><em>a pesar de, pese a<\/em> + infinitivo, <em>aun<\/em> + gerundio<\/td>\n<td>Pese a llevar gafas, no veía bien. Aun corriendo, llegaremos tarde.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>El modo.<\/strong> Tras <em>con tal de que<\/em> y <em>a menos que<\/em> se usa el subjuntivo. Con <em>por más que<\/em>, el indicativo permite presentar un hecho probado, «Por más que llamé, nadie abrió». El subjuntivo admite una situación hipotética, «Por más que llames, nadie abrirá». También es posible dar por conocida una dificultad y restarle importancia.<\/p>\n<p><strong>Una pregunta de 2019.<\/strong> «Por más que le insistas, nunca cambiará de opinión». Es la opción b) de la pregunta 3.3 del tribunal ordinario. La secuencia empieza por <em>por<\/em>. Conviene leerla entera. «Aunque le insistas mucho, nunca cambiará de opinión». Insistir podría hacer que cambiara de opinión y, sin embargo, no lo consigue. La relación es concesiva.<\/p>\n<p>Compara «Cambió de opinión <strong>por escuchar<\/strong> a sus compañeros». Esta vez sí se da la razón del cambio. Al clasificar la construcción, toma en cuenta el enlace completo y el resultado que se anuncia.<\/p>\n<h4>Tiempo, lugar y modo<\/h4>\n<p>«Cuando llamaron, ya había salido». «Mientras hablábamos, llegó el tren». «En cuanto termine, te llamaré». En el primer ejemplo la salida precede a la llamada. En el último, la llamada es posterior al final de la tarea.<\/p>\n<table>\n<thead>\n<tr>\n<th>Relación<\/th>\n<th>Formas frecuentes<\/th>\n<th>Ejemplo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Antes de un hecho<\/td>\n<td>antes de, antes de que<\/td>\n<td>Salimos antes de que amaneciera.<\/td>\n<\/tr>\n<tr>\n<td>Dos hechos simultáneos<\/td>\n<td><em>mientras, mientras que, en tanto que, al tiempo que, a la vez que<\/em>. También <em>al<\/em> + infinitivo<\/td>\n<td>Iba tomando notas mientras hablábamos.<\/td>\n<\/tr>\n<tr>\n<td>Un hecho sigue a otro<\/td>\n<td><em>después de, después de que, una vez que, en cuanto, tan pronto como, apenas<\/em>. También <em>nada más<\/em> + infinitivo<\/td>\n<td>Tan pronto como llegue el pedido, te avisaré. Nada más entrar, la reconocí.<\/td>\n<\/tr>\n<tr>\n<td>Inicio o límite temporal<\/td>\n<td>desde que, hasta que<\/td>\n<td>Vive aquí desde que se jubiló. Esperó hasta que abrieron.<\/td>\n<\/tr>\n<tr>\n<td>Repetición<\/td>\n<td>cada vez que, siempre que<\/td>\n<td>Siempre que paso por esa calle, miro el escaparate.<\/td>\n<\/tr>\n<tr>\n<td>Lugar y recorrido<\/td>\n<td>donde, adonde, a donde, de donde, por donde, desde donde, hasta donde<\/td>\n<td>Volvió por donde había venido.<\/td>\n<\/tr>\n<tr>\n<td>Manera o pauta<\/td>\n<td>según, conforme, tal como, como<\/td>\n<td>Afina el violín según te enseñó Clara. Lo dobló como le habían enseñado.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>El tiempo y el modo verbal.<\/strong> «En cuanto llegó, llamé» sitúa los dos hechos en el pasado. «En cuanto llegue, llamaré» presenta uno como pendiente. El futuro de la principal se combina aquí con presente de subjuntivo en la subordinada.<\/p>\n<h4>El sentido y la clase de construcción<\/h4>\n<p>«Llegó <strong>cuando oscurecía<\/strong>», «Dormimos <strong>donde pudimos<\/strong>» y «Lo hizo <strong>como quiso<\/strong>» expresan tiempo, lugar y modo. <em>Cuando<\/em>, <em>donde<\/em> y <em>como<\/em> son aquí adverbios relativos. Las tres subordinadas se analizan como <strong>relativas libres<\/strong>. En cambio, «Afina el violín <strong>según te enseñó Clara<\/strong>» contiene una subordinada adverbial modal introducida por la conjunción <em>según<\/em>.<\/p>\n<p>En «Siempre que paso, la saludo», la expresión equivale a <em>cada vez que<\/em>. En «Te presto el coche siempre que lo devuelvas hoy», equivale a <em>con la condición de que<\/em>. Busca una paráfrasis que conserve lo que ha querido decir la persona.<\/p>\n<h4>Las ilativas y los marcadores de consecuencia<\/h4>\n<p>«Se ha ido el último tren, así que tendremos que volver en taxi». Quien habla conoce un hecho y extrae una consecuencia. En «Tendremos que volver en taxi porque se ha ido el último tren» se empieza por el resultado y se da el motivo después.<\/p>\n<table>\n<thead>\n<tr>\n<th>Qué se quiere hacer<\/th>\n<th>Enlaces frecuentes<\/th>\n<th>Redacción<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Introducir una conclusión o una consecuencia<\/td>\n<td><strong class=\"uso122\">así que<\/strong>, conque, luego, de modo que, de manera que, de forma que<\/td>\n<td>Ya son las diez, conque vámonos. El local estaba lleno, de modo que nos fuimos.<\/td>\n<\/tr>\n<tr>\n<td>Presentar la conclusión en otro enunciado<\/td>\n<td><strong class=\"uso122\">por tanto<\/strong>, por lo tanto, por consiguiente, en consecuencia, así pues, por eso, por ello<\/td>\n<td>Faltaba una firma. Por tanto, se aplazó la votación.<\/td>\n<\/tr>\n<tr>\n<td>Añadir otro argumento<\/td>\n<td><strong class=\"uso122\">además<\/strong>, asimismo, también, incluso, es más, por añadidura<\/td>\n<td>El plan es caro. Además, no resuelve el problema.<\/td>\n<\/tr>\n<tr>\n<td>Oponer una reserva<\/td>\n<td><strong class=\"uso122\">sin embargo<\/strong>, no obstante, aun así, con todo, ahora bien, en cambio<\/td>\n<td>Nos ofrecieron un descuento. Aun así, elegimos otro hotel.<\/td>\n<\/tr>\n<tr>\n<td>Rectificar o sustituir<\/td>\n<td>sino, sino que, más bien, mejor dicho, en realidad<\/td>\n<td>No lo rechazó, sino que pidió tiempo. Aceptó, mejor dicho, dejó de oponerse.<\/td>\n<\/tr>\n<tr>\n<td>Reformular o concretar<\/td>\n<td><strong class=\"uso122\">es decir<\/strong>, o sea, esto es, en otras palabras, <strong class=\"uso122\">por ejemplo<\/strong>, en concreto<\/td>\n<td>Es una cifra provisional, es decir, aún puede variar.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>Un contraste que ayuda a puntuar.<\/strong> «El local estaba lleno, así que nos fuimos». «El local estaba lleno. Por consiguiente, nos fuimos». «El local estaba lleno. Nos fuimos, por consiguiente, a casa». El marcador admite posiciones que no admite la conjunción ilativa. La tabla agrupa expresiones por su utilidad al escribir. Cada una tiene su propia construcción.<\/p>\n<p><strong>Tribunal especial de 2021 · 3.3.<\/strong> Elija la secuencia de conectores que mejor se ajusta al siguiente enunciado.<\/p>\n<blockquote>\n<p>Fuimos superiores en todo momento, <span class=\"hueco\" style=\"width:12.0em\"><\/span> en el segundo tiempo dimos un paso atrás para defendernos; <span class=\"hueco\" style=\"width:12.0em\"><\/span>, estuvimos siempre tranquilos <span class=\"hueco\" style=\"width:12.0em\"><\/span> ellos no nos generaban ocasiones.<\/p>\n<\/blockquote>\n<table>\n<thead>\n<tr>\n<th>Opciones a y b<\/th>\n<th>Opciones c y d<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>a) no obstante - por eso - porque<\/td>\n<td>c) sino que - no obstante - aunque<\/td>\n<\/tr>\n<tr>\n<td>b) aunque - no obstante - porque<\/td>\n<td>d) aunque - por supuesto - si bien<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>La clave es la <strong>b)<\/strong>. <em>Aunque<\/em> introduce una reserva. <em>No obstante<\/em> marca el contraste entre el repliegue y la tranquilidad. <em>Porque<\/em> explica la razón de esa tranquilidad. Aquí se emplean tres enlaces de clases diferentes.<\/p>\n<h3>8 · Condición, concesión y consecuencia<\/h3>\n<table>\n<thead>\n<tr>\n<th>Supuesto<\/th>\n<th>Ejemplo<\/th>\n<th>Tiempos que se combinan<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Posibilidad abierta<\/td>\n<td><em>Si tengo tiempo, iré.<\/em><\/td>\n<td>Presente de indicativo y futuro.<\/td>\n<\/tr>\n<tr>\n<td>Hipótesis poco probable o contraria a la situación actual<\/td>\n<td><em>Si tuviera tiempo, iría.<\/em><\/td>\n<td>Imperfecto de subjuntivo y condicional simple.<\/td>\n<\/tr>\n<tr>\n<td>Hipótesis sobre el pasado ya cerrado<\/td>\n<td><em>Si hubiera tenido tiempo, habría ido.<\/em><\/td>\n<td>Pluscuamperfecto de subjuntivo y condicional compuesto.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>En «Si hubiera dormido más, ahora estaría despierta», el sueño que faltó corresponde a la noche anterior y la consecuencia se nota ahora. Los dos verbos pueden referirse a momentos distintos. En una hipótesis sobre el presente decimos «Si tuviera tiempo, iría». ¿Y «Preguntó si tendría que volver»? Es una pregunta indirecta, «¿Tendré que volver?». En ella el condicional es perfectamente posible.<\/p>\n<p>En «Aunque llueve, saldré», la lluvia se presenta como un hecho. «Aunque llueva, saldré» deja abierta la posibilidad o presenta la lluvia como irrelevante para la decisión. También expresan concesión <em>por más que<\/em> y <em>aun cuando<\/em>. La opción «Por más que le insistas, nunca cambiará de opinión» del tribunal ordinario de 2019, 3.3, presenta un obstáculo que no modifica el resultado.<\/p>\n<p><strong>Consecuencia o comparación.<\/strong> «Trabajó tanto que acabó agotada» expresa el resultado de haber trabajado mucho. «Trabajó tanto como su compañera» compara cuánto trabajaron las dos. En ambos casos aparece <em>tanto<\/em>. La diferencia se aprecia al leer la continuación.<\/p>\n<table>\n<thead>\n<tr>\n<th>Punto de partida<\/th>\n<th>Qué cambia en el sentido<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Si encuentro el recibo, te llamaré.<\/td>\n<td>Condición abierta. El resultado depende de encontrarlo.<\/td>\n<\/tr>\n<tr>\n<td>Si encontrara el recibo, te llamaría.<\/td>\n<td>La persona presenta el hallazgo como menos probable.<\/td>\n<\/tr>\n<tr>\n<td>Si hubiera encontrado el recibo, te habría llamado.<\/td>\n<td>La persona da por supuesto que no lo encontró.<\/td>\n<\/tr>\n<tr>\n<td>Aunque encuentre el recibo, llamaré a la tienda.<\/td>\n<td>El hallazgo deja de condicionar la llamada.<\/td>\n<\/tr>\n<tr>\n<td>Guardé tantos recibos que llené un cajón.<\/td>\n<td>La cantidad produce un resultado.<\/td>\n<\/tr>\n<tr>\n<td>Guardé tantos recibos como tú.<\/td>\n<td>Se compara una cantidad con otra.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h4>Comparativas, consecutivas y superlativas<\/h4>\n<p>Las <strong>construcciones cuantitativas<\/strong> permiten comparar dos cantidades o grados, relacionar una intensidad con su resultado o destacar un elemento dentro de un conjunto. Compáralas sin perder de vista la palabra que anuncia el segundo tramo.<\/p>\n<table>\n<thead>\n<tr>\n<th>Construcción<\/th>\n<th>Formas habituales<\/th>\n<th>Ejemplo<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Superioridad<\/td>\n<td><em>más… que, más… de lo que, mayor, mejor… que<\/em><\/td>\n<td>Vinieron <strong>más<\/strong> familias <strong>de las que<\/strong> esperábamos.<\/td>\n<\/tr>\n<tr>\n<td>Inferioridad<\/td>\n<td><em>menos… que, menos… de lo que, menor, peor… que<\/em><\/td>\n<td>La reparación costó <strong>menos de lo que<\/strong> me dijeron.<\/td>\n<\/tr>\n<tr>\n<td>Igualdad<\/td>\n<td><em>tan… como, tanto… como, igual de… que, tantos… como<\/em><\/td>\n<td>Tiene <strong>tantos<\/strong> clientes <strong>como<\/strong> su hermana.<\/td>\n<\/tr>\n<tr>\n<td>Consecutiva cuantitativa<\/td>\n<td><em>tan… que, tanto… que, tanta… que, tantos… que, tantas… que<\/em><\/td>\n<td>Llegó <strong>tanta<\/strong> gente <strong>que<\/strong> faltaron sillas.<\/td>\n<\/tr>\n<tr>\n<td>Consecutiva cualitativa<\/td>\n<td><em>tal… que, tales… que, de tal modo… que<\/em><\/td>\n<td>Hubo <strong>tal<\/strong> estruendo <strong>que<\/strong> se rompieron los cristales.<\/td>\n<\/tr>\n<tr>\n<td>Superlativa relativa<\/td>\n<td><em>el más… de, la menos… de, el mejor… que, las que más…<\/em><\/td>\n<td>Es <strong>la más rápida de<\/strong> su equipo. Ha sido <strong>el mejor<\/strong> viaje <strong>que<\/strong> recuerdo.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>¿Y «rapidísima»?<\/strong> En «Es la más rápida de su equipo» se elige a una persona dentro de un grupo. Es un superlativo relativo. «Es rapidísima» expresa un grado muy alto sin señalar un grupo de comparación. Es un superlativo absoluto.<\/p>\n<p><strong>Trabajó tanto como su compañera.<\/strong> Comparamos dos cantidades de trabajo. <em>Como su compañera<\/em> es el complemento comparativo, el segundo término con su enlace. Se sobreentiende «como trabajó su compañera». Si solo se pregunta por <em>su compañera<\/em>, ese grupo identifica el segundo término.<\/p>\n<p><strong>Trabajó tanto que acabó agotada.<\/strong> <em>Tanto<\/em> expresa intensidad y la oración con <em>que<\/em> indica la consecuencia de ese grado de esfuerzo. Es una construcción consecutiva. Si empezamos por el cansancio, podemos expresar la causa. «Acabó agotada porque trabajó mucho».<\/p>\n<p><strong>Trabajó hasta las diez, así que perdió el tren.<\/strong> La persona presenta la pérdida del tren como consecuencia de haber trabajado hasta tan tarde. Es una ilativa. La diferencia se aprecia al eliminar el dato horario. «Trabajó, así que perdió el tren» sigue teniendo estructura. En «Trabajó tanto que acabó agotada», quitar <em>tanto<\/em> deja sin apoyo a la oración que expresa el resultado.<\/p>\n<h4>Seis lecturas de «como» y «cómo»<\/h4>\n<table>\n<thead>\n<tr>\n<th>Contexto<\/th>\n<th>Cómo se reconoce<\/th>\n<th>Valor<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td><strong>Como<\/strong> el portero llegó tarde, abrimos nosotros.<\/td>\n<td>Abrimos porque llegó tarde.<\/td>\n<td>Causal. Da el motivo de un hecho.<\/td>\n<\/tr>\n<tr>\n<td><strong>Como<\/strong> el portero llegue tarde, abriremos nosotros.<\/td>\n<td>Si llega tarde, abriremos.<\/td>\n<td>Condicional. El hecho queda pendiente.<\/td>\n<\/tr>\n<tr>\n<td>El portero llegó tan tarde <strong>como<\/strong> nosotros.<\/td>\n<td>Se igualan los retrasos de dos personas o grupos. Fíjate en <em>tan<\/em>.<\/td>\n<td>Comparación de igualdad.<\/td>\n<\/tr>\n<tr>\n<td>Cierra la puerta <strong>como<\/strong> te enseñé.<\/td>\n<td>De la manera en que te enseñé.<\/td>\n<td>Adverbio relativo. La relativa libre indica modo.<\/td>\n<\/tr>\n<tr>\n<td>Explícame <strong>cómo<\/strong> se abre la puerta.<\/td>\n<td>¿Cómo se abre? Explícamelo.<\/td>\n<td>Adverbio interrogativo. La sustantiva es CD.<\/td>\n<\/tr>\n<tr>\n<td>Cerró la puerta <strong>como si<\/strong> alguien lo persiguiera.<\/td>\n<td>Imaginamos cómo la cerraría en esa situación.<\/td>\n<td>Comparación hipotética que describe una manera de actuar.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>La misma expresión en dos posiciones.<\/strong> «La observaba como si no la reconociera». «Como si no la reconociera, la observaba de arriba abajo». En ambas se afirma que la observaba y se imagina la situación de alguien que no la reconocía. Cambiar el orden no la convierte en una condición.<\/p>\n<h4>El caso de «como si»<\/h4>\n<p>«Se movía <strong>como si conociera<\/strong> la casa». «Me habló <strong>como si nos hubiéramos visto<\/strong> el día anterior». El imperfecto de subjuntivo sitúa el conocimiento al mismo tiempo que el movimiento. El pluscuamperfecto sitúa el supuesto encuentro antes de la conversación. La comparación por sí sola no afirma que la persona conociera la casa ni que ese encuentro se produjera.<\/p>\n<p>Compara «<strong>Si conociera la casa<\/strong>, encontraría la salida». Aquí conocer la casa es la condición para encontrar la salida. En «Se movía <strong>como si conociera la casa<\/strong>», el movimiento se da por hecho. Se describe cómo se movía.<\/p>\n<p><strong>Una tilde que cambia la pregunta.<\/strong> «Explícame cómo lo hizo». Se solicita una explicación. «Hazlo como lo hizo Eva». Se ofrece una pauta. El hecho de que las dos expresiones se refieran a la manera de hacer algo no determina si llevan tilde.<\/p>\n<h3>9 · El alcance del subrayado<\/h3>\n<h4>Qué se preguntó sobre «como si» en 2018<\/h4>\n<p><strong>Tribunal especial · Pregunta 3.1.<\/strong> ¿De qué clase es la oración subrayada en «Lo trataban <u>como si fuera de la familia<\/u>»?<\/p>\n<table>\n<thead>\n<tr>\n<th>Opciones a y b<\/th>\n<th>Opciones c y d<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>a) Subordinada sustantiva.<\/td>\n<td>c) Subordinada comparativa.<\/td>\n<\/tr>\n<tr>\n<td>b) Subordinada adverbial.<\/td>\n<td>d) Coordinada adversativa.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><strong>La clave oficial da la b), subordinada adverbial.<\/strong> No aporta una justificación. La pregunta incluye en el subrayado <em>como si fuera de la familia<\/em>. El tramo entero describe la manera en que lo trataban.<\/p>\n<p><strong>¿Por qué también se puede pensar en la c)?<\/strong> Hay una comparación. Se describe el trato que recibía por semejanza con el que habría recibido un miembro de la familia. El <em>Diccionario panhispánico de dudas<\/em> explica este uso de <em>como<\/em> ante <em>si<\/em> como una comparación irreal o supuesta. La comparación se refiere al sentido de la expresión. La clave indica la opción que puntuaba en ese test concreto.<\/p>\n<p>En una pregunta abierta puedes precisar ambos aspectos. «El segmento expresa modo mediante una comparación hipotética. Se compara el trato real con el de un supuesto familiar». No hace falta suponer que el tribunal haya resuelto cómo se analiza internamente cada palabra de <em>como si<\/em>.<\/p>\n<h4>Si cambia el subrayado<\/h4>\n<p>Al releer una respuesta, comprueba los límites de la construcción. En «La encargada confirmó que abrirían aunque lloviera», <em>que abrirían aunque lloviera<\/em> es una sustantiva de CD, <em>lo confirmó<\/em>. Dentro de ella, <em>aunque lloviera<\/em> es una concesiva. Una misma frase permite las dos preguntas.<\/p>\n<table>\n<thead>\n<tr>\n<th>Qué longitud tiene el segmento<\/th>\n<th>Qué respuesta corresponde<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Confesó <strong>que había roto el jarrón que compró Eva<\/strong>.<\/td>\n<td>Toda la sustantiva es CD. <em>Lo confesó<\/em>.<\/td>\n<\/tr>\n<tr>\n<td>Confesó que había roto el jarrón <strong>que compró Eva<\/strong>.<\/td>\n<td>La relativa especifica el jarrón. <em>Eva compró el jarrón<\/em>. El relativo es CD de <em>compró<\/em>.<\/td>\n<\/tr>\n<tr>\n<td>Me alegro <strong>de que vinieras aunque llovía<\/strong>.<\/td>\n<td>El grupo con <em>de<\/em> es régimen de <em>me alegro<\/em>.<\/td>\n<\/tr>\n<tr>\n<td>Me alegro de <strong>que vinieras aunque llovía<\/strong>.<\/td>\n<td>La sustantiva es término de <em>de<\/em>.<\/td>\n<\/tr>\n<tr>\n<td>Me alegro de que vinieras <strong>aunque llovía<\/strong>.<\/td>\n<td>La concesiva expresa una dificultad que no ha impedido la visita.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<h4>Una oración dentro de otra, paso a paso<\/h4>\n<blockquote>\n<p>La jefa avisó de que los paquetes que faltaban se enviarían si llegaba el camión.<\/p>\n<\/blockquote>\n<p>¿Dónde termina el aviso? Prueba a contar la noticia sin la introducción. «Los paquetes que faltaban se enviarán si llega el camión». La llegada del camión es una condición para el envío, no para el aviso. La jefa ya ha avisado. De ahí que el contenido de su aviso llegue hasta la última palabra.<\/p>\n<p><strong>Primer recorte.<\/strong> «La jefa avisó de eso». Sustituir <em>que los paquetes que faltaban se enviarían si llegaba el camión<\/em> por <em>eso<\/em> deja fuera la preposición <em>de<\/em>. El primer <em>que<\/em> introduce una sustantiva y carece de antecedente.<\/p>\n<p><strong>Segundo recorte.<\/strong> «Los paquetes se enviarían si llegaba el camión». Al quitar <em>que faltaban<\/em> la frase sigue siendo gramatical, pero hemos perdido la precisión que identificaba los paquetes pendientes. Podemos reconstruir «Faltaban los paquetes» y comprobar «Faltaba el paquete». El segundo <em>que<\/em> es un pronombre relativo con función de sujeto de <em>faltaban<\/em>.<\/p>\n<p><strong>Tercer recorte.<\/strong> «Los paquetes se enviarían». Ahora hemos perdido la condición para que se produzca el envío. Para comprobarla, colócala al principio del aviso. «Si llegaba el camión, se enviarían los paquetes que faltaban».<\/p>\n<p><strong>La oración reconstruida<\/strong><\/p>\n<blockquote>\n<p>La jefa avisó de [que los paquetes [que faltaban] se enviarían [si llegaba el camión]].<\/p>\n<\/blockquote>\n<p>Si cerráramos el primer corchete después de <em>los paquetes<\/em>, el aviso diría «que los paquetes…». Aún faltaría decir qué iba a ocurrir con ellos.<\/p>\n<h4>Si la condición se refiere a otro verbo<\/h4>\n<p>«Si llegaba el camión, la jefa avisaba de que ya podían bajar al muelle». Aquí la llegada del camión determina cuándo se da el aviso. La diferencia se aprecia al sustituir el contenido por <em>eso<\/em>.<\/p>\n<table>\n<thead>\n<tr>\n<th>Qué queda después de la sustitución<\/th>\n<th>Dónde está la condición<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>La jefa avisó de eso.<\/td>\n<td>En la lectura anterior, la condición para el envío forma parte de la noticia.<\/td>\n<\/tr>\n<tr>\n<td>Si llegaba el camión, la jefa avisaba de eso.<\/td>\n<td>La condición afecta al aviso y queda fuera de lo que se comunica.<\/td>\n<\/tr>\n<\/tbody>\n<\/table>", "teoria_dossier": true}], "pie": "Ejercicios del curso de PAU +25 del CFA L'Alzina de Cerdanyola, 2026-27, sobre el segundo dossier de lengua castellana y comentario de texto. Las preguntas marcadas con un año están tomadas de las <i>Proves d'accés a la universitat per a més grans de 25 anys<\/i> de la Generalitat de Catalunya, documentos públicos. Las demás son de aula.", "revision": "2026-12-31"};</script>
+<script>
+/* Motor de ejercicios · PAU +25 Castellà 26-27
+   Formato de estado compatible con castellano 2:
+   {unidad, fecha, estado:{ "n": {v:{}, r:{}, hecho, aciertos, total, mejor} }} */
+(function () {
+  'use strict';
+
+  var DIA = window.DIA;
+  /* La llave lleva la materia delante. Las páginas de CAS y las de PAU +25 se
+     sirven desde el mismo sitio —cfalalzinaoab.github.io/2026/—, así que
+     comparten localStorage: con una llave común, el día 3 de CAS y el día 3 de
+     PAU se pisarían el progreso el uno al otro. */
+  var LLAVE = 'pau2627-dia-' + String(DIA.dia).padStart(2, '0');
+  var estado = {};
+  var ejercicios = [];
+
+  /* ---------- utilidades ---------- */
+  function norm(s) {
+    return (s || '').toString().toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^\wñ\s\/-]/g, ' ')
+      .replace(/-/g, '')          /* el guion de «vocal más -n» no debe decidir nada */
+      .replace(/\s+/g, ' ').trim();
+  }
+  /* la letra del ítem. Antes era una tabla de doce y el ítem 13 salía «undefined» */
+  var AB = 'abcdefghijklmnopqrstuvwxyz';
+  function letra(i) { return i < AB.length ? AB[i] : String(i + 1); }
+  /* el ítem que trae su número del cuadernillo («1.3», en `num`) lo lleva en
+     lugar de la letra, y así las opciones conservan las suyas, a) b) c) d), que
+     son las que citan las notas de corrección (parte 4 del dossier de invierno) */
+  function rotulo(it, i) { return it.num ? String(it.num) : letra(i) + ')'; }
+  function el(t, cls, txt) {
+    var n = document.createElement(t);
+    if (cls) n.className = cls;
+    if (txt != null) n.innerHTML = txt;
+    return n;
+  }
+  function aviso(txt) {
+    var a = document.getElementById('aviso');
+    a.textContent = txt; a.classList.add('on');
+    clearTimeout(aviso._t);
+    aviso._t = setTimeout(function () { a.classList.remove('on'); }, 2100);
+  }
+  /* ¿aparece el concepto «v» en el texto? Por palabra entera, no por subcadena:
+     «en -l» no puede darse por bueno dentro de «en la penúltima sílaba».
+     Cola flexible si la última palabra es larga: «hiato» acepta «hiatos». */
+  function tiene(texto, v) {
+    /* «=él»: la tilde es la respuesta, y «el» a secas no vale (31-12-2026) */
+    if (String(v).charAt(0) === '=')
+      return (' ' + normT(texto).replace(/,/g, ' ').replace(/\s+/g, ' ') + ' ').indexOf(' ' + normT(v.slice(1)) + ' ') !== -1;
+    return busca(norm(texto), norm(v)) || busca(siglas(norm(texto)), siglas(norm(v)));
+  }
+  /* «complemento directo», «objeto directo» y «CD» son lo mismo (31-12-2026) */
+  function siglas(s) {
+    return s.replace(/\b(complementos?|objetos?) directos?\b/g, 'cd')
+      .replace(/\b(complementos?|objetos?) indirectos?\b/g, 'ci')
+      .replace(/\bcomplementos? circunstanciales\b|\bcomplemento circunstancial\b/g, 'cc');
+  }
+  function busca(t, q) {
+    if (!q || !t) return false;
+    var cola = q.split(' ').pop().length >= 5 ? '[a-zñ]{0,3}' : '';
+    /* norm() ya ha dejado solo letras, cifras, espacios y barras: nada que escapar */
+    var re = new RegExp('(^| )' + q + cola + '( |$)', 'g'), m;
+    while ((m = re.exec(t)) !== null) {
+      if (!negado(t.slice(0, m.index))) return true;
+      re.lastIndex = m.index + 1;
+    }
+    return false;
+  }
+  /* «no es aguda, es llana» no puede dar por dicho «aguda»: si en las tres
+     palabras anteriores hay una negación, esa aparición no cuenta. La
+     comprobación sigue siendo orientativa —busca conceptos, no entiende la
+     frase—, y la página lo dice junto al ejercicio. */
+  function negado(antes) {
+    var w = antes.trim().split(' ').slice(-3);
+    return w.some(function (x) { return x === 'no' || x === 'ni' || x === 'nunca' || x === 'tampoco'; });
+  }
+  /* como norm(), pero SIN quitar tildes ni diéresis. Para los ejercicios en que
+     el signo es la respuesta: si ahí se normaliza, «hacia» y «hacía» valen lo
+     mismo y el ejercicio no se puede fallar. Se activa con "estricto": true. */
+  function normT(s) {
+    return (s || '').toString().normalize('NFC').toLowerCase()
+      .replace(/[^0-9a-zñáéíóúü\s,\/-]/g, ' ')  /* fuera comillas y punto final */
+      .replace(/\s*,\s*/g, ', ')                 /* el espacio junto a la coma da igual */
+      .replace(/\s+/g, ' ').trim();             /* el guion y la coma SÍ deciden */
+  }
+  /* copiar la pregunta no es contestarla: la respuesta que, quitados el
+     enunciado y la consigna, no añade nada, no se da por completa (31-12-2026) */
+  function copiado(dado, enun, ayuda) {
+    var llano = function (h) { return norm(String(h || '').replace(/<[^>]+>/g, ' ')); };
+    var d = norm(dado), e = llano(enun), a = llano(ayuda);
+    if (d.split(' ').length < 4) return false;
+    var r = d.split(e).join(' ').split(a).join(' ').trim();
+    if (!r) return true;
+    return (' ' + e + ' ').indexOf(' ' + r + ' ') !== -1 || (' ' + a + ' ').indexOf(' ' + r + ' ') !== -1;
+  }
+  /* acepta variantes separadas por | y compara normalizado */
+  /* "signos": true compara con todos los signos y con las mayusculas: para
+     los ejercicios de puntuar, donde el punto y coma y los dos puntos son la
+     respuesta y normT los quitaria (30-11-2026). Solo se igualan los espacios
+     junto a los signos y las comillas rectas y curvas. */
+  function normS(s) {
+    return (s || '').toString().normalize('NFC')
+      .replace(/[“”]/g, '"').replace(/[‘’]/g, "'")
+      .replace(/\s+/g, ' ')
+      .replace(/\s+([,.;:?!»)…])/g, '$1')
+      .replace(/([¿¡«(])\s+/g, '$1')
+      .trim();
+  }
+  function coincide(dado, esperado, estricto, signos) {
+    var f = signos ? normS : estricto ? normT : norm;
+    var d = f(dado);
+    if (!d) return false;
+    return String(esperado).split('|').some(function (v) { return f(v) === d; });
+  }
+
+  /* "trozos": los complementos van en cualquier orden, y se acepta la oración
+     que sale de juntarlos todos, una vez cada uno. Cada trozo trae sus variantes
+     separadas por «|»; una variante vacía lo hace opcional; el que empieza por
+     «^» va delante (31-12-2026) */
+  function encaja(dado, trozos, estricto) {
+    var f = function (s) { return (estricto ? normT(s).replace(/,/g, ' ') : norm(s)).replace(/\s+/g, ' ').trim(); };
+    var ts = trozos.map(function (t) {
+      return { fijo: t.charAt(0) === '^', v: t.replace(/^\^/, '').split('|').map(f) };
+    });
+    return (function prueba(d, quedan) {
+      if (!quedan.length) return d === '';
+      var fijos = quedan.filter(function (t) { return t.fijo; });
+      return (fijos.length ? [fijos[0]] : quedan).some(function (t) {
+        var resto = quedan.filter(function (x) { return x !== t; });
+        return t.v.some(function (v) {
+          if (v === '') return prueba(d, resto);
+          return (d + ' ').indexOf(v + ' ') === 0 && prueba(d.slice(v.length).trim(), resto);
+        });
+      });
+    })(f(dado), ts);
+  }
+
+  /* ---------- la pseudoventana: el texto o la teoría, sin perder el sitio ----------
+     Una sola, reutilizada. Se cierra con la cruz, con Escape o pinchando fuera.
+     Mientras está abierta, la página de detrás no se desplaza. */
+  var ventana = null, disparador = null;
+  function creaVentana() {
+    var velo = el('div', 'velo');
+    velo.hidden = true;
+    var caja = el('div', 'ventana');
+    caja.setAttribute('role', 'dialog');
+    caja.setAttribute('aria-modal', 'true');
+    caja.setAttribute('aria-labelledby', 'v-titulo');
+    var cab = el('header', 'v-cab');
+    var txt = el('div', 'v-txt');
+    txt.appendChild(el('div', 'v-k', ''));
+    var h = el('h2', null, ''); h.id = 'v-titulo';
+    txt.appendChild(h);
+    cab.appendChild(txt);
+    var x = el('button', 'v-x', ICONO.cruz);
+    x.type = 'button';
+    x.setAttribute('aria-label', 'Cerrar');
+    x.onclick = cierraVentana;
+    cab.appendChild(x);
+    caja.appendChild(cab);
+    caja.appendChild(el('div', 'v-cuerpo'));
+    velo.appendChild(caja);
+    velo.addEventListener('click', function (ev) { if (ev.target === velo) cierraVentana(); });
+    document.addEventListener('keydown', function (ev) {
+      if (velo.hidden) return;
+      if (ev.key === 'Escape') { cierraVentana(); return; }
+      if (ev.key === 'Tab') {
+        /* el tabulador no sale de la ventana mientras está abierta */
+        var f = caja.querySelectorAll('button, [href], input, textarea, select, summary, [tabindex]:not([tabindex="-1"])');
+        if (!f.length) return;
+        var primero = f[0], ultimo = f[f.length - 1];
+        if (ev.shiftKey && document.activeElement === primero) { ultimo.focus(); ev.preventDefault(); }
+        else if (!ev.shiftKey && document.activeElement === ultimo) { primero.focus(); ev.preventDefault(); }
+      }
+    });
+    var cuerpo0 = caja.querySelector('.v-cuerpo');
+    function sigue() { caja.classList.toggle('sigue', cuerpo0.scrollTop + cuerpo0.clientHeight < cuerpo0.scrollHeight - 6); }
+    cuerpo0.addEventListener('scroll', sigue);
+    velo._sigue = sigue;
+    document.body.appendChild(velo);
+    ventana = velo;
+  }
+  function abreVentana(kicker, titulo, contenido, desde) {
+    if (!ventana) creaVentana();
+    disparador = desde || document.activeElement;
+    ventana.querySelector('.v-k').textContent = kicker;
+    ventana.querySelector('#v-titulo').innerHTML = titulo;
+    var cuerpo = ventana.querySelector('.v-cuerpo');
+    cuerpo.innerHTML = '';
+    cuerpo.appendChild(contenido);
+    cuerpo.scrollTop = 0;
+    ventana.hidden = false;
+    document.body.classList.add('con-ventana');
+    requestAnimationFrame(function () { ventana.classList.add('on'); ventana._sigue(); });
+    ventana.querySelector('.v-x').focus();
+  }
+  function cierraVentana() {
+    if (!ventana || ventana.hidden) return;
+    ventana.classList.remove('on');
+    ventana.hidden = true;
+    document.body.classList.remove('con-ventana');
+    if (disparador && disparador.focus) disparador.focus();
+  }
+  /* iconos en línea: se ven igual en cualquier pantalla y no dependen de ninguna fuente */
+  var ICONO = {
+    cruz: '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    texto: '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 2.5h7l3.5 3.5V17.5H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 9h5M7.5 12h5M7.5 15h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    teoria: '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2.5 4.5c2.5-1 5-1 7.5.5 2.5-1.5 5-1.5 7.5-.5v11c-2.5-1-5-1-7.5.5-2.5-1.5-5-1.5-7.5-.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 5v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+  };
+  function envuelveTablas(nodo) {
+    nodo.querySelectorAll('table').forEach(function (tb) {
+      if (tb.parentNode.classList && tb.parentNode.classList.contains('tabla-scroll')) return;
+      var w = el('div', 'tabla-scroll');
+      tb.parentNode.insertBefore(w, tb); w.appendChild(tb);
+    });
+    return nodo;
+  }
+  /* La teoría que sale del dossier trae un h3 por apartado, y una sesión puede
+     traer más de mil palabras: los ejercicios quedaban a varias pantallas del
+     título del carril. Por encima de PLIEGUE palabras, cada apartado se pliega
+     bajo su título; por debajo, la teoría se lee seguida, como en el papel. */
+  var PLIEGUE = 1200;
+  function pliegaApartados(nodo) {
+    var h3s = Array.prototype.slice.call(nodo.children).filter(function (x) { return x.tagName === 'H3'; });
+    if (!h3s.length) return nodo;
+    if ((nodo.textContent.match(/\S+/g) || []).length <= PLIEGUE) return nodo;
+    h3s.forEach(function (h) {
+      var det = el('details', 'ap-dossier');
+      var sum = el('summary');
+      nodo.insertBefore(det, h);
+      sum.appendChild(h);
+      det.appendChild(sum);
+      while (det.nextSibling && det.nextSibling.tagName !== 'H3') det.appendChild(det.nextSibling);
+    });
+    return nodo;
+  }
+  /* la teoría del carril partida en bloques: lo anterior al primer encabezado y
+     un bloque por cada <h3> o <h4>. La teoría que sale del dossier trae un h3 por
+     apartado y un h4 por subapartado; el bloque de un h3 lleva dentro sus h4, y
+     el de un h4 sabe de qué h3 es. "apoyo" del ejercicio dice cuáles enseñar.
+     _teoria_web.py hace el mismo corte en Python. */
+  function bloquesTeoria(html) {
+    var partes = (html || '').split(/(<h[34][^>]*>[\s\S]*?<\/h[34]>)/);
+    var out = [{ titulo: '', html: partes[0], padre: null }], h3 = null;
+    for (var i = 1; i < partes.length; i += 2) {
+      var tit = partes[i].replace(/<[^>]+>/g, '').trim();
+      var cuerpo = partes[i] + (partes[i + 1] || '');
+      var es3 = /^<h3/i.test(partes[i]);
+      if (es3) {
+        for (var j = i + 2; j < partes.length && !/^<h3/i.test(partes[j]); j += 2)
+          cuerpo += partes[j] + (partes[j + 1] || '');
+        h3 = tit;
+      }
+      out.push({ titulo: tit, html: cuerpo, padre: es3 ? null : h3 });
+    }
+    return out;
+  }
+  function teoriaDe(c, ej) {
+    var frag = el('div', 'v-teoria');
+    if (ej.apoyo_html) {
+      /* el ejercicio trae su propia explicación; la teoría del carril queda debajo, plegada */
+      frag.appendChild(el('div', 'v-bloque', ej.apoyo_html));
+      var det0 = el('details', 'v-todo');
+      det0.appendChild(el('summary', null, 'Toda la teoría de este carril'));
+      det0.appendChild(el('div', 'v-bloque', c.teoria));
+      frag.appendChild(det0);
+      return envuelveTablas(frag);
+    }
+    var bs = bloquesTeoria(c.teoria), ap = ej.apoyo;
+    var parcial = ap && ap !== 'todo' && bs.length > 1;
+    if (parcial) {
+      var elegidos = bs.filter(function (b) {
+        return (b.titulo === '' && ap.indexOf('intro') >= 0) || (b.titulo && ap.indexOf(b.titulo) >= 0);
+      }).filter(function (b) {
+        /* un subapartado cuyo apartado también se enseña ya va dentro de él */
+        return !(b.padre && ap.indexOf(b.padre) >= 0);
+      });
+      if (!elegidos.length) parcial = false;
+      else {
+        elegidos.forEach(function (b) { frag.appendChild(el('div', 'v-bloque', b.html)); });
+        var det = el('details', 'v-todo');
+        det.appendChild(el('summary', null, 'Toda la teoría de este carril'));
+        det.appendChild(el('div', 'v-bloque', c.teoria));
+        frag.appendChild(det);
+      }
+    }
+    if (!parcial) frag.appendChild(el('div', 'v-bloque', c.teoria));
+    return envuelveTablas(frag);
+  }
+  function botonIcono(clase, icono, etiqueta, titulo) {
+    var b = el('button', 'ej-ico ' + clase, icono + '<span>' + etiqueta + '</span>');
+    b.type = 'button';
+    b.title = titulo;
+    b.setAttribute('aria-label', titulo);
+    return b;
+  }
+  /* ¿el ejercicio pregunta por el texto del día? Se miran el título, la ayuda y
+     los enunciados: la línea, el párrafo, el autor, «el texto». Los martes de
+     PAU el texto va en su propio carril y las preguntas sobre él, en otros; sin
+     esto, esas preguntas no llevaban el icono. "usa_texto" en el JSON manda. */
+  var RE_TEXTO = /(qu[ée] l[íi]nea|la l[íi]nea \d|las l[íi]neas \d|l[íi]neas? \d+|p[áa]rrafo|el texto|del texto|en el texto|fragmento|seg[úu]n (el|la) autor|la autora|el autor|el narrador|la columna)/i;
+  function hablaDelTexto(ej) {
+    if (ej.usa_texto === true || ej.usa_texto === false) return ej.usa_texto;
+    if (ej.tipo === 'cazar') return false;   /* lleva su propio texto */
+    var todo = [ej.titulo || '', ej.ayuda || ''];
+    (ej.items || []).forEach(function (it) { todo.push(it.enun || ''); });
+    return RE_TEXTO.test(todo.join(' ').replace(/<[^>]+>/g, ' '));
+  }
+
+  /* ---------- persistencia ---------- */
+  function carga() {
+    try {
+      var x = localStorage.getItem(LLAVE);
+      estado = x ? JSON.parse(x) : {};
+    } catch (e) { estado = {}; }
+    estado = compatible(estado);
+  }
+  /* Si la página ha cambiado de versión (DIA.revision), los ejercicios ya no
+     están en el mismo orden y el progreso guardado apuntaría a otro sitio:
+     se descarta. Sin revisión declarada, se acepta todo, como antes. */
+  function compatible(e) {
+    if (!e || typeof e !== 'object') return {};
+    if (DIA.revision && e._rev !== DIA.revision) return {};
+    return e;
+  }
+  function guarda() {
+    try {
+      if (DIA.revision) estado._rev = DIA.revision;
+      localStorage.setItem(LLAVE, JSON.stringify(estado));
+    } catch (e) { }
+  }
+  function est(n) {
+    if (!estado[n]) estado[n] = { v: {}, r: {}, hecho: false };
+    return estado[n];
+  }
+
+  /* ---------- render de un ejercicio ---------- */
+  function pinta(ej, idx) {
+    var n = idx + 1;
+    var box = el('div', 'ej');
+    box.id = 'ej' + n;
+
+    var h = el('div', 'ej-h');
+    h.appendChild(el('div', 'num', String(n)));
+    h.appendChild(el('div', 'ej-t', ej.titulo));
+    box.appendChild(h);
+    /* de qué ejercicio del dossier sale: el mismo que el alumno tiene en papel */
+    if (ej.dossier_txt) box.appendChild(el('p', 'ej-dossier', ej.dossier_txt));
+    if (ej.ayuda) box.appendChild(el('p', 'ej-ayuda', ej.ayuda));
+
+    var cont = el('div', 'items');
+    box.appendChild(cont);
+    var e = est(n);
+    if (ej.tipo === 'cazar' && e.versionCaza !== 2) {
+      delete e.mejor;
+      e.versionCaza = 2;
+    }
+
+    function cambio() {
+      e.hecho = false;
+      e.r = {};
+      cont.querySelectorAll('.item').forEach(function (f) {
+        f.classList.remove('ok', 'ko', 'medio');
+        var d = f.querySelector('.dice'); if (d) d.remove();
+      });
+      guarda(); marcaTxt(); progreso();
+    }
+
+    (ej.items || []).forEach(function (it, i) {
+      var k = String(i + 1);
+      var fila = el('div', 'item');
+      fila.dataset.k = k;
+      var lin = el('div', 'item-l');
+      if (it.num || (ej.items || []).length > 1) lin.appendChild(el('span', 'letra', rotulo(it, i)));
+      var enun = el('div', 'enun');
+      enun.innerHTML = it.enun || it.palabra || '';
+      enun.id = 'enun-' + n + '-' + k;
+      lin.appendChild(enun);
+      if (it.conv) lin.appendChild(el('span', 'conv', it.conv));
+      fila.appendChild(lin);
+
+      var campo;
+      if (ej.tipo === 'opcion') {
+        campo = el('div', 'ops');
+        (it.ops || ej.ops || []).forEach(function (o) {
+          var b = el('button', 'op', o);
+          b.type = 'button';
+          b.setAttribute('aria-pressed', e.v[k] === o ? 'true' : 'false');
+          b.onclick = function () {
+            campo.querySelectorAll('.op').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+            b.setAttribute('aria-pressed', 'true');
+            e.v[k] = o; cambio();
+          };
+          campo.appendChild(b);
+        });
+        lin.appendChild(campo);
+
+      } else if (ej.tipo === 'clasificar' || ej.tipo === 'emparejar') {
+        campo = el('select');
+        campo.appendChild(new Option('—', ''));
+        (ej.ops || []).forEach(function (o) { campo.appendChild(new Option(o, o)); });
+        campo.value = e.v[k] || '';
+        campo.onchange = function () { e.v[k] = campo.value; cambio(); };
+        lin.appendChild(campo);
+
+      } else if (ej.tipo === 'justificar' || ej.tipo === 'abierta' || ej.tipo === 'orden') {
+        campo = el('textarea');
+        campo.value = e.v[k] || '';
+        campo.placeholder = ej.pide || (ej.tipo === 'justificar' ? 'Explica por qué…' : 'Escribe aquí tu respuesta…');
+        var cuenta = null;
+        /* la consigna de extensión puede ir en el ítem: el mismo plan, en 50-80 y en 150-200 */
+        var P0 = it.palabras || ej.palabras;
+        if (ej.tipo === 'abierta' && P0) {
+          /* consigna de extensión: {min, max} o {objetivo}. Se cuenta lo escrito,
+             que es lo que el alumno tiene que hacer en el examen antes de entregar */
+          campo.classList.add('larga');
+          cuenta = el('div', 'cuenta', '');
+          var pintaCuenta = function () {
+            var n = (campo.value.match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu) || []).length;
+            var P = P0, t = n + (n === 1 ? ' palabra' : ' palabras'), fuera = false;
+            if (P.min != null && P.max != null) {
+              t += ' · consigna: entre ' + P.min + ' y ' + P.max;
+              fuera = n > 0 && (n < P.min || n > P.max);
+            } else if (P.objetivo != null) {
+              t += ' · consigna: unas ' + P.objetivo;
+              fuera = n > 0 && n < 50;   /* por debajo de cincuenta, la redacción es cero */
+            }
+            cuenta.textContent = t;
+            cuenta.classList.toggle('fuera', fuera);
+          };
+          pintaCuenta();
+          campo._cuenta = pintaCuenta;
+        }
+        campo.oninput = function () { e.v[k] = campo.value; if (cuenta) pintaCuenta(); cambio(); };
+        fila.appendChild(campo);
+        if (cuenta) fila.appendChild(cuenta);
+
+      } else if (ej.tipo === 'cazar') {
+        /* cada palabra se identifica por su POSICIÓN, no por cómo se escribe:
+           si «había» sale dos veces, son dos dianas distintas */
+        campo = el('div', 'caza');
+        var trozos = (it.texto || '').split(/(\s+)/);
+        var limpios = [];
+        trozos.forEach(function (tk) {
+          if (tk.trim()) limpios.push(tk.replace(/^[¿¡(«"']+|[.,;:!?)»"']+$/g, ''));
+        });
+        /* progreso antiguo: guardaba palabras. Se traduce a posiciones */
+        var marcadas0 = String(e.v[k] || '').split('|').filter(Boolean);
+        if (marcadas0.some(function (x) { return !/^\d+$/.test(x); })) {
+          var conv = [];
+          marcadas0.forEach(function (pal0) {
+            limpios.forEach(function (l, n) { if (l === pal0) conv.push(String(n)); });
+          });
+          marcadas0 = conv; e.v[k] = conv.join('|'); guarda();
+        }
+        var j = 0;
+        trozos.forEach(function (tk) {
+          if (!tk.trim()) { campo.appendChild(document.createTextNode(tk)); return; }
+          var limpio = tk.replace(/^[¿¡(«"']+|[.,;:!?)»"']+$/g, '');
+          var ix = String(j++);
+          var w = el('span', 'tk');
+          w.textContent = tk;
+          w.dataset.p = limpio;
+          w.dataset.i = ix;
+          w.setAttribute('role', 'button');
+          w.tabIndex = 0;
+          w.setAttribute('aria-pressed', marcadas0.indexOf(ix) !== -1 ? 'true' : 'false');
+          if (marcadas0.indexOf(ix) !== -1) w.classList.add('sel');
+          w.onclick = function () {
+            if (/(^| )(ok|ko|medio)( |$)/.test(fila.className)) return;
+            var lista = String(e.v[k] || '').split('|').filter(Boolean);
+            var i2 = lista.indexOf(ix);
+            if (i2 === -1) { lista.push(ix); w.classList.add('sel'); }
+            else { lista.splice(i2, 1); w.classList.remove('sel'); }
+            w.setAttribute('aria-pressed', lista.indexOf(ix) !== -1 ? 'true' : 'false');
+            e.v[k] = lista.join('|'); guarda();
+          };
+          w.onkeydown = function (event) {
+            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); w.click(); }
+          };
+          campo.appendChild(w);
+        });
+        fila.appendChild(campo);
+
+      } else { /* hueco */
+        campo = el('input');
+        campo.type = 'text';
+        /* una frase entera no cabe en 190 px: el campo va debajo, a todo el ancho */
+        if (it.ancho) campo.className = 'ancho';
+        else if (it.corto !== false) campo.className = 'corto';
+        campo.value = e.v[k] || '';
+        campo.oninput = function () { e.v[k] = campo.value; cambio(); };
+        lin.appendChild(campo);
+      }
+      if (campo && /^(INPUT|TEXTAREA|SELECT)$/.test(campo.tagName)) campo.setAttribute('aria-labelledby', enun.id);
+      cont.appendChild(fila);
+    });
+
+    /* botonera */
+    var bar = el('div', 'bar');
+    var bC = el('button', 'acc', ej.tipo === 'abierta' || ej.tipo === 'orden' ? 'Ver la clave' : 'Corregir');
+    bC.type = 'button';
+    var bR = el('button', 'acc gh', 'Borrar');
+    bR.type = 'button';
+    var marca = el('span', 'marca', '');
+    marca.setAttribute('aria-live', 'polite');
+    bar.appendChild(bC); bar.appendChild(bR); bar.appendChild(marca);
+    box.appendChild(bar);
+    if (ej.tipo === 'cazar') box.insertBefore(el('p', 'ej-ayuda', 'Puntuación de práctica: cada palabra que debías marcar suma 1; cada selección de más resta 1. El mínimo es 0.'), cont);
+    if (ej.tipo === 'justificar') box.insertBefore(el('p', 'ej-ayuda', 'Comprobación orientativa: el programa busca en tu frase los conceptos de la clave y descuenta los que niegas; no entiende la frase entera. Compara siempre con el modelo.'), cont);
+
+    /* solución */
+    var sol = el('details', 'sol');
+    sol.appendChild(el('summary', null, 'La clave' + (ej.criterio ? ' y el criterio' : '')));
+    var sc = el('div', 'sol-c');
+    (ej.items || []).forEach(function (it, i) {
+      /* una clave con varias respuestas válidas las separa con «|» en el JSON;
+         en pantalla van con « / », que se lee y deja cada palabra entera */
+      /* "razones": la clave lleva detrás de cada respuesta su explicación, y no
+         solo al fallarla (el segundo dossier, 31-12-2026) */
+      if (it.sol) sc.appendChild(el('p', null, '<b>' + rotulo(it, i) + '</b> ' +
+        String(it.sol).split('|').join(' / ') +
+        (ej.razones && it.porque && !(i && ej.items[i - 1].porque === it.porque) ? ' <span class="razon">' + it.porque + '</span>' : '')));
+      else if (it.modelo) sc.appendChild(el('p', null, '<b>' + rotulo(it, i) + '</b> ' + it.modelo));
+    });
+    (ej.modelos || []).forEach(function (m) { sc.appendChild(el('div', 'modelo', m)); });
+    if (ej.criterio) sc.appendChild(el('div', 'crit', '<b>Criterio:</b> ' + ej.criterio));
+    if (ej.remate) sc.appendChild(el('p', null, ej.remate));
+    sol.appendChild(sc);
+    box.appendChild(sol);
+
+    function marcaTxt() {
+      if (ej.tipo === 'abierta' || ej.tipo === 'orden') { marca.textContent = e.hecho ? 'Revisión manual: compara con la clave' : ''; return; }
+      if (!e.hecho) { marca.innerHTML = e.mejor != null ? 'mejor: <span class="mejor">' + e.mejor + '/' + e.total + '</span>' : ''; return; }
+      var t = e.aciertos + '/' + e.total;
+      if (e.mejor != null && e.mejor > e.aciertos) t += ' · mejor: <span class="mejor">' + e.mejor + '/' + e.total + '</span>';
+      marca.innerHTML = t;
+    }
+
+    function corrige() {
+      var ok = 0, tot = 0;
+      cont.querySelectorAll('.item').forEach(function (fila, i) {
+        var k = fila.dataset.k, it = ej.items[i];
+        fila.classList.remove('ok', 'ko', 'medio');
+        var vieja = fila.querySelector('.dice'); if (vieja) vieja.remove();
+        var dado = e.v[k] || '';
+
+        if (ej.tipo === 'abierta' || ej.tipo === 'orden') {
+          if (it.modelo) {
+            var d0 = el('div', 'dice h', '<b>Modelo:</b> ' + it.modelo);
+            fila.appendChild(d0);
+          }
+          return;
+        }
+        if (ej.tipo !== 'cazar') tot++;   /* en «cazar» cada falta cuenta como un punto */
+
+        if (ej.tipo === 'cazar') {
+          var faltas2 = it.faltas || {};
+          /* una clave «palabra» marca todas sus apariciones; «palabra#2», solo
+             la segunda: en un texto que se puntúa o se subraya, la misma
+             palabra puede ser diana en un sitio y no en otro (30-11-2026) */
+          var pal = {}, dianas = [], llave = {}, vez = {};
+          var tiene2 = function (x) { return Object.prototype.hasOwnProperty.call(faltas2, x); };
+          fila.querySelectorAll('.tk').forEach(function (w) {
+            var p = w.dataset.p;
+            pal[w.dataset.i] = p;
+            vez[p] = (vez[p] || 0) + 1;
+            var kk = tiene2(p + '#' + vez[p]) ? p + '#' + vez[p] : (tiene2(p) ? p : null);
+            if (kk) { dianas.push(w.dataset.i); llave[w.dataset.i] = kk; }
+          });
+          var marcadas = String(dado || '').split('|').filter(Boolean);
+          var aciertan = marcadas.filter(function (x) { return dianas.indexOf(x) !== -1; });
+          var sobran = marcadas.filter(function (x) { return dianas.indexOf(x) === -1; });
+          var faltan = dianas.filter(function (x) { return marcadas.indexOf(x) === -1; });
+          fila.querySelectorAll('.tk').forEach(function (w) {
+            var esFalta = dianas.indexOf(w.dataset.i) !== -1,
+                marcada = marcadas.indexOf(w.dataset.i) !== -1;
+            w.classList.remove('sel');
+            if (esFalta && marcada) w.classList.add('bien');
+            else if (esFalta) w.classList.add('perdida');
+            else if (marcada) w.classList.add('sobra');
+          });
+          var voces = function (lista) {
+            var vistas = [];
+            lista.forEach(function (x) { if (vistas.indexOf(pal[x]) === -1) vistas.push(pal[x]); });
+            return vistas;
+          };
+          var puntos = Math.max(0, aciertan.length - sobran.length);
+          tot += dianas.length; ok += puntos;
+          var msg = '<b>' + puntos + ' de ' + dianas.length + '.</b> Aciertos: ' + aciertan.length + '. Selecciones de más: ' + sobran.length + '. ';
+          if (faltan.length) {
+            var vistas2 = [];
+            faltan.forEach(function (x) { if (vistas2.indexOf(llave[x]) === -1) vistas2.push(llave[x]); });
+            msg += 'Se te han escapado: ' + vistas2.map(function (kk) {
+              return '<b>' + kk.split('#')[0] + '</b> → ' + faltas2[kk]; }).join(' · ') + '. ';
+          }
+          if (sobran.length) msg += 'No correspondía marcar: ' + voces(sobran).join(', ') + '.';
+          if (!faltan.length && !sobran.length) msg = '<b>Las ' + dianas.length + '.</b> Ni una de más.';
+          fila.appendChild(el('div', 'dice ' + (faltan.length || sobran.length ? 'h' : 'b'), msg));
+          fila.classList.add(faltan.length || sobran.length ? 'medio' : 'ok');
+          e.r[k] = puntos;
+          return;
+        }
+
+        if (ej.tipo === 'justificar') {
+          var partes = (it.requiere || []).length;
+          var faltan = (it.requiere || []).filter(function (grupo) {
+            return !grupo.some(function (v) { return tiene(dado, v); });
+          });
+          if (!dado.trim()) {
+            fila.classList.add('ko');
+            fila.appendChild(el('div', 'dice m', 'Sin contestar.'));
+          } else if (copiado(dado, it.enun, ej.ayuda)) {
+            fila.classList.add('medio');
+            fila.appendChild(el('div', 'dice h', 'Has copiado el enunciado. Falta tu explicación.'));
+            e.r[k] = 0;
+            return;
+          } else if (faltan.length === 0) {
+            ok++; fila.classList.add('ok');
+            fila.appendChild(el('div', 'dice b', '<b>Bien.</b> ' +
+              (partes === 1 ? 'Has nombrado lo principal.' : 'Has nombrado las ' + (partes === 2 ? 'dos' : partes === 3 ? 'tres' : partes) + ' ideas de la clave.') +
+              ' Lee el modelo y comprueba que tu frase dice lo mismo.'));
+          } else {
+            fila.classList.add('medio');
+            var pistas = faltan.map(function (g) { return '<b>' + g[0].replace(/^=/, '') + '</b>'; }).join(' · ');
+            fila.appendChild(el('div', 'dice h',
+              partes === 1 ? 'Falta lo principal: ' + pistas + '. Compara con el modelo.'
+                : 'Falta una parte: ' + pistas + '. Compara con el modelo: la respuesta completa lleva las ' +
+                  (partes === 2 ? 'dos' : partes === 3 ? 'tres' : partes) + '.'));
+          }
+          e.r[k] = faltan.length === 0 ? 1 : 0;
+          return;
+        }
+
+        var espera = it.sol_c != null ? it.sol_c : it.sol;
+        var estricto = !!(ej.estricto || it.estricto);
+        var bien = coincide(dado, espera, estricto, !!(ej.signos || it.signos)) ||
+          !!(it.trozos && dado.trim() && encaja(dado, it.trozos, estricto));
+        e.r[k] = bien ? 1 : 0;
+        if (bien) { ok++; fila.classList.add('ok'); }
+        else {
+          fila.classList.add('ko');
+          var t = dado.trim() ? '<b>No.</b> ' : 'Sin contestar. ';
+          /* la palabra es la buena y solo falla el signo: eso se dice aparte */
+          if (dado.trim() && estricto && coincide(dado, espera, false))
+            t = '<b>Casi.</b> La palabra es esa; lo que está mal puesto es el signo. Va así: ';
+          t += String(espera).split('|')[0];
+          if (it.porque) t += ' — ' + it.porque;
+          fila.appendChild(el('div', 'dice m', t));
+        }
+      });
+
+      e.hecho = true; e.aciertos = ok; e.total = tot;
+      e.mejor = (e.mejor == null) ? ok : Math.max(e.mejor, ok);
+      guarda(); marcaTxt(); sol.open = true; progreso();
+      if (tot) aviso(ok + ' de ' + tot);
+    }
+
+    bC.onclick = corrige;
+    bR.onclick = function () {
+      e.v = {}; e.r = {}; e.hecho = false; e.aciertos = 0;
+      guarda();
+      cont.querySelectorAll('.item').forEach(function (f) {
+        f.classList.remove('ok', 'ko', 'medio');
+        var d = f.querySelector('.dice'); if (d) d.remove();
+        f.querySelectorAll('input,textarea').forEach(function (x) { x.value = ''; if (x._cuenta) x._cuenta(); });
+        f.querySelectorAll('select').forEach(function (x) { x.value = ''; });
+        f.querySelectorAll('.op').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        f.querySelectorAll('.tk').forEach(function (x) { x.classList.remove('sel', 'bien', 'perdida', 'sobra'); x.setAttribute('aria-pressed', 'false'); });
+      });
+      sol.open = false; marcaTxt(); progreso();
+    };
+
+    marcaTxt();
+    if (e.hecho) corrige();
+    ejercicios.push({ n: n, ej: ej });
+    return box;
+  }
+
+  /* ---------- progreso ---------- */
+  function progreso() {
+    var hechos = 0, tot = 0, ac = 0, punt = 0;
+    ejercicios.forEach(function (x) {
+      var e = estado[x.n];
+      if (x.ej.tipo === 'abierta' || x.ej.tipo === 'orden') return;
+      tot++;
+      if (e && e.hecho) { hechos++; ac += e.aciertos; punt += e.total; }
+    });
+    var pc = tot ? Math.round(hechos / tot * 100) : 0;
+    document.querySelector('.barra>i').style.width = pc + '%';
+    document.getElementById('progtxt').innerHTML =
+      hechos + ' de ' + tot + ' corregidos' + (punt ? ' · <b>' + ac + '/' + punt + '</b>' : '');
+  }
+
+  /* ---------- exportar / importar ---------- */
+  function exporta() {
+    var datos = { unidad: DIA.dia, fecha: DIA.fecha, curso: 'PAU +25 Castellà 26-27', estado: estado };
+    var b = new Blob([JSON.stringify(datos, null, 1)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = 'pau-dia-' + String(DIA.dia).padStart(2, '0') + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    aviso('Progreso descargado');
+  }
+  function importa() {
+    var i = document.createElement('input');
+    i.type = 'file'; i.accept = '.json,application/json';
+    i.onchange = function () {
+      var f = i.files[0]; if (!f) return;
+      var fr = new FileReader();
+      fr.onload = function () {
+        try {
+          var d = JSON.parse(fr.result);
+          var e2 = d.estado || d;
+          if (d.curso && d.curso.indexOf('PAU') < 0) {
+            aviso('Ese archivo es de otra materia, no de PAU +25'); return;
+          }
+          if (d.unidad != null && String(d.unidad) !== String(DIA.dia)) {
+            aviso('Ese archivo es del día ' + d.unidad + ', no de este'); return;
+          }
+          if (DIA.revision && e2._rev && e2._rev !== DIA.revision) {
+            aviso('Ese progreso es de otra versión de esta página y no se puede cargar'); return;
+          }
+          /* un progreso es {número: {v, r, hecho}}: cualquier otra cosa borraría el que hay */
+          if (typeof e2 !== 'object' || e2 === null || Array.isArray(e2) || !Object.keys(e2).every(function (q) {
+            return q === '_rev' || (/^\d/.test(q) && e2[q] && typeof e2[q] === 'object' && 'v' in e2[q]);
+          }) || (!d.estado && !Object.keys(e2).length)) { aviso('Ese archivo no es un progreso de estas páginas'); return; }
+          estado = e2;
+          guarda(); location.reload();
+        } catch (e) { aviso('Ese archivo no se puede leer'); }
+      };
+      fr.readAsText(f);
+    };
+    i.click();
+  }
+
+  /* ---------- arranque ---------- */
+  function arranca() {
+    carga();
+    var env = document.querySelector('.env');
+    /* accesos a los carriles, fijos arriba: la página es larga y en móvil más */
+    if (DIA.carriles.length > 1) {
+      var nav = el('nav', 'carriles');
+      DIA.carriles.forEach(function (c, i) {
+        var a = el('a', null, c.chapa.replace('Carril ', '') + ' · ' + c.titulo);
+        a.href = '#carril-' + (i + 1);
+        nav.appendChild(a);
+      });
+      env.appendChild(nav);
+    }
+    /* el primer carril del día que lleva texto, para los ejercicios de otros
+       carriles que preguntan por él */
+    var lecturaDelDia = -1;
+    DIA.carriles.forEach(function (x, i) { if (lecturaDelDia < 0 && x.lectura) lecturaDelDia = i; });
+    DIA.carriles.forEach(function (c, ci) {
+      var sec = el('section', 'carril');
+      sec.id = 'carril-' + (ci + 1);
+      var h2 = el('h2', null, '');
+      h2.appendChild(el('span', 'chapa', c.chapa));
+      h2.appendChild(el('span', null, c.titulo));
+      sec.appendChild(h2);
+      if (c.meta) sec.appendChild(el('p', 'meta', c.meta));
+      /* de donde sale esto en el dossier de papel, con su pagina: es lo que
+         contesta «abran el cuaderno, pero por donde» cuando alguien llega a
+         clase con el dossier impreso y no con la pagina */
+      if (c.cuaderno_txt) {
+        sec.appendChild(el('p', 'cuaderno',
+          '<b>En el dossier:</b> ' + c.cuaderno_txt));
+      }
+      /* el texto de partida, con las líneas numeradas como en el examen */
+      if (c.lectura) {
+        var L = c.lectura;
+        var caja = el('div', 'lectura');
+        caja.id = 'lectura-' + (ci + 1);
+        if (L.titulo) caja.appendChild(el('div', 'lec-t', L.titulo));
+        if (L.entrada) caja.appendChild(el('div', 'lec-f', L.entrada));
+        var cuerpo = el('div', 'lec-c'), nlin = 0;
+        (L.lineas || []).forEach(function (t) {
+          if (!t) { cuerpo.appendChild(el('div', 'lec-l blanco')); return; }  /* el hueco entre
+                                                       párrafos no gasta número, como en la prueba */
+          nlin++;
+          var fila = el('div', 'lec-l');
+          fila.appendChild(el('span', 'lec-n', String(nlin)));   /* todas numeradas */
+          fila.appendChild(el('span', 'lec-x', t));
+          cuerpo.appendChild(fila);
+        });
+        caja.appendChild(cuerpo);
+        /* el pie de los textos de examen acaba con el nombre del cuadernillo
+           —Exámenes/2019_general_llengua_castellana_titular.pdf—: un <wbr> detrás
+           de cada barra y de cada guion bajo deja partir el renglón por ahí, y no
+           por dentro de una palabra. Las etiquetas no se tocan. */
+        if (L.pie) caja.appendChild(el('div', 'lec-p', L.pie.split(/(<[^>]+>)/).map(function (s, i) {
+          return i % 2 ? s : s.replace(/([\/_])/g, '$1<wbr>');
+        }).join('')));
+        sec.appendChild(caja);
+      }
+      if (c.teoria) {
+        var t = el('div', c.teoria_dossier ? 'teoria dossier' : 'teoria', c.teoria);
+        if (c.teoria_dossier) pliegaApartados(t);
+        envuelveTablas(t);
+        sec.appendChild(t);
+      }
+      var yaWeb = false;
+      (c.ejercicios || []).forEach(function (ej) {
+        /* los ejercicios del dossier van primero; los que no están en papel,
+           detrás de un rótulo que lo dice */
+        if (ej.solo_web && !yaWeb) {
+          sec.appendChild(el('p', 'solo-web', 'Práctica que solo está en la web'));
+          yaWeb = true;
+        }
+        var box = pinta(ej, ejercicios.length);
+        var cab = box.querySelector('.ej-h');
+        var iconos = el('div', 'ej-icos');
+        /* las preguntas van sobre el texto: se abre encima, sin perder el sitio.
+           Si el carril no tiene texto pero el día sí, en otro carril, y el
+           ejercicio pregunta por él, el icono abre ese */
+        /* "usa_texto": false quita el icono también en el carril del texto: lo
+           llevan las preguntas que van sobre otro texto, el que trae la teoría */
+        var li = ej.usa_texto === false || ej.texto_html ? -1 :
+          (c.lectura ? ci : (hablaDelTexto(ej) ? lecturaDelDia : -1));
+        /* el ejercicio que pregunta por un texto del dossier que hoy no está en
+           la página trae el suyo */
+        if (ej.texto_html) {
+          var btx = botonIcono('ico-texto', ICONO.texto, 'texto', 'Ver el texto');
+          btx.onclick = function () {
+            var caja = envuelveTablas(el('div', 'teoria dossier', ej.texto_html));
+            abreVentana(c.chapa + ' · el texto', ej.texto_titulo || 'El texto', caja, btx);
+          };
+          iconos.appendChild(btx);
+        }
+        if (li >= 0) {
+          var bt = botonIcono('ico-texto', ICONO.texto, 'texto', 'Ver el texto');
+          bt.onclick = function () {
+            var copia = document.getElementById('lectura-' + (li + 1)).cloneNode(true);
+            copia.removeAttribute('id');
+            var t0 = copia.querySelector('.lec-t');   /* el título ya va en la cabecera de la ventana */
+            if (t0) t0.remove();
+            abreVentana(c.chapa + ' · el texto', DIA.carriles[li].lectura.titulo || 'El texto', copia, bt);
+          };
+          iconos.appendChild(bt);
+        }
+        if (c.teoria) {
+          var bq = botonIcono('ico-teoria', ICONO.teoria, 'teoría', 'Ver la teoría que ayuda con este ejercicio');
+          bq.onclick = function () {
+            abreVentana(c.chapa + ' · teoría para este ejercicio', ej.titulo, teoriaDe(c, ej), bq);
+          };
+          iconos.appendChild(bq);
+        }
+        if (iconos.children.length) cab.appendChild(iconos);
+        sec.appendChild(box);
+      });
+      env.appendChild(sec);
+    });
+    if (DIA.pie) {
+      var f = el('footer', 'fin', DIA.pie);
+      env.appendChild(f);
+    }
+    document.getElementById('bexp').onclick = exporta;
+    document.getElementById('bimp').onclick = importa;
+    document.getElementById('bres').onclick = function () {
+      if (!confirm('¿Borrar todo el progreso de este día?')) return;
+      localStorage.removeItem(LLAVE); location.reload();
+    };
+    progreso();
+    vigilaCortes();
+  }
+
+  /* Ninguna palabra se parte de un renglón a otro (lo pidió Osky el
+     24-09-2026). El navegador admite un corte detrás de un guion, de una
+     barra o de unos puntos suspensivos, y a los dos lados de una raya: «-aba»
+     podía quedar con el guion al final de una línea y «aba» al principio de
+     la siguiente, y una raya de cierre podía abrir renglón. Cada palabra que
+     lleva uno de esos signos va
+     en un <span class="nb">, que no se parte. Las de más de treinta
+     caracteres, como un nombre de archivo o un enlace, se dejan partir,
+     porque en un móvil no caben en un renglón. Los textos de «cazar» no se
+     tocan: cada palabra ya es su propio <span class="tk">. */
+  var PARTIBLE = /[-\u2010\u2011\u2013\u2014\u2026\/]/;
+  function partible(t) { return t.length > 1 && t.length <= 30 && PARTIBLE.test(t); }
+  function sinPartir(raiz) {
+    var w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentElement;
+        if (!p || !PARTIBLE.test(n.data)) return NodeFilter.FILTER_REJECT;
+        if (p.closest('script,style,textarea,.caza,.nb')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodos = [];
+    while (w.nextNode()) nodos.push(w.currentNode);
+    nodos.forEach(function (n) {
+      var trozos = n.data.split(/(\s+)/);
+      if (!trozos.some(partible)) return;
+      var frag = document.createDocumentFragment();
+      trozos.forEach(function (t) {
+        if (partible(t)) {
+          var s = document.createElement('span');
+          s.className = 'nb';
+          s.textContent = t;
+          frag.appendChild(s);
+        } else if (t) frag.appendChild(document.createTextNode(t));
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
+  /* la página se pinta entera al arrancar, pero la ventana de teoría, las
+     soluciones y los veredictos se escriben después: se vigila el cuerpo */
+  function vigilaCortes() {
+    sinPartir(document.body);
+    new MutationObserver(function (cambios) {
+      cambios.forEach(function (c) {
+        c.addedNodes.forEach(function (n) {
+          if (n.nodeType === 1) sinPartir(n);
+          else if (n.nodeType === 3 && n.parentElement) sinPartir(n.parentElement);
+        });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arranca);
+  else arranca();
+})();
+
+</script>
+</body>
+</html>
