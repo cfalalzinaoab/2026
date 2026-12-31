@@ -345,12 +345,12 @@ const PAU_DAYS = [
   "date": "2027-01-19",
   "number": 26,
   "parts": [
-   "Indicativo y tildes (anexo A5, 2)",
-   "Comentario 1 (tribunal ordinario de 2022, sobre las emociones): la lectura, el test y las tres respuestas breves; la redacción, en casa · escrito breve de opinión (anexo A7, 1)",
-   "Tanda: el sujeto (anexo A6, 1)"
+   "EXAMEN de Lengua Castellana — los 90 minutos · en casa, el Comentario 1 (tribunal ordinario de 2022, sobre las emociones): la lectura, el test y las tres respuestas breves; la redacción es voluntaria · también en casa, indicativo y tildes (anexo A5, 2), la tanda del sujeto (anexo A6, 1) y un escrito breve de opinión, voluntario (anexo A7, 1)",
+   "",
+   ""
   ],
-  "special": false,
-  "title": "Indicativo y tildes (anexo A5, 2)"
+  "special": true,
+  "title": "EXAMEN de Lengua Castellana — los 90 minutos"
  },
  {
   "term": 1,
